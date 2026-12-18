@@ -39,17 +39,19 @@ Solid results about K, each with its own note.
 8. **[Block discrepancy at most 88 ppm](results/density/block-discrepancy/NOTE.md)**: For any cutting of [1, N] into o(N) consecutive blocks, the total block imbalance Σ|#2 − #1| is at most 87.92·10⁻⁶·N asymptotically.
 9. **[Fit-error rate for K's prefix sums](results/discrepancy/fit-error-rate/NOTE.md)**: The best affine fit to K's prefix sums has error at least ⌊(log₂N)^0.58488⌋·|b − 3/2| for every slope b simultaneously (uses a preprint result of Cassaigne and Henry).
 10. **[Long complementary factor pairs would make K non-morphic](results/structure/reversal-obstruction/NOTE.md)**: If K has only V parity columns (equivalently, K is morphic), it has no factor pair w, CRw with |w| ≥ 4^(V+1) and no pair w, Cw with |w| ≥ 2^(V+2). One long pair per length would make K non-morphic; the special case of complement-closure was known.
+11. **[Finite changes in the smooth shift](results/structure/finite-changes/NOTE.md)**: Exactly 128 pairs of two-sided smooth words differ at finitely many sites (272 if the tails may shift); every difference spans at most 25 sites and changes at most 9. For factors of K: long equal flanks around a difference force the centres onto this finite list. If K is morphic its hull holds at most 3 of the 128.
 
 ### Supporting and technical results
 
-Conditional criteria, frameworks, and results about relatives of K.
+Conditional criteria, frameworks, a general probability tool, and results about relatives of K.
 
-11. **[Information gap for a nonergodic symmetric measure](results/entropy/information-gap/NOTE.md)**: If the symmetric fixed measure were nonergodic, the mutual information would grow at least linearly (≥ 0.4591 n). Also an exact formula for the reverse branch entropy.
-12. **[Address spectra dilate by 3](results/measures/address-spectrum/NOTE.md)**: For complement-symmetric ergodic laws the sorted address spectrum dilates by exactly 3.
-13. **[Packing ratio of returns](results/returns/packing-ratio/NOTE.md)**: Almost surely r = R = C/c with R > 4.1029. Every double has ratio at least 3.0144 (computer-assisted). An exponential alternative, and A > 7/2.
-14. **[A tile-discrepancy criterion for Keane's conjecture](results/density/tile-theorem/NOTE.md)**: If the maximal smooth-tile discrepancy satisfies F_j = o(1.49992^j), then K has density 1/2. Exact C₃₃ = 2.05022.
-15. **[When a regular biased fixed law exists](results/measures/biased-fixed-laws/NOTE.md)**: A regular biased fixed law exists if and only if some double root satisfies three explicit conditions; includes a three-edge lemma. This is a conditional framework.
-16. **[Sturmian and tier-3 sibling sequences](results/relatives/sibling-sequences/NOTE.md)**: 63 relatives of K (8 Sturmian, 55 tier-3) satisfy the inheritance hypothesis.
+12. **[Weighted Hellinger variation forces Markov marginals to converge](results/probability/hellinger-markov/NOTE.md)**: A general Markov-chain theorem found in this project: if Σ s·D_s < ∞ (D_s the squared Hellinger distance of consecutive marginals), the marginals converge in total variation to an invariant law, with a maximal inequality; the weight is sharp. The Fejér weight and the case of a known invariant law were known.
+13. **[Information gap for a nonergodic symmetric measure](results/entropy/information-gap/NOTE.md)**: If the symmetric fixed measure were nonergodic, the mutual information would grow at least linearly (≥ 0.4591 n). Also an exact formula for the reverse branch entropy.
+14. **[Address spectra dilate by 3](results/measures/address-spectrum/NOTE.md)**: For complement-symmetric ergodic laws the sorted address spectrum dilates by exactly 3.
+15. **[Packing ratio of returns](results/returns/packing-ratio/NOTE.md)**: Almost surely r = R = C/c with R > 4.1029. Every double has ratio at least 3.0144 (computer-assisted). An exponential alternative, and A > 7/2.
+16. **[A tile-discrepancy criterion for Keane's conjecture](results/density/tile-theorem/NOTE.md)**: If the maximal smooth-tile discrepancy satisfies F_j = o(1.49992^j), then K has density 1/2. Exact C₃₃ = 2.05022.
+17. **[When a regular biased fixed law exists](results/measures/biased-fixed-laws/NOTE.md)**: A regular biased fixed law exists if and only if some double root satisfies three explicit conditions; includes a three-edge lemma. This is a conditional framework.
+18. **[Sturmian and tier-3 sibling sequences](results/relatives/sibling-sequences/NOTE.md)**: 63 relatives of K (8 Sturmian, 55 tier-3) satisfy the inheritance hypothesis.
 
 ## Citing
 
