@@ -1,0 +1,5 @@
+weighted threshold    9.8735115935
+unweighted threshold  9.5239305123
+ceiling 18*log2(1.5)  10.5293250130
+literal witness: positions 2770, distinct labels 2244, max multiplicity 2, sum of cubes 5926
+multiplicity histogram [(1, 1718), (2, 526)]

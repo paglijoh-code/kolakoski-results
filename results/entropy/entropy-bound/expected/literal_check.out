@@ -1,0 +1,19 @@
+max V(double)=77
+table vs literal: 3000 samples, mismatches 0
+max V(double)=77
+literal H=2 d=12 full columns: weighted max 174/5 unweighted max 4
+literal H=3 d=12 full columns: weighted max 265/5 unweighted max 6
+literal H=4 d=12 full columns: weighted max 400/5 unweighted max 9
+literal H=5 d=12 full columns: weighted max 947/5 unweighted max 20
+literal H=6 d=12 full columns: weighted max 1537/5 unweighted max 40
+literal H=7 d=12 full columns: weighted max 2705/5 unweighted max 69
+max V(double)=77
+witness col 896 len 2770 cubes 5926
+witness col 150912 len 2770 cubes 5926
+witness col 131968 len 2770 cubes 5926
+witness col 1049472 len 2770 cubes 5926
+witness col 1311616 len 2770 cubes 5926
+H=17 root=85994 Ve=24: max at d=18 over all columns 55580 ratio 2315.833
+H=18 root=261727 Ve=73: max at d=18 over all columns 126098 ratio 1727.370
+H=18 root=45549 Ve=73: max at d=18 over all columns 137122 ratio 1878.384
+H=17 root=17468 Ve=24: max at d=18 over all columns 55580 ratio 2315.833

@@ -1,0 +1,17 @@
+h 2 step 1 rows 4 length 12 excess -18076 pruning node root 3 precision 12 column 503
+h 3 step 1 rows 8 length 36 excess -17985 pruning node root 7 precision 12 column 379
+h 4 step 1 rows 16 length 108 excess -17850 pruning node root 15 precision 12 column 379
+h 5 step 1 rows 32 length 324 excess -17303 pruning node root 31 precision 12 column 357
+h 6 step 1 rows 64 length 972 excess -16713 pruning node root 63 precision 12 column 420
+h 7 step 1 rows 128 length 2916 excess -15545 pruning node root 81 precision 12 column 260
+h 8 step 1 rows 256 length 8748 excess -14077 pruning node root 81 precision 12 column 130
+h 9 step 1 rows 512 length 26244 excess -11889 pruning node root 465 precision 12 column 333
+h 10 step 1 rows 1024 length 78732 excess -8196 pruning node root 251 precision 12 column 40
+h 11 step 1 rows 2048 length 236196 excess -1543 pruning node root 1141 precision 12 column 429
+h 12 step 1 rows 4096 length 708588 excess -61 pruning node root 2069 precision 12 column 210
+h 13 step 1 rows 8192 length 2125764 excess -20 pruning node root 7512 precision 12 column 436
+h 14 step 1 rows 16384 length 6377292 excess -44 pruning node root 8489 precision 12 column 346
+h 15 step 1 rows 32768 length 19131876 excess -19 pruning node root 20201 precision 12 column 168
+h 16 step 1 rows 65536 length 57395628 excess -8 pruning node root 64232 precision 12 column 244
+h 17 step 1 rows 131072 length 172186884 excess 0 pruning node root 85994 precision 12 column 440
+h 18 step 1 rows 262144 length 516560652 excess 0 pruning node root 261727 precision 12 column 130
