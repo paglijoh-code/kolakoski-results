@@ -63,7 +63,8 @@ what is proved along the way, the dead ends with their reasons, and the open ste
 or disproves Keane's conjecture. Published so that others need not repeat the computation.
 
 - **[The biased-component programme](programme/biased-component/NOTE.md)**: the structure a regular failure of
-  Keane would need, step by step with referee status; seven dead ends; tools; five open steps.
+  Keane would need, step by step with referee status; the morphic case under a parity lock; seven dead ends;
+  tools; five open steps.
 ## Citing
 
 Cite a result as: Johnny Paglino, "<title>", kolakoski-results, <folder>, version <tag>,

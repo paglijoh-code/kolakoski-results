@@ -4,9 +4,9 @@
 
 **What this is.** A record of one line of attack on Keane's question (does the Kolakoski sequence K have density 1/2?), written so that others can see what has been tried, what is proved along the way, what fails and why, and what is still open. Everything below is **conditional**. It describes the structure that a counterexample to Keane would have to have; the hope is that this structure is eventually shown to be impossible. **No step here proves or disproves Keane's conjecture, and no exit of the programme has been reached.** We make no claim that any statement here is new; we did not search the literature for each one.
 
-**Standing hypotheses.** Steps 2–7 work inside a returning component: a double type e passing (R), (S), (M), with equal means in all residues and 1.499 ≤ b ≤ 1.501 (assumed for an abstract component; true for K's slopes by Chvátal's bounds).
+**Standing hypotheses.** Steps 2–8 work inside a returning component: a double type e passing (R), (S), (M), with equal means in all residues and 1.499 ≤ b ≤ 1.501 (assumed for an abstract component; true for K's slopes by Chvátal's bounds).
 
-**Status.** Version 1, 18 December 2026. Each step marked *refereed* was checked by one independent blind referee, and the referee's repairs are included in the statement. Steps marked *unrefereed* are reported only as claims. Full proofs exist as the project's refereed working notes; they are long and use internal notation, and cleaned versions will be added to this folder in later versions. Where a step was released as a standalone result, it is linked.
+**Status.** Version 2, 18 December 2026. Each step marked *refereed* was checked by one independent blind referee, and the referee's repairs are included in the statement. Steps marked *unrefereed* are reported only as claims. Full proofs exist as the project's refereed working notes; they are long and use internal notation, and cleaned versions will be added to this folder in later versions. Where a step was released as a standalone result, it is linked.
 
 **Disclosure.** This record was produced with AI research tools, directed by the author. Each refereed step was checked by an independent blind AI referee; the referees reran the computations they relied on.
 
@@ -37,8 +37,9 @@
 | 5 | A minimal pair with two equalities that can be decoded one level up (common letters before and after) leaves exactly one branch: parents with equal parity weights but lengths differing by 2d ≠ 0. That branch passes every forward congruence test (shown with genuine returns joined at one context, with local legality and no sixth powers; these joined products are not shown to occur in the component). **Forward identities alone cannot kill it.** | refereed |
 | 6 | **Finite return scheme** (an extra hypothesis): if the returns form a finite primitive substitution, there is a **legal shortening**: when the boundary state repeats at two well-separated levels, both words can be replaced by shorter genuine words with the same differences of H and S and the same t. With one expanding complex pair of conjugates (all other conjugates, and the rational remainders of H and S, contracting), every shortest strong pair has \|t\| ≍ h^a (h its length, a < 1 fixed), and repairing its parent with boundedly many edits must touch a fixed fraction of it (in deep enough sections). Strong pairs do exist in that case. | refereed |
 | 7 | **Countable tower** (no finiteness): a *common-copy move* shortens every strong comparison from almost every pair of starting points, keeping every difference; the exceptional starts have summable probability. A deterministic *crossed exchange* (move one start and the other end by the same amount) uses the {1,2} rule and restricts shortest pairs among loops at a common ray (and, after a last-offset repair, pairs at depth 0). Under a delayed common recurrence (D) of return lengths, with no unit-modulus eigenvalue, the clean complex spectrum and (V), a version of step 6's size law holds, c·h^{a−κ} ≤ \|t\| ≤ C·h^{a+κ}, for comparisons whose endpoints lie in a set of large measure. | refereed (gap: inside sections of depth n ≥ 1 the crossed exchange is not shown to keep the new start in the section; at depth 0 it needs the last-offset repair) |
+| 8 | **Exchanges between coincident rays** (countable, deterministic, no probability). Where the ancestor paths of a start and of the opposite end meet the same ray, the paths below can be swapped; this moves the two endpoints by equal amounts in opposite directions and keeps every difference. If any finite combination of such swaps shortens a loop comparison of length h, a successful one can be certified by checking the two rows within distance C(1+h)^γ of the four endpoints, γ = log(5/3)/log(4/3). Swaps on the two diagonals can cancel substantially only inside a repetition W Q W with a short gap Q. For a minimal pair placed with its starts as close as possible, the whole span is *unbordered* (no proper prefix equals a suffix with the same marks), and so are its run ancestors. Consequence: in any residue where step 3 applies without exception, there are arbitrarily long unbordered loops whose equal-length prefix and suffix differ in geometric length by arbitrarily much, and which none of these swaps shortens. | refereed (one inequality's justification repaired; conclusions unchanged) |
 
-**Where it stops.** A shortest strong pair may live on the exceptional set of step 7: rare at every depth, but not shown to be absent. A result of step 7 makes this precise: strong pairs become rarer with depth, while their existence at each depth is exactly the statement that the rare event has positive probability.
+**Where it stops.** A shortest strong pair may live on the exceptional set of step 7: rare at every depth, but not shown to be absent (strong pairs become rarer with depth, while their existence at each depth is exactly the statement that the rare event has positive probability). Step 8 turns this into a concrete target: a bound, independent of length, on the geometric asymmetry of the unbordered resisting loops of step 8 would contradict step 8 and so exclude the component. No such bound is known, and the referee saw no sign that it is easier than the original question; it is a correct reformulation, not yet progress toward an exit.
 
 ## 3. Dead ends, with reasons
 
@@ -60,15 +61,27 @@ These are routes that look natural and are now known not to work as stated.
 - **Common-copy move** (countable; step 7): two starts sitting in the same copy of a root block jump to a later copy of it; the removed prefixes differ in spelling but have the same length at every expansion depth.
 - **Crossed exchange** (countable, deterministic): uses that a single letter and three following letters (not all equal) from the same ray expand so that all but the last site of the first appears at the start of the second, a property of {1,2} that fails for {1,3} (3 and 111 expand to lengths 9 and 7 with a common prefix of only 4).
 - **Finite changes theorem** ([released](../../results/structure/finite-changes/NOTE.md)): only 128 pairs of two-sided smooth words differ at finitely many sites.
+- **No marked squares** (step 8): in a smooth two-sided row, no word together with its full marks (the ray of future colours at each cut) is a square. This follows from Carpi's bound on squares and makes the displacements at successive contacts superincreasing.
 - **Hellinger criterion for Markov marginals** ([released](../../results/probability/hellinger-markov/NOTE.md)).
 
 ## 5. Open steps, in order
 
-1. **A deterministic shortening inside deep sections**, valid at every start (the crossed exchange preserves cut rays but not the section's distinguished lift). This is the most direct route to a shortest pair.
+1. **Bound the geometric asymmetry of the unbordered resisting loops of step 8**, or find a deterministic shortening inside deep sections valid at every start (the crossed exchange preserves cut rays but not the section's distinguished lift). Either reaches a shortest pair; typical-pair arguments cannot.
 2. **A lower bound on the probability of a minimal pair's cylinder**, or a reason a minimal pair must contain a common-copy opportunity below its own scale.
 3. **Force a finite-rank recurrence of return lengths, or its delayed form (D), from the run rule.** Dead end 5 shows the scalar data cannot.
 4. **Rule out the clean complex and the real-secondary spectra** for a mixed component; in the clean complex case, rule out shortest pairs with \|t\| ≍ h^a.
-5. **The morphic case.** Under a finite parity lock (K morphic) the return structure should be finite (building it from the lock is work in progress in the project), and then step 6's tools apply; a contradiction there would prove (I).
+5. **The morphic case** (see the section below). Show that every cycle of minimal components under a parity lock has period 1 or equal means, so that step 6's tools apply, or exclude the remaining spectral types directly.
+
+## 5a. The morphic case (a parallel line)
+
+K is morphic exactly when it has a finite *parity lock*: some length h such that every factor of length h occurs at positions of only one parity ([released](../../results/structure/parity-lock-morphicity/NOTE.md)); so excluding a lock is exit (I). Assuming such a lock, a refereed note shows:
+
+- K is the letter image of the fixed point of an explicit substitution on a finite set of types (letter, parity column), given by two closed formulas; a lock exists exactly when one explicit walk on columns has a finite orbit.
+- The growth rate ρ = lim P^j(N)^{1/j} of the run-length map exists, is an algebraic integer within 2.5·10⁻⁵ of 3/2 (by the released density bound) but not equal to it, and has degree at least 7: for its minimal polynomial f of degree D, 2^D f(3/2) is an odd integer, while one of its factors, 3 − 2ρ, is tiny. So if the frequency of 2s exists, it is ρ − 1, irrational, and not 1/2 (this consequence was already in the project's notes).
+- K is recurrent exactly when the type matrix has trace 3 (one explicit third self-reproducing type occurs); in that case the types obey an exact mirror law.
+- The tools of step 6 apply when the cycles of minimal components carrying the top growth rate are homogeneous (equal mean at every step of the cycle). This is automatic for cycles of period 1 and open for period ≥ 2.
+
+No contradiction was found. The spectral types not yet excluded are: Salem, one expanding complex pair, one real expanding conjugate, several expanding conjugates, mixed unit-circle cases, a non-semisimple top eigenvalue, and inhomogeneous cycles. The same structure exists for the {1,3} sequence (with a Pisot rate of degree 3), so any contradiction must use the {1,2} alphabet.
 
 ## 6. The {1,3} control at each step
 
@@ -81,6 +94,7 @@ These are routes that look natural and are now known not to work as stated.
 | 5 | yes | actual {1,3} pairs with equal length and sum and unequal parents exist; the cancellation congruences fail with runs of length 3 |
 | 6 | legal shortening applies; the size law is empty | its Pisot unit has a contracting complex pair: no exponent a |
 | 7 | the common-copy move works (author's remark); the crossed exchange fails | one-site prefix agreement fails for runs of length 3 |
+| 8 | no | {1,3} has a marked square (3131, at index 9), so the separation law behind step 8 fails |
 
 ## 7. Unrefereed material and computations
 
