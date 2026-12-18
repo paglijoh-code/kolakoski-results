@@ -1,0 +1,29 @@
+ok   F3: (1/2) sum_{i<j} (3/2)^i == (3/2)^j - 1 for j <= 60
+ok   F4: 16*4^s <= 64*l^5 with s = ceil(log_{4/3} l), all 1 <= l <= 20000
+ok   F4: worst-case growth t_{k+1} = t_k + floor(t_k/3) from t_0 = 3 satisfies t_k >= 2 + (4/3)^k (k <= 40)
+ok   F4: 4^{log_{4/3} l} = l^{4.8188} (exponent < 5)
+      exponent log 4 / log(4/3) = 4.81884
+      generating-function exponent: 1/4 + log2(16/15) = 0.34311 (note: < 0.35)
+ok   Lemma 6: 1/4 + log2(16/15) < 0.35
+ok   Lemma 6: exact C(I + floor(I/16), floor(I/16)) <= 2^{0.3432 I} for I = 16..8192 step 16
+ok   Lemma 6: 96*(3m)^5 <= m^9 for all 16 <= m <= 10^5
+ok   Lemma 6: 96*243 <= 16^4 (so the inequality holds for every m >= 16)
+ok   Lemma 6: 2 * 96(3m)^5 * C(I+I/16, I/16) < 2^I with I = 32 ceil(log2 m), m = 16..4999 and powers of 2 to 2^59
+      at m = 16, I = 128: log2(low-cost codes) <= 75.6 vs log2(T/2) = 127
+ok   Lemma 6: (T/2)*(I/16) == T*I/32 (symbolic, T=2^I, I=128)
+ok   Remark (no complexity): 2^{3m} * C(I+I/16, I/16) < 2^{I-1} with I = 80*ceil(m/16) (multiple of 16), m = 4..400
+ok   Lemma 7: (floor(M/T)-1)T >= M/2 whenever M >= 4T (T = 2^I, I <= 12, M = 4T..4T+5T)
+ok   Lemma 7: 2^j (T + 3m) <= T^2 <= 4T^2 for j <= I-1 when 3m <= T (I=128, m=16)
+ok   Lemma 7: (r^j m / 2) S <= m * 2 r^j M * D  =>  S <= 4 M D ; then MI/64 <= 4M sum D => sum D >= I/256
+ok   Theorem (B=1): M_(2J) + m_s <= 2^(4J+4) + 2^(2J+2) < N_B = 2^(4J+6)
+      B=1: s=1024, u_0=5, log2 J ~ 6145.3, log2 log2 N_B ~ 6147.3, ratio to B = 6147.3
+ok   Theorem (B=1): u recursion u_(i+1) = 2 + 64 u_i gives m_(i+1) = 4 T_i^2 exactly
+ok   Theorem (B=2): M_(2J) + m_s <= 2^(4J+4) + 2^(2J+2) < N_B = 2^(4J+6)
+      B=2: s=2048, u_0=6, log2 J ~ 12289.6, log2 log2 N_B ~ 12291.6, ratio to B = 6145.8
+ok   Theorem (B=2): u recursion u_(i+1) = 2 + 64 u_i gives m_(i+1) = 4 T_i^2 exactly
+ok   Theorem (B=3): M_(2J) + m_s <= 2^(4J+4) + 2^(2J+2) < N_B = 2^(4J+6)
+      B=3: s=3072, u_0=6, log2 J ~ 18433.6, log2 log2 N_B ~ 18435.6, ratio to B = 6145.2
+ok   Theorem (B=3): u recursion u_(i+1) = 2 + 64 u_i gives m_(i+1) = 4 T_i^2 exactly
+ok   Theorem: s J/256 = 4 B J > 2 J B (s = 1024 B)
+
+ALL CHECKS PASSED

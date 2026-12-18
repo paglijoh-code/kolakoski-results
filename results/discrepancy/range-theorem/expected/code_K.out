@@ -1,0 +1,7 @@
+# code: rule=K N=20000000 m=4 L=12 I=10 T=1024 s=+1 (P identity verified at 13333355 block ends)
+chunks=508  collisions(equal codes, x!=x')=0
+pairs with equal level-0 word=3809215  violations of J*<=v2(x'-x)=0  sharp (J*=v2)=2337131
+J* histogram: 0:3127305 1:581540 2:85285 3:13179 4:1864 5:36 6:6 7:0 8:0 9:0 10:0
+slack v2-J* histogram: 0:2337131 1:736233 2:389395 3:164035 4:83511 5:65372 6:15857 7:9655 8:5206 9:2820
+chain checks (equal heights, exact 3/2 distance at levels < J*): failures=0; level-word comparisons=220944, mismatches=0
+counting: min over chunks of sum_x sum_j a_j / (T I/32) = 178.644 (chunk 328); max #starts with total <= I/16 = 0 of T=1024

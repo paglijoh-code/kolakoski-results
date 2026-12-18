@@ -1,0 +1,14 @@
+n=16 first conflict at cut 75 < U_0=128: lemma vacuous
+n=24 first conflict at cut 75 < U_0=192: lemma vacuous
+n=32 first conflict at cut 185 < U_0=256: lemma vacuous
+n=64 first-conflict cut b=1137 H=1 |E_j|=[511, 767] strict=True new pairs=0 shifts=0 (5):-8<=1534 True
+n=128 first-conflict cut b=3735 H=3 |E_j|=[1023, 1523, 2251, 3271] strict=True new pairs=1020 shifts=16320 (5):16<=6542 True
+n=256 first-conflict cut b=5083 H=2 |E_j|=[2047, 3071, 4543] strict=True new pairs=0 shifts=0 (5):0<=9086 True
+n=384 first-conflict cut b=5083 H=1 |E_j|=[3071, 4606] strict=True new pairs=0 shifts=0 (5):-48<=9212 True
+n=512 first-conflict cut b=18643 H=3 |E_j|=[4095, 6140, 9212, 13819] strict=True new pairs=4607 shifts=294848 (5):64<=27638 True
+n=768 first-conflict cut b=28507 H=3 |E_j|=[6143, 9217, 13827, 20741] strict=True new pairs=6914 shifts=663744 (5):96<=41482 True
+n=1024 first-conflict cut b=147975 H=7 |E_j|=[8191, 12290, 18437, 27658, 41495, 62247, 93006, 138500] strict=True new pairs=120063 shifts=15368064 (5):640<=277000 True
+n=1280 first-conflict cut b=172692 H=6 |E_j|=[10239, 15362, 23040, 34564, 51851, 77664, 115739] strict=True new pairs=92699 shifts=14831840 (5):640<=231478 True
+n=1536 first-conflict cut b=172692 H=6 |E_j|=[12287, 18432, 27651, 41484, 62232, 93369, 139493] strict=True new pairs=111842 shifts=21473664 (5):768<=278986 True
+n=2048 first-conflict cut b=172692 H=5 |E_j|=[16383, 24575, 36868, 55306, 82980, 124419] strict=True new pairs=87551 shifts=22413056 (5):768<=248838 True
+TOTAL new pairs 424696 shift checks 75061536 all passed

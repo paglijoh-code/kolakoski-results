@@ -1,0 +1,4 @@
+exact inequalities OK; margins: 0.147801247502501 0.005845273474741999 0.370666443980239
+Sturm: no root in [1.499,1.501] for n<=80 in both families and sporadic
+list values: [1.324718, 1.380278, 1.443269, 1.465571, 1.501595, 1.534158, 1.545216, 1.561752, 1.570147, 1.573679, 1.590005, 1.591184]
+brute force degree<=6: tested 32573626 polys; sign-change survivors 12620 ; Pisot in window: []

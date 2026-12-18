@@ -1,0 +1,14 @@
+Pisot interval and exponent pass 0.9999934865
+n first-a first-b checked-epochs 384 792 5083 0
+n first-a first-b checked-epochs 768 16504 28507 1
+n first-a first-b checked-epochs 1024 30806 147975 4
+n first-a first-b checked-epochs 1536 60211 172692 4
+epochs shifts substitutions 11 1456 190682
+K #high 16387 literal failures 0 failed pairs 0 of 10865
+iid #high 17400 literal failures 13608 failed pairs 10444 of 10448
+one #high 16388 literal failures 21715 failed pairs 9714 of 10860
+flips #high 16544 literal failures 14952 failed pairs 10475 of 10767
+odd #high 19751 literal failures 7428 failed pairs 0 of 0
+gate #high 11994 literal failures 4392 failed pairs 10904 of 10904
+exact anchored comparisons 7950
+odd control, 12 independent-choice identities pass

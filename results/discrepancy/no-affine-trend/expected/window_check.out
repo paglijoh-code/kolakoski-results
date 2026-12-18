@@ -1,0 +1,4 @@
+P^n(2): [2, 3, 5, 7, 10, 15, 23, 34, 50, 75, 113, 170] ratio 1.500015128135306
+L 4 letters 20 tau well defined, fixed point and |tau(v)|=sum pi(v) verified on 20000 positions
+L 7 letters 52 tau well defined, fixed point and |tau(v)|=sum pi(v) verified on 20000 positions
+L 12 letters 156 tau well defined, fixed point and |tau(v)|=sum pi(v) verified on 20000 positions
