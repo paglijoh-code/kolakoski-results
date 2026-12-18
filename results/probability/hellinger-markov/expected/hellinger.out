@@ -1,0 +1,7 @@
+backward checks 256
+deterministic 32 ok
+deterministic 256 ok
+deterministic 2048 ok
+sum of factor losses times n^2 100 0.0019152
+sum of factor losses times n^2 1000 0.0019491
+sum of factor losses times n^2 10000 0.0019525

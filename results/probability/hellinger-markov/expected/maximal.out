@@ -1,0 +1,11 @@
+r^-2 log^-2  ratios  S1 23.55  S2 25.61  (5) 14.09
+r^-3         ratios  S1 14.98  S2 5.39  (5) 5.59
+r^-2.01      ratios  S1 25.60  S2 49.96  (5) 19.62
+geometric    ratios  S1 27.73  S2 27.52  (5) 13.67
+steps0       ratios  S1 22.82  S2 10.94  (5) 1.02
+steps1       ratios  S1 24.03  S2 7.58  (5) 1.01
+steps2       ratios  S1 25.35  S2 8.04  (5) 1.18
+steps3       ratios  S1 25.07  S2 11.43  (5) 0.14
+steps4       ratios  S1 25.19  S2 6.04  (5) 0.64
+steps5       ratios  S1 25.16  S2 11.75  (5) 0.09
+worst ratios to E_n: 27.73 49.96 19.62 (bounded => (5),(6) constants uniform in k)
