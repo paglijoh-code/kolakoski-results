@@ -17,6 +17,9 @@ the notes as preprints: corrections are welcome as GitHub issues.
 - `code/` and `check.sh`, if the result is computer-assisted;
 - `CHANGELOG.md`.
 
+Conditional records of unfinished lines of attack live separately in `programme/` (see the end of this page); they
+are not results.
+
 ## Results, in order of importance
 
 
@@ -53,6 +56,14 @@ Conditional criteria, frameworks, a general probability tool, and results about 
 17. **[When a regular biased fixed law exists](results/measures/biased-fixed-laws/NOTE.md)**: A regular biased fixed law exists if and only if some double root satisfies three explicit conditions; includes a three-edge lemma. This is a conditional framework.
 18. **[Sturmian and tier-3 sibling sequences](results/relatives/sibling-sequences/NOTE.md)**: 63 relatives of K (8 Sturmian, 55 tier-3) satisfy the inheritance hypothesis.
 
+## Research programme (conditional)
+
+Records of lines of attack that have not (yet) produced a result: what a counterexample would have to look like,
+what is proved along the way, the dead ends with their reasons, and the open steps. Nothing in this section proves
+or disproves Keane's conjecture. Published so that others need not repeat the computation.
+
+- **[The biased-component programme](programme/biased-component/NOTE.md)**: the structure a regular failure of
+  Keane would need, step by step with referee status; seven dead ends; tools; five open steps.
 ## Citing
 
 Cite a result as: Johnny Paglino, "<title>", kolakoski-results, <folder>, version <tag>,

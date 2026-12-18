@@ -1,0 +1,93 @@
+# The biased-component programme for Keane's question: a conditional record
+
+**Author:** Johnny Paglino
+
+**What this is.** A record of one line of attack on Keane's question (does the Kolakoski sequence K have density 1/2?), written so that others can see what has been tried, what is proved along the way, what fails and why, and what is still open. Everything below is **conditional**. It describes the structure that a counterexample to Keane would have to have; the hope is that this structure is eventually shown to be impossible. **No step here proves or disproves Keane's conjecture, and no exit of the programme has been reached.** We make no claim that any statement here is new; we did not search the literature for each one.
+
+**Standing hypotheses.** Steps 2–7 work inside a returning component: a double type e passing (R), (S), (M), with equal means in all residues and 1.499 ≤ b ≤ 1.501 (assumed for an abstract component; true for K's slopes by Chvátal's bounds).
+
+**Status.** Version 1, 18 December 2026. Each step marked *refereed* was checked by one independent blind referee, and the referee's repairs are included in the statement. Steps marked *unrefereed* are reported only as claims. Full proofs exist as the project's refereed working notes; they are long and use internal notation, and cleaned versions will be added to this folder in later versions. Where a step was released as a standalone result, it is linked.
+
+**Disclosure.** This record was produced with AI research tools, directed by the author. Each refereed step was checked by an independent blind AI referee; the referees reran the computations they relied on.
+
+---
+
+## 1. The setting in one page
+
+**Run expansion.** K is the unique sequence over {1,2} starting with 1 that equals its own run-length sequence. Reading run lengths is the *derivative*; its inverse, writing a run of length x_i for each letter x_i with alternating letters, is the *run expansion* τ. A word is *smooth* if all its iterated derivatives are words over {1,2}.
+
+**Slopes and regularity.** The *slope* b of a stretch of K is its letter sum per letter; density 1/2 means b = 3/2. Since K is its own run-length sequence, one expansion multiplies length by about b. A *biased slope* is a limit slope b ≠ 3/2 of K's prefixes. It is *regular* if the window errors of the letter averages are summable on dyadic scales (or, alternatively, a weighted square version of this, see §2, step 1). *Exit 5* of the programme is the statement that **K has no regular biased slope**; it would not settle Keane by itself, but it removes every regular way of failing.
+
+**Types and the tower.** A *full type* at a cut is the letter there together with the infinite ray of future first colours; it determines how the letter expands forever. Expanding a word level by level gives a tower; a biased law of K would give a stationary law on this tower.
+
+**Three lengths.** For a word W: H(W) = |W| (its length), S(W) = sum of its letters = |τW|, and the *geometric length* L(W) = lim b^{−n}|τ^n W|. All three are additive, and L(τW) = bL(W). A *strong pair* is two genuine words (occurring with positive probability) with equal H and equal S but different L; t denotes the difference of their geometric lengths.
+
+**The odd control.** The sequence over {1,3} built by the same self-reading rule genuinely has a biased, regular structure (its growth rate, the real root of x³ − 2x² − 1 ≈ 2.2056, is a Pisot number). Almost every structural statement below also holds for it. **Any argument that would also rule out the {1,3} sequence is wrong.** Each step below records where the {1,3} case differs.
+
+**The other exit.** *(I)*: K has infinitely many parity columns, equivalently K is not morphic ([released](../../results/structure/parity-lock-morphicity/NOTE.md)).
+
+## 2. The reduction chain
+
+| Step | Statement (conditional on a regular biased slope b ≠ 3/2 unless said) | Status |
+|---|---|---|
+| 1 | A regular biased slope gives an exact fixed law of the run-length derivative; such a law exists **iff** some double type e satisfies three explicit root tests (R), (S), (V) (the "only if" direction uses an imported proposition, see the released note). Under a weighted square variant (W) of regularity, no mass escapes (via a Markov-chain criterion), so the slope's prefix laws are carried by finitely many derivative cycles, and their fixed law has a double type passing (R), (S), (V) and a finite-mean return test (M). | refereed; the criterion and the Markov-chain theorem are released as [biased-fixed-laws](../../results/measures/biased-fixed-laws/NOTE.md) and [hellinger-markov](../../results/probability/hellinger-markov/NOTE.md); the passage from K's slope to a fixed law and the (W) decomposition are in refereed working notes, not yet released |
+| 2 | Inside a recurrent component with mean in [1.499, 1.501], in each residue the letter sum, or the number of boundaries one period up, over a lag **disperses** (which one may depend on the residue; the letter sum itself for period one or a finite type graph): it cannot concentrate on finitely many values. Proof idea: concentration would make the growth rate a Pisot number, and there is no Pisot number in that band. | refereed |
+| 3 | **Permanent separation.** There are synchronized words of equal length whose geometric lengths differ by arbitrarily much, in any prescribed context (in at least half the residues; all of them for period one or a finite type graph). The {1,3} control cannot do this (its geometric discrepancy is bounded; unrefereed remark). | refereed |
+| 4 | **Decoding obstruction.** Pairs equal now can have parent lengths differing by more than any C at each of J earlier levels, and re-parsing changes this by at most 128. So "decode a minimal pair one level up and get a smaller one" fails. | refereed |
+| 5 | A minimal pair with two equalities that can be decoded one level up (common letters before and after) leaves exactly one branch: parents with equal parity weights but lengths differing by 2d ≠ 0. That branch passes every forward congruence test (shown with genuine returns joined at one context, with local legality and no sixth powers; these joined products are not shown to occur in the component). **Forward identities alone cannot kill it.** | refereed |
+| 6 | **Finite return scheme** (an extra hypothesis): if the returns form a finite primitive substitution, there is a **legal shortening**: when the boundary state repeats at two well-separated levels, both words can be replaced by shorter genuine words with the same differences of H and S and the same t. With one expanding complex pair of conjugates (all other conjugates, and the rational remainders of H and S, contracting), every shortest strong pair has \|t\| ≍ h^a (h its length, a < 1 fixed), and repairing its parent with boundedly many edits must touch a fixed fraction of it (in deep enough sections). Strong pairs do exist in that case. | refereed |
+| 7 | **Countable tower** (no finiteness): a *common-copy move* shortens every strong comparison from almost every pair of starting points, keeping every difference; the exceptional starts have summable probability. A deterministic *crossed exchange* (move one start and the other end by the same amount) uses the {1,2} rule and restricts shortest pairs among loops at a common ray (and, after a last-offset repair, pairs at depth 0). Under a delayed common recurrence (D) of return lengths, with no unit-modulus eigenvalue, the clean complex spectrum and (V), a version of step 6's size law holds, c·h^{a−κ} ≤ \|t\| ≤ C·h^{a+κ}, for comparisons whose endpoints lie in a set of large measure. | refereed (gap: inside sections of depth n ≥ 1 the crossed exchange is not shown to keep the new start in the section; at depth 0 it needs the last-offset repair) |
+
+**Where it stops.** A shortest strong pair may live on the exceptional set of step 7: rare at every depth, but not shown to be absent. A result of step 7 makes this precise: strong pairs become rarer with depth, while their existence at each depth is exactly the statement that the rare event has positive probability.
+
+## 3. Dead ends, with reasons
+
+These are routes that look natural and are now known not to work as stated.
+
+1. **Free backward descent of a minimal pair.** Decoding a minimal equal-length pair one level up does not give a shorter pair: parent lengths can differ by arbitrarily much, robustly under re-parsing (step 4).
+2. **Forward congruences on the branch left by step 5.** Formal products of genuine returns satisfy every forward test, including the next double-cancellation congruence, at every level (step 5). A contradiction must use where words occur, not only their forward arithmetic.
+3. **Bounded-piece simulation in the real-secondary regime** costs exponentially many pieces; but this restricts constructions, it does not refute the regime.
+4. **Almost-sure shortening.** Shortening typical pairs (step 7) does not by itself reach a shortest pair, which may sit on a null-looking set. Minimal objects need deterministic operations.
+5. **Scalar growth data cannot force finiteness.** An explicit countable tower satisfies all the scalar root tests (R), (S), (M), (V) with every moment, yet no return length sequence obeys a linear recurrence. Any proof that a biased component has a finite (or delayed-finite) return structure must use the alternating run rule itself.
+6. **Using the finite-flank theorem directly against forced sign patterns** fails (in the real-secondary regime of a finite return scheme): the sign patterns coexist with overlapping witnesses whose common flanks are bounded by a sublinear power of the span, and the finite-flank theorem (from the finite-changes note) needs both flanks long, while the bound here is on the shorter flank.
+7. **Numerical searches for a surviving seed.** No circular seed of length ≤ 30 survives the signed deterministic expansion past 23 steps (survival halves per step); consistent with Keane, but no theorem follows.
+
+## 4. Tools that work (and may be useful elsewhere)
+
+- **The geometric length L** and its additivity; the clocks (H after j expansions) and exact prefix exchanges at matched offsets.
+- **No Pisot number in [1.499, 1.501]**, used repeatedly to force dispersion and to exclude degenerate spectra.
+- **Legal shortening by repeated boundary state** (finite scheme; step 6).
+- **Common-copy move** (countable; step 7): two starts sitting in the same copy of a root block jump to a later copy of it; the removed prefixes differ in spelling but have the same length at every expansion depth.
+- **Crossed exchange** (countable, deterministic): uses that a single letter and three following letters (not all equal) from the same ray expand so that all but the last site of the first appears at the start of the second, a property of {1,2} that fails for {1,3} (3 and 111 expand to lengths 9 and 7 with a common prefix of only 4).
+- **Finite changes theorem** ([released](../../results/structure/finite-changes/NOTE.md)): only 128 pairs of two-sided smooth words differ at finitely many sites.
+- **Hellinger criterion for Markov marginals** ([released](../../results/probability/hellinger-markov/NOTE.md)).
+
+## 5. Open steps, in order
+
+1. **A deterministic shortening inside deep sections**, valid at every start (the crossed exchange preserves cut rays but not the section's distinguished lift). This is the most direct route to a shortest pair.
+2. **A lower bound on the probability of a minimal pair's cylinder**, or a reason a minimal pair must contain a common-copy opportunity below its own scale.
+3. **Force a finite-rank recurrence of return lengths, or its delayed form (D), from the run rule.** Dead end 5 shows the scalar data cannot.
+4. **Rule out the clean complex and the real-secondary spectra** for a mixed component; in the clean complex case, rule out shortest pairs with \|t\| ≍ h^a.
+5. **The morphic case.** Under a finite parity lock (K morphic) the return structure should be finite (building it from the lock is work in progress in the project), and then step 6's tools apply; a contradiction there would prove (I).
+
+## 6. The {1,3} control at each step
+
+| Step | Holds for {1,3}? | Why the {1,2} case differs |
+|---|---|---|
+| 1 | yes | the criterion is alphabet-free; its three-edge lemma is {1,2}-specific (see row 7) |
+| 2 | no | {1,3}'s rate is Pisot; letter sums concentrate there (unrefereed remark) |
+| 3 | no | {1,3} has bounded geometric discrepancy (unrefereed remark) |
+| 4 | no | the 128 re-parsing bound uses runs of length ≤ 2 |
+| 5 | yes | actual {1,3} pairs with equal length and sum and unequal parents exist; the cancellation congruences fail with runs of length 3 |
+| 6 | legal shortening applies; the size law is empty | its Pisot unit has a contracting complex pair: no exponent a |
+| 7 | the common-copy move works (author's remark); the crossed exchange fails | one-site prefix agreement fails for runs of length 3 |
+
+## 7. Unrefereed material and computations
+
+Several further claims from the same rounds were not refereed and are not used above (for example a spectral existence theorem, finite generation of the return module, the last step of an extremum obstruction for unequal growth rates). Numerical pilots (seed survival, two-window coverage, ancestor self-match) all behaved as for independent random types; they are consistent with Keane and are not used as premises.
+
+## References
+- V. Chvátal, Notes on the Kolakoski sequence, DIMACS Technical Report 93-84 (1993) (density of 2s between 0.49916 and 0.50084).
+- A. Carpi, On repeated factors in C^∞-words, Inform. Process. Lett. 52 (1994), 289–294 (used in step 5: no squares longer than 54 and no cubes in smooth words).
+- F. Beukers, *Irrationality and Transcendence* (lecture notes), §5.2, Theorem 5.2.3 and Corollary 5.2.4 (the Baker–Wüstholz consequence used in step 6's cost bound).
+- The released results of this repository linked above.
