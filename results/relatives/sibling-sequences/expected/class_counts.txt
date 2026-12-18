@@ -1,0 +1,2 @@
+rules 7056 invalid 1827 periodic 967 aperiodic 4262
+aperiodic with PCO-1: 54

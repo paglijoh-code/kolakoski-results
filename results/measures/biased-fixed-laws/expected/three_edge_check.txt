@@ -1,0 +1,9 @@
+inverse identity C g C ok to depth 10
+right, marked, three edges no triple  D,n 8 6 (3072, 1)
+left,  marked, three edges no triple  D,n 8 6 (3072, 1)
+right, marked, three edges no triple  D,n 11 9 (24576, 1)
+left,  marked, three edges no triple  D,n 11 9 (24576, 1)
+right, W=111 or 222 allowed (hypothesis dropped) (8192, 6)
+right, two edges (4096, 14)
+left,  two edges (4096, 14)
+right, five edges no triple (8192, 1)

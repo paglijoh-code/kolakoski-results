@@ -1,0 +1,1 @@
+data/pc126_rules_words.txt: rules 126, valid 126, tail classes 55; class sizes {1: 14, 2: 31, 3: 3, 4: 2, 5: 2, 7: 2, 9: 1}; candidate groups 1
