@@ -1,3 +1,4 @@
 # Changelog
 - v1 (2026-12-18): first version (steps 1–7, dead ends, tools, open steps).
 - v2 (2026-12-18): step 8 (exchanges between coincident rays, unbordered resisting loops); section 5a (the morphic case under a parity lock); open steps 1 and 5 and the stopping point updated; tool: no marked squares; control row 8.
+- v3 (2026-12-18): step 9 (crossed exchanges settled by a border test; ten-site separation; no near-containment; records and their sign tests); stopping point, open step 1, tools and control row 9 updated.
