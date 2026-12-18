@@ -1,0 +1,5 @@
+block range [24576,32768)
+h=28 r=15 ppm=50 limit=2048 roots=268435456 table_seconds=4.715
+sign=1 live=97483371398 longest=966 max_excess=3588876400 unresolved=0 seconds=1192.741
+CERTIFIED
+wall_s=1198

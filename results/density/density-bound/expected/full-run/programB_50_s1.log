@@ -1,0 +1,4 @@
+table d=28 r=15 B=14 bytes=4294967296 build_s=57.1 peak_MB=4113
+sign=+1 ppm=50 roots=2^28 live=351263364217 longest=977 maxB=3588876400 (root 38284352 depth 347) depthsum=31333534074234 unresolved=0 seconds=6456.3 peak_MB=4134
+EXHAUSTED (no live word reaches cap)
+wall_s=6513

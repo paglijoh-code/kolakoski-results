@@ -1,0 +1,3161 @@
+max t=23 cap d=51 gaps=1036
+gap 1121 placements 180
+RESULT 1121 d=2 rays=0 firstUntested=-1
+gap 112112 placements 50
+RESULT 112112 d=5 rays=0 firstUntested=-1
+gap 1121121221 placements 19
+RESULT 1121121221 d=3 rays=0 firstUntested=-1
+gap 112112122112 placements 10
+RESULT 112112122112 d=2 rays=0 firstUntested=-1
+gap 1121121221121122 placements 7
+RESULT 1121121221121122 d=2 rays=0 firstUntested=-1
+gap 112112122112112212 placements 3
+RESULT 112112122112112212 d=5 rays=0 firstUntested=-1
+gap 112112122112112212112122 placements 2
+RESULT 112112122112112212112122 d=2 rays=0 firstUntested=-1
+gap 1121121221121122121121221221 placements 1
+RESULT 1121121221121122121121221221 d=2 rays=0 firstUntested=-1
+gap 112112122112112212112122122112 placements 1
+RESULT 112112122112112212112122122112 d=3 rays=0 firstUntested=-1
+gap 1121121221121122122121 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=12 b=9 rays=32
+ pass t=4 d=12 b=8 rays=32
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+ pass t=7 d=17 b=10 rays=48
+ pass t=8 d=18 b=10 rays=24
+ pass t=9 d=18 b=9 rays=24
+ pass t=10 d=21 b=11 rays=72
+ pass t=11 d=25 b=14 rays=104
+ pass t=12 d=27 b=15 rays=112
+ pass t=13 d=27 b=14 rays=112
+ pass t=14 d=30 b=16 rays=104
+ pass t=15 d=33 b=18 rays=64
+ pass t=16 d=34 b=18 rays=56
+ pass t=17 d=34 b=17 rays=56
+ pass t=18 d=34 b=16 rays=56
+ pass t=19 d=36 b=17 rays=48
+ pass t=20 d=38 b=18 rays=48
+ pass t=21 d=40 b=19 rays=48
+ pass t=22 d=40 b=18 rays=48
+ pass t=23 d=45 b=22 rays=24
+RESULT 1121121221121122122121 d=45 rays=24 firstUntested=24
+gap 112112122121 placements 10
+RESULT 112112122121 d=2 rays=0 firstUntested=-1
+gap 112112122121122122 placements 4
+RESULT 112112122121122122 d=2 rays=0 firstUntested=-1
+gap 112112122121122122112122 placements 1
+RESULT 112112122121122122112122 d=3 rays=0 firstUntested=-1
+gap 1121121221211221221121221221 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1121121221211221221121221221 d=6 rays=0 firstUntested=-1
+gap 11211212212112212212 placements 2
+RESULT 11211212212112212212 d=3 rays=0 firstUntested=-1
+gap 112112122121122122121121 placements 1
+RESULT 112112122121122122121121 d=2 rays=0 firstUntested=-1
+gap 112112122122 placements 6
+RESULT 112112122122 d=3 rays=0 firstUntested=-1
+gap 1121121221221121 placements 2
+RESULT 1121121221221121 d=2 rays=0 firstUntested=-1
+gap 1121121221221121122121 placements 1
+RESULT 1121121221221121122121 d=3 rays=0 firstUntested=-1
+gap 112112122122112122 placements 2
+RESULT 112112122122112122 d=2 rays=0 firstUntested=-1
+gap 11211212212211212212 placements 1
+RESULT 11211212212211212212 d=3 rays=0 firstUntested=-1
+gap 112112122122112122121121 placements 1
+RESULT 112112122122112122121121 d=2 rays=0 firstUntested=-1
+gap 1121122121 placements 44
+RESULT 1121122121 d=5 rays=0 firstUntested=-1
+gap 112112212112 placements 32
+RESULT 112112212112 d=2 rays=0 firstUntested=-1
+gap 1121122121121122 placements 8
+RESULT 1121122121121122 d=2 rays=0 firstUntested=-1
+gap 11211221211211221221 placements 2
+RESULT 11211221211211221221 d=2 rays=0 firstUntested=-1
+gap 1121122121121122122112 placements 2
+RESULT 1121122121121122122112 d=4 rays=0 firstUntested=-1
+gap 1121122121121122122121 placements 2
+RESULT 1121122121121122122121 d=3 rays=0 firstUntested=-1
+gap 112112212112112212212112 placements 1
+RESULT 112112212112112212212112 d=2 rays=0 firstUntested=-1
+gap 1121122121121122122121121221 placements 1
+RESULT 1121122121121122122121121221 d=2 rays=0 firstUntested=-1
+gap 1121122121121221 placements 9
+RESULT 1121122121121221 d=2 rays=0 firstUntested=-1
+gap 112112212112122112 placements 6
+RESULT 112112212112122112 d=3 rays=0 firstUntested=-1
+gap 112112212112122112112122 placements 1
+RESULT 112112212112122112112122 d=2 rays=0 firstUntested=-1
+gap 11211221211212211211212212 placements 1
+RESULT 11211221211212211211212212 d=3 rays=0 firstUntested=-1
+gap 112112212112122112112122121122 placements 1
+RESULT 112112212112122112112122121122 d=4 rays=0 firstUntested=-1
+gap 1121122121121221121122 placements 2
+RESULT 1121122121121221121122 d=5 rays=0 firstUntested=-1
+gap 1121122121121221121122122121 placements 1
+RESULT 1121122121121221121122122121 d=2 rays=0 firstUntested=-1
+gap 112112212112122122 placements 6
+RESULT 112112212112122122 d=2 rays=0 firstUntested=-1
+gap 1121122121121221221121 placements 1
+RESULT 1121122121121221221121 d=3 rays=0 firstUntested=-1
+gap 112112212112122122112112 placements 1
+RESULT 112112212112122122112112 d=2 rays=0 firstUntested=-1
+gap 1121122121121221221121121221 placements 1
+RESULT 1121122121121221221121121221 d=2 rays=0 firstUntested=-1
+gap 112112212112122122112122 placements 1
+RESULT 112112212112122122112122 d=3 rays=0 firstUntested=-1
+gap 11211221211212212211212212 placements 1
+RESULT 11211221211212212211212212 d=2 rays=0 firstUntested=-1
+gap 1121122122 placements 31
+RESULT 1121122122 d=2 rays=0 firstUntested=-1
+gap 1121122122112122 placements 8
+RESULT 1121122122112122 d=3 rays=0 firstUntested=-1
+gap 112112212211212212 placements 2
+RESULT 112112212211212212 d=2 rays=0 firstUntested=-1
+gap 1121122122112122121122 placements 2
+RESULT 1121122122112122121122 d=2 rays=0 firstUntested=-1
+gap 1121122122112122121122122121 placements 1
+RESULT 1121122122112122121122122121 d=6 rays=0 firstUntested=-1
+gap 11211221221121221221 placements 2
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=6 b=3 rays=16
+ pass t=4 d=10 b=6 rays=16
+ pass t=5 d=15 b=10 rays=8
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+ pass t=9 d=23 b=14 rays=16
+ pass t=10 d=23 b=13 rays=16
+ pass t=11 d=24 b=13 rays=16
+ pass t=12 d=24 b=12 rays=16
+ pass t=13 d=24 b=11 rays=16
+ pass t=14 d=25 b=11 rays=8
+ pass t=15 d=25 b=10 rays=8
+ pass t=16 d=37 b=21 rays=24
+ pass t=17 d=37 b=20 rays=24
+ pass t=18 d=37 b=19 rays=24
+ pass t=19 d=37 b=18 rays=24
+ pass t=20 d=37 b=17 rays=24
+ pass t=21 d=37 b=16 rays=24
+ pass t=22 d=37 b=15 rays=24
+ pass t=23 d=43 b=20 rays=32
+RESULT 11211221221121221221 d=43 rays=32 firstUntested=24
+gap 1121122122112122122112 placements 2
+RESULT 1121122122112122122112 d=2 rays=0 firstUntested=-1
+gap 1121122122112122122112112122 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1121122122112122122112112122 d=5 rays=0 firstUntested=-1
+gap 112112212212 placements 17
+RESULT 112112212212 d=3 rays=0 firstUntested=-1
+gap 1121122122121121 placements 2
+RESULT 1121122122121121 d=2 rays=0 firstUntested=-1
+gap 1121122122121121122121 placements 2
+RESULT 1121122122121121122121 d=3 rays=0 firstUntested=-1
+gap 112112212212112112212112 placements 1
+RESULT 112112212212112112212112 d=2 rays=0 firstUntested=-1
+gap 112112212212112122 placements 2
+RESULT 112112212212112122 d=2 rays=0 firstUntested=-1
+gap 1121122122121121221121 placements 1
+RESULT 1121122122121121221121 d=3 rays=0 firstUntested=-1
+gap 1121122122121122 placements 7
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=8 b=6 rays=32
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=13 b=8 rays=40
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=16 b=8 rays=8
+RESULT 1121122122121122 d=17 rays=0 firstUntested=-1
+gap 11211221221211221221 placements 6
+RESULT 11211221221211221221 d=3 rays=0 firstUntested=-1
+gap 1121122122121122122112 placements 4
+RESULT 1121122122121122122112 d=2 rays=0 firstUntested=-1
+gap 112122 placements 166
+RESULT 112122 d=2 rays=0 firstUntested=-1
+gap 1121221121 placements 44
+RESULT 1121221121 d=5 rays=0 firstUntested=-1
+gap 112122112112 placements 12
+RESULT 112122112112 d=2 rays=0 firstUntested=-1
+gap 112122112112122121 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=12 b=7 rays=16
+ pass t=6 d=12 b=6 rays=16
+ pass t=7 d=13 b=6 rays=8
+ pass t=8 d=14 b=6 rays=8
+ pass t=9 d=16 b=7 rays=8
+ pass t=10 d=17 b=7 rays=8
+RESULT 112122112112122121 d=18 rays=0 firstUntested=-1
+gap 112122112112122121122122 placements 1
+RESULT 112122112112122121122122 d=3 rays=0 firstUntested=-1
+gap 112122112112122122 placements 3
+RESULT 112122112112122122 d=2 rays=0 firstUntested=-1
+gap 1121221121121221221121 placements 2
+RESULT 1121221121121221221121 d=3 rays=0 firstUntested=-1
+gap 1121221121121221221121122121 placements 1
+RESULT 1121221121121221221121122121 d=2 rays=0 firstUntested=-1
+gap 1121221121122121 placements 6
+RESULT 1121221121122121 d=2 rays=0 firstUntested=-1
+gap 112122112112212112 placements 5
+ pass t=1 d=4 b=3 rays=8
+RESULT 112122112112212112 d=5 rays=0 firstUntested=-1
+gap 1121221121122121121122 placements 2
+RESULT 1121221121122121121122 d=3 rays=0 firstUntested=-1
+gap 11212211211221211211221221 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+ pass t=3 d=7 b=4 rays=8
+ pass t=4 d=8 b=4 rays=8
+ pass t=5 d=10 b=5 rays=8
+ pass t=6 d=11 b=5 rays=8
+ pass t=7 d=16 b=9 rays=24
+ pass t=8 d=16 b=8 rays=24
+ pass t=9 d=21 b=12 rays=64
+ pass t=10 d=21 b=11 rays=64
+ pass t=11 d=22 b=11 rays=64
+ pass t=12 d=24 b=12 rays=32
+ pass t=13 d=24 b=11 rays=32
+ pass t=14 d=25 b=11 rays=56
+ pass t=15 d=29 b=14 rays=16
+ pass t=16 d=29 b=13 rays=16
+ pass t=17 d=32 b=15 rays=16
+ pass t=18 d=32 b=14 rays=16
+ pass t=19 d=32 b=13 rays=16
+ pass t=20 d=35 b=15 rays=32
+ pass t=21 d=36 b=15 rays=16
+ pass t=22 d=38 b=16 rays=24
+ pass t=23 d=39 b=16 rays=8
+RESULT 11212211211221211211221221 d=39 rays=8 firstUntested=24
+gap 1121221121122121121122122112 placements 1
+RESULT 1121221121122121121122122112 d=2 rays=0 firstUntested=-1
+gap 112122112112212112122122 placements 1
+RESULT 112122112112212112122122 d=3 rays=0 firstUntested=-1
+gap 1121221121122122 placements 8
+RESULT 1121221121122122 d=3 rays=0 firstUntested=-1
+gap 112122112112212212 placements 6
+RESULT 112122112112212212 d=2 rays=0 firstUntested=-1
+gap 1121221121122122121121 placements 1
+RESULT 1121221121122122121121 d=3 rays=0 firstUntested=-1
+gap 1121221121122122121121122121 placements 1
+RESULT 1121221121122122121121122121 d=2 rays=0 firstUntested=-1
+gap 1121221121122122121122 placements 2
+RESULT 1121221121122122121122 d=2 rays=0 firstUntested=-1
+gap 11212211211221221211221221 placements 2
+RESULT 11212211211221221211221221 d=2 rays=0 firstUntested=-1
+gap 1121221121122122121122122112 placements 2
+RESULT 1121221121122122121122122112 d=3 rays=0 firstUntested=-1
+gap 11212212 placements 36
+RESULT 11212212 d=4 rays=0 firstUntested=-1
+gap 112122121121 placements 10
+RESULT 112122121121 d=2 rays=0 firstUntested=-1
+gap 112122121121122121 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=12 b=7 rays=16
+ pass t=6 d=12 b=6 rays=16
+ pass t=7 d=13 b=6 rays=8
+ pass t=8 d=14 b=6 rays=8
+ pass t=9 d=16 b=7 rays=8
+ pass t=10 d=17 b=7 rays=8
+RESULT 112122121121122121 d=18 rays=0 firstUntested=-1
+gap 11212212112112212112 placements 2
+RESULT 11212212112112212112 d=2 rays=0 firstUntested=-1
+gap 112122121121122121121221 placements 2
+RESULT 112122121121122121121221 d=2 rays=0 firstUntested=-1
+gap 11212212112112212112122112 placements 1
+RESULT 11212212112112212112122112 d=3 rays=0 firstUntested=-1
+gap 112122121121122122 placements 2
+RESULT 112122121121122122 d=2 rays=0 firstUntested=-1
+gap 11212212112112212212 placements 2
+RESULT 11212212112112212212 d=3 rays=0 firstUntested=-1
+gap 112122121121122122121122 placements 2
+RESULT 112122121121122122121122 d=4 rays=0 firstUntested=-1
+gap 1121221211211221221211221221 placements 1
+RESULT 1121221211211221221211221221 d=3 rays=0 firstUntested=-1
+gap 112122121122 placements 19
+RESULT 112122121122 d=3 rays=0 firstUntested=-1
+gap 1121221211221221 placements 5
+RESULT 1121221211221221 d=4 rays=0 firstUntested=-1
+gap 112122121122122112 placements 4
+RESULT 112122121122122112 d=2 rays=0 firstUntested=-1
+gap 112122121122122112112122 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=9 b=7 rays=48
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=11 b=6 rays=40
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=14 b=7 rays=24
+ pass t=8 d=15 b=7 rays=8
+RESULT 112122121122122112112122 d=16 rays=0 firstUntested=-1
+gap 112122121122122112122122 placements 2
+RESULT 112122121122122112122122 d=2 rays=0 firstUntested=-1
+gap 112122121122122121 placements 6
+RESULT 112122121122122121 d=2 rays=0 firstUntested=-1
+gap 11212212112212212112 placements 3
+RESULT 11212212112212212112 d=3 rays=0 firstUntested=-1
+gap 112122121122122121121122 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=15 b=9 rays=32
+ pass t=7 d=15 b=8 rays=32
+ pass t=8 d=17 b=9 rays=48
+ pass t=9 d=25 b=16 rays=24
+ pass t=10 d=25 b=15 rays=24
+ pass t=11 d=25 b=14 rays=24
+ pass t=12 d=25 b=13 rays=24
+ pass t=13 d=25 b=12 rays=24
+ pass t=14 d=27 b=13 rays=64
+ pass t=15 d=36 b=21 rays=96
+ pass t=16 d=37 b=21 rays=88
+ pass t=17 d=37 b=20 rays=88
+ pass t=18 d=37 b=19 rays=88
+ pass t=19 d=38 b=19 rays=88
+ pass t=20 d=41 b=21 rays=96
+ pass t=21 d=42 b=21 rays=120
+ pass t=22 d=44 b=22 rays=112
+ pass t=23 d=44 b=21 rays=112
+RESULT 112122121122122121121122 d=44 rays=112 firstUntested=24
+gap 112122121122122121121221 placements 2
+ pass t=1 d=6 b=5 rays=8
+ pass t=2 d=6 b=4 rays=8
+ pass t=3 d=6 b=3 rays=8
+ pass t=4 d=9 b=5 rays=24
+ pass t=5 d=11 b=6 rays=48
+ pass t=6 d=13 b=7 rays=48
+RESULT 112122121122122121121221 d=18 rays=0 firstUntested=-1
+gap 11212212112212212112122112 placements 1
+RESULT 11212212112212212112122112 d=2 rays=0 firstUntested=-1
+gap 1121221221 placements 44
+RESULT 1121221221 d=2 rays=0 firstUntested=-1
+gap 112122122112 placements 33
+RESULT 112122122112 d=3 rays=0 firstUntested=-1
+gap 112122122112112122 placements 6
+RESULT 112122122112112122 d=2 rays=0 firstUntested=-1
+gap 1121221221121121221121 placements 2
+RESULT 1121221221121121221121 d=3 rays=0 firstUntested=-1
+gap 1121221221121121221121122122 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1121221221121121221121122122 d=5 rays=0 firstUntested=-1
+gap 11212212211211212212 placements 2
+RESULT 11212212211211212212 d=3 rays=0 firstUntested=-1
+gap 112122122112112122121122 placements 1
+RESULT 112122122112112122121122 d=4 rays=0 firstUntested=-1
+gap 1121221221121122 placements 8
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=10 b=7 rays=48
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=12 b=7 rays=40
+ pass t=6 d=14 b=8 rays=40
+ pass t=7 d=14 b=7 rays=40
+ pass t=8 d=16 b=8 rays=8
+ pass t=9 d=16 b=7 rays=8
+RESULT 1121221221121122 d=17 rays=0 firstUntested=-1
+gap 112122122112112212 placements 6
+RESULT 112122122112112212 d=2 rays=0 firstUntested=-1
+gap 1121221221121122121121 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=12 b=9 rays=32
+ pass t=4 d=12 b=8 rays=32
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+ pass t=7 d=17 b=10 rays=48
+ pass t=8 d=18 b=10 rays=24
+ pass t=9 d=18 b=9 rays=24
+ pass t=10 d=21 b=11 rays=72
+ pass t=11 d=25 b=14 rays=104
+ pass t=12 d=27 b=15 rays=112
+ pass t=13 d=27 b=14 rays=112
+ pass t=14 d=30 b=16 rays=104
+ pass t=15 d=33 b=18 rays=64
+ pass t=16 d=34 b=18 rays=56
+ pass t=17 d=34 b=17 rays=56
+ pass t=18 d=34 b=16 rays=56
+ pass t=19 d=36 b=17 rays=48
+ pass t=20 d=38 b=18 rays=48
+ pass t=21 d=40 b=19 rays=48
+ pass t=22 d=40 b=18 rays=48
+ pass t=23 d=45 b=22 rays=24
+RESULT 1121221221121122121121 d=45 rays=24 firstUntested=24
+gap 112122122112112212112122 placements 1
+RESULT 112122122112112212112122 d=4 rays=0 firstUntested=-1
+gap 1121221221121122121121221121 placements 1
+RESULT 1121221221121122121121221121 d=2 rays=0 firstUntested=-1
+gap 112122122112112212112122112112 placements 1
+RESULT 112122122112112212112122112112 d=4 rays=0 firstUntested=-1
+gap 112122122112122121 placements 6
+RESULT 112122122112122121 d=2 rays=0 firstUntested=-1
+gap 11212212211212212112 placements 2
+RESULT 11212212211212212112 d=3 rays=0 firstUntested=-1
+gap 112122122112122121121122 placements 1
+RESULT 112122122112122121121122 d=4 rays=0 firstUntested=-1
+gap 112122122112122121122122 placements 1
+RESULT 112122122112122121122122 d=2 rays=0 firstUntested=-1
+gap 1121221221121221211221221121 placements 1
+RESULT 1121221221121221211221221121 d=6 rays=0 firstUntested=-1
+gap 1122 placements 211
+RESULT 1122 d=3 rays=0 firstUntested=-1
+gap 112212 placements 65
+RESULT 112212 d=2 rays=0 firstUntested=-1
+gap 1122121121 placements 19
+RESULT 1122121121 d=3 rays=0 firstUntested=-1
+gap 1122121121122122 placements 9
+RESULT 1122121121122122 d=4 rays=0 firstUntested=-1
+gap 1122121121122122112122 placements 2
+RESULT 1122121121122122112122 d=2 rays=0 firstUntested=-1
+gap 112212112112212211212212 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=9 b=7 rays=48
+ pass t=3 d=14 b=11 rays=24
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+RESULT 112212112112212211212212 d=16 rays=0 firstUntested=-1
+gap 1122121121122122112122121122 placements 1
+RESULT 1122121121122122112122121122 d=3 rays=0 firstUntested=-1
+gap 112212112112212212 placements 4
+RESULT 112212112112212212 d=2 rays=0 firstUntested=-1
+gap 112212112112212212112122 placements 2
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=5 b=3 rays=16
+ pass t=3 d=9 b=6 rays=24
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=12 b=7 rays=24
+ pass t=6 d=13 b=7 rays=24
+ pass t=7 d=15 b=8 rays=32
+ pass t=8 d=16 b=8 rays=16
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=23 b=13 rays=24
+ pass t=11 d=23 b=12 rays=24
+ pass t=12 d=23 b=11 rays=24
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=25 b=11 rays=8
+RESULT 112212112112212212112122 d=26 rays=0 firstUntested=-1
+gap 1122121121122122121121221121 placements 1
+RESULT 1122121121122122121121221121 d=2 rays=0 firstUntested=-1
+gap 1122121121122122121122 placements 1
+RESULT 1122121121122122121122 d=2 rays=0 firstUntested=-1
+gap 11221211211221221211221221 placements 1
+RESULT 11221211211221221211221221 d=2 rays=0 firstUntested=-1
+gap 1122121121122122121122122112 placements 1
+RESULT 1122121121122122121122122112 d=5 rays=0 firstUntested=-1
+gap 112212112122 placements 24
+RESULT 112212112122 d=3 rays=0 firstUntested=-1
+gap 1122121121221121 placements 9
+RESULT 1122121121221121 d=2 rays=0 firstUntested=-1
+gap 112212112122112112 placements 5
+RESULT 112212112122112112 d=3 rays=0 firstUntested=-1
+gap 112212112122112112122121 placements 2
+RESULT 112212112122112112122121 d=2 rays=0 firstUntested=-1
+gap 112212112122112112122121122122 placements 1
+RESULT 112212112122112112122121122122 d=2 rays=0 firstUntested=-1
+gap 1122121121221121122122 placements 1
+RESULT 1122121121221121122122 d=2 rays=0 firstUntested=-1
+gap 112212112122112112212212 placements 1
+RESULT 112212112122112112212212 d=4 rays=0 firstUntested=-1
+gap 1122121121221221 placements 10
+RESULT 1122121121221221 d=4 rays=0 firstUntested=-1
+gap 112212112122122112 placements 7
+RESULT 112212112122122112 d=2 rays=0 firstUntested=-1
+gap 112212112122122112112122 placements 2
+ pass t=1 d=6 b=5 rays=24
+ pass t=2 d=11 b=9 rays=16
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=11 b=6 rays=16
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=17 b=10 rays=16
+ pass t=8 d=17 b=9 rays=16
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=24 b=14 rays=16
+ pass t=11 d=24 b=13 rays=16
+ pass t=12 d=25 b=13 rays=8
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=25 b=11 rays=8
+ pass t=15 d=25 b=10 rays=8
+RESULT 112212112122122112112122 d=26 rays=0 firstUntested=-1
+gap 1122121121221221121121221121 placements 1
+RESULT 1122121121221221121121221121 d=2 rays=0 firstUntested=-1
+gap 112212112122122112122121 placements 2
+ pass t=1 d=6 b=5 rays=8
+ pass t=2 d=6 b=4 rays=8
+ pass t=3 d=6 b=3 rays=8
+ pass t=4 d=9 b=5 rays=24
+ pass t=5 d=11 b=6 rays=48
+ pass t=6 d=13 b=7 rays=48
+RESULT 112212112122122112122121 d=18 rays=0 firstUntested=-1
+gap 11221221 placements 50
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=5 b=3 rays=16
+RESULT 11221221 d=8 rays=0 firstUntested=-1
+gap 1122122112 placements 43
+RESULT 1122122112 d=2 rays=0 firstUntested=-1
+gap 1122122112112122 placements 7
+RESULT 1122122112112122 d=4 rays=0 firstUntested=-1
+gap 11221221121121221121 placements 2
+RESULT 11221221121121221121 d=2 rays=0 firstUntested=-1
+gap 11221221121121221121122121 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+ pass t=3 d=7 b=4 rays=8
+ pass t=4 d=8 b=4 rays=8
+ pass t=5 d=10 b=5 rays=8
+ pass t=6 d=11 b=5 rays=8
+ pass t=7 d=16 b=9 rays=24
+ pass t=8 d=16 b=8 rays=24
+ pass t=9 d=21 b=12 rays=64
+ pass t=10 d=21 b=11 rays=64
+ pass t=11 d=22 b=11 rays=64
+ pass t=12 d=24 b=12 rays=32
+ pass t=13 d=24 b=11 rays=32
+ pass t=14 d=25 b=11 rays=56
+ pass t=15 d=29 b=14 rays=16
+ pass t=16 d=29 b=13 rays=16
+ pass t=17 d=32 b=15 rays=16
+ pass t=18 d=32 b=14 rays=16
+ pass t=19 d=32 b=13 rays=16
+ pass t=20 d=35 b=15 rays=32
+ pass t=21 d=36 b=15 rays=16
+ pass t=22 d=38 b=16 rays=24
+ pass t=23 d=39 b=16 rays=8
+RESULT 11221221121121221121122121 d=39 rays=8 firstUntested=24
+gap 11221221121121221221 placements 2
+RESULT 11221221121121221221 d=3 rays=0 firstUntested=-1
+gap 1122122112112122122112 placements 2
+RESULT 1122122112112122122112 d=2 rays=0 firstUntested=-1
+gap 1122122112122121 placements 5
+RESULT 1122122112122121 d=4 rays=0 firstUntested=-1
+gap 112212211212212112 placements 2
+RESULT 112212211212212112 d=2 rays=0 firstUntested=-1
+gap 1122122112122121121122 placements 2
+RESULT 1122122112122121121122 d=2 rays=0 firstUntested=-1
+gap 112212211212212112112212 placements 1
+RESULT 112212211212212112112212 d=3 rays=0 firstUntested=-1
+gap 112212211212212112112212112122 placements 1
+RESULT 112212211212212112112212112122 d=2 rays=0 firstUntested=-1
+gap 1122122112122121122122 placements 2
+RESULT 1122122112122121122122 d=3 rays=0 firstUntested=-1
+gap 112212211212212112212212 placements 1
+RESULT 112212211212212112212212 d=2 rays=0 firstUntested=-1
+gap 1122122112122122 placements 10
+RESULT 1122122112122122 d=2 rays=0 firstUntested=-1
+gap 11221221121221221121 placements 6
+RESULT 11221221121221221121 d=3 rays=0 firstUntested=-1
+gap 1122122112122122112112 placements 2
+RESULT 1122122112122122112112 d=2 rays=0 firstUntested=-1
+gap 11221221121221221121121221 placements 1
+RESULT 11221221121221221121121221 d=2 rays=0 firstUntested=-1
+gap 1122122112122122112112122121 placements 1
+RESULT 1122122112122122112112122121 d=3 rays=0 firstUntested=-1
+gap 11221221121221221121122121 placements 2
+RESULT 11221221121221221121122121 d=2 rays=0 firstUntested=-1
+gap 1122122112122122112112212112 placements 1
+RESULT 1122122112122122112112212112 d=3 rays=0 firstUntested=-1
+gap 1122122121 placements 44
+RESULT 1122122121 d=2 rays=0 firstUntested=-1
+gap 112212212112 placements 16
+RESULT 112212212112 d=3 rays=0 firstUntested=-1
+gap 1122122121121122 placements 6
+RESULT 1122122121121122 d=4 rays=0 firstUntested=-1
+gap 112212212112112212 placements 3
+RESULT 112212212112112212 d=2 rays=0 firstUntested=-1
+gap 112212212112112212112122 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=5 b=3 rays=16
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=11 b=7 rays=56
+ pass t=5 d=16 b=11 rays=72
+ pass t=6 d=16 b=10 rays=72
+ pass t=7 d=16 b=9 rays=72
+ pass t=8 d=17 b=9 rays=88
+ pass t=9 d=21 b=12 rays=80
+ pass t=10 d=21 b=11 rays=80
+ pass t=11 d=28 b=17 rays=96
+ pass t=12 d=28 b=16 rays=96
+ pass t=13 d=28 b=15 rays=96
+ pass t=14 d=28 b=14 rays=96
+ pass t=15 d=29 b=14 rays=128
+ pass t=16 d=30 b=14 rays=136
+ pass t=17 d=32 b=15 rays=112
+ pass t=18 d=34 b=16 rays=120
+ pass t=19 d=36 b=17 rays=88
+ pass t=20 d=38 b=18 rays=72
+ pass t=21 d=38 b=17 rays=72
+ pass t=22 d=40 b=18 rays=88
+ pass t=23 d=41 b=18 rays=88
+RESULT 112212212112112212112122 d=41 rays=88 firstUntested=24
+gap 1122122121121122121121221221 placements 1
+RESULT 1122122121121122121121221221 d=3 rays=0 firstUntested=-1
+gap 11221221211211221221 placements 2
+RESULT 11221221211211221221 d=3 rays=0 firstUntested=-1
+gap 1122122121121122122112 placements 2
+RESULT 1122122121121122122112 d=2 rays=0 firstUntested=-1
+gap 1122122121121221 placements 10
+RESULT 1122122121121221 d=4 rays=0 firstUntested=-1
+gap 112212212112122112 placements 6
+RESULT 112212212112122112 d=2 rays=0 firstUntested=-1
+gap 112212212112122112112122 placements 2
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=9 b=5 rays=8
+ pass t=5 d=9 b=4 rays=8
+ pass t=6 d=13 b=7 rays=32
+ pass t=7 d=13 b=6 rays=32
+ pass t=8 d=15 b=7 rays=32
+ pass t=9 d=16 b=7 rays=24
+ pass t=10 d=18 b=8 rays=8
+ pass t=11 d=19 b=8 rays=8
+ pass t=12 d=22 b=10 rays=16
+RESULT 112212212112122112112122 d=23 rays=0 firstUntested=-1
+gap 1122122121121221121121221221 placements 1
+RESULT 1122122121121221121121221221 d=3 rays=0 firstUntested=-1
+gap 112212212112122112112122122112 placements 1
+RESULT 112212212112122112112122122112 d=2 rays=0 firstUntested=-1
+gap 1122122121121221121122 placements 1
+RESULT 1122122121121221121122 d=2 rays=0 firstUntested=-1
+gap 112212212112122112112212 placements 1
+RESULT 112212212112122112112212 d=3 rays=0 firstUntested=-1
+gap 1122122121121221121122121121 placements 1
+RESULT 1122122121121221121122121121 d=2 rays=0 firstUntested=-1
+gap 1122122121122122 placements 10
+RESULT 1122122121122122 d=2 rays=0 firstUntested=-1
+gap 11221221211221221121 placements 2
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=6 b=3 rays=16
+ pass t=4 d=10 b=6 rays=16
+ pass t=5 d=15 b=10 rays=8
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+ pass t=9 d=23 b=14 rays=16
+ pass t=10 d=23 b=13 rays=16
+ pass t=11 d=24 b=13 rays=16
+ pass t=12 d=24 b=12 rays=16
+ pass t=13 d=24 b=11 rays=16
+ pass t=14 d=25 b=11 rays=8
+ pass t=15 d=25 b=10 rays=8
+ pass t=16 d=37 b=21 rays=24
+ pass t=17 d=37 b=20 rays=24
+ pass t=18 d=37 b=19 rays=24
+ pass t=19 d=37 b=18 rays=24
+ pass t=20 d=37 b=17 rays=24
+ pass t=21 d=37 b=16 rays=24
+ pass t=22 d=37 b=15 rays=24
+ pass t=23 d=43 b=20 rays=32
+RESULT 11221221211221221121 d=43 rays=32 firstUntested=24
+gap 1122122121122122112112 placements 2
+RESULT 1122122121122122112112 d=2 rays=0 firstUntested=-1
+gap 1122122121122122112122 placements 3
+ pass t=1 d=4 b=3 rays=8
+RESULT 1122122121122122112122 d=5 rays=0 firstUntested=-1
+gap 112212212112212211212212 placements 2
+RESULT 112212212112212211212212 d=2 rays=0 firstUntested=-1
+gap 1122122121122122112122121121 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1122122121122122112122121121 d=6 rays=0 firstUntested=-1
+gap 12 placements 602
+RESULT 12 d=2 rays=0 firstUntested=-1
+gap 121121 placements 50
+RESULT 121121 d=5 rays=0 firstUntested=-1
+gap 121121122121 placements 12
+RESULT 121121122121 d=2 rays=0 firstUntested=-1
+gap 12112112212112 placements 10
+RESULT 12112112212112 d=4 rays=0 firstUntested=-1
+gap 121121122121121221 placements 5
+RESULT 121121122121121221 d=3 rays=0 firstUntested=-1
+gap 12112112212112122112 placements 3
+RESULT 12112112212112122112 d=2 rays=0 firstUntested=-1
+gap 121121122121121221121122 placements 2
+RESULT 121121122121121221121122 d=2 rays=0 firstUntested=-1
+gap 121121122121121221121122122121 placements 1
+RESULT 121121122121121221121122122121 d=4 rays=0 firstUntested=-1
+gap 12112112212112122122 placements 2
+RESULT 12112112212112122122 d=3 rays=0 firstUntested=-1
+gap 121121122122 placements 16
+RESULT 121121122122 d=3 rays=0 firstUntested=-1
+gap 121121122122112122 placements 6
+RESULT 121121122122112122 d=2 rays=0 firstUntested=-1
+gap 12112112212211212212 placements 1
+RESULT 12112112212211212212 d=3 rays=0 firstUntested=-1
+gap 121121122122112122121122 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=13 b=8 rays=40
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+RESULT 121121122122112122121122 d=16 rays=0 firstUntested=-1
+gap 1211211221221121221221 placements 2
+RESULT 1211211221221121221221 d=2 rays=0 firstUntested=-1
+gap 121121122122112122122112 placements 2
+RESULT 121121122122112122122112 d=4 rays=0 firstUntested=-1
+gap 121121122122112122122112112122 placements 1
+RESULT 121121122122112122122112112122 d=2 rays=0 firstUntested=-1
+gap 12112112212212 placements 6
+RESULT 12112112212212 d=2 rays=0 firstUntested=-1
+gap 12112112212212112122 placements 2
+RESULT 12112112212212112122 d=3 rays=0 firstUntested=-1
+gap 121121122122121121221121 placements 1
+RESULT 121121122122121121221121 d=2 rays=0 firstUntested=-1
+gap 121121122122121122 placements 3
+RESULT 121121122122121122 d=2 rays=0 firstUntested=-1
+gap 1211211221221211221221 placements 2
+RESULT 1211211221221211221221 d=2 rays=0 firstUntested=-1
+gap 121121122122121122122112 placements 1
+RESULT 121121122122121122122112 d=3 rays=0 firstUntested=-1
+gap 12112122 placements 81
+RESULT 12112122 d=4 rays=0 firstUntested=-1
+gap 121121221121 placements 32
+RESULT 121121221121 d=2 rays=0 firstUntested=-1
+gap 12112122112112 placements 10
+RESULT 12112122112112 d=4 rays=0 firstUntested=-1
+gap 12112122112112122121 placements 2
+RESULT 12112122112112122121 d=2 rays=0 firstUntested=-1
+gap 12112122112112122121122122 placements 1
+RESULT 12112122112112122121122122 d=2 rays=0 firstUntested=-1
+gap 12112122112112122122 placements 2
+RESULT 12112122112112122122 d=3 rays=0 firstUntested=-1
+gap 121121221121121221221121 placements 1
+RESULT 121121221121121221221121 d=2 rays=0 firstUntested=-1
+gap 121121221121122121 placements 5
+ pass t=1 d=4 b=3 rays=8
+RESULT 121121221121122121 d=5 rays=0 firstUntested=-1
+gap 12112122112112212112 placements 4
+RESULT 12112122112112212112 d=2 rays=0 firstUntested=-1
+gap 121121221121122121121122 placements 1
+RESULT 121121221121122121121122 d=2 rays=0 firstUntested=-1
+gap 12112122112112212112122122 placements 1
+RESULT 12112122112112212112122122 d=2 rays=0 firstUntested=-1
+gap 121121221121122122 placements 4
+RESULT 121121221121122122 d=2 rays=0 firstUntested=-1
+gap 12112122112112212212 placements 3
+RESULT 12112122112112212212 d=3 rays=0 firstUntested=-1
+gap 121121221121122122121122 placements 1
+RESULT 121121221121122122121122 d=4 rays=0 firstUntested=-1
+gap 1211212211211221221211221221 placements 1
+RESULT 1211212211211221221211221221 d=3 rays=0 firstUntested=-1
+gap 121121221121122122121122122112 placements 1
+RESULT 121121221121122122121122122112 d=2 rays=0 firstUntested=-1
+gap 1211212212 placements 10
+RESULT 1211212212 d=2 rays=0 firstUntested=-1
+gap 12112122121122 placements 8
+RESULT 12112122121122 d=2 rays=0 firstUntested=-1
+gap 121121221211221221 placements 2
+RESULT 121121221211221221 d=2 rays=0 firstUntested=-1
+gap 12112122121122122112 placements 1
+RESULT 12112122121122122112 d=6 rays=0 firstUntested=-1
+gap 12112122121122122112122122 placements 1
+RESULT 12112122121122122112122122 d=3 rays=0 firstUntested=-1
+gap 12112122121122122121 placements 2
+RESULT 12112122121122122121 d=3 rays=0 firstUntested=-1
+gap 1211212212112212212112 placements 1
+RESULT 1211212212112212212112 d=2 rays=0 firstUntested=-1
+gap 12112122121122122121121122 placements 1
+RESULT 12112122121122122121121122 d=2 rays=0 firstUntested=-1
+gap 121121221221 placements 16
+RESULT 121121221221 d=3 rays=0 firstUntested=-1
+gap 12112122122112 placements 13
+RESULT 12112122122112 d=2 rays=0 firstUntested=-1
+gap 12112122122112112122 placements 2
+RESULT 12112122122112112122 d=3 rays=0 firstUntested=-1
+gap 121121221221121121221121 placements 1
+RESULT 121121221221121121221121 d=2 rays=0 firstUntested=-1
+gap 121121221221121122 placements 2
+RESULT 121121221221121122 d=2 rays=0 firstUntested=-1
+gap 12112122122112112212 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 12112122122112112212 d=5 rays=0 firstUntested=-1
+gap 12112122122112122121 placements 3
+RESULT 12112122122112122121 d=3 rays=0 firstUntested=-1
+gap 1211212212211212212112 placements 1
+RESULT 1211212212211212212112 d=2 rays=0 firstUntested=-1
+gap 121122 placements 166
+RESULT 121122 d=2 rays=0 firstUntested=-1
+gap 12112212 placements 44
+RESULT 12112212 d=3 rays=0 firstUntested=-1
+gap 121122121121 placements 10
+RESULT 121122121121 d=2 rays=0 firstUntested=-1
+gap 121122121121122122 placements 4
+RESULT 121122121121122122 d=2 rays=0 firstUntested=-1
+gap 121122121121122122112122 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=7 b=5 rays=32
+ pass t=3 d=10 b=7 rays=56
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+RESULT 121122121121122122112122 d=16 rays=0 firstUntested=-1
+gap 12112212112112212212 placements 2
+RESULT 12112212112112212212 d=6 rays=0 firstUntested=-1
+gap 12112212112112212212112122 placements 1
+RESULT 12112212112112212212112122 d=2 rays=0 firstUntested=-1
+gap 12112212112122 placements 17
+RESULT 12112212112122 d=2 rays=0 firstUntested=-1
+gap 121122121121221121 placements 6
+RESULT 121122121121221121 d=3 rays=0 firstUntested=-1
+gap 12112212112122112112 placements 3
+RESULT 12112212112122112112 d=2 rays=0 firstUntested=-1
+gap 12112212112122112112122121 placements 1
+RESULT 12112212112122112112122121 d=3 rays=0 firstUntested=-1
+gap 121122121121221121122122 placements 1
+RESULT 121122121121221121122122 d=4 rays=0 firstUntested=-1
+gap 12112212112122112112212212 placements 1
+RESULT 12112212112122112112212212 d=2 rays=0 firstUntested=-1
+gap 121122121121221221 placements 6
+RESULT 121122121121221221 d=2 rays=0 firstUntested=-1
+gap 12112212112122122112 placements 3
+ pass t=1 d=5 b=4 rays=8
+ pass t=2 d=5 b=3 rays=8
+ pass t=3 d=6 b=3 rays=8
+RESULT 12112212112122122112 d=7 rays=0 firstUntested=-1
+gap 12112212112122122112112122 placements 1
+RESULT 12112212112122122112112122 d=2 rays=0 firstUntested=-1
+gap 12112212112122122112122121 placements 1
+RESULT 12112212112122122112122121 d=2 rays=0 firstUntested=-1
+gap 1211221221 placements 43
+RESULT 1211221221 d=2 rays=0 firstUntested=-1
+gap 121122122112 placements 36
+ pass t=1 d=4 b=3 rays=8
+RESULT 121122122112 d=6 rays=0 firstUntested=-1
+gap 121122122112112122 placements 7
+RESULT 121122122112112122 d=2 rays=0 firstUntested=-1
+gap 1211221221121121221121 placements 2
+RESULT 1211221221121121221121 d=4 rays=0 firstUntested=-1
+gap 1211221221121121221121122121 placements 1
+RESULT 1211221221121121221121122121 d=2 rays=0 firstUntested=-1
+gap 1211221221121121221221 placements 2
+RESULT 1211221221121121221221 d=2 rays=0 firstUntested=-1
+gap 121122122112112122122112 placements 2
+RESULT 121122122112112122122112 d=3 rays=0 firstUntested=-1
+gap 121122122112122121 placements 4
+RESULT 121122122112122121 d=2 rays=0 firstUntested=-1
+gap 12112212211212212112 placements 1
+RESULT 12112212211212212112 d=6 rays=0 firstUntested=-1
+gap 121122122112122121121122 placements 1
+RESULT 121122122112122121121122 d=3 rays=0 firstUntested=-1
+gap 121122122112122121122122 placements 2
+RESULT 121122122112122121122122 d=2 rays=0 firstUntested=-1
+gap 12112212211212212112212212 placements 1
+RESULT 12112212211212212112212212 d=3 rays=0 firstUntested=-1
+gap 121122122112122122 placements 7
+RESULT 121122122112122122 d=3 rays=0 firstUntested=-1
+gap 1211221221121221221121 placements 4
+RESULT 1211221221121221221121 d=2 rays=0 firstUntested=-1
+gap 121122122112122122112112 placements 1
+RESULT 121122122112122122112112 d=3 rays=0 firstUntested=-1
+gap 1211221221121221221121121221 placements 1
+RESULT 1211221221121221221121121221 d=5 rays=0 firstUntested=-1
+gap 1211221221121221221121122121 placements 2
+RESULT 1211221221121221221121122121 d=3 rays=0 firstUntested=-1
+gap 121122122112122122112112212112 placements 1
+RESULT 121122122112122122112112212112 d=2 rays=0 firstUntested=-1
+gap 121122122121 placements 33
+RESULT 121122122121 d=3 rays=0 firstUntested=-1
+gap 12112212212112 placements 13
+RESULT 12112212212112 d=2 rays=0 firstUntested=-1
+gap 121122122121121122 placements 6
+RESULT 121122122121121122 d=2 rays=0 firstUntested=-1
+gap 12112212212112112212 placements 3
+RESULT 12112212212112112212 d=6 rays=0 firstUntested=-1
+gap 12112212212112112212112122 placements 1
+RESULT 12112212212112112212112122 d=2 rays=0 firstUntested=-1
+gap 121122122121121122121121221221 placements 1
+RESULT 121122122121121122121121221221 d=2 rays=0 firstUntested=-1
+gap 1211221221211211221221 placements 2
+RESULT 1211221221211211221221 d=2 rays=0 firstUntested=-1
+gap 121122122121121122122112 placements 2
+RESULT 121122122121121122122112 d=3 rays=0 firstUntested=-1
+gap 121122122121121221 placements 7
+RESULT 121122122121121221 d=2 rays=0 firstUntested=-1
+gap 12112212212112122112 placements 3
+ pass t=1 d=5 b=4 rays=8
+ pass t=2 d=5 b=3 rays=8
+ pass t=3 d=6 b=3 rays=8
+RESULT 12112212212112122112 d=7 rays=0 firstUntested=-1
+gap 121122122121121221121122 placements 1
+RESULT 121122122121121221121122 d=3 rays=0 firstUntested=-1
+gap 12112212212112122112112212 placements 1
+RESULT 12112212212112122112112212 d=2 rays=0 firstUntested=-1
+gap 121122122121121221121122121121 placements 1
+RESULT 121122122121121221121122121121 d=3 rays=0 firstUntested=-1
+gap 121122122121122122 placements 6
+RESULT 121122122121122122 d=4 rays=0 firstUntested=-1
+gap 1211221221211221221121 placements 2
+RESULT 1211221221211221221121 d=2 rays=0 firstUntested=-1
+gap 121122122121122122112112 placements 2
+RESULT 121122122121122122112112 d=4 rays=0 firstUntested=-1
+gap 121122122121122122112122 placements 1
+RESULT 121122122121122122112122 d=2 rays=0 firstUntested=-1
+gap 121221 placements 65
+RESULT 121221 d=2 rays=0 firstUntested=-1
+gap 12122112 placements 44
+RESULT 12122112 d=3 rays=0 firstUntested=-1
+gap 12122112112122 placements 7
+RESULT 12122112112122 d=2 rays=0 firstUntested=-1
+gap 1212211211212212 placements 2
+RESULT 1212211211212212 d=3 rays=0 firstUntested=-1
+gap 12122112112122121122 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=32
+ pass t=3 d=12 b=9 rays=24
+ pass t=4 d=13 b=9 rays=16
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+ pass t=7 d=15 b=8 rays=16
+RESULT 12122112112122121122 d=16 rays=0 firstUntested=-1
+gap 121221121121221211221221 placements 1
+RESULT 121221121121221211221221 d=3 rays=0 firstUntested=-1
+gap 121221121121221221 placements 3
+RESULT 121221121121221221 d=2 rays=0 firstUntested=-1
+gap 12122112112122122112 placements 3
+RESULT 12122112112122122112 d=6 rays=0 firstUntested=-1
+gap 121221121121221221121122 placements 2
+RESULT 121221121121221221121122 d=3 rays=0 firstUntested=-1
+gap 12122112112122122112112212 placements 1
+RESULT 12122112112122122112112212 d=2 rays=0 firstUntested=-1
+gap 121221121122 placements 19
+RESULT 121221121122 d=7 rays=0 firstUntested=-1
+gap 12122112112212 placements 6
+RESULT 12122112112212 d=2 rays=0 firstUntested=-1
+gap 121221121122121121 placements 3
+RESULT 121221121122121121 d=5 rays=0 firstUntested=-1
+gap 121221121122121121122122 placements 1
+RESULT 121221121122121121122122 d=3 rays=0 firstUntested=-1
+gap 12122112112212112122 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+ pass t=3 d=7 b=4 rays=8
+RESULT 12122112112212112122 d=8 rays=0 firstUntested=-1
+gap 121221121122121121221221 placements 1
+RESULT 121221121122121121221221 d=3 rays=0 firstUntested=-1
+gap 12122112112212112122122112 placements 1
+RESULT 12122112112212112122122112 d=2 rays=0 firstUntested=-1
+gap 121221121122122121 placements 6
+RESULT 121221121122122121 d=2 rays=0 firstUntested=-1
+gap 12122112112212212112 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 12122112112212212112 d=5 rays=0 firstUntested=-1
+gap 121221121122122121121122 placements 1
+RESULT 121221121122122121121122 d=3 rays=0 firstUntested=-1
+gap 12122112112212212112112212 placements 1
+RESULT 12122112112212212112112212 d=2 rays=0 firstUntested=-1
+gap 121221121122122121122122 placements 2
+RESULT 121221121122122121122122 d=2 rays=0 firstUntested=-1
+gap 121221121122122121122122112122 placements 1
+RESULT 121221121122122121122122112122 d=3 rays=0 firstUntested=-1
+gap 12122121 placements 36
+RESULT 12122121 d=4 rays=0 firstUntested=-1
+gap 1212212112 placements 10
+RESULT 1212212112 d=2 rays=0 firstUntested=-1
+gap 12122121121122 placements 8
+RESULT 12122121121122 d=2 rays=0 firstUntested=-1
+gap 1212212112112212 placements 2
+RESULT 1212212112112212 d=3 rays=0 firstUntested=-1
+gap 1212212112112212112122 placements 2
+RESULT 1212212112112212112122 d=2 rays=0 firstUntested=-1
+gap 12122121121122121121221121 placements 1
+RESULT 12122121121122121121221121 d=3 rays=0 firstUntested=-1
+gap 12122121121122122121 placements 2
+RESULT 12122121121122122121 d=3 rays=0 firstUntested=-1
+gap 12122121121122122121122122 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=10 b=8 rays=32
+ pass t=3 d=14 b=11 rays=48
+ pass t=4 d=14 b=10 rays=48
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=18 b=12 rays=32
+ pass t=7 d=18 b=11 rays=32
+ pass t=8 d=18 b=10 rays=32
+ pass t=9 d=18 b=9 rays=32
+ pass t=10 d=22 b=12 rays=48
+ pass t=11 d=23 b=12 rays=48
+ pass t=12 d=25 b=13 rays=40
+ pass t=13 d=28 b=15 rays=56
+ pass t=14 d=28 b=14 rays=56
+ pass t=15 d=29 b=14 rays=24
+ pass t=16 d=31 b=15 rays=16
+ pass t=17 d=31 b=14 rays=16
+ pass t=18 d=31 b=13 rays=16
+ pass t=19 d=33 b=14 rays=8
+ pass t=20 d=33 b=13 rays=8
+ pass t=21 d=41 b=20 rays=32
+ pass t=22 d=41 b=19 rays=32
+ pass t=23 d=41 b=18 rays=32
+RESULT 12122121121122122121122122 d=41 rays=32 firstUntested=24
+gap 12122121122122 placements 12
+RESULT 12122121122122 d=3 rays=0 firstUntested=-1
+gap 121221211221221121 placements 2
+RESULT 121221211221221121 d=2 rays=0 firstUntested=-1
+gap 12122121122122112112 placements 1
+RESULT 12122121122122112112 d=3 rays=0 firstUntested=-1
+gap 121221211221221121121221 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=9 b=7 rays=48
+ pass t=3 d=14 b=11 rays=24
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+RESULT 121221211221221121121221 d=16 rays=0 firstUntested=-1
+gap 12122121122122112122 placements 2
+RESULT 12122121122122112122 d=2 rays=0 firstUntested=-1
+gap 121221211221221121221221 placements 2
+RESULT 121221211221221121221221 d=2 rays=0 firstUntested=-1
+gap 1212212112212212 placements 6
+RESULT 1212212112212212 d=2 rays=0 firstUntested=-1
+gap 12122121122122121121 placements 1
+RESULT 12122121122122121121 d=3 rays=0 firstUntested=-1
+gap 1212212112212212112122 placements 2
+RESULT 1212212112212212112122 d=3 rays=0 firstUntested=-1
+gap 12122121122122121121221121 placements 1
+RESULT 12122121122122121121221121 d=2 rays=0 firstUntested=-1
+gap 12122122 placements 44
+RESULT 12122122 d=2 rays=0 firstUntested=-1
+gap 121221221121 placements 17
+RESULT 121221221121 d=3 rays=0 firstUntested=-1
+gap 12122122112112 placements 6
+RESULT 12122122112112 d=2 rays=0 firstUntested=-1
+gap 121221221121121221 placements 4
+RESULT 121221221121121221 d=2 rays=0 firstUntested=-1
+gap 12122122112112122112 placements 2
+RESULT 12122122112112122112 d=6 rays=0 firstUntested=-1
+gap 121221221121121221121122 placements 1
+RESULT 121221221121121221121122 d=3 rays=0 firstUntested=-1
+gap 12122122112112122121 placements 2
+RESULT 12122122112112122121 d=3 rays=0 firstUntested=-1
+gap 121221221121122121 placements 6
+RESULT 121221221121122121 d=2 rays=0 firstUntested=-1
+gap 12122122112112212112 placements 3
+RESULT 12122122112112212112 d=3 rays=0 firstUntested=-1
+gap 121221221121122121121122 placements 1
+RESULT 121221221121122121121122 d=4 rays=0 firstUntested=-1
+gap 121221221121122121121221 placements 1
+RESULT 121221221121122121121221 d=4 rays=0 firstUntested=-1
+gap 12122122112112212112122112 placements 1
+RESULT 12122122112112212112122112 d=2 rays=0 firstUntested=-1
+gap 12122122112122 placements 8
+RESULT 12122122112122 d=3 rays=0 firstUntested=-1
+gap 1212212211212212 placements 6
+RESULT 1212212211212212 d=2 rays=0 firstUntested=-1
+gap 12122122112122121121 placements 2
+RESULT 12122122112122121121 d=3 rays=0 firstUntested=-1
+gap 12122122112122121122 placements 2
+RESULT 12122122112122121122 d=2 rays=0 firstUntested=-1
+gap 121221221121221211221221 placements 1
+RESULT 121221221121221211221221 d=2 rays=0 firstUntested=-1
+gap 12122122112122121122122112 placements 1
+RESULT 12122122112122121122122112 d=3 rays=0 firstUntested=-1
+gap 1221 placements 211
+RESULT 1221 d=3 rays=0 firstUntested=-1
+gap 122112 placements 166
+RESULT 122112 d=2 rays=0 firstUntested=-1
+gap 122112112122 placements 33
+RESULT 122112112122 d=3 rays=0 firstUntested=-1
+gap 1221121121221121 placements 8
+RESULT 1221121121221121 d=2 rays=0 firstUntested=-1
+gap 1221121121221121122121 placements 2
+RESULT 1221121121221121122121 d=3 rays=0 firstUntested=-1
+gap 122112112122112112212112 placements 1
+RESULT 122112112122112112212112 d=2 rays=0 firstUntested=-1
+gap 1221121121221121122122 placements 2
+RESULT 1221121121221121122122 d=2 rays=0 firstUntested=-1
+gap 122112112122112112212212 placements 1
+RESULT 122112112122112112212212 d=4 rays=0 firstUntested=-1
+gap 12211211212212 placements 8
+RESULT 12211211212212 d=2 rays=0 firstUntested=-1
+gap 122112112122121122 placements 6
+RESULT 122112112122121122 d=2 rays=0 firstUntested=-1
+gap 1221121121221211221221 placements 2
+RESULT 1221121121221211221221 d=2 rays=0 firstUntested=-1
+gap 122112112122121122122112 placements 1
+RESULT 122112112122121122122112 d=3 rays=0 firstUntested=-1
+gap 122112112122121122122112122122 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 122112112122121122122112122122 d=5 rays=0 firstUntested=-1
+gap 122112112122121122122121 placements 1
+RESULT 122112112122121122122121 d=4 rays=0 firstUntested=-1
+gap 1221121121221221 placements 6
+RESULT 1221121121221221 d=4 rays=0 firstUntested=-1
+gap 122112112122122112 placements 6
+RESULT 122112112122122112 d=2 rays=0 firstUntested=-1
+gap 1221121121221221121122 placements 2
+RESULT 1221121121221221121122 d=2 rays=0 firstUntested=-1
+gap 122112112122122112112212 placements 1
+RESULT 122112112122122112112212 d=3 rays=0 firstUntested=-1
+gap 122112112122122112122121 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=15 b=9 rays=32
+ pass t=7 d=15 b=8 rays=32
+ pass t=8 d=17 b=9 rays=48
+ pass t=9 d=25 b=16 rays=24
+ pass t=10 d=25 b=15 rays=24
+ pass t=11 d=25 b=14 rays=24
+ pass t=12 d=25 b=13 rays=24
+ pass t=13 d=25 b=12 rays=24
+ pass t=14 d=27 b=13 rays=64
+ pass t=15 d=36 b=21 rays=96
+ pass t=16 d=37 b=21 rays=88
+ pass t=17 d=37 b=20 rays=88
+ pass t=18 d=37 b=19 rays=88
+ pass t=19 d=38 b=19 rays=88
+ pass t=20 d=41 b=21 rays=96
+ pass t=21 d=42 b=21 rays=120
+ pass t=22 d=44 b=22 rays=112
+ pass t=23 d=44 b=21 rays=112
+RESULT 122112112122122112122121 d=44 rays=112 firstUntested=24
+gap 12211211212212211212212112 placements 1
+RESULT 12211211212212211212212112 d=2 rays=0 firstUntested=-1
+gap 1221121122 placements 36
+RESULT 1221121122 d=2 rays=0 firstUntested=-1
+gap 122112112212 placements 19
+RESULT 122112112212 d=7 rays=0 firstUntested=-1
+gap 1221121122121121 placements 7
+RESULT 1221121122121121 d=2 rays=0 firstUntested=-1
+gap 1221121122121121122122 placements 3
+RESULT 1221121122121121122122 d=2 rays=0 firstUntested=-1
+gap 1221121122121121122122112122 placements 1
+RESULT 1221121122121121122122112122 d=3 rays=0 firstUntested=-1
+gap 122112112212112112212212 placements 1
+RESULT 122112112212112112212212 d=3 rays=0 firstUntested=-1
+gap 122112112212112122 placements 4
+RESULT 122112112212112122 d=2 rays=0 firstUntested=-1
+gap 1221121122121121221121 placements 2
+RESULT 1221121122121121221121 d=5 rays=0 firstUntested=-1
+gap 122112112212112122112112 placements 2
+RESULT 122112112212112122112112 d=2 rays=0 firstUntested=-1
+gap 1221121122121121221221 placements 1
+RESULT 1221121122121121221221 d=2 rays=0 firstUntested=-1
+gap 122112112212112122122112 placements 1
+RESULT 122112112212112122122112 d=3 rays=0 firstUntested=-1
+gap 1221121122122121 placements 8
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=10 b=7 rays=48
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=12 b=7 rays=40
+ pass t=6 d=14 b=8 rays=40
+ pass t=7 d=14 b=7 rays=40
+ pass t=8 d=16 b=8 rays=8
+ pass t=9 d=16 b=7 rays=8
+RESULT 1221121122122121 d=17 rays=0 firstUntested=-1
+gap 122112112212212112 placements 2
+RESULT 122112112212212112 d=2 rays=0 firstUntested=-1
+gap 1221121122122121121122 placements 2
+RESULT 1221121122122121121122 d=2 rays=0 firstUntested=-1
+gap 122112112212212112112212 placements 2
+RESULT 122112112212212112112212 d=3 rays=0 firstUntested=-1
+gap 1221121122122121122122 placements 2
+RESULT 1221121122122121122122 d=3 rays=0 firstUntested=-1
+gap 1221121122122121122122112122 placements 1
+RESULT 1221121122122121122122112122 d=2 rays=0 firstUntested=-1
+gap 122112122121 placements 19
+RESULT 122112122121 d=3 rays=0 firstUntested=-1
+gap 12211212212112 placements 8
+RESULT 12211212212112 d=2 rays=0 firstUntested=-1
+gap 122112122121121122 placements 6
+RESULT 122112122121121122 d=2 rays=0 firstUntested=-1
+gap 12211212212112112212 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=32
+ pass t=3 d=12 b=9 rays=24
+ pass t=4 d=13 b=9 rays=16
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+ pass t=7 d=15 b=8 rays=16
+RESULT 12211212212112112212 d=16 rays=0 firstUntested=-1
+gap 12211212212112112212112122 placements 2
+RESULT 12211212212112112212112122 d=2 rays=0 firstUntested=-1
+gap 122112122121121122121121221121 placements 1
+RESULT 122112122121121122121121221121 d=4 rays=0 firstUntested=-1
+gap 122112122121121122122121 placements 1
+RESULT 122112122121121122122121 d=4 rays=0 firstUntested=-1
+gap 122112122121122122 placements 5
+RESULT 122112122121122122 d=6 rays=0 firstUntested=-1
+gap 1221121221211221221121 placements 2
+RESULT 1221121221211221221121 d=2 rays=0 firstUntested=-1
+gap 122112122121122122112112 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=13 b=8 rays=40
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+ pass t=8 d=15 b=7 rays=8
+RESULT 122112122121122122112112 d=16 rays=0 firstUntested=-1
+gap 1221121221211221221121121221 placements 1
+RESULT 1221121221211221221121121221 d=3 rays=0 firstUntested=-1
+gap 12211212212112212212 placements 2
+RESULT 12211212212112212212 d=2 rays=0 firstUntested=-1
+gap 12211212212112212212112122 placements 1
+RESULT 12211212212112212212112122 d=4 rays=0 firstUntested=-1
+gap 122112122122 placements 12
+RESULT 122112122122 d=2 rays=0 firstUntested=-1
+gap 1221121221221121 placements 7
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=8 b=6 rays=32
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=13 b=8 rays=40
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=16 b=8 rays=8
+RESULT 1221121221221121 d=17 rays=0 firstUntested=-1
+gap 122112122122112112 placements 3
+RESULT 122112122122112112 d=2 rays=0 firstUntested=-1
+gap 1221121221221121121221 placements 1
+RESULT 1221121221221121121221 d=2 rays=0 firstUntested=-1
+gap 122112122122112112122121 placements 2
+RESULT 122112122122112112122121 d=4 rays=0 firstUntested=-1
+gap 1221121221221121122121 placements 2
+RESULT 1221121221221121122121 d=2 rays=0 firstUntested=-1
+gap 122112122122112112212112 placements 1
+RESULT 122112122122112112212112 d=4 rays=0 firstUntested=-1
+gap 122121 placements 166
+RESULT 122121 d=2 rays=0 firstUntested=-1
+gap 12212112 placements 81
+RESULT 12212112 d=4 rays=0 firstUntested=-1
+gap 122121121122 placements 33
+RESULT 122121121122 d=3 rays=0 firstUntested=-1
+gap 12212112112212 placements 7
+RESULT 12212112112212 d=2 rays=0 firstUntested=-1
+gap 12212112112212112122 placements 4
+RESULT 12212112112212112122 d=3 rays=0 firstUntested=-1
+gap 122121121122121121221121 placements 1
+RESULT 122121121122121121221121 d=2 rays=0 firstUntested=-1
+gap 122121121122121121221221 placements 2
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=6 b=4 rays=16
+ pass t=3 d=7 b=4 rays=16
+ pass t=4 d=9 b=5 rays=8
+ pass t=5 d=9 b=4 rays=8
+ pass t=6 d=13 b=7 rays=32
+ pass t=7 d=13 b=6 rays=32
+ pass t=8 d=15 b=7 rays=32
+ pass t=9 d=16 b=7 rays=24
+ pass t=10 d=18 b=8 rays=8
+ pass t=11 d=19 b=8 rays=8
+ pass t=12 d=22 b=10 rays=16
+RESULT 122121121122121121221221 d=23 rays=0 firstUntested=-1
+gap 1221211211221221 placements 7
+RESULT 1221211211221221 d=4 rays=0 firstUntested=-1
+gap 122121121122122112 placements 7
+RESULT 122121121122122112 d=2 rays=0 firstUntested=-1
+gap 122121121122122112122121 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=9 b=7 rays=48
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=11 b=6 rays=40
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=14 b=7 rays=24
+ pass t=8 d=15 b=7 rays=8
+RESULT 122121121122122112122121 d=16 rays=0 firstUntested=-1
+gap 122121121122122112122121122122 placements 1
+RESULT 122121121122122112122121122122 d=3 rays=0 firstUntested=-1
+gap 122121121122122121 placements 6
+RESULT 122121121122122121 d=2 rays=0 firstUntested=-1
+gap 12212112112212212112 placements 2
+RESULT 12212112112212212112 d=3 rays=0 firstUntested=-1
+gap 122121121122122121121221 placements 2
+ pass t=1 d=6 b=5 rays=24
+ pass t=2 d=11 b=9 rays=16
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=11 b=6 rays=16
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=17 b=10 rays=16
+ pass t=8 d=17 b=9 rays=16
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=24 b=14 rays=16
+ pass t=11 d=24 b=13 rays=16
+ pass t=12 d=25 b=13 rays=8
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=25 b=11 rays=8
+ pass t=15 d=25 b=10 rays=8
+RESULT 122121121122122121121221 d=26 rays=0 firstUntested=-1
+gap 12212112112212212112122112 placements 1
+RESULT 12212112112212212112122112 d=2 rays=0 firstUntested=-1
+gap 122121121122122121122122 placements 2
+RESULT 122121121122122121122122 d=2 rays=0 firstUntested=-1
+gap 1221211211221221211221221121 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1221211211221221211221221121 d=5 rays=0 firstUntested=-1
+gap 122121121122122121122122112112 placements 1
+RESULT 122121121122122121122122112112 d=2 rays=0 firstUntested=-1
+gap 122121121221 placements 24
+RESULT 122121121221 d=3 rays=0 firstUntested=-1
+gap 12212112122112 placements 17
+RESULT 12212112122112 d=2 rays=0 firstUntested=-1
+gap 12212112122112112122 placements 4
+RESULT 12212112122112112122 d=3 rays=0 firstUntested=-1
+gap 1221211212211211212212 placements 2
+RESULT 1221211212211211212212 d=2 rays=0 firstUntested=-1
+gap 12212112122112112122121122 placements 2
+RESULT 12212112122112112122121122 d=2 rays=0 firstUntested=-1
+gap 122121121221121121221211221221 placements 1
+RESULT 122121121221121121221211221221 d=2 rays=0 firstUntested=-1
+gap 122121121221121121221221 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=5 b=3 rays=16
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=11 b=7 rays=56
+ pass t=5 d=16 b=11 rays=72
+ pass t=6 d=16 b=10 rays=72
+ pass t=7 d=16 b=9 rays=72
+ pass t=8 d=17 b=9 rays=88
+ pass t=9 d=21 b=12 rays=80
+ pass t=10 d=21 b=11 rays=80
+ pass t=11 d=28 b=17 rays=96
+ pass t=12 d=28 b=16 rays=96
+ pass t=13 d=28 b=15 rays=96
+ pass t=14 d=28 b=14 rays=96
+ pass t=15 d=29 b=14 rays=128
+ pass t=16 d=30 b=14 rays=136
+ pass t=17 d=32 b=15 rays=112
+ pass t=18 d=34 b=16 rays=120
+ pass t=19 d=36 b=17 rays=88
+ pass t=20 d=38 b=18 rays=72
+ pass t=21 d=38 b=17 rays=72
+ pass t=22 d=40 b=18 rays=88
+ pass t=23 d=41 b=18 rays=88
+RESULT 122121121221121121221221 d=41 rays=88 firstUntested=24
+gap 12212112122112112122122112 placements 1
+RESULT 12212112122112112122122112 d=2 rays=0 firstUntested=-1
+gap 122121121221121122 placements 4
+RESULT 122121121221121122 d=2 rays=0 firstUntested=-1
+gap 12212112122112112212 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+ pass t=3 d=7 b=4 rays=8
+RESULT 12212112122112112212 d=8 rays=0 firstUntested=-1
+gap 122121121221121122121121 placements 2
+RESULT 122121121221121122121121 d=2 rays=0 firstUntested=-1
+gap 122121121221121122122121 placements 1
+RESULT 122121121221121122122121 d=4 rays=0 firstUntested=-1
+gap 12212112122122 placements 10
+RESULT 12212112122122 d=3 rays=0 firstUntested=-1
+gap 122121121221221121 placements 2
+RESULT 122121121221221121 d=2 rays=0 firstUntested=-1
+gap 12212112122122112112 placements 2
+RESULT 12212112122122112112 d=3 rays=0 firstUntested=-1
+gap 122121121221221121121221 placements 2
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=5 b=3 rays=16
+ pass t=3 d=9 b=6 rays=24
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=12 b=7 rays=24
+ pass t=6 d=13 b=7 rays=24
+ pass t=7 d=15 b=8 rays=32
+ pass t=8 d=16 b=8 rays=16
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=23 b=13 rays=24
+ pass t=11 d=23 b=12 rays=24
+ pass t=12 d=23 b=11 rays=24
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=25 b=11 rays=8
+RESULT 122121121221221121121221 d=26 rays=0 firstUntested=-1
+gap 12212112122122112112122112 placements 1
+RESULT 12212112122122112112122112 d=2 rays=0 firstUntested=-1
+gap 12212112122122112122 placements 2
+RESULT 12212112122122112122 d=2 rays=0 firstUntested=-1
+gap 1221211212212211212212 placements 2
+RESULT 1221211212212211212212 d=3 rays=0 firstUntested=-1
+gap 12212112122122112122121122 placements 1
+RESULT 12212112122122112122121122 d=4 rays=0 firstUntested=-1
+gap 122121122122 placements 32
+RESULT 122121122122 d=2 rays=0 firstUntested=-1
+gap 1221211221221121 placements 8
+RESULT 1221211221221121 d=3 rays=0 firstUntested=-1
+gap 122121122122112112 placements 6
+RESULT 122121122122112112 d=2 rays=0 firstUntested=-1
+gap 1221211221221121121221 placements 2
+RESULT 1221211221221121121221 d=2 rays=0 firstUntested=-1
+gap 122121122122112112122112 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=7 b=5 rays=32
+ pass t=3 d=10 b=7 rays=56
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+RESULT 122121122122112112122112 d=16 rays=0 firstUntested=-1
+gap 1221211221221121121221121122 placements 1
+RESULT 1221211221221121121221121122 d=3 rays=0 firstUntested=-1
+gap 122121122122112112122122 placements 1
+RESULT 122121122122112112122122 d=2 rays=0 firstUntested=-1
+gap 122121122122112122 placements 6
+RESULT 122121122122112122 d=3 rays=0 firstUntested=-1
+gap 12212112212211212212 placements 2
+RESULT 12212112212211212212 d=2 rays=0 firstUntested=-1
+gap 122121122122112122121121 placements 1
+RESULT 122121122122112122121121 d=3 rays=0 firstUntested=-1
+gap 1221211221221121221221 placements 3
+ pass t=1 d=4 b=3 rays=8
+RESULT 1221211221221121221221 d=5 rays=0 firstUntested=-1
+gap 122121122122112122122112 placements 1
+RESULT 122121122122112122122112 d=2 rays=0 firstUntested=-1
+gap 1221211221221121221221121122 placements 1
+RESULT 1221211221221121221221121122 d=2 rays=0 firstUntested=-1
+gap 122121122122112122122112112212 placements 1
+RESULT 122121122122112122122112112212 d=3 rays=0 firstUntested=-1
+gap 12212112212212 placements 8
+RESULT 12212112212212 d=3 rays=0 firstUntested=-1
+gap 122121122122121121 placements 2
+RESULT 122121122122121121 d=2 rays=0 firstUntested=-1
+gap 122121122122121121122122 placements 1
+RESULT 122121122122121121122122 d=2 rays=0 firstUntested=-1
+gap 12212112212212112122 placements 2
+RESULT 12212112212212112122 d=2 rays=0 firstUntested=-1
+gap 122121122122121121221121 placements 1
+RESULT 122121122122121121221121 d=3 rays=0 firstUntested=-1
+gap 122122 placements 150
+RESULT 122122 d=3 rays=0 firstUntested=-1
+gap 1221221121 placements 31
+RESULT 1221221121 d=2 rays=0 firstUntested=-1
+gap 122122112112 placements 16
+RESULT 122122112112 d=3 rays=0 firstUntested=-1
+gap 1221221121121221 placements 9
+RESULT 1221221121121221 d=4 rays=0 firstUntested=-1
+gap 122122112112122112 placements 4
+RESULT 122122112112122112 d=2 rays=0 firstUntested=-1
+gap 1221221121121221121122 placements 3
+RESULT 1221221121121221121122 d=2 rays=0 firstUntested=-1
+gap 122122112112122112112212 placements 1
+RESULT 122122112112122112112212 d=3 rays=0 firstUntested=-1
+gap 122122112112122121 placements 2
+RESULT 122122112112122121 d=2 rays=0 firstUntested=-1
+gap 122122112112122122 placements 2
+RESULT 122122112112122122 d=7 rays=0 firstUntested=-1
+gap 122122112112122122112122 placements 1
+RESULT 122122112112122122112122 d=2 rays=0 firstUntested=-1
+gap 1221221121122121 placements 8
+RESULT 1221221121122121 d=3 rays=0 firstUntested=-1
+gap 122122112112212112 placements 4
+RESULT 122122112112212112 d=2 rays=0 firstUntested=-1
+gap 1221221121122121121122 placements 2
+RESULT 1221221121122121121122 d=2 rays=0 firstUntested=-1
+gap 1221221121122121121122122121 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 1221221121122121121122122121 d=5 rays=0 firstUntested=-1
+gap 1221221121122121121221 placements 1
+RESULT 1221221121122121121221 d=2 rays=0 firstUntested=-1
+gap 122122112112212112122112 placements 1
+RESULT 122122112112212112122112 d=4 rays=0 firstUntested=-1
+gap 122122112122 placements 32
+RESULT 122122112122 d=2 rays=0 firstUntested=-1
+gap 12212211212212 placements 12
+RESULT 12212211212212 d=3 rays=0 firstUntested=-1
+gap 122122112122121121 placements 4
+RESULT 122122112122121121 d=2 rays=0 firstUntested=-1
+gap 122122112122121121122121 placements 1
+RESULT 122122112122121121122121 d=3 rays=0 firstUntested=-1
+gap 12212211212212112112212112 placements 1
+RESULT 12212211212212112112212112 d=2 rays=0 firstUntested=-1
+gap 122122112122121121122121121221 placements 1
+RESULT 122122112122121121122121121221 d=2 rays=0 firstUntested=-1
+gap 122122112122121122 placements 5
+RESULT 122122112122121122 d=6 rays=0 firstUntested=-1
+gap 1221221121221211221221 placements 2
+RESULT 1221221121221211221221 d=3 rays=0 firstUntested=-1
+gap 122122112122121122122112 placements 2
+RESULT 122122112122121122122112 d=2 rays=0 firstUntested=-1
+gap 122122112122121122122112112122 placements 1
+RESULT 122122112122121122122112112122 d=3 rays=0 firstUntested=-1
+gap 122122112122121122122121 placements 1
+RESULT 122122112122121122122121 d=2 rays=0 firstUntested=-1
+gap 1221221121221221 placements 10
+RESULT 1221221121221221 d=2 rays=0 firstUntested=-1
+gap 122122112122122112 placements 6
+RESULT 122122112122122112 d=4 rays=0 firstUntested=-1
+gap 122122112122122112112122 placements 2
+RESULT 122122112122122112112122 d=2 rays=0 firstUntested=-1
+gap 12212211212212211211212212 placements 1
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=10 b=8 rays=32
+ pass t=3 d=14 b=11 rays=48
+ pass t=4 d=14 b=10 rays=48
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=18 b=12 rays=32
+ pass t=7 d=18 b=11 rays=32
+ pass t=8 d=18 b=10 rays=32
+ pass t=9 d=18 b=9 rays=32
+ pass t=10 d=22 b=12 rays=48
+ pass t=11 d=23 b=12 rays=48
+ pass t=12 d=25 b=13 rays=40
+ pass t=13 d=28 b=15 rays=56
+ pass t=14 d=28 b=14 rays=56
+ pass t=15 d=29 b=14 rays=24
+ pass t=16 d=31 b=15 rays=16
+ pass t=17 d=31 b=14 rays=16
+ pass t=18 d=31 b=13 rays=16
+ pass t=19 d=33 b=14 rays=8
+ pass t=20 d=33 b=13 rays=8
+ pass t=21 d=41 b=20 rays=32
+ pass t=22 d=41 b=19 rays=32
+ pass t=23 d=41 b=18 rays=32
+RESULT 12212211212212211211212212 d=41 rays=32 firstUntested=24
+gap 1221221121221221121122 placements 2
+RESULT 1221221121221221121122 d=3 rays=0 firstUntested=-1
+gap 122122112122122112112212 placements 2
+RESULT 122122112122122112112212 d=2 rays=0 firstUntested=-1
+gap 12212212 placements 44
+RESULT 12212212 d=2 rays=0 firstUntested=-1
+gap 122122121121 placements 6
+RESULT 122122121121 d=3 rays=0 firstUntested=-1
+gap 122122121121122121 placements 3
+RESULT 122122121121122121 d=2 rays=0 firstUntested=-1
+gap 12212212112112212112 placements 2
+RESULT 12212212112112212112 d=3 rays=0 firstUntested=-1
+gap 12212212112112212112122122 placements 1
+RESULT 12212212112112212112122122 d=4 rays=0 firstUntested=-1
+gap 122122121121122122 placements 2
+RESULT 122122121121122122 d=7 rays=0 firstUntested=-1
+gap 122122121121122122112122 placements 1
+RESULT 122122121121122122112122 d=2 rays=0 firstUntested=-1
+gap 12212212112122 placements 10
+RESULT 12212212112122 d=3 rays=0 firstUntested=-1
+gap 122122121121221121 placements 6
+RESULT 122122121121221121 d=2 rays=0 firstUntested=-1
+gap 12212212112122112112 placements 2
+RESULT 12212212112122112112 d=3 rays=0 firstUntested=-1
+gap 12212212112122112112122122 placements 1
+RESULT 12212212112122112112122122 d=4 rays=0 firstUntested=-1
+gap 122122121121221121122121 placements 1
+RESULT 122122121121221121122121 d=3 rays=0 firstUntested=-1
+gap 12212212112122112112212112 placements 1
+RESULT 12212212112122112112212112 d=2 rays=0 firstUntested=-1
+gap 122122121122 placements 12
+RESULT 122122121122 d=2 rays=0 firstUntested=-1
+gap 1221221211221221 placements 10
+RESULT 1221221211221221 d=2 rays=0 firstUntested=-1
+gap 122122121122122112 placements 7
+RESULT 122122121122122112 d=3 rays=0 firstUntested=-1
+gap 122122121122122112122121 placements 2
+RESULT 122122121122122112122121 d=2 rays=0 firstUntested=-1
+gap 12212212112212211212212112 placements 1
+RESULT 12212212112212211212212112 d=3 rays=0 firstUntested=-1
+gap 122122121122122112122121121122 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 122122121122122112122121121122 d=5 rays=0 firstUntested=-1
+gap 21 placements 602
+RESULT 21 d=2 rays=0 firstUntested=-1
+gap 2112 placements 211
+RESULT 2112 d=3 rays=0 firstUntested=-1
+gap 211211 placements 150
+RESULT 211211 d=5 rays=0 firstUntested=-1
+gap 21121121 placements 44
+RESULT 21121121 d=2 rays=0 firstUntested=-1
+gap 211211212211 placements 12
+RESULT 211211212211 d=2 rays=0 firstUntested=-1
+gap 2112112122112112 placements 10
+RESULT 2112112122112112 d=2 rays=0 firstUntested=-1
+gap 211211212211211221 placements 7
+RESULT 211211212211211221 d=5 rays=0 firstUntested=-1
+gap 211211212211211221211212 placements 2
+RESULT 211211212211211221211212 d=2 rays=0 firstUntested=-1
+gap 21121121221121122121121221 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 21121121221121122121121221 d=5 rays=0 firstUntested=-1
+gap 211211212211211221211212212211 placements 1
+RESULT 211211212211211221211212212211 d=3 rays=0 firstUntested=-1
+gap 211211212212 placements 6
+RESULT 211211212212 d=3 rays=0 firstUntested=-1
+gap 21121121221211 placements 10
+RESULT 21121121221211 d=4 rays=0 firstUntested=-1
+gap 211211212212112212 placements 6
+RESULT 211211212212112212 d=2 rays=0 firstUntested=-1
+gap 21121121221211221221 placements 2
+RESULT 21121121221211221221 d=3 rays=0 firstUntested=-1
+gap 211211212212112212211212 placements 1
+RESULT 211211212212112212211212 d=3 rays=0 firstUntested=-1
+gap 21121121221211221221121221 placements 1
+RESULT 21121121221211221221121221 d=2 rays=0 firstUntested=-1
+gap 21121121221211221221211211 placements 1
+RESULT 21121121221211221221211211 d=3 rays=0 firstUntested=-1
+gap 211211212212211211 placements 2
+RESULT 211211212212211211 d=3 rays=0 firstUntested=-1
+gap 211211212212211211221211 placements 1
+RESULT 211211212212211211221211 d=2 rays=0 firstUntested=-1
+gap 211211212212211212 placements 3
+RESULT 211211212212211212 d=2 rays=0 firstUntested=-1
+gap 21121121221221121221 placements 2
+RESULT 21121121221221121221 d=3 rays=0 firstUntested=-1
+gap 21121121221221121221211211 placements 1
+RESULT 21121121221221121221211211 d=3 rays=0 firstUntested=-1
+gap 2112112212 placements 31
+RESULT 2112112212 d=2 rays=0 firstUntested=-1
+gap 211211221211 placements 32
+RESULT 211211221211 d=2 rays=0 firstUntested=-1
+gap 21121122121121 placements 12
+RESULT 21121122121121 d=4 rays=0 firstUntested=-1
+gap 2112112212112112 placements 10
+RESULT 2112112212112112 d=2 rays=0 firstUntested=-1
+gap 211211221211211221 placements 6
+RESULT 211211221211211221 d=3 rays=0 firstUntested=-1
+gap 2112112212112112212211 placements 2
+RESULT 2112112212112112212211 d=4 rays=0 firstUntested=-1
+gap 211211221211211221221121 placements 2
+RESULT 211211221211211221221121 d=2 rays=0 firstUntested=-1
+gap 211211221211211221221211 placements 2
+RESULT 211211221211211221221211 d=2 rays=0 firstUntested=-1
+gap 21121122121121122122121121 placements 1
+RESULT 21121122121121122122121121 d=3 rays=0 firstUntested=-1
+gap 211211221211212211 placements 5
+RESULT 211211221211212211 d=3 rays=0 firstUntested=-1
+gap 2112112212112122112112 placements 2
+RESULT 2112112212112122112112 d=5 rays=0 firstUntested=-1
+gap 211211221211212211211212 placements 1
+RESULT 211211221211212211211212 d=2 rays=0 firstUntested=-1
+gap 211211221211212211211221 placements 2
+RESULT 211211221211212211211221 d=2 rays=0 firstUntested=-1
+gap 211211221211212211211221221211 placements 1
+RESULT 211211221211212211211221221211 d=4 rays=0 firstUntested=-1
+gap 211211221211212212 placements 4
+RESULT 211211221211212212 d=2 rays=0 firstUntested=-1
+gap 211211221211212212211212 placements 1
+RESULT 211211221211212212211212 d=3 rays=0 firstUntested=-1
+gap 21121122121121221221121221 placements 1
+RESULT 21121122121121221221121221 d=2 rays=0 firstUntested=-1
+gap 211211221211212212211212212112 placements 1
+RESULT 211211221211212212211212212112 d=2 rays=0 firstUntested=-1
+gap 211211221221 placements 16
+RESULT 211211221221 d=3 rays=0 firstUntested=-1
+gap 2112112212211212 placements 8
+RESULT 2112112212211212 d=3 rays=0 firstUntested=-1
+gap 211211221221121221 placements 4
+RESULT 211211221221121221 d=2 rays=0 firstUntested=-1
+gap 2112112212211212212112 placements 1
+RESULT 2112112212211212212112 d=2 rays=0 firstUntested=-1
+gap 211211221221121221211221 placements 1
+ pass t=1 d=8 b=7 rays=48
+ pass t=2 d=8 b=6 rays=48
+ pass t=3 d=10 b=7 rays=56
+ pass t=4 d=13 b=9 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=15 b=8 rays=8
+RESULT 211211221221121221211221 d=16 rays=0 firstUntested=-1
+gap 2112112212211212212211 placements 2
+RESULT 2112112212211212212211 d=2 rays=0 firstUntested=-1
+gap 2112112212211212212211211212 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 2112112212211212212211211212 d=5 rays=0 firstUntested=-1
+gap 2112112212212112 placements 9
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=8 b=6 rays=32
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=15 b=11 rays=24
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=16 b=9 rays=8
+ pass t=8 d=16 b=8 rays=8
+ pass t=9 d=16 b=7 rays=8
+RESULT 2112112212212112 d=17 rays=0 firstUntested=-1
+gap 211211221221211211 placements 2
+RESULT 211211221221211211 d=3 rays=0 firstUntested=-1
+gap 211211221221211211221211 placements 1
+RESULT 211211221221211211221211 d=2 rays=0 firstUntested=-1
+gap 211211221221211212 placements 2
+RESULT 211211221221211212 d=2 rays=0 firstUntested=-1
+gap 211211221221211221 placements 4
+RESULT 211211221221211221 d=2 rays=0 firstUntested=-1
+gap 2112112212212112212211 placements 3
+RESULT 2112112212212112212211 d=2 rays=0 firstUntested=-1
+gap 211211221221211221221121 placements 1
+RESULT 211211221221211221221121 d=3 rays=0 firstUntested=-1
+gap 211212 placements 166
+RESULT 211212 d=2 rays=0 firstUntested=-1
+gap 21121221 placements 81
+RESULT 21121221 d=4 rays=0 firstUntested=-1
+gap 211212211211 placements 32
+RESULT 211212211211 d=2 rays=0 firstUntested=-1
+gap 21121221121121 placements 8
+RESULT 21121221121121 d=4 rays=0 firstUntested=-1
+gap 211212211211212212 placements 2
+RESULT 211212211211212212 d=2 rays=0 firstUntested=-1
+gap 21121221121121221211 placements 2
+RESULT 21121221121121221211 d=2 rays=0 firstUntested=-1
+gap 211212211211212212112212 placements 1
+RESULT 211212211211212212112212 d=3 rays=0 firstUntested=-1
+gap 211212211211212212211211 placements 1
+RESULT 211212211211212212211211 d=2 rays=0 firstUntested=-1
+gap 2112122112112212 placements 8
+RESULT 2112122112112212 d=3 rays=0 firstUntested=-1
+gap 211212211211221211 placements 6
+ pass t=1 d=4 b=3 rays=8
+RESULT 211212211211221211 d=5 rays=0 firstUntested=-1
+gap 21121221121122121121 placements 2
+RESULT 21121221121122121121 d=2 rays=0 firstUntested=-1
+gap 2112122112112212112112 placements 3
+RESULT 2112122112112212112112 d=3 rays=0 firstUntested=-1
+gap 211212211211221211211221 placements 1
+RESULT 211212211211221211211221 d=2 rays=0 firstUntested=-1
+gap 2112122112112212112112212211 placements 1
+RESULT 2112122112112212112112212211 d=2 rays=0 firstUntested=-1
+gap 211212211211221211211221221121 placements 1
+ pass t=1 d=11 b=10 rays=24
+ pass t=2 d=11 b=9 rays=24
+ pass t=3 d=13 b=10 rays=16
+ pass t=4 d=13 b=9 rays=16
+ pass t=5 d=14 b=9 rays=8
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=24 b=17 rays=8
+ pass t=8 d=24 b=16 rays=8
+ pass t=9 d=24 b=15 rays=8
+ pass t=10 d=24 b=14 rays=8
+ pass t=11 d=24 b=13 rays=8
+ pass t=12 d=25 b=13 rays=8
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=29 b=15 rays=16
+ pass t=15 d=29 b=14 rays=16
+ pass t=16 d=30 b=14 rays=16
+ pass t=17 d=35 b=18 rays=32
+ pass t=18 d=36 b=18 rays=24
+ pass t=19 d=36 b=17 rays=24
+ pass t=20 d=42 b=22 rays=32
+ pass t=21 d=42 b=21 rays=32
+ pass t=22 d=43 b=21 rays=32
+ pass t=23 d=43 b=20 rays=32
+RESULT 211212211211221211211221221121 d=43 rays=32 firstUntested=24
+gap 211212211211221211212212 placements 1
+RESULT 211212211211221211212212 d=3 rays=0 firstUntested=-1
+gap 211212211211221221 placements 6
+RESULT 211212211211221221 d=2 rays=0 firstUntested=-1
+gap 2112122112112212212112 placements 2
+RESULT 2112122112112212212112 d=2 rays=0 firstUntested=-1
+gap 211212211211221221211211 placements 1
+RESULT 211212211211221221211211 d=2 rays=0 firstUntested=-1
+gap 211212211211221221211221 placements 1
+RESULT 211212211211221221211221 d=4 rays=0 firstUntested=-1
+gap 2112122112112212212112212211 placements 1
+RESULT 2112122112112212212112212211 d=3 rays=0 firstUntested=-1
+gap 211212212112 placements 24
+RESULT 211212212112 d=3 rays=0 firstUntested=-1
+gap 21121221211211 placements 10
+RESULT 21121221211211 d=4 rays=0 firstUntested=-1
+gap 211212212112112212 placements 2
+RESULT 211212212112112212 d=2 rays=0 firstUntested=-1
+gap 21121221211211221211 placements 2
+RESULT 21121221211211221211 d=2 rays=0 firstUntested=-1
+gap 2112122121121122121121 placements 2
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=12 b=9 rays=32
+ pass t=4 d=12 b=8 rays=32
+ pass t=5 d=12 b=7 rays=32
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=18 b=10 rays=48
+ pass t=9 d=19 b=10 rays=48
+ pass t=10 d=21 b=11 rays=32
+ pass t=11 d=22 b=11 rays=24
+ pass t=12 d=23 b=11 rays=24
+ pass t=13 d=24 b=11 rays=24
+ pass t=14 d=27 b=13 rays=16
+ pass t=15 d=27 b=12 rays=16
+ pass t=16 d=29 b=13 rays=16
+ pass t=17 d=33 b=16 rays=8
+ pass t=18 d=33 b=15 rays=8
+RESULT 2112122121121122121121 d=34 rays=0 firstUntested=-1
+gap 21121221211211221211212211 placements 1
+RESULT 21121221211211221211212211 d=3 rays=0 firstUntested=-1
+gap 21121221211211221221 placements 2
+RESULT 21121221211211221221 d=3 rays=0 firstUntested=-1
+gap 211212212112112212212112 placements 2
+RESULT 211212212112112212212112 d=4 rays=0 firstUntested=-1
+gap 21121221211211221221211221 placements 1
+RESULT 21121221211211221221211221 d=2 rays=0 firstUntested=-1
+gap 21121221211221 placements 17
+RESULT 21121221211221 d=2 rays=0 firstUntested=-1
+gap 211212212112212211 placements 4
+RESULT 211212212112212211 d=2 rays=0 firstUntested=-1
+gap 21121221211221221121 placements 2
+RESULT 21121221211221221121 d=6 rays=0 firstUntested=-1
+gap 211212212112212211211212 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+RESULT 211212212112212211211212 d=16 rays=0 firstUntested=-1
+gap 211212212112212211212212 placements 2
+RESULT 211212212112212211212212 d=2 rays=0 firstUntested=-1
+gap 21121221211221221211 placements 4
+RESULT 21121221211221221211 d=3 rays=0 firstUntested=-1
+gap 2112122121122122121121 placements 2
+RESULT 2112122121122122121121 d=2 rays=0 firstUntested=-1
+gap 211212212112212212112112 placements 1
+ pass t=1 d=9 b=8 rays=32
+ pass t=2 d=9 b=7 rays=32
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=12 b=8 rays=24
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=17 b=11 rays=48
+ pass t=7 d=18 b=11 rays=40
+ pass t=8 d=21 b=13 rays=48
+ pass t=9 d=22 b=13 rays=32
+ pass t=10 d=22 b=12 rays=32
+ pass t=11 d=23 b=12 rays=16
+ pass t=12 d=23 b=11 rays=16
+ pass t=13 d=30 b=17 rays=120
+ pass t=14 d=33 b=19 rays=136
+ pass t=15 d=33 b=18 rays=136
+ pass t=16 d=33 b=17 rays=136
+ pass t=17 d=33 b=16 rays=136
+ pass t=18 d=36 b=18 rays=96
+ pass t=19 d=39 b=20 rays=72
+ pass t=20 d=44 b=23 rays=112
+ pass t=21 d=44 b=23 rays=112
+ pass t=22 d=44 b=22 rays=112
+ pass t=23 d=44 b=21 rays=112
+RESULT 211212212112212212112112 d=44 rays=112 firstUntested=24
+gap 21121221211221221211211221 placements 1
+RESULT 21121221211221221211211221 d=2 rays=0 firstUntested=-1
+gap 21121221211221221211212211 placements 2
+RESULT 21121221211221221211212211 d=2 rays=0 firstUntested=-1
+gap 211212212112212212112122112112 placements 1
+RESULT 211212212112212212112122112112 d=2 rays=0 firstUntested=-1
+gap 211212212211 placements 33
+RESULT 211212212211 d=3 rays=0 firstUntested=-1
+gap 21121221221121 placements 7
+RESULT 21121221221121 d=2 rays=0 firstUntested=-1
+gap 2112122122112112 placements 7
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=12 b=10 rays=40
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=13 b=9 rays=40
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+RESULT 2112122122112112 d=17 rays=0 firstUntested=-1
+gap 211212212211211212 placements 6
+RESULT 211212212211211212 d=2 rays=0 firstUntested=-1
+gap 21121221221121121221 placements 2
+RESULT 21121221221121121221 d=3 rays=0 firstUntested=-1
+gap 211212212211211212211211 placements 2
+RESULT 211212212211211212211211 d=2 rays=0 firstUntested=-1
+gap 2112122122112112122112112212 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 2112122122112112122112112212 d=5 rays=0 firstUntested=-1
+gap 211212212211211212211211221221 placements 1
+RESULT 211212212211211212211211221221 d=2 rays=0 firstUntested=-1
+gap 211212212211211212212112 placements 2
+RESULT 211212212211211212212112 d=4 rays=0 firstUntested=-1
+gap 21121221221121121221211221 placements 1
+RESULT 21121221221121121221211221 d=2 rays=0 firstUntested=-1
+gap 211212212211211221 placements 7
+RESULT 211212212211211221 d=2 rays=0 firstUntested=-1
+gap 211212212211211221211212 placements 1
+RESULT 211212212211211221211212 d=4 rays=0 firstUntested=-1
+gap 211212212211211221211212211211 placements 1
+RESULT 211212212211211221211212211211 d=4 rays=0 firstUntested=-1
+gap 21121221221121221211 placements 4
+RESULT 21121221221121221211 d=3 rays=0 firstUntested=-1
+gap 211212212211212212112112 placements 2
+RESULT 211212212211212212112112 d=4 rays=0 firstUntested=-1
+gap 211212212211212212112212 placements 1
+RESULT 211212212211212212112212 d=2 rays=0 firstUntested=-1
+gap 211221 placements 166
+RESULT 211221 d=2 rays=0 firstUntested=-1
+gap 211221211211 placements 12
+RESULT 211221211211 d=2 rays=0 firstUntested=-1
+gap 2112212112112212 placements 7
+RESULT 2112212112112212 d=4 rays=0 firstUntested=-1
+gap 211221211211221221 placements 3
+RESULT 211221211211221221 d=2 rays=0 firstUntested=-1
+gap 2112212112112212211212 placements 2
+RESULT 2112212112112212211212 d=2 rays=0 firstUntested=-1
+gap 211221211211221221121221 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=8 b=6 rays=48
+ pass t=3 d=14 b=11 rays=24
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=14 b=7 rays=24
+RESULT 211221211211221221121221 d=16 rays=0 firstUntested=-1
+gap 2112212112112212212112 placements 1
+RESULT 2112212112112212212112 d=2 rays=0 firstUntested=-1
+gap 211221211211221221211212 placements 2
+ pass t=1 d=9 b=8 rays=24
+ pass t=2 d=9 b=7 rays=24
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=18 b=12 rays=16
+ pass t=7 d=19 b=12 rays=24
+ pass t=8 d=19 b=11 rays=24
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=21 b=11 rays=32
+ pass t=11 d=24 b=13 rays=16
+RESULT 211221211211221221211212 d=26 rays=0 firstUntested=-1
+gap 211221211212 placements 19
+RESULT 211221211212 d=3 rays=0 firstUntested=-1
+gap 21122121121221 placements 8
+RESULT 21122121121221 d=2 rays=0 firstUntested=-1
+gap 211221211212211211 placements 5
+RESULT 211221211212211211 d=3 rays=0 firstUntested=-1
+gap 21122121121221121121 placements 2
+RESULT 21122121121221121121 d=2 rays=0 firstUntested=-1
+gap 21122121121221121121221211 placements 1
+RESULT 21122121121221121121221211 d=3 rays=0 firstUntested=-1
+gap 2112212112122112112212 placements 2
+RESULT 2112212112122112112212 d=2 rays=0 firstUntested=-1
+gap 211221211212211211221221 placements 1
+RESULT 211221211212211211221221 d=4 rays=0 firstUntested=-1
+gap 2112212112122112112212212112 placements 1
+RESULT 2112212112122112112212212112 d=3 rays=0 firstUntested=-1
+gap 211221211212212211 placements 6
+RESULT 211221211212212211 d=2 rays=0 firstUntested=-1
+gap 21122121121221221121 placements 2
+RESULT 21122121121221221121 d=7 rays=0 firstUntested=-1
+gap 211221211212212211211212 placements 1
+ pass t=1 d=6 b=5 rays=24
+ pass t=2 d=11 b=9 rays=16
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=13 b=8 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=16 b=9 rays=16
+ pass t=8 d=18 b=10 rays=16
+ pass t=9 d=23 b=14 rays=24
+ pass t=10 d=23 b=13 rays=24
+ pass t=11 d=23 b=12 rays=24
+ pass t=12 d=24 b=12 rays=16
+ pass t=13 d=25 b=12 rays=8
+RESULT 211221211212212211211212 d=26 rays=0 firstUntested=-1
+gap 21122121121221221121221211 placements 2
+RESULT 21122121121221221121221211 d=2 rays=0 firstUntested=-1
+gap 211221211212212211212212112212 placements 1
+RESULT 211221211212212211212212112212 d=3 rays=0 firstUntested=-1
+gap 2112212211 placements 36
+RESULT 2112212211 d=2 rays=0 firstUntested=-1
+gap 211221221121 placements 19
+ pass t=1 d=4 b=3 rays=8
+RESULT 211221221121 d=6 rays=0 firstUntested=-1
+gap 2112212211211212 placements 8
+RESULT 2112212211211212 d=4 rays=0 firstUntested=-1
+gap 211221221121121221 placements 2
+RESULT 211221221121121221 d=2 rays=0 firstUntested=-1
+gap 2112212211211212211211 placements 2
+RESULT 2112212211211212211211 d=4 rays=0 firstUntested=-1
+gap 2112212211211212211211221211 placements 1
+RESULT 2112212211211212211211221211 d=2 rays=0 firstUntested=-1
+gap 2112212211211212212211 placements 2
+RESULT 2112212211211212212211 d=2 rays=0 firstUntested=-1
+gap 211221221121121221221121 placements 2
+RESULT 211221221121121221221121 d=3 rays=0 firstUntested=-1
+gap 2112212211212212 placements 7
+RESULT 2112212211212212 d=2 rays=0 firstUntested=-1
+gap 211221221121221211 placements 4
+RESULT 211221221121221211 d=2 rays=0 firstUntested=-1
+gap 2112212211212212112112 placements 1
+RESULT 2112212211212212112112 d=2 rays=0 firstUntested=-1
+gap 211221221121221211211221 placements 1
+RESULT 211221221121221211211221 d=3 rays=0 firstUntested=-1
+gap 2112212211212212112212 placements 2
+RESULT 2112212211212212112212 d=3 rays=0 firstUntested=-1
+gap 211221221121221211221221 placements 2
+RESULT 211221221121221211221221 d=2 rays=0 firstUntested=-1
+gap 2112212211212212211211 placements 3
+RESULT 2112212211212212211211 d=2 rays=0 firstUntested=-1
+gap 211221221121221221121121 placements 1
+RESULT 211221221121221221121121 d=3 rays=0 firstUntested=-1
+gap 2112212211212212211211221211 placements 1
+RESULT 2112212211212212211211221211 d=3 rays=0 firstUntested=-1
+gap 211221221211 placements 33
+RESULT 211221221211 d=3 rays=0 firstUntested=-1
+gap 21122122121121 placements 8
+RESULT 21122122121121 d=2 rays=0 firstUntested=-1
+gap 2112212212112112 placements 6
+RESULT 2112212212112112 d=4 rays=0 firstUntested=-1
+gap 211221221211211221 placements 6
+RESULT 211221221211211221 d=2 rays=0 firstUntested=-1
+gap 211221221211211221211212 placements 1
+ pass t=1 d=7 b=6 rays=24
+ pass t=2 d=10 b=8 rays=48
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=11 b=7 rays=56
+ pass t=5 d=16 b=11 rays=72
+ pass t=6 d=16 b=10 rays=72
+ pass t=7 d=18 b=11 rays=104
+ pass t=8 d=19 b=11 rays=88
+ pass t=9 d=20 b=11 rays=96
+ pass t=10 d=25 b=15 rays=96
+ pass t=11 d=25 b=14 rays=96
+ pass t=12 d=25 b=13 rays=96
+ pass t=13 d=30 b=17 rays=136
+ pass t=14 d=30 b=16 rays=136
+ pass t=15 d=31 b=16 rays=136
+ pass t=16 d=34 b=18 rays=120
+ pass t=17 d=36 b=19 rays=88
+ pass t=18 d=36 b=18 rays=88
+ pass t=19 d=39 b=20 rays=64
+ pass t=20 d=39 b=19 rays=64
+ pass t=21 d=41 b=20 rays=88
+ pass t=22 d=42 b=20 rays=56
+ pass t=23 d=44 b=21 rays=48
+RESULT 211221221211211221211212 d=44 rays=48 firstUntested=24
+gap 21122122121121122121121221 placements 1
+RESULT 21122122121121122121121221 d=2 rays=0 firstUntested=-1
+gap 2112212212112112212211 placements 2
+RESULT 2112212212112112212211 d=2 rays=0 firstUntested=-1
+gap 211221221211211221221121 placements 1
+RESULT 211221221211211221221121 d=3 rays=0 firstUntested=-1
+gap 211221221211212211 placements 6
+RESULT 211221221211212211 d=2 rays=0 firstUntested=-1
+gap 2112212212112122112112 placements 2
+RESULT 2112212212112122112112 d=2 rays=0 firstUntested=-1
+gap 211221221211212211211212 placements 1
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=9 b=7 rays=8
+ pass t=3 d=9 b=6 rays=8
+ pass t=4 d=9 b=5 rays=8
+ pass t=5 d=13 b=8 rays=32
+ pass t=6 d=16 b=10 rays=24
+ pass t=7 d=18 b=11 rays=8
+ pass t=8 d=18 b=10 rays=8
+ pass t=9 d=18 b=9 rays=8
+ pass t=10 d=21 b=11 rays=16
+RESULT 211221221211212211211212 d=23 rays=0 firstUntested=-1
+gap 211221221211212211211221 placements 1
+RESULT 211221221211212211211221 d=3 rays=0 firstUntested=-1
+gap 211221221211212211211221211211 placements 1
+RESULT 211221221211212211211221211211 d=3 rays=0 firstUntested=-1
+gap 2112212212112212 placements 8
+RESULT 2112212212112212 d=2 rays=0 firstUntested=-1
+gap 2112212212112212211211 placements 2
+RESULT 2112212212112212211211 d=2 rays=0 firstUntested=-1
+gap 211221221211221221121121 placements 1
+RESULT 211221221211221221121121 d=4 rays=0 firstUntested=-1
+gap 2112212212112212211212 placements 2
+ pass t=1 d=4 b=3 rays=8
+RESULT 2112212212112212211212 d=5 rays=0 firstUntested=-1
+gap 211221221211221221121221 placements 1
+RESULT 211221221211221221121221 d=2 rays=0 firstUntested=-1
+gap 212112 placements 65
+RESULT 212112 d=2 rays=0 firstUntested=-1
+gap 21211211 placements 44
+RESULT 21211211 d=2 rays=0 firstUntested=-1
+gap 212112112212 placements 17
+RESULT 212112112212 d=3 rays=0 firstUntested=-1
+gap 21211211221211 placements 8
+RESULT 21211211221211 d=4 rays=0 firstUntested=-1
+gap 2121121122121121 placements 6
+RESULT 2121121122121121 d=2 rays=0 firstUntested=-1
+gap 21211211221211212211 placements 2
+RESULT 21211211221211212211 d=2 rays=0 firstUntested=-1
+gap 212112112212112122112112 placements 1
+RESULT 212112112212112122112112 d=2 rays=0 firstUntested=-1
+gap 21211211221211212211211221 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 21211211221211212211211221 d=5 rays=0 firstUntested=-1
+gap 21211211221211212212 placements 2
+RESULT 21211211221211212212 d=3 rays=0 firstUntested=-1
+gap 21211211221221 placements 6
+RESULT 21211211221221 d=2 rays=0 firstUntested=-1
+gap 212112112212211212 placements 6
+RESULT 212112112212211212 d=2 rays=0 firstUntested=-1
+gap 21211211221221121221 placements 3
+RESULT 21211211221221121221 d=3 rays=0 firstUntested=-1
+gap 212112112212211212212112 placements 1
+ pass t=1 d=9 b=8 rays=48
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+RESULT 212112112212211212212112 d=16 rays=0 firstUntested=-1
+gap 21211211221221121221211221 placements 1
+RESULT 21211211221221121221211221 d=2 rays=0 firstUntested=-1
+gap 212112112212211212212211 placements 1
+RESULT 212112112212211212212211 d=4 rays=0 firstUntested=-1
+gap 212112112212212112 placements 4
+RESULT 212112112212212112 d=2 rays=0 firstUntested=-1
+gap 21211211221221211212 placements 2
+RESULT 21211211221221211212 d=3 rays=0 firstUntested=-1
+gap 21211211221221211221 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=24
+ pass t=3 d=10 b=7 rays=40
+ pass t=4 d=11 b=7 rays=32
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=16 b=10 rays=40
+ pass t=7 d=16 b=9 rays=40
+ pass t=8 d=22 b=14 rays=56
+ pass t=9 d=22 b=13 rays=56
+ pass t=10 d=22 b=12 rays=56
+ pass t=11 d=25 b=14 rays=32
+ pass t=12 d=26 b=14 rays=24
+ pass t=13 d=30 b=17 rays=32
+ pass t=14 d=30 b=16 rays=32
+ pass t=15 d=30 b=15 rays=32
+ pass t=16 d=31 b=15 rays=40
+ pass t=17 d=31 b=14 rays=40
+ pass t=18 d=31 b=13 rays=40
+ pass t=19 d=34 b=15 rays=32
+ pass t=20 d=36 b=16 rays=24
+ pass t=21 d=37 b=16 rays=32
+ pass t=22 d=39 b=17 rays=24
+ pass t=23 d=39 b=16 rays=24
+RESULT 21211211221221211221 d=39 rays=24 firstUntested=24
+gap 212112112212212112212211 placements 1
+RESULT 212112112212212112212211 d=3 rays=0 firstUntested=-1
+gap 21211212 placements 36
+RESULT 21211212 d=4 rays=0 firstUntested=-1
+gap 2121121221 placements 10
+RESULT 2121121221 d=2 rays=0 firstUntested=-1
+gap 21211212211211 placements 12
+RESULT 21211212211211 d=4 rays=0 firstUntested=-1
+gap 2121121221121121 placements 6
+RESULT 2121121221121121 d=2 rays=0 firstUntested=-1
+gap 21211212211211212212 placements 1
+RESULT 21211212211211212212 d=3 rays=0 firstUntested=-1
+gap 2121121221121121221211 placements 2
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=12 b=9 rays=32
+ pass t=4 d=12 b=8 rays=32
+ pass t=5 d=12 b=7 rays=32
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=18 b=10 rays=48
+ pass t=9 d=19 b=10 rays=48
+ pass t=10 d=21 b=11 rays=32
+ pass t=11 d=22 b=11 rays=24
+ pass t=12 d=23 b=11 rays=24
+ pass t=13 d=24 b=11 rays=24
+ pass t=14 d=27 b=13 rays=16
+ pass t=15 d=27 b=12 rays=16
+ pass t=16 d=29 b=13 rays=16
+ pass t=17 d=33 b=16 rays=8
+ pass t=18 d=33 b=15 rays=8
+RESULT 2121121221121121221211 d=34 rays=0 firstUntested=-1
+gap 21211212211211212212112212 placements 1
+RESULT 21211212211211212212112212 d=2 rays=0 firstUntested=-1
+gap 212112122112112212 placements 2
+RESULT 212112122112112212 d=2 rays=0 firstUntested=-1
+gap 21211212211211221211 placements 2
+RESULT 21211212211211221211 d=2 rays=0 firstUntested=-1
+gap 212112122112112212112112 placements 2
+RESULT 212112122112112212112112 d=2 rays=0 firstUntested=-1
+gap 21211212211211221221 placements 1
+RESULT 21211212211211221221 d=3 rays=0 firstUntested=-1
+gap 212112122112112212212112 placements 1
+RESULT 212112122112112212212112 d=4 rays=0 firstUntested=-1
+gap 21211212212211 placements 8
+RESULT 21211212212211 d=2 rays=0 firstUntested=-1
+gap 2121121221221121 placements 2
+RESULT 2121121221221121 d=3 rays=0 firstUntested=-1
+gap 21211212212211211212 placements 2
+RESULT 21211212212211211212 d=3 rays=0 firstUntested=-1
+gap 21211212212211211212211211 placements 1
+RESULT 21211212212211211212211211 d=3 rays=0 firstUntested=-1
+gap 2121121221221121221211 placements 2
+RESULT 2121121221221121221211 d=2 rays=0 firstUntested=-1
+gap 21211212212211212212112212 placements 1
+RESULT 21211212212211212212112212 d=4 rays=0 firstUntested=-1
+gap 21211221 placements 44
+RESULT 21211221 d=3 rays=0 firstUntested=-1
+gap 212112212211 placements 19
+ pass t=1 d=4 b=3 rays=8
+RESULT 212112212211 d=6 rays=0 firstUntested=-1
+gap 21211221221121 placements 6
+RESULT 21211221221121 d=2 rays=0 firstUntested=-1
+gap 212112212211211212 placements 6
+RESULT 212112212211211212 d=2 rays=0 firstUntested=-1
+gap 21211221221121121221 placements 1
+RESULT 21211221221121121221 d=6 rays=0 firstUntested=-1
+gap 212112212211211212211211 placements 2
+RESULT 212112212211211212211211 d=2 rays=0 firstUntested=-1
+gap 212112212211211212211211221211 placements 1
+ pass t=1 d=11 b=10 rays=24
+ pass t=2 d=11 b=9 rays=24
+ pass t=3 d=13 b=10 rays=16
+ pass t=4 d=13 b=9 rays=16
+ pass t=5 d=14 b=9 rays=8
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=24 b=17 rays=8
+ pass t=8 d=24 b=16 rays=8
+ pass t=9 d=24 b=15 rays=8
+ pass t=10 d=24 b=14 rays=8
+ pass t=11 d=24 b=13 rays=8
+ pass t=12 d=25 b=13 rays=8
+ pass t=13 d=25 b=12 rays=8
+ pass t=14 d=29 b=15 rays=16
+ pass t=15 d=29 b=14 rays=16
+ pass t=16 d=30 b=14 rays=16
+ pass t=17 d=35 b=18 rays=32
+ pass t=18 d=36 b=18 rays=24
+ pass t=19 d=36 b=17 rays=24
+ pass t=20 d=42 b=22 rays=32
+ pass t=21 d=42 b=21 rays=32
+ pass t=22 d=43 b=21 rays=32
+ pass t=23 d=43 b=20 rays=32
+RESULT 212112212211211212211211221211 d=43 rays=32 firstUntested=24
+gap 212112212211211212212211 placements 1
+RESULT 212112212211211212212211 d=3 rays=0 firstUntested=-1
+gap 21211221221121121221221121 placements 1
+RESULT 21211221221121121221221121 d=2 rays=0 firstUntested=-1
+gap 212112212211212212 placements 3
+RESULT 212112212211212212 d=3 rays=0 firstUntested=-1
+gap 21211221221121221211 placements 2
+RESULT 21211221221121221211 d=6 rays=0 firstUntested=-1
+gap 212112212211212212112112 placements 1
+RESULT 212112212211212212112112 d=3 rays=0 firstUntested=-1
+gap 21211221221121221211211221 placements 1
+RESULT 21211221221121221211211221 d=2 rays=0 firstUntested=-1
+gap 212112212211212212211211 placements 1
+RESULT 212112212211212212211211 d=3 rays=0 firstUntested=-1
+gap 21211221221211 placements 7
+RESULT 21211221221211 d=2 rays=0 firstUntested=-1
+gap 2121122122121121 placements 2
+RESULT 2121122122121121 d=3 rays=0 firstUntested=-1
+gap 212112212212112112 placements 3
+RESULT 212112212212112112 d=2 rays=0 firstUntested=-1
+gap 21211221221211211221 placements 3
+RESULT 21211221221211211221 d=6 rays=0 firstUntested=-1
+gap 212112212212112112212211 placements 2
+RESULT 212112212212112112212211 d=3 rays=0 firstUntested=-1
+gap 21211221221211211221221121 placements 1
+RESULT 21211221221211211221221121 d=2 rays=0 firstUntested=-1
+gap 21211221221211212211 placements 2
+RESULT 21211221221211212211 d=7 rays=0 firstUntested=-1
+gap 212112212212112122112112 placements 1
+RESULT 212112212212112122112112 d=3 rays=0 firstUntested=-1
+gap 212211 placements 166
+RESULT 212211 d=2 rays=0 firstUntested=-1
+gap 21221121 placements 44
+RESULT 21221121 d=3 rays=0 firstUntested=-1
+gap 2122112112 placements 43
+RESULT 2122112112 d=2 rays=0 firstUntested=-1
+gap 212211211212 placements 33
+RESULT 212211211212 d=3 rays=0 firstUntested=-1
+gap 21221121121221 placements 13
+RESULT 21221121121221 d=2 rays=0 firstUntested=-1
+gap 212211211212211211 placements 6
+RESULT 212211211212211211 d=3 rays=0 firstUntested=-1
+gap 2122112112122112112212 placements 2
+RESULT 2122112112122112112212 d=2 rays=0 firstUntested=-1
+gap 212211211212211211221211 placements 1
+RESULT 212211211212211211221211 d=2 rays=0 firstUntested=-1
+gap 212211211212211211221221 placements 2
+RESULT 212211211212211211221221 d=4 rays=0 firstUntested=-1
+gap 212211211212212112 placements 7
+RESULT 212211211212212112 d=2 rays=0 firstUntested=-1
+gap 21221121121221211221 placements 3
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=10 b=8 rays=16
+ pass t=3 d=12 b=9 rays=24
+ pass t=4 d=12 b=8 rays=24
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+RESULT 21221121121221211221 d=16 rays=0 firstUntested=-1
+gap 212211211212212112212211 placements 1
+RESULT 212211211212212112212211 d=3 rays=0 firstUntested=-1
+gap 21221121121221211221221121 placements 1
+RESULT 21221121121221211221221121 d=2 rays=0 firstUntested=-1
+gap 212211211212212112212211212212 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 212211211212212112212211212212 d=5 rays=0 firstUntested=-1
+gap 212211211212212211 placements 6
+RESULT 212211211212212211 d=2 rays=0 firstUntested=-1
+gap 21221121121221221121 placements 3
+RESULT 21221121121221221121 d=6 rays=0 firstUntested=-1
+gap 2122112112122122112112 placements 2
+RESULT 2122112112122122112112 d=2 rays=0 firstUntested=-1
+gap 212211211212212211211221 placements 2
+RESULT 212211211212212211211221 d=3 rays=0 firstUntested=-1
+gap 21221121121221221121221211 placements 1
+RESULT 21221121121221221121221211 d=2 rays=0 firstUntested=-1
+gap 212211211212212211212212112112 placements 1
+RESULT 212211211212212211212212112112 d=2 rays=0 firstUntested=-1
+gap 212211211221 placements 36
+RESULT 212211211221 d=7 rays=0 firstUntested=-1
+gap 212211211221211211 placements 7
+RESULT 212211211221211211 d=5 rays=0 firstUntested=-1
+gap 2122112112212112112212 placements 4
+RESULT 2122112112212112112212 d=2 rays=0 firstUntested=-1
+gap 212211211221211211221221 placements 1
+RESULT 212211211221211211221221 d=3 rays=0 firstUntested=-1
+gap 2122112112212112112212211212 placements 2
+RESULT 2122112112212112112212211212 d=3 rays=0 firstUntested=-1
+gap 212211211221211211221221121221 placements 1
+RESULT 212211211221211211221221121221 d=2 rays=0 firstUntested=-1
+gap 2122112112212112112212212112 placements 1
+RESULT 2122112112212112112212212112 d=5 rays=0 firstUntested=-1
+gap 212211211221211212 placements 4
+RESULT 212211211221211212 d=2 rays=0 firstUntested=-1
+gap 21221121122121121221 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+RESULT 21221121122121121221 d=8 rays=0 firstUntested=-1
+gap 212211211221211212211211 placements 2
+RESULT 212211211221211212211211 d=2 rays=0 firstUntested=-1
+gap 21221121122121121221121121 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 21221121122121121221121121 d=5 rays=0 firstUntested=-1
+gap 212211211221211212212211 placements 1
+RESULT 212211211221211212212211 d=3 rays=0 firstUntested=-1
+gap 212211211221221211 placements 7
+RESULT 212211211221221211 d=2 rays=0 firstUntested=-1
+gap 2122112112212212112112 placements 2
+RESULT 2122112112212212112112 d=2 rays=0 firstUntested=-1
+gap 212211211221221211211221 placements 2
+RESULT 212211211221221211211221 d=3 rays=0 firstUntested=-1
+gap 2122112112212212112212 placements 2
+RESULT 2122112112212212112212 d=3 rays=0 firstUntested=-1
+gap 2122112112212212112212211212 placements 1
+RESULT 2122112112212212112212211212 d=2 rays=0 firstUntested=-1
+gap 212211212212 placements 10
+RESULT 212211212212 d=2 rays=0 firstUntested=-1
+gap 21221121221211 placements 17
+RESULT 21221121221211 d=2 rays=0 firstUntested=-1
+gap 212211212212112112 placements 6
+RESULT 212211212212112112 d=2 rays=0 firstUntested=-1
+gap 21221121221211211221 placements 3
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=10 b=8 rays=16
+ pass t=3 d=12 b=9 rays=24
+ pass t=4 d=12 b=8 rays=24
+ pass t=5 d=13 b=8 rays=16
+ pass t=6 d=14 b=8 rays=16
+RESULT 21221121221211211221 d=16 rays=0 firstUntested=-1
+gap 21221121221211211221211212 placements 1
+RESULT 21221121221211211221211212 d=2 rays=0 firstUntested=-1
+gap 21221121221211211221221211 placements 1
+RESULT 21221121221211211221221211 d=2 rays=0 firstUntested=-1
+gap 212211212212112212 placements 6
+RESULT 212211212212112212 d=6 rays=0 firstUntested=-1
+gap 21221121221211221221 placements 3
+RESULT 21221121221211221221 d=2 rays=0 firstUntested=-1
+gap 212211212212112212211211 placements 1
+ pass t=1 d=8 b=7 rays=48
+ pass t=2 d=8 b=6 rays=48
+ pass t=3 d=10 b=7 rays=56
+ pass t=4 d=13 b=9 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=15 b=9 rays=8
+ pass t=7 d=15 b=8 rays=8
+RESULT 212211212212112212211211 d=16 rays=0 firstUntested=-1
+gap 21221121221211221221121121 placements 1
+RESULT 21221121221211221221121121 d=2 rays=0 firstUntested=-1
+gap 21221121221211221221211212 placements 1
+RESULT 21221121221211221221211212 d=4 rays=0 firstUntested=-1
+gap 212211212212211211 placements 4
+RESULT 212211212212211211 d=2 rays=0 firstUntested=-1
+gap 21221121221221121121 placements 2
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=24
+ pass t=3 d=10 b=7 rays=40
+ pass t=4 d=11 b=7 rays=32
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=16 b=10 rays=40
+ pass t=7 d=16 b=9 rays=40
+ pass t=8 d=22 b=14 rays=56
+ pass t=9 d=22 b=13 rays=56
+ pass t=10 d=22 b=12 rays=56
+ pass t=11 d=25 b=14 rays=32
+ pass t=12 d=26 b=14 rays=24
+ pass t=13 d=30 b=17 rays=32
+ pass t=14 d=30 b=16 rays=32
+ pass t=15 d=30 b=15 rays=32
+ pass t=16 d=31 b=15 rays=40
+ pass t=17 d=31 b=14 rays=40
+ pass t=18 d=31 b=13 rays=40
+ pass t=19 d=34 b=15 rays=32
+ pass t=20 d=36 b=16 rays=24
+ pass t=21 d=37 b=16 rays=32
+ pass t=22 d=39 b=17 rays=24
+ pass t=23 d=39 b=16 rays=24
+RESULT 21221121221221121121 d=39 rays=24 firstUntested=24
+gap 21221121221221121121221211 placements 1
+RESULT 21221121221221121121221211 d=2 rays=0 firstUntested=-1
+gap 212211212212211211221211 placements 1
+RESULT 212211212212211211221211 d=4 rays=0 firstUntested=-1
+gap 212212 placements 50
+RESULT 212212 d=3 rays=0 firstUntested=-1
+gap 21221211 placements 81
+RESULT 21221211 d=4 rays=0 firstUntested=-1
+gap 2122121121 placements 10
+RESULT 2122121121 d=2 rays=0 firstUntested=-1
+gap 212212112112 placements 16
+RESULT 212212112112 d=3 rays=0 firstUntested=-1
+gap 21221211211221 placements 13
+RESULT 21221211211221 d=2 rays=0 firstUntested=-1
+gap 21221211211221211212 placements 3
+RESULT 21221211211221211212 d=3 rays=0 firstUntested=-1
+gap 2122121121122121121221 placements 1
+RESULT 2122121121122121121221 d=2 rays=0 firstUntested=-1
+gap 212212112112212211 placements 2
+RESULT 212212112112212211 d=2 rays=0 firstUntested=-1
+gap 21221211211221221121 placements 1
+RESULT 21221211211221221121 d=6 rays=0 firstUntested=-1
+gap 21221211211221221211 placements 2
+RESULT 21221211211221221211 d=3 rays=0 firstUntested=-1
+gap 212212112112212212112212 placements 1
+RESULT 212212112112212212112212 d=2 rays=0 firstUntested=-1
+gap 21221211212211 placements 8
+RESULT 21221211212211 d=2 rays=0 firstUntested=-1
+gap 212212112122112112 placements 2
+RESULT 212212112122112112 d=2 rays=0 firstUntested=-1
+gap 21221211212211211212 placements 2
+RESULT 21221211212211211212 d=3 rays=0 firstUntested=-1
+gap 2122121121221121121221 placements 1
+RESULT 2122121121221121121221 d=2 rays=0 firstUntested=-1
+gap 21221211212211211212212211 placements 1
+RESULT 21221211212211211212212211 d=2 rays=0 firstUntested=-1
+gap 21221211212211211221 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=8
+RESULT 21221211212211211221 d=8 rays=0 firstUntested=-1
+gap 21221211212211211221211211 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 21221211212211211221211211 d=5 rays=0 firstUntested=-1
+gap 212212112212 placements 32
+RESULT 212212112212 d=2 rays=0 firstUntested=-1
+gap 21221211221221 placements 10
+RESULT 21221211221221 d=3 rays=0 firstUntested=-1
+gap 212212112212211211 placements 4
+RESULT 212212112212211211 d=2 rays=0 firstUntested=-1
+gap 21221211221221121121 placements 3
+RESULT 21221211221221121121 d=3 rays=0 firstUntested=-1
+gap 212212112212211211212211 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=8 b=6 rays=48
+ pass t=3 d=14 b=11 rays=24
+ pass t=4 d=14 b=10 rays=24
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=14 b=7 rays=24
+RESULT 212212112212211211212211 d=16 rays=0 firstUntested=-1
+gap 2122121122122112112122112112 placements 1
+RESULT 2122121122122112112122112112 d=3 rays=0 firstUntested=-1
+gap 212212112212211211212211211221 placements 1
+RESULT 212212112212211211212211211221 d=2 rays=0 firstUntested=-1
+gap 212212112212211212 placements 5
+RESULT 212212112212211212 d=3 rays=0 firstUntested=-1
+gap 21221211221221121221 placements 4
+RESULT 21221211221221121221 d=2 rays=0 firstUntested=-1
+gap 21221211221221121221211211 placements 1
+RESULT 21221211221221121221211211 d=2 rays=0 firstUntested=-1
+gap 212212112212211212212211 placements 1
+RESULT 212212112212211212212211 d=2 rays=0 firstUntested=-1
+gap 21221211221221211211 placements 2
+RESULT 21221211221221211211 d=3 rays=0 firstUntested=-1
+gap 212212112212212112112212 placements 1
+RESULT 212212112212212112112212 d=2 rays=0 firstUntested=-1
+gap 21221211221221211212 placements 2
+RESULT 21221211221221211212 d=2 rays=0 firstUntested=-1
+gap 21221211221221211212211211 placements 1
+RESULT 21221211221221211212211211 d=2 rays=0 firstUntested=-1
+gap 212212211211 placements 16
+RESULT 212212211211 d=3 rays=0 firstUntested=-1
+gap 21221221121121 placements 6
+RESULT 21221221121121 d=2 rays=0 firstUntested=-1
+gap 212212211211212211 placements 3
+RESULT 212212211211212211 d=2 rays=0 firstUntested=-1
+gap 2122122112112122112112 placements 2
+RESULT 2122122112112122112112 d=2 rays=0 firstUntested=-1
+gap 212212211211212211211221 placements 1
+RESULT 212212211211212211211221 d=3 rays=0 firstUntested=-1
+gap 21221221121121221211 placements 2
+RESULT 21221221121121221211 d=3 rays=0 firstUntested=-1
+gap 212212211211212212112212 placements 1
+RESULT 212212211211212212112212 d=2 rays=0 firstUntested=-1
+gap 212212211211221211 placements 6
+RESULT 212212211211221211 d=2 rays=0 firstUntested=-1
+gap 21221221121122121121 placements 1
+RESULT 21221221121122121121 d=3 rays=0 firstUntested=-1
+gap 2122122112112212112112 placements 2
+RESULT 2122122112112212112112 d=2 rays=0 firstUntested=-1
+gap 212212211211221211211221 placements 2
+RESULT 212212211211221211211221 d=4 rays=0 firstUntested=-1
+gap 212212211211221211211221221211 placements 1
+RESULT 212212211211221211211221221211 d=2 rays=0 firstUntested=-1
+gap 212212211211221211212211 placements 1
+RESULT 212212211211221211212211 d=4 rays=0 firstUntested=-1
+gap 212212211212 placements 12
+RESULT 212212211212 d=2 rays=0 firstUntested=-1
+gap 21221221121221 placements 10
+RESULT 21221221121221 d=3 rays=0 firstUntested=-1
+gap 212212211212212112 placements 5
+RESULT 212212211212212112 d=6 rays=0 firstUntested=-1
+gap 21221221121221211211 placements 2
+RESULT 21221221121221211211 d=3 rays=0 firstUntested=-1
+gap 21221221121221211221 placements 3
+RESULT 21221221121221211221 d=2 rays=0 firstUntested=-1
+gap 212212211212212112212211 placements 2
+RESULT 212212211212212112212211 d=2 rays=0 firstUntested=-1
+gap 212212211212212112212211211212 placements 1
+RESULT 212212211212212112212211211212 d=3 rays=0 firstUntested=-1
+gap 2211 placements 211
+RESULT 2211 d=3 rays=0 firstUntested=-1
+gap 221121 placements 65
+RESULT 221121 d=2 rays=0 firstUntested=-1
+gap 22112112 placements 50
+RESULT 22112112 d=4 rays=0 firstUntested=-1
+gap 2211211212 placements 44
+RESULT 2211211212 d=2 rays=0 firstUntested=-1
+gap 221121121221 placements 16
+RESULT 221121121221 d=3 rays=0 firstUntested=-1
+gap 2211211212211211 placements 10
+RESULT 2211211212211211 d=2 rays=0 firstUntested=-1
+gap 22112112122112112212 placements 2
+RESULT 22112112122112112212 d=5 rays=0 firstUntested=-1
+gap 2211211212211211221211 placements 3
+RESULT 2211211212211211221211 d=3 rays=0 firstUntested=-1
+gap 221121121221121122121121 placements 2
+RESULT 221121121221121122121121 d=2 rays=0 firstUntested=-1
+gap 2211211212211211221211212212 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=9 b=6 rays=8
+ pass t=4 d=10 b=6 rays=8
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=18 b=10 rays=56
+ pass t=9 d=19 b=10 rays=56
+ pass t=10 d=19 b=9 rays=56
+ pass t=11 d=21 b=10 rays=24
+ pass t=12 d=28 b=16 rays=32
+ pass t=13 d=28 b=15 rays=32
+ pass t=14 d=28 b=14 rays=32
+ pass t=15 d=32 b=17 rays=16
+ pass t=16 d=32 b=16 rays=16
+ pass t=17 d=32 b=15 rays=16
+ pass t=18 d=33 b=15 rays=8
+ pass t=19 d=33 b=14 rays=8
+ pass t=20 d=39 b=19 rays=16
+ pass t=21 d=39 b=18 rays=16
+ pass t=22 d=39 b=17 rays=16
+ pass t=23 d=39 b=16 rays=16
+RESULT 2211211212211211221211212212 d=39 rays=16 firstUntested=24
+gap 2211211212211211221221 placements 2
+RESULT 2211211212211211221221 d=2 rays=0 firstUntested=-1
+gap 2211211212212112 placements 10
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=12 b=10 rays=16
+ pass t=3 d=12 b=9 rays=16
+ pass t=4 d=12 b=8 rays=16
+ pass t=5 d=13 b=8 rays=24
+ pass t=6 d=13 b=7 rays=24
+ pass t=7 d=18 b=11 rays=16
+ pass t=8 d=18 b=10 rays=16
+ pass t=9 d=19 b=10 rays=16
+ pass t=10 d=25 b=15 rays=16
+ pass t=11 d=25 b=14 rays=16
+ pass t=12 d=25 b=13 rays=16
+ pass t=13 d=26 b=13 rays=8
+ pass t=14 d=26 b=12 rays=8
+ pass t=15 d=26 b=11 rays=8
+RESULT 2211211212212112 d=27 rays=0 firstUntested=-1
+gap 221121121221211221 placements 6
+RESULT 221121121221211221 d=2 rays=0 firstUntested=-1
+gap 2211211212212112212211 placements 1
+RESULT 2211211212212112212211 d=2 rays=0 firstUntested=-1
+gap 221121121221211221221121 placements 1
+RESULT 221121121221211221221121 d=3 rays=0 firstUntested=-1
+gap 2211211212212112212211212212 placements 1
+RESULT 2211211212212112212211212212 d=2 rays=0 firstUntested=-1
+gap 221121121221211221221211 placements 2
+RESULT 221121121221211221221211 d=4 rays=0 firstUntested=-1
+gap 2211211212212112212212112112 placements 1
+RESULT 2211211212212112212212112112 d=3 rays=0 firstUntested=-1
+gap 221121121221211221221211211221 placements 1
+RESULT 221121121221211221221211211221 d=2 rays=0 firstUntested=-1
+gap 2211211212212211 placements 6
+RESULT 2211211212212211 d=4 rays=0 firstUntested=-1
+gap 221121121221221121 placements 3
+RESULT 221121121221221121 d=2 rays=0 firstUntested=-1
+gap 22112112122122112112 placements 2
+RESULT 22112112122122112112 d=3 rays=0 firstUntested=-1
+gap 2211211212212211211221 placements 2
+RESULT 2211211212212211211221 d=2 rays=0 firstUntested=-1
+gap 221121121221221121221211 placements 1
+ pass t=1 d=9 b=8 rays=32
+ pass t=2 d=9 b=7 rays=32
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=12 b=8 rays=24
+ pass t=5 d=14 b=9 rays=48
+ pass t=6 d=17 b=11 rays=48
+ pass t=7 d=18 b=11 rays=40
+ pass t=8 d=21 b=13 rays=48
+ pass t=9 d=22 b=13 rays=32
+ pass t=10 d=22 b=12 rays=32
+ pass t=11 d=23 b=12 rays=16
+ pass t=12 d=23 b=11 rays=16
+ pass t=13 d=30 b=17 rays=120
+ pass t=14 d=33 b=19 rays=136
+ pass t=15 d=33 b=18 rays=136
+ pass t=16 d=33 b=17 rays=136
+ pass t=17 d=33 b=16 rays=136
+ pass t=18 d=36 b=18 rays=96
+ pass t=19 d=39 b=20 rays=72
+ pass t=20 d=44 b=23 rays=112
+ pass t=21 d=44 b=23 rays=112
+ pass t=22 d=44 b=22 rays=112
+ pass t=23 d=44 b=21 rays=112
+RESULT 221121121221221121221211 d=44 rays=112 firstUntested=24
+gap 2211211212212211212212112112 placements 1
+RESULT 2211211212212211212212112112 d=3 rays=0 firstUntested=-1
+gap 2211211221 placements 43
+RESULT 2211211221 d=2 rays=0 firstUntested=-1
+gap 2211211221211211 placements 10
+RESULT 2211211221211211 d=2 rays=0 firstUntested=-1
+gap 22112112212112112212 placements 6
+RESULT 22112112212112112212 d=3 rays=0 firstUntested=-1
+gap 2211211221211211221221 placements 2
+RESULT 2211211221211211221221 d=2 rays=0 firstUntested=-1
+gap 22112112212112112212211212 placements 2
+RESULT 22112112212112112212211212 d=2 rays=0 firstUntested=-1
+gap 2211211221211211221221121221 placements 1
+RESULT 2211211221211211221221121221 d=3 rays=0 firstUntested=-1
+gap 22112112212112112212212112 placements 1
+RESULT 22112112212112112212212112 d=2 rays=0 firstUntested=-1
+gap 2211211221211211221221211212 placements 1
+RESULT 2211211221211211221221211212 d=3 rays=0 firstUntested=-1
+gap 2211211221211212 placements 5
+ pass t=1 d=6 b=5 rays=32
+ pass t=2 d=8 b=6 rays=40
+ pass t=3 d=12 b=9 rays=96
+ pass t=4 d=13 b=9 rays=88
+ pass t=5 d=13 b=8 rays=88
+ pass t=6 d=17 b=11 rays=112
+ pass t=7 d=18 b=11 rays=136
+ pass t=8 d=22 b=14 rays=128
+ pass t=9 d=22 b=13 rays=128
+ pass t=10 d=23 b=13 rays=128
+ pass t=11 d=25 b=14 rays=112
+ pass t=12 d=26 b=14 rays=120
+ pass t=13 d=27 b=14 rays=120
+ pass t=14 d=27 b=13 rays=120
+ pass t=15 d=33 b=18 rays=256
+ pass t=16 d=33 b=17 rays=256
+ pass t=17 d=36 b=19 rays=256
+ pass t=18 d=37 b=19 rays=184
+ pass t=19 d=38 b=19 rays=200
+ pass t=20 d=39 b=19 rays=160
+ pass t=21 d=43 b=22 rays=176
+ pass t=22 d=43 b=21 rays=176
+ pass t=23 d=43 b=20 rays=176
+RESULT 2211211221211212 d=43 rays=176 firstUntested=24
+gap 221121122121121221 placements 2
+RESULT 221121122121121221 d=2 rays=0 firstUntested=-1
+gap 2211211221211212211211 placements 2
+RESULT 2211211221211212211211 d=5 rays=0 firstUntested=-1
+gap 221121122121121221121121 placements 1
+RESULT 221121122121121221121121 d=2 rays=0 firstUntested=-1
+gap 2211211221211212212211 placements 2
+RESULT 2211211221211212212211 d=2 rays=0 firstUntested=-1
+gap 221121122121121221221121 placements 1
+RESULT 221121122121121221221121 d=3 rays=0 firstUntested=-1
+gap 221121122121121221221121221211 placements 1
+RESULT 221121122121121221221121221211 d=2 rays=0 firstUntested=-1
+gap 2211211221221211 placements 7
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=12 b=10 rays=40
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=13 b=9 rays=40
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+RESULT 2211211221221211 d=17 rays=0 firstUntested=-1
+gap 22112112212212112112 placements 2
+RESULT 22112112212212112112 d=3 rays=0 firstUntested=-1
+gap 2211211221221211211221 placements 2
+RESULT 2211211221221211211221 d=2 rays=0 firstUntested=-1
+gap 22112112212212112212 placements 2
+RESULT 22112112212212112212 d=2 rays=0 firstUntested=-1
+gap 22112112212212112212211212 placements 1
+RESULT 22112112212212112212211212 d=3 rays=0 firstUntested=-1
+gap 2211212212 placements 19
+ pass t=1 d=7 b=6 rays=16
+ pass t=2 d=13 b=11 rays=40
+ pass t=3 d=13 b=10 rays=40
+ pass t=4 d=14 b=10 rays=40
+ pass t=5 d=14 b=9 rays=40
+ pass t=6 d=14 b=8 rays=40
+RESULT 2211212212 d=18 rays=0 firstUntested=-1
+gap 221121221211 placements 24
+RESULT 221121221211 d=3 rays=0 firstUntested=-1
+gap 2211212212112112 placements 10
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=12 b=10 rays=16
+ pass t=3 d=12 b=9 rays=16
+ pass t=4 d=12 b=8 rays=16
+ pass t=5 d=13 b=8 rays=24
+ pass t=6 d=13 b=7 rays=24
+ pass t=7 d=18 b=11 rays=16
+ pass t=8 d=18 b=10 rays=16
+ pass t=9 d=19 b=10 rays=16
+ pass t=10 d=25 b=15 rays=16
+ pass t=11 d=25 b=14 rays=16
+ pass t=12 d=25 b=13 rays=16
+ pass t=13 d=26 b=13 rays=8
+ pass t=14 d=26 b=12 rays=8
+ pass t=15 d=26 b=11 rays=8
+RESULT 2211212212112112 d=27 rays=0 firstUntested=-1
+gap 221121221211211221 placements 7
+RESULT 221121221211211221 d=2 rays=0 firstUntested=-1
+gap 221121221211211221211212 placements 2
+RESULT 221121221211211221211212 d=4 rays=0 firstUntested=-1
+gap 221121221211211221221211 placements 2
+RESULT 221121221211211221221211 d=4 rays=0 firstUntested=-1
+gap 2211212212112112212212112212 placements 1
+RESULT 2211212212112112212212112212 d=2 rays=0 firstUntested=-1
+gap 2211212212112212 placements 9
+RESULT 2211212212112212 d=2 rays=0 firstUntested=-1
+gap 221121221211221221 placements 5
+RESULT 221121221211221221 d=6 rays=0 firstUntested=-1
+gap 2211212212112212211211 placements 1
+RESULT 2211212212112212211211 d=2 rays=0 firstUntested=-1
+gap 221121221211221221121121 placements 1
+ pass t=1 d=9 b=8 rays=48
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=11 b=7 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=15 b=8 rays=8
+RESULT 221121221211221221121121 d=16 rays=0 firstUntested=-1
+gap 221121221211221221211212 placements 2
+RESULT 221121221211221221211212 d=2 rays=0 firstUntested=-1
+gap 221121221211221221211212211211 placements 1
+RESULT 221121221211221221211212211211 d=2 rays=0 firstUntested=-1
+gap 2211212212211211 placements 9
+ pass t=1 d=5 b=4 rays=16
+ pass t=2 d=8 b=6 rays=32
+ pass t=3 d=12 b=9 rays=40
+ pass t=4 d=15 b=11 rays=24
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=16 b=9 rays=8
+ pass t=8 d=16 b=8 rays=8
+ pass t=9 d=16 b=7 rays=8
+RESULT 2211212212211211 d=17 rays=0 firstUntested=-1
+gap 221121221221121121 placements 4
+RESULT 221121221221121121 d=2 rays=0 firstUntested=-1
+gap 2211212212211211212211 placements 1
+RESULT 2211212212211211212211 d=2 rays=0 firstUntested=-1
+gap 22112122122112112122112112 placements 1
+RESULT 22112122122112112122112112 d=2 rays=0 firstUntested=-1
+gap 2211212212211211212211211221 placements 1
+RESULT 2211212212211211212211211221 d=5 rays=0 firstUntested=-1
+gap 221121221221121121221211 placements 2
+RESULT 221121221221121121221211 d=4 rays=0 firstUntested=-1
+gap 2211212212211211212212112212 placements 1
+RESULT 2211212212211211212212112212 d=2 rays=0 firstUntested=-1
+gap 2211212212211211221211 placements 2
+RESULT 2211212212211211221211 d=2 rays=0 firstUntested=-1
+gap 221121221221121122121121 placements 1
+RESULT 221121221221121122121121 d=4 rays=0 firstUntested=-1
+gap 2211212212211211221211212211 placements 1
+RESULT 2211212212211211221211212211 d=3 rays=0 firstUntested=-1
+gap 2212 placements 180
+RESULT 2212 d=2 rays=0 firstUntested=-1
+gap 221211 placements 166
+RESULT 221211 d=2 rays=0 firstUntested=-1
+gap 22121121 placements 36
+RESULT 22121121 d=4 rays=0 firstUntested=-1
+gap 2212112112 placements 44
+RESULT 2212112112 d=2 rays=0 firstUntested=-1
+gap 221211211221 placements 33
+RESULT 221211211221 d=3 rays=0 firstUntested=-1
+gap 221211211221211212 placements 6
+RESULT 221211211221211212 d=2 rays=0 firstUntested=-1
+gap 22121121122121121221 placements 2
+RESULT 22121121122121121221 d=3 rays=0 firstUntested=-1
+gap 221211211221211212211211 placements 1
+RESULT 221211211221211212211211 d=2 rays=0 firstUntested=-1
+gap 2212112112212112122112112212 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=40
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=12 b=8 rays=80
+ pass t=5 d=13 b=8 rays=80
+ pass t=6 d=14 b=8 rays=72
+ pass t=7 d=15 b=8 rays=64
+ pass t=8 d=18 b=10 rays=40
+ pass t=9 d=18 b=9 rays=40
+RESULT 2212112112212112122112112212 d=21 rays=0 firstUntested=-1
+gap 221211211221211212212211 placements 1
+ pass t=1 d=6 b=5 rays=16
+ pass t=2 d=9 b=7 rays=8
+ pass t=3 d=9 b=6 rays=8
+ pass t=4 d=9 b=5 rays=8
+ pass t=5 d=13 b=8 rays=32
+ pass t=6 d=16 b=10 rays=24
+ pass t=7 d=18 b=11 rays=8
+ pass t=8 d=18 b=10 rays=8
+ pass t=9 d=18 b=9 rays=8
+ pass t=10 d=21 b=11 rays=16
+RESULT 221211211221211212212211 d=23 rays=0 firstUntested=-1
+gap 2212112112212211 placements 8
+RESULT 2212112112212211 d=4 rays=0 firstUntested=-1
+gap 221211211221221121 placements 6
+RESULT 221211211221221121 d=2 rays=0 firstUntested=-1
+gap 2212112112212211212212 placements 1
+RESULT 2212112112212211212212 d=3 rays=0 firstUntested=-1
+gap 221211211221221121221211 placements 1
+ pass t=1 d=7 b=6 rays=32
+ pass t=2 d=11 b=9 rays=40
+ pass t=3 d=11 b=8 rays=40
+ pass t=4 d=12 b=8 rays=40
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=14 b=8 rays=24
+RESULT 221211211221221121221211 d=16 rays=0 firstUntested=-1
+gap 2212112112212211212212112212 placements 1
+RESULT 2212112112212211212212112212 d=2 rays=0 firstUntested=-1
+gap 221211211221221121221211221221 placements 1
+RESULT 221211211221221121221211221221 d=3 rays=0 firstUntested=-1
+gap 221211211221221211 placements 6
+RESULT 221211211221221211 d=2 rays=0 firstUntested=-1
+gap 22121121122122121121 placements 2
+RESULT 22121121122122121121 d=3 rays=0 firstUntested=-1
+gap 221211211221221211212211 placements 1
+ pass t=1 d=6 b=5 rays=24
+ pass t=2 d=11 b=9 rays=16
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=13 b=8 rays=24
+ pass t=6 d=14 b=8 rays=24
+ pass t=7 d=16 b=9 rays=16
+ pass t=8 d=18 b=10 rays=16
+ pass t=9 d=23 b=14 rays=24
+ pass t=10 d=23 b=13 rays=24
+ pass t=11 d=23 b=12 rays=24
+ pass t=12 d=24 b=12 rays=16
+ pass t=13 d=25 b=12 rays=8
+RESULT 221211211221221211212211 d=26 rays=0 firstUntested=-1
+gap 2212112112212212112212 placements 2
+ pass t=1 d=4 b=3 rays=8
+RESULT 2212112112212212112212 d=8 rays=0 firstUntested=-1
+gap 2212112112212212112212211211 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 2212112112212212112212211211 d=5 rays=0 firstUntested=-1
+gap 221211212211 placements 19
+RESULT 221211212211 d=3 rays=0 firstUntested=-1
+gap 2212112122112112 placements 5
+ pass t=1 d=6 b=5 rays=32
+ pass t=2 d=8 b=6 rays=40
+ pass t=3 d=12 b=9 rays=96
+ pass t=4 d=13 b=9 rays=88
+ pass t=5 d=13 b=8 rays=88
+ pass t=6 d=17 b=11 rays=112
+ pass t=7 d=18 b=11 rays=136
+ pass t=8 d=22 b=14 rays=128
+ pass t=9 d=22 b=13 rays=128
+ pass t=10 d=23 b=13 rays=128
+ pass t=11 d=25 b=14 rays=112
+ pass t=12 d=26 b=14 rays=120
+ pass t=13 d=27 b=14 rays=120
+ pass t=14 d=27 b=13 rays=120
+ pass t=15 d=33 b=18 rays=256
+ pass t=16 d=33 b=17 rays=256
+ pass t=17 d=36 b=19 rays=256
+ pass t=18 d=37 b=19 rays=184
+ pass t=19 d=38 b=19 rays=200
+ pass t=20 d=39 b=19 rays=160
+ pass t=21 d=43 b=22 rays=176
+ pass t=22 d=43 b=21 rays=176
+ pass t=23 d=43 b=20 rays=176
+RESULT 2212112122112112 d=43 rays=176 firstUntested=24
+gap 221211212211211212 placements 6
+RESULT 221211212211211212 d=2 rays=0 firstUntested=-1
+gap 22121121221121121221 placements 3
+RESULT 22121121221121121221 d=3 rays=0 firstUntested=-1
+gap 221211212211211212212112 placements 2
+RESULT 221211212211211212212112 d=4 rays=0 firstUntested=-1
+gap 22121121221121121221211221 placements 1
+RESULT 22121121221121121221211221 d=2 rays=0 firstUntested=-1
+gap 221211212211211212212211 placements 1
+ pass t=1 d=7 b=6 rays=24
+ pass t=2 d=10 b=8 rays=48
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=11 b=7 rays=56
+ pass t=5 d=16 b=11 rays=72
+ pass t=6 d=16 b=10 rays=72
+ pass t=7 d=18 b=11 rays=104
+ pass t=8 d=19 b=11 rays=88
+ pass t=9 d=20 b=11 rays=96
+ pass t=10 d=25 b=15 rays=96
+ pass t=11 d=25 b=14 rays=96
+ pass t=12 d=25 b=13 rays=96
+ pass t=13 d=30 b=17 rays=136
+ pass t=14 d=30 b=16 rays=136
+ pass t=15 d=31 b=16 rays=136
+ pass t=16 d=34 b=18 rays=120
+ pass t=17 d=36 b=19 rays=88
+ pass t=18 d=36 b=18 rays=88
+ pass t=19 d=39 b=20 rays=64
+ pass t=20 d=39 b=19 rays=64
+ pass t=21 d=41 b=20 rays=88
+ pass t=22 d=42 b=20 rays=56
+ pass t=23 d=44 b=21 rays=48
+RESULT 221211212211211212212211 d=44 rays=48 firstUntested=24
+gap 221211212211211221 placements 4
+RESULT 221211212211211221 d=2 rays=0 firstUntested=-1
+gap 221211212211211221211211 placements 2
+RESULT 221211212211211221211211 d=2 rays=0 firstUntested=-1
+gap 221211212211211221221211 placements 1
+RESULT 221211212211211221221211 d=4 rays=0 firstUntested=-1
+gap 221211212212 placements 10
+RESULT 221211212212 d=2 rays=0 firstUntested=-1
+gap 221211212212211211 placements 2
+RESULT 221211212212211211 d=2 rays=0 firstUntested=-1
+gap 22121121221221121121 placements 2
+RESULT 22121121221221121121 d=3 rays=0 firstUntested=-1
+gap 221211212212211211212211 placements 2
+ pass t=1 d=9 b=8 rays=24
+ pass t=2 d=9 b=7 rays=24
+ pass t=3 d=11 b=8 rays=16
+ pass t=4 d=11 b=7 rays=16
+ pass t=5 d=14 b=9 rays=24
+ pass t=6 d=18 b=12 rays=16
+ pass t=7 d=19 b=12 rays=24
+ pass t=8 d=19 b=11 rays=24
+ pass t=9 d=19 b=10 rays=24
+ pass t=10 d=21 b=11 rays=32
+ pass t=11 d=24 b=13 rays=16
+RESULT 221211212212211211212211 d=26 rays=0 firstUntested=-1
+gap 2212112122122112112122112112 placements 1
+RESULT 2212112122122112112122112112 d=3 rays=0 firstUntested=-1
+gap 221211212212211212 placements 2
+RESULT 221211212212211212 d=3 rays=0 firstUntested=-1
+gap 22121121221221121221 placements 2
+RESULT 22121121221221121221 d=2 rays=0 firstUntested=-1
+gap 221211212212211212212112 placements 2
+RESULT 221211212212211212212112 d=2 rays=0 firstUntested=-1
+gap 22121121221221121221211221 placements 1
+RESULT 22121121221221121221211221 d=4 rays=0 firstUntested=-1
+gap 2212112212 placements 44
+RESULT 2212112212 d=3 rays=0 firstUntested=-1
+gap 221211221221 placements 12
+RESULT 221211221221 d=2 rays=0 firstUntested=-1
+gap 2212112212211211 placements 8
+RESULT 2212112212211211 d=3 rays=0 firstUntested=-1
+gap 221211221221121121 placements 6
+RESULT 221211221221121121 d=2 rays=0 firstUntested=-1
+gap 2212112212211211212211 placements 2
+RESULT 2212112212211211212211 d=2 rays=0 firstUntested=-1
+gap 22121122122112112122112112 placements 2
+RESULT 22121122122112112122112112 d=2 rays=0 firstUntested=-1
+gap 2212112212211211212211211221 placements 2
+RESULT 2212112212211211212211211221 d=3 rays=0 firstUntested=-1
+gap 2212112212211211212212 placements 1
+RESULT 2212112212211211212212 d=6 rays=0 firstUntested=-1
+gap 2212112212211211212212211212 placements 1
+RESULT 2212112212211211212212211212 d=2 rays=0 firstUntested=-1
+gap 2212112212211212 placements 6
+RESULT 2212112212211212 d=2 rays=0 firstUntested=-1
+gap 221211221221121221 placements 5
+RESULT 221211221221121221 d=3 rays=0 firstUntested=-1
+gap 221211221221121221211211 placements 1
+RESULT 221211221221121221211211 d=3 rays=0 firstUntested=-1
+gap 2212112212211212212211 placements 2
+ pass t=1 d=4 b=3 rays=8
+RESULT 2212112212211212212211 d=5 rays=0 firstUntested=-1
+gap 22121122122112122122112112 placements 1
+RESULT 22121122122112122122112112 d=3 rays=0 firstUntested=-1
+gap 2212112212211212212211211221 placements 1
+RESULT 2212112212211212212211211221 d=2 rays=0 firstUntested=-1
+gap 221211221221211211 placements 3
+RESULT 221211221221211211 d=2 rays=0 firstUntested=-1
+gap 2212112212212112112212 placements 2
+RESULT 2212112212212112112212 d=6 rays=0 firstUntested=-1
+gap 2212112212212112112212211212 placements 1
+RESULT 2212112212212112112212211212 d=2 rays=0 firstUntested=-1
+gap 221211221221211212 placements 2
+RESULT 221211221221211212 d=3 rays=0 firstUntested=-1
+gap 221211221221211212211211 placements 1
+RESULT 221211221221211212211211 d=3 rays=0 firstUntested=-1
+gap 221221 placements 50
+RESULT 221221 d=3 rays=0 firstUntested=-1
+gap 2212211211 placements 31
+RESULT 2212211211 d=2 rays=0 firstUntested=-1
+gap 221221121121 placements 17
+RESULT 221221121121 d=3 rays=0 firstUntested=-1
+gap 2212211211212211 placements 7
+RESULT 2212211211212211 d=4 rays=0 firstUntested=-1
+gap 22122112112122112112 placements 6
+RESULT 22122112112122112112 d=3 rays=0 firstUntested=-1
+gap 2212211211212211211221 placements 4
+RESULT 2212211211212211211221 d=2 rays=0 firstUntested=-1
+gap 2212211211212212 placements 2
+RESULT 2212211211212212 d=2 rays=0 firstUntested=-1
+gap 221221121121221211 placements 2
+RESULT 221221121121221211 d=2 rays=0 firstUntested=-1
+gap 2212211211212212112212 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=6 b=4 rays=16
+RESULT 2212211211212212112212 d=8 rays=0 firstUntested=-1
+gap 2212211211212212211212 placements 2
+RESULT 2212211211212212211212 d=6 rays=0 firstUntested=-1
+gap 221221121121221221121221 placements 1
+RESULT 221221121121221221121221 d=2 rays=0 firstUntested=-1
+gap 2212211211221211 placements 8
+RESULT 2212211211221211 d=3 rays=0 firstUntested=-1
+gap 221221121122121121 placements 2
+RESULT 221221121122121121 d=2 rays=0 firstUntested=-1
+gap 22122112112212112112 placements 2
+RESULT 22122112112212112112 d=5 rays=0 firstUntested=-1
+gap 2212211211221211211221 placements 2
+RESULT 2212211211221211211221 d=2 rays=0 firstUntested=-1
+gap 2212211211221211211221221211 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 2212211211221211211221221211 d=5 rays=0 firstUntested=-1
+gap 2212211211221211212211 placements 2
+RESULT 2212211211221211212211 d=2 rays=0 firstUntested=-1
+gap 2212211211221211212211211212 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=9 b=7 rays=40
+ pass t=3 d=11 b=8 rays=56
+ pass t=4 d=12 b=8 rays=80
+ pass t=5 d=13 b=8 rays=80
+ pass t=6 d=14 b=8 rays=72
+ pass t=7 d=15 b=8 rays=64
+ pass t=8 d=18 b=10 rays=40
+ pass t=9 d=18 b=9 rays=40
+RESULT 2212211211221211212211211212 d=21 rays=0 firstUntested=-1
+gap 2212211212 placements 44
+RESULT 2212211212 d=3 rays=0 firstUntested=-1
+gap 221221121221 placements 32
+RESULT 221221121221 d=2 rays=0 firstUntested=-1
+gap 2212211212212112 placements 9
+RESULT 2212211212212112 d=2 rays=0 firstUntested=-1
+gap 221221121221211211 placements 6
+RESULT 221221121221211211 d=2 rays=0 firstUntested=-1
+gap 2212211212212112112212 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=6 b=4 rays=16
+RESULT 2212211212212112112212 d=8 rays=0 firstUntested=-1
+gap 221221121221211211221211 placements 1
+RESULT 221221121221211211221211 d=3 rays=0 firstUntested=-1
+gap 22122112122121121122121121 placements 1
+RESULT 22122112122121121122121121 d=2 rays=0 firstUntested=-1
+gap 221221121221211211221221 placements 1
+RESULT 221221121221211211221221 d=2 rays=0 firstUntested=-1
+gap 2212211212212112112212212112 placements 1
+RESULT 2212211212212112112212212112 d=2 rays=0 firstUntested=-1
+gap 221221121221211221 placements 6
+RESULT 221221121221211221 d=6 rays=0 firstUntested=-1
+gap 2212211212212112212211 placements 2
+RESULT 2212211212212112212211 d=3 rays=0 firstUntested=-1
+gap 2212211212212112212211211212 placements 1
+RESULT 2212211212212112212211211212 d=2 rays=0 firstUntested=-1
+gap 221221121221211221221211 placements 1
+RESULT 221221121221211221221211 d=2 rays=0 firstUntested=-1
+gap 22122112122121122122121121 placements 1
+RESULT 22122112122121122122121121 d=4 rays=0 firstUntested=-1
+gap 221221121221211221221211212211 placements 1
+RESULT 221221121221211221221211212211 d=3 rays=0 firstUntested=-1
+gap 2212211212212211 placements 8
+RESULT 2212211212212211 d=2 rays=0 firstUntested=-1
+gap 22122112122122112112 placements 2
+RESULT 22122112122122112112 d=2 rays=0 firstUntested=-1
+gap 2212211212212211211212 placements 2
+ pass t=1 d=4 b=3 rays=8
+RESULT 2212211212212211211212 d=8 rays=0 firstUntested=-1
+gap 221221121221221121121221 placements 1
+RESULT 221221121221221121121221 d=2 rays=0 firstUntested=-1
+gap 2212211212212211211212212112 placements 1
+RESULT 2212211212212211211212212112 d=2 rays=0 firstUntested=-1
+gap 2212211212212211211221 placements 2
+RESULT 2212211212212211211221 d=3 rays=0 firstUntested=-1
+gap 2212212112 placements 19
+ pass t=1 d=7 b=6 rays=16
+ pass t=2 d=13 b=11 rays=40
+ pass t=3 d=13 b=10 rays=40
+ pass t=4 d=14 b=10 rays=40
+ pass t=5 d=14 b=9 rays=40
+ pass t=6 d=14 b=8 rays=40
+RESULT 2212212112 d=18 rays=0 firstUntested=-1
+gap 221221211211 placements 6
+RESULT 221221211211 d=3 rays=0 firstUntested=-1
+gap 2212212112112212 placements 2
+RESULT 2212212112112212 d=2 rays=0 firstUntested=-1
+gap 221221211211221211 placements 2
+RESULT 221221211211221211 d=2 rays=0 firstUntested=-1
+gap 22122121121122121121 placements 1
+RESULT 22122121121122121121 d=3 rays=0 firstUntested=-1
+gap 221221211211221211212212 placements 1
+RESULT 221221211211221211212212 d=2 rays=0 firstUntested=-1
+gap 2212212112112212211212 placements 1
+RESULT 2212212112112212211212 d=6 rays=0 firstUntested=-1
+gap 221221211212 placements 10
+RESULT 221221211212 d=2 rays=0 firstUntested=-1
+gap 221221211212211211 placements 4
+RESULT 221221211212211211 d=2 rays=0 firstUntested=-1
+gap 22122121121221121121 placements 2
+RESULT 22122121121221121121 d=3 rays=0 firstUntested=-1
+gap 221221211212211211212212 placements 1
+RESULT 221221211212211211212212 d=2 rays=0 firstUntested=-1
+gap 221221211212211211221211 placements 1
+RESULT 221221211212211211221211 d=3 rays=0 firstUntested=-1
+gap 2212212112122112112212112112 placements 1
+ pass t=1 d=4 b=3 rays=8
+ pass t=2 d=7 b=5 rays=16
+ pass t=3 d=9 b=6 rays=8
+ pass t=4 d=10 b=6 rays=8
+ pass t=5 d=15 b=10 rays=24
+ pass t=6 d=15 b=9 rays=24
+ pass t=7 d=15 b=8 rays=24
+ pass t=8 d=18 b=10 rays=56
+ pass t=9 d=19 b=10 rays=56
+ pass t=10 d=19 b=9 rays=56
+ pass t=11 d=21 b=10 rays=24
+ pass t=12 d=28 b=16 rays=32
+ pass t=13 d=28 b=15 rays=32
+ pass t=14 d=28 b=14 rays=32
+ pass t=15 d=32 b=17 rays=16
+ pass t=16 d=32 b=16 rays=16
+ pass t=17 d=32 b=15 rays=16
+ pass t=18 d=33 b=15 rays=8
+ pass t=19 d=33 b=14 rays=8
+ pass t=20 d=39 b=19 rays=16
+ pass t=21 d=39 b=18 rays=16
+ pass t=22 d=39 b=17 rays=16
+ pass t=23 d=39 b=16 rays=16
+RESULT 2212212112122112112212112112 d=39 rays=16 firstUntested=24
+gap 221221211221 placements 10
+RESULT 221221211221 d=2 rays=0 firstUntested=-1
+gap 2212212112212211 placements 7
+RESULT 2212212112212211 d=2 rays=0 firstUntested=-1
+gap 221221211221221121 placements 3
+RESULT 221221211221221121 d=3 rays=0 firstUntested=-1
+gap 2212212112212211211212 placements 1
+RESULT 2212212112212211211212 d=3 rays=0 firstUntested=-1
+gap 221221211221221121221211 placements 2
+RESULT 221221211221221121221211 d=2 rays=0 firstUntested=-1
+gap 2212212112212211212212112112 placements 1
+RESULT 2212212112212211212212112112 d=2 rays=0 firstUntested=-1
+gap 221221211221221121221211211221 placements 1
+ pass t=1 d=4 b=3 rays=8
+RESULT 221221211221221121221211211221 d=5 rays=0 firstUntested=-1

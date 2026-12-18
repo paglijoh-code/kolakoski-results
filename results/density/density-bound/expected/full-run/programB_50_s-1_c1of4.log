@@ -1,0 +1,5 @@
+table d=28 r=15 B=14 bytes=4294967296 build_s=56.1 peak_MB=4113
+batch range [16384,32768) of 65536
+sign=-1 ppm=50 roots=2^28 live=87458642847 longest=856 maxB=3376434200 (root 212357968 depth 411) depthsum=7727077821683 unresolved=0 seconds=2436.2 peak_MB=4134
+EXHAUSTED (no live word reaches cap)
+wall_s=2493

@@ -1,0 +1,8 @@
+n=1: cylinders=6 tile types=4 sum L_t=6 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=2: cylinders=18 tile types=8 sum L_t=18 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=3: cylinders=54 tile types=16 sum L_t=54 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=4: cylinders=162 tile types=32 sum L_t=162 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=5: cylinders=486 tile types=64 sum L_t=486 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=6: cylinders=1458 tile types=128 sum L_t=1458 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=7: cylinders=4374 tile types=256 sum L_t=4374 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3
+n=8: cylinders=13122 tile types=512 sum L_t=13122 bijection=OK carry=move-right:True runs-from-site:True flip-c_i=complement:True P(c_1=2)=2/3

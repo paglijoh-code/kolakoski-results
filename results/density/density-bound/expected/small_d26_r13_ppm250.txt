@@ -1,0 +1,2 @@
+sign=+1 live=177958052 longest=68 maxB=521991250 unresolved=0
+sign=-1 live=171574094 longest=66 maxB=485561750 unresolved=0

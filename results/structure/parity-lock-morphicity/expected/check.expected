@@ -1,0 +1,21 @@
+rule 2 False prefix 1221121221221121
+n factors special mixed four lifted failed
+4 10 4 10 4 8 0
+8 34 8 34 8 16 0
+16 142 20 142 20 40 0
+32 782 64 782 64 128 0
+64 4302 176 4298 174 310 0
+rule 3 False prefix 1333111333131333
+n factors special mixed four lifted failed
+4 10 2 0 0 2 0
+8 18 2 0 0 2 0
+16 34 2 0 0 2 0
+32 66 2 0 0 2 0
+64 130 2 0 0 2 0
+rule 2 True prefix 1211211212112112
+n factors special mixed four lifted failed
+4 5 1 5 1 2 1
+8 9 1 9 1 2 2
+16 17 1 17 1 2 2
+32 33 1 33 1 2 2
+64 65 1 65 1 2 2
