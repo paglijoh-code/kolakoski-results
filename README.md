@@ -66,6 +66,13 @@ or disproves Keane's conjecture. Published so that others need not repeat the co
 - **[The biased-component programme](programme/biased-component/NOTE.md)**: the structure a regular failure of
   Keane would need, step by step with referee status; the morphic case under a parity lock; seven dead ends;
   tools; five open steps. Frozen 19 December 2026; the final version records why every route ends at the same step.
+- **[A map of the walls](programme/walls/NOTE.md)**: the obstructions every attack in this project has ended at, each
+  stated plainly and exactly, with the routes that reached it and what a way past would need; imported methods that do
+  not transfer to K, and the step where each fails; refereed conditional reductions and open targets, each mapped to its
+  wall.
+- **[The tile-energy programme](programme/energy-line/NOTE.md)**: Keane's question as a growth rate for the energy of
+  tile discrepancies, followed through five reformulations back to the original cancellation problem. Unrefereed;
+  frozen 20 December 2026.
 ## Citing
 
 Cite a result as: Johnny Paglino, "<title>", kolakoski-results, <folder>, version <tag>,
