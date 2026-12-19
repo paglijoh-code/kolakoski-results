@@ -29,7 +29,7 @@ Start here. Each one stands alone.
 
 1. **[The discrepancy of K is unbounded](results/discrepancy/range-theorem/NOTE.md)**: The difference between the number of 2s and 1s among K's first N terms is unbounded; its range exceeds log₂log₂N / 6150. The first unconditional growth result of this kind for K.
 2. **[Density of 2s within 25 ppm of 1/2](results/density/density-bound/NOTE.md)**: 0.499975 ≤ liminf ≤ limsup ≤ 0.500025 for the frequency of 2s (computer-assisted). Improves the best previously published bound.
-3. **[Parity lock is equivalent to morphicity](results/structure/parity-lock-morphicity/NOTE.md)**: K is morphic exactly when every long enough factor occurs at only one parity. Otherwise there are infinitely many branching pasts and the factor complexity is at least 8n.
+3. **[Parity lock is equivalent to morphicity](results/structure/parity-lock-morphicity/NOTE.md)**: K is morphic exactly when every long enough factor occurs at only one parity. Otherwise there are infinitely many branching pasts and the factor complexity is at least 8n. Version 2: a factor of length 22,701,073 occurs at both parities, so any lock has length at least 22,701,074 (computer-assisted).
 
 ### Major results
 

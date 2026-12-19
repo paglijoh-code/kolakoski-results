@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence over {1,2} that starts with 1 and equals its own run-length sequence. Say that K has a *parity lock* if for some h every length-h factor of K occurs only at positions of one parity. We prove, with no recurrence hypothesis, that K has **no** parity lock if and only if K is **not morphic** (a letter coding of a fixed point of a possibly nonprimitive substitution), if and only if the two-sided hull of K has infinitely many left-infinite pasts followed by both letters. In that case the first difference of the factor complexity tends to infinity, so p(n)/n → ∞. Unconditionally (computer-assisted, using the published frequency bound for smooth words) the factor complexity satisfies p(n) ≥ 8n − O(1) for large n. Whether K is morphic is a well-known open problem; the theorem identifies the lock question with it exactly. In an appendix we record consequences of a parity lock: p(n) = O(n log n), and the limiting density of 2s, if it exists, is irrational.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence over {1,2} that starts with 1 and equals its own run-length sequence. Say that K has a *parity lock* if for some h every length-h factor of K occurs only at positions of one parity. We prove, with no recurrence hypothesis, that K has **no** parity lock if and only if K is **not morphic** (a letter coding of a fixed point of a possibly nonprimitive substitution), if and only if the two-sided hull of K has infinitely many left-infinite pasts followed by both letters. In that case the first difference of the factor complexity tends to infinity, so p(n)/n → ∞. Unconditionally (computer-assisted, using the published frequency bound for smooth words) the factor complexity satisfies p(n) ≥ 8n − O(1) for large n. Whether K is morphic is a well-known open problem; the theorem identifies the lock question with it exactly. In an appendix we record consequences of a parity lock: p(n) = O(n log n), and the limiting density of 2s, if it exists, is irrational. Version 2 adds a computer-assisted finite bound: a factor of length 22,701,073 occurs at both parities, so any lock has length at least 22,701,074, with counts of the parity columns that occur among the first 2²⁸ cuts.
 
-**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied.
+**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied. Theorem C (version 2) is a finite computation, checked by two independent sets of programs that share no code.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -129,6 +129,51 @@ The program `code/trace.cpp` enumerates all admissible first eight traces by New
 * A perturbed rule in which a run can merge with the next block (e.g. alternation 1, 11/2, 21) breaks the identity "derivative of the expansion = input", the two phases no longer give complementary outputs, and the appended-symbol test fails.
 * `code/check.py` tabulates, for the rules {1,2}, {1,3} and a perturbation of {1,2}, the numbers of factors, right-special words, factors seen at both parities and lifted words, and tests that every lift of a right-special word with both extensions at a common parity has both continuations (it does for K's rule, fails for the perturbed rule). The data are consistent with the theory and prove nothing about the infinite word.
 
+## 6. A finite lower bound on the lock length (version 2)
+
+Write c(i) = (i mod 2, P(i) mod 2, P²(i) mod 2, …) for the *parity column* of the cut i (the place after the first i
+letters), as in the [reversal-obstruction](../reversal-obstruction/NOTE.md) note; it is Della Corte's parity history.
+
+**Theorem C (computer-assisted).** The factor of K of length 22,701,073 that starts after the cut 3,976,161,060,261 also
+starts after the cut 4,304,951,442,142. The first cut is odd and the second even. Hence any lock (II) has length
+h ≥ 22,701,074; equivalently, if K is morphic, every lock length is at least 22,701,074.
+
+*Proof of the deduction.* If h ≤ 22,701,073 were a lock length, the length-h prefix of this factor would occur at both
+parities. ∎
+
+*How the pair was found, and what is computed.* Two cuts a = 809,110 and a′ = 876,020 have columns that agree in bits 0–37
+and differ in bit 38, and the letters just after them agree. The 38 shared phase bits make the 38-fold expansions of the
+letters around a and a′ coincide letter by letter outward from P³⁸(a) = 3,976,170,414,115 and P³⁸(a′) = 4,304,960,795,996,
+until the first expansion that meets different input letters; bit 38 makes these two positions of opposite parity. The
+programs compute both columns to bit 39, expand the neighbourhoods to levels 38 and 39, and compare the actual letters of K:
+the common factor extends 9,353,854 letters to the left of P³⁸ and 13,347,219 to the right, and the letters just outside
+differ on both sides, so it is maximal at this alignment. One level further down the two copies expand to *complementary*
+factors (each letter exchanged 1 ↔ 2) of length 34,051,748, contained in a maximal complementary match of 34,051,750
+letters.
+
+*Context.* We know of no earlier finite bound on a lock length, explicit factor of K at both parities, or count of the
+columns that occur in K. For the Thue–Morse word in base 3/2 every factor occurs at both parities [CERS, Prop. 14]; [CERS]
+note that their method does not reach K and that an equidistribution of generalized parities (our columns) would be needed.
+Columns are Della Corte's histories of parity [DC, Def. 7]; Shen conjectures that each (letter, column of length k) has
+density 2^{−k−1} [S]. The counts below are occurrence-only evidence for these conjectures, not frequency evidence.
+
+**Column counts (data).** Among the cuts 0, …, 2²⁸ − 1, the number of distinct initial segments of length d of the columns
+is 2^d for d ≤ 23 (every column of length ≤ 23 occurs), and 16,777,215; 33,543,339; 65,880,475; 116,051,921 for
+d = 24, 25, 26, 27. Counting the letter after the cut as well, all 2^{d+1} pairs occur for d ≤ 22. Distinct initial segments
+come from distinct columns, so in the notation of the reversal-obstruction note, V ≥ 116,051,921: if K is morphic, it has
+at least that many parity columns.
+
+**Verification.** Two independent sets of programs, sharing no code, give the same numbers (`lock/`, run with
+`lock/check-lock.sh`; several minutes, about 2 GB):
+* `lock/witness.cpp`, `lock/cross.cpp` and `lock/columns.cpp` (with `lock/common.h`): column bits by a table recursion
+  and, separately, by direct generation of K to 2·10⁹ followed by tables; naive expansion of the 16 letters around each cut
+  to levels 38–39 and letter-by-letter comparison; the column counts. The tables are checked against naive recursion, and
+  P^j(i) against direct generation for all i ≤ 876,028.
+* `lock/check_witness.cpp` and `lock/verify_inventory.cpp`: a second implementation with the opposite bit convention (the
+  witness from the two seed cuts alone; the column counts by a different traversal).
+
+These computations are finite. They do not decide whether K is morphic.
+
 ## Appendix A. Consequences of a parity lock
 
 > Not in the refereed version: the incidence-matrix formulation L_k = 1ᵀA^k e in (iii) and the remark that a lock of K is a lock of κ are written out here; in the sources they are implicit. The statements and proofs of (ii) and (iii) are those of the refereed project notes. These additions were checked by a separate blind referee, with repairs applied.
@@ -159,4 +204,7 @@ For O(m log m): y = σ^ω(b₀) is a pure morphic word (with σ the block substi
 * [FS] P. Flajolet, R. Sedgewick, *Analytic Combinatorics*, Cambridge University Press, 2009, Theorem IV.6.
 * J. Nilsson, *Letter frequencies in the Kolakoski sequence*, Acta Phys. Polon. A 126 (2014), 549–552; M. Rao (2012), web page on the Kolakoski sequence (the sources of the frequency band quoted in [CH, Prop. 5.1]).
 * V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993.
+* [CERS] J. Cassaigne, B. Espinoza, M. Rigo, M. Stipulanti, *Symbols frequencies in the Thue–Morse word in base 3/2 and related conjectures*, arXiv:2602.21895 (preprint). Proposition 14 and the closing remarks.
+* [DC] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, arXiv:2002.08306. Definition 7, Conjecture 2.
+* [S] B. Shen, *A uniformness conjecture of the Kolakoski sequence, graph connectivity, and correlations*, arXiv:1703.00180.
 * F. M. Dekking, M. Keane, *Two-block substitutions and morphic words*, Adv. Appl. Math. 148 (2023), 102536 (arXiv:2202.13548); states that morphicity of K is open.

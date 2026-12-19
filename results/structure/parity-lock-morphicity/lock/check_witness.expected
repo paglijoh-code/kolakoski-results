@@ -1,0 +1,6 @@
+common seed 1
+P^14=236200374 P^38=3976170414115 bits 0..38 as low-first hex 7eadd0175e
+P^14=255731518 P^38=4304960795996 bits 0..38 as low-first hex 3eadd0175e
+left 9353854 right 13347219 common length 22701073
+start cuts 3976161060261 4304951442142
+complementary expansion length 34051748
