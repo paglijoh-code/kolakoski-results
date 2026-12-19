@@ -1,0 +1,25 @@
+column-agreement depth of the shortest loops (exhaustive over smooth words)
+n  smooth  maxJ  words attaining maxJ
+1 2 -1 (odd length)
+2 4 2 22
+3 6 -1 (odd length)
+4 10 4 1212 2121
+5 14 -1 (odd length)
+6 18 3 112112 121121 211211
+7 26 -1 (odd length)
+8 34 6 11221221 12212211
+9 42 -1 (odd length)
+10 50 16 2112122122 2122121122 2211212212 2212212112
+11 62 -1 (odd length)
+12 78 5 121221121122 122112112212 212211211221 221121122121
+13 94 -1 (odd length)
+14 110 15 11221211211221 12211211212211
+15 126 -1 (odd length)
+every colour path dies: columns of two cuts at distance 1..15 differ among their first 18 entries
+n=16: 142 smooth words; histogram of survival depth (cap 30):
+0:68 1:26 2:26 3:2 15:10 22:2 25:4 30:4
+words of length 16 surviving to depth 30 (paths alive at that depth):
+2112112212112122 128
+2121121221121122 128
+2211211221211212 128
+2212112122112112 128

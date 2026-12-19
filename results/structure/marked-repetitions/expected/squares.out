@@ -1,0 +1,8 @@
+smooth squares uu with |u| <= 50: 46
+by period: 1:2 2:2 3:6 9:12 27:24
+period  1:  2 roots, largest loop depth -1 -> odd length, columns differ in entry 0
+period  2:  2 roots, largest loop depth 0 -> columns differ within the first 2 entries
+period  3:  6 roots, largest loop depth -1 -> odd length, columns differ in entry 0
+period  9: 12 roots, largest loop depth -1 -> odd length, columns differ in entry 0
+period 27: 24 roots, largest loop depth -1 -> odd length, columns differ in entry 0
+no smooth square of period <= 50 is marked

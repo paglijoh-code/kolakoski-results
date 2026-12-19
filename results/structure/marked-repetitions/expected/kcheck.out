@@ -1,0 +1,36 @@
+K prefix of length 7000000
+1. squares uu in the first 200000 letters, periods 1..300
+   occurrences by period: 1:66679 2:22209 3:66629 9:14887 27:1104
+   largest number of leading column entries agreeing at the two halves: 1 (of 8)
+   marked squares (agreement on all 8 entries): none
+2. least distance between distinct cuts 0..4000 whose columns agree on J entries
+   J= 4:    4  (cuts 18, 22)  word 2121
+   J= 6:    8  (cuts 60, 68)  word 12212211
+   J= 7:    8  (cuts 60, 68)  word 12212211
+   J= 8:   10  (cuts 149, 159)  word 2212212112
+   J=12:   10  (cuts 1266, 1276)  word 2112122122
+   J=16:  122  (cuts 1827, 1949)
+   J=17:  368  (cuts 471, 839)
+   J=18:  368  (cuts 471, 839)
+   J=20: none
+3. parallel pairs U != V, starts < 1500, 5 <= h <= 20, columns on 8 entries: 905 pairs
+   near-containments (margins <= 2 at both ends of the U side): 0
+   least largest margin of a marked match, by depth d:
+   d=0: 3   (Theorem 5 bound for d >= 6: -)
+   d=1: 4   (Theorem 5 bound for d >= 6: -)
+   d=2: 4   (Theorem 5 bound for d >= 6: -)
+   d=3: 5   (Theorem 5 bound for d >= 6: -)
+   d=4: 11   (Theorem 5 bound for d >= 6: -)
+   d=5: 15   (Theorem 5 bound for d >= 6: -)
+   d=6: 21   (Theorem 5 bound for d >= 6: 6.000)
+4. {1,3} control: O = 13331113331313331113 ...
+   column depends only on the parity of the cut (cuts 0..100, 8 entries): True
+   marked square 3131 at cuts 9, 11, 13
+   after 1 expansions: square of period 4
+   after 2 expansions: square of period 10
+   after 3 expansions: square of period 22
+   after 4 expansions: square of period 48
+   after 5 expansions: square of period 106
+   after 6 expansions: square of period 234
+   after 7 expansions: square of period 516
+   Theorem 4 fails: U=133311, V=331113, common 3311 at margins (2,0) and (0,2); end columns equal: True
