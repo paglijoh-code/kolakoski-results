@@ -1,18 +1,21 @@
-# Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 87.92 ppm
+# Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 84.81 ppm
 
 Author: Johnny Paglino
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence. Cut the first N letters into m(N) = o(N) consecutive
 blocks, in any way, even depending on K. We prove that the sum over the blocks of the absolute difference |#2 − #1|
-between the numbers of 2s and 1s is at most (87.92·10⁻⁶ + o(1))·N. Equivalently, the length-weighted mean over blocks of
-|frequency of 2s − ½| is at most 43.96·10⁻⁶ in the limit. A bound of 150·10⁻⁶ for each single long block follows from the
-same ingredients without the new step; the improvement to 87.92·10⁻⁶ on average uses K's own nesting and a linear-programming
-(dual) certificate. The single-block bound for the whole prefix, 50·10⁻⁶ (the [density bound](../density-bound/NOTE.md)),
-is stronger and is not changed. The result is computer-assisted: its only computational input is the certificate of the
-density-bound result.
+between the numbers of 2s and 1s is at most (84.81·10⁻⁶ + o(1))·N. Equivalently, the length-weighted mean over blocks of
+|frequency of 2s − ½| is at most 42.41·10⁻⁶ in the limit. A bound of 150·10⁻⁶ for each single long block follows from the
+same ingredients without the new step; the improvement on average uses K's own nesting and a linear-programming (dual) certificate:
+first a short rational certificate giving 87.92·10⁻⁶ (§4, version 1 of this note), then a sign-branching certificate with 63
+leaves that keeps the sign of every cell, giving 84.81·10⁻⁶ (§5, version 2). The single-block bound for the whole prefix, 50·10⁻⁶ (the [density bound](../density-bound/NOTE.md)),
+is stronger and is not changed. The result is computer-assisted: its computational inputs are the certificate of the
+density-bound result and the 63-leaf dual certificate of §5 (checked in seconds by `check.sh`).
 
 **Status.** Computer-assisted; the proofs were independently refereed (blind; the written-out proof of Lemma 3 and the unit-weight form of Theorem A were refereed separately, with repairs applied) and the exact constants recomputed; the
-search behind the input certificate was rerun (see the density-bound result). Keane's conjecture (density ½) is not
+search behind the input certificate was rerun (see the density-bound result). Section 5 (version 2) was refereed
+separately (blind; the source argument needed no repairs, and a faithfulness check of this write-up led to minor
+wording repairs, applied) and its certificate rechecked. Keane's conjecture (density ½) is not
 touched.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
@@ -32,9 +35,10 @@ Units are *discrepancy units* (twos minus ones per letter); frequency deviations
 b = 1/20000 (50 ppm), c = 3b, q = 2/(3+b), r = 2/(3−b).
 
 **Theorem A.** For each N let (0, N] be partitioned into consecutive blocks I, their number m(N) being o(N); the partition may
-depend on K. Put V_N = (1/N) Σ_I |D(I)|. Then limsup_N V_N ≤ 87.92·10⁻⁶.
+depend on K. Put V_N = (1/N) Σ_I |D(I)|. Then limsup_N V_N ≤ 84.81·10⁻⁶.
 
-The theorem is unconditional given the computer certificate quoted in §2.
+The theorem is unconditional given two computer certificates: the one quoted in §2, and the §5 dual certificate
+`code/variation.json`, checked by `check.sh`.
 
 ## 2. Inputs
 
@@ -96,7 +100,7 @@ so |D_j| ≤ 4bL_j + O(1) for 1 ≤ j ≤ 14. Substituting in 2L_j = 3L_{j+1}+D_
 
 (This is the per-block bound that gives V_N ≤ 150 ppm directly; Theorem A improves it on average.)
 
-## 4. Proof of Theorem A
+## 4. A first bound: 87.92 ppm
 
 Fix N, a partition into B = o(N) blocks, and a depth M (finally M → ∞ after N → ∞).
 Put n_j = JʲN and I^j = (n_{j+1}, n_j], so |I^j| = n_j − n_{j+1}. Write X_j = n_j.
@@ -150,10 +154,64 @@ and with X_j ≤ r^j N + o(N) from (14),
 
 The remaining terms satisfy Σ_{j=M−15}^{M} v_j + n_{M+1} ≤ n_{M−15} ≤ r^{M−15}N + o(N) (each v_j ≤ |I^j|). Together with (15), N → ∞ and then M → ∞, this gives limsup V_N ≤ 87.9103…·10⁻⁶ < 87.92·10⁻⁶. ∎
 
-## 5. Remarks
+## 5. Proof of Theorem A: keeping the sign of every cell (84.81 ppm)
 
-* **Units.** All constants are in discrepancy units. The block mean of |frequency of 2s − ½| is half of V_N, 43.96·10⁻⁶.
-* **Not optimal.** The method does not give exactly 87.92. The referee's independent solution of the linear program built from
+Section 4 adds each inequality over all cells before optimizing, so only norms of cell vectors survive. Here each cell keeps
+its own signed sequence through the optimization, and the cells are added only at the end.
+
+Put r̃ = 2/(3−c) = 40000/59997, A = Σ_{j=0}^{14} r̃^j, q = 40000/60001 (as in §1) and n = 24. Note r = 2/(3−b) < r̃.
+
+**One cell.** Let C be an interval with predecessors C_j = Jʲ(C) (C_0 = C), D_j = D(C_j), L_j = |C_j|, for 0 ≤ j ≤ 38.
+By Lemma 3, |D_{j+1}| ≤ cL_{j+1} + O(1), and with 2L_j = 3L_{j+1} + D_{j+1} + O(1) this gives L_{j+1} ≤ r̃L_j + O(1); hence
+L_j ≤ r̃^jL_0 + O(1) and Σ_{i=0}^{14} L_{j+i} ≤ r̃^jA·L_0 + O(1). Normalize: x_j = D_j/(bAL_0), v_j = |x_j|,
+u_j = |Σ_{i=2}^{14} x_{j+i}| for 0 ≤ j ≤ 24. Up to additive O(1) before normalization,
+
+  v_j + (1−b) v_{j+1} + u_j ≤ r̃^j          (0 ≤ j ≤ 24),      (19)
+  v_{j+2} ≤ v_{j+15} + u_j + u_{j+1}        (0 ≤ j < 24),      (20)
+  v_j ≤ 3r̃^j/A                             (0 ≤ j < 39).      (21)
+
+(19) is Lemma 2 applied with C_j as the last row (its b|D_{j+1}| moved to the left). (20) is (18) for one cell: subtract the
+signed sums of two consecutive windows. (21) is Lemma 3 with L_j ≤ r̃^jL_0. All of these use predecessors to a bounded depth (at most 80, counting the proof of Lemma 3).
+
+**The certificate.** Consider the maximum of Σ_{j<24} v_j over real x_0,…,x_38, with v_j = |x_j| and
+u_j = |Σ_{i=2}^{14} x_{j+i}| (0 ≤ j ≤ 24), subject to (19)–(21). The file `code/variation.json` bounds it as follows. Write each absolute value through the two linear inequalities
+v_j ≥ ±x_j, u_j ≥ ±Σ x_{j+i} (relaxing in the safe direction). Global sign reversal x ↦ −x preserves every constraint, so
+v_0 = x_0 may be fixed. A binary tree branches on the sign of further coordinates (adding v_j = ±x_j); each of its 63 leaves
+carries nonnegative integer dual multipliers (scaled by 10¹²) for the linear program at that leaf. At a leaf, weak duality
+bounds the objective by the multipliers' value plus twice the absolute residual in each coordinate, provided every coordinate
+has absolute value at most 2. This box holds: by (21), |x_j| ≤ 3/A < 1.01, and by (19) u_j ≤ 1. Let 𝔅 be the largest of
+the 63 leaf values (the *certificate value*; it bounds the maximum). The program `code/verify_variation.py` rebuilds every
+constraint in integers and fractions, checks every multiplier and every branch, and finds
+
+  50·A·𝔅·(1−q)/(1−r̃^{24}) ≤ 84.807700622 < 84.81.      (22)
+
+For an actual cell, (19)–(21) and the box hold up to O(1/L_0). Apply the leaf multipliers to the unnormalized
+inequalities (weak duality with fixed multipliers): Σ_{j<24} |D(C_j)| ≤ bA𝔅·|C| + O(1) for every interval C with |C| ≥ L*, a
+fixed constant large enough for the box; the multipliers and tree are fixed, so the O(1) is uniform. A cell with |C| < L* costs
+Σ_{j<24} L_j = O(1).
+
+**Summing.** Fix N and the partition, and let n_j = JʲN, I^j = (n_{j+1}, n_j] as in §4. For k = 0, 1, …, K−1 form the
+*packet* of annuli I^{24k}, …, I^{24k+23}: push every partition cut interior to one of them up to I^{24k} by the appropriate
+power of P, together with the end points, and cut I^{24k} into cells; as in §4 these are o(N) cells whose J-predecessors
+tile the 24 annuli and contain every partition cut there as a cell boundary. Apply the one-cell bound to each cell and add:
+the 24 annuli of the packet contribute at most bA𝔅·|I^{24k}| + o(N). By (14), |I^{24k}| ≤ (1−q)n_{24k} + o(N) and
+n_{24k} ≤ r^{24k}N + o(N) ≤ r̃^{24k}N + o(N). Every block is a union of cells and of a piece of the inner prefix (0, n_{24K}],
+so by the triangle inequality
+
+  Σ_I |D(I)| ≤ bA𝔅(1−q)N Σ_{k<K} r̃^{24k} + r̃^{24K}N + o(N) ≤ bA𝔅(1−q)N/(1−r̃^{24}) + r̃^{24K}N + o(N).
+
+With b·10⁶ = 50, (22), N → ∞ and then K → ∞: limsup V_N ≤ 84.807700622·10⁻⁶ < 84.81·10⁻⁶. ∎
+
+*Provenance.* The certificate was found with an LP solver (SciPy); checking it needs only the Python standard library.
+
+
+## 6. Remarks
+
+* **Units.** All constants are in discrepancy units. The block mean of |frequency of 2s − ½| is half of V_N, 42.41·10⁻⁶ (43.96·10⁻⁶ by §4 alone).
+* **Signs per cell.** §4 sums each inequality over the cells first and then works with ℓ¹ norms of cell vectors; §5 keeps
+  one signed sequence per cell and sums last. The finer problem has a smaller value: §5's 84.81 is below the ≈ 84.97 floor of
+  the vector problem described in the next remark.
+* **Not optimal (§4).** The method of §4 does not give exactly 87.92. The referee's independent solution of the linear program built from
   (17), (18) is 87.704 ppm, and the optimum of the underlying vector problem (over all cell vectors, truncated at 26 levels) is
   about 84.99 ppm; with the same inputs it cannot go below about 84.97 ppm. The dual certificate above is a rational certificate
   that is easy to check, not the best one. (These LP values were computed by the referee and are not reproduced by `check.sh`.)
@@ -167,7 +225,7 @@ The remaining terms satisfy Σ_{j=M−15}^{M} v_j + n_{M+1} ≤ n_{M−15} ≤ r
   549–552) by the flip automorphism, as a reading of those papers rather than a statement in them. We found no earlier
   treatment of block sums of |D(I)| over o(N)-cuttings, nor of subsequential limits of P(⌊Nx⌋)/N.
 * **Consequences stated in the refereed source (not proved here).** For every locally uniform subsequential limit f of
-  P(⌊Nx⌋)/N, ∫₀^X|2f′ − 3| ≤ 87.92·10⁻⁶ X; and if f(f(x)) = 9x/4 every secant of f satisfies |2(f(y)−f(x))/(y−x) − 3| ≤ 77.36·10⁻⁶.
+  P(⌊Nx⌋)/N, ∫₀^X|2f′ − 3| ≤ 87.92·10⁻⁶ X (the source used the version-1 constant); and if f(f(x)) = 9x/4 every secant of f satisfies |2(f(y)−f(x))/(y−x) − 3| ≤ 77.36·10⁻⁶.
 
 ## References
 
