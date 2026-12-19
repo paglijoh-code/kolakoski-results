@@ -1,0 +1,5 @@
+solution space of stationarity + CR at length 4: dimension 6
+words of length <= 3: R-symmetric and C-symmetric on the whole space: True
+dimension of the antisymmetric part d at length 4: 1
+d(1121) = d(1212) = d(2122) = -d(1122) = J on the whole space: True
+words with d(w) != 0 somewhere: 1121 1122 1211 1212 2121 2122 2211 2212

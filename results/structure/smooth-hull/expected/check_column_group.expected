@@ -1,0 +1,14 @@
+|G_k|, k = 1..6: [2, 4, 8, 32, 256, 16384]
+u = (a1,a2), v = (a2,a1), vu = a1^2, (a2^-1 a1^2)^2 = 1: ok at levels 2..10
+M_P = stabiliser of the top digit = <u,v> at levels 3..6; M_P cap G_3 = C2 x C2; proj_1(M_P cap G_k) = G_(k-1)
+characters: kappa_1 on G_5 (factors through G_4, not G_3); nu_r, nu_s on M_A2 (through G_4, not G_3); tau^(1), tau^(2) on M_A1 (through G_3): homomorphisms, ok
+identity (4.1) on all 4096 elements of L cap G_6 (proj_2 lands in M_A2): ok
+generator   kappa1(p1) nu_r(p2) nu_s(p2) tau2(p1) tau1(p1)
+v           -1         +1       -1       -1       +1
+u^2         -1         +1       +1       -1       -1
+u v u^-1    -1         -1       +1       +1       -1
+level 4, type A1 subgroups: 19 ; (order, profile set) classes: [(2, ('FLLL',)), (4, ('FLFL',)), (4, ('FLLF',)), (8, ('FLFF',)), (8, ('FLLF',)), (16, ('FLFF',))]
+(F1) 4 A1 subgroups with all profiles FLFL; all lie in ker kappa_1
+(F2) 4 A2 subgroups with all profiles FLFL; each lies in N_r or N_s
+(F3) 2 A1 subgroups at level 3 (10 at level 4) lie in ker tau^(1) or ker tau^(2); all have profiles FLL...
+Dictionary sanity check: 3000 random periodic bases, k = 1..6, 113418 components: orbit profiles = lift-tree profiles, 0 mismatches; 52 distinct profiles seen

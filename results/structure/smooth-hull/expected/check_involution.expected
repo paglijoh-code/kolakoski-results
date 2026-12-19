@@ -1,0 +1,8 @@
+random block data: 3000 strings; Prop 1.1, I^2=id, both identities, IR=CRI, IC=CI: ok; max |J_phys - J_m| = 2
+K <- K <- K: 40000 blocks, |Z| = 89965; L_m = 3*floor(3m/2) - P^2(m) exact for m <= 40000
+(1.3) for m <= 39998: max |S(P^2 m) - J(Z[1,L_m])| = 1 (bound 4); with the opposite sign 104; max |S(P^2 m)| = 52
+first block of Z: [2, 1]  Z starts 21221221121221211211
+Lemma 1.5 exact on 2000 random cyclic words: ok
+Lemma 1.5 on the prefix of K (non-cyclic: boundary terms), 89965 letters: #1212-#2121 = 17, (1/8) sum X0X3(X2-X1) = 17
+Lemma 1.5 on the prefix of Z (non-cyclic: boundary terms), 89965 letters: #1212-#2121 = 48, (1/8) sum X0X3(X2-X1) = 193/4
+(112122)^inf: J = 1/6 ; balanced: True ; CR maps the orbit to itself: True ; cyclic derivative 2112 ; next 22 (constant 2: not smooth)

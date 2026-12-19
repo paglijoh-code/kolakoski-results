@@ -1,0 +1,4 @@
+carry rule vs K's tower: 199999 consecutive positions checked (levels < 30), 0 mismatches, deepest carry level 28
+length  4:   10 words with nu > 0,   10 words in K's first 2^20 letters, total variation 0.0002
+length  8:   34 words with nu > 0,   34 words in K's first 2^20 letters, total variation 0.0007
+length 12:   78 words with nu > 0,   78 words in K's first 2^20 letters, total variation 0.0013
