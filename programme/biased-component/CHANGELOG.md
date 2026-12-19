@@ -4,3 +4,4 @@
 - v3 (2026-12-18): step 9 (crossed exchanges settled by a border test; ten-site separation; no near-containment; records and their sign tests); stopping point, open step 1, tools and control row 9 updated.
 - v4 (2026-12-19): step 10 (first split of records; six-type count obstruction at bounded depth; central block otherwise; exact section test); stopping point, open step 1 and control row 10 updated.
 - v5 (2026-12-19): the smaller run-start section is shown positive and to carry step 7's results (gap closed there); status cells of steps 7 and 10 updated.
+- v6 (2026-12-19): final version; the programme is frozen. New section 5b (unrefereed): partial no-go models for the main line and the morphic case, the rotation mechanism for records, and the cost criterion with certified computations.

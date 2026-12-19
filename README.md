@@ -65,7 +65,7 @@ or disproves Keane's conjecture. Published so that others need not repeat the co
 
 - **[The biased-component programme](programme/biased-component/NOTE.md)**: the structure a regular failure of
   Keane would need, step by step with referee status; the morphic case under a parity lock; seven dead ends;
-  tools; five open steps.
+  tools; five open steps. Frozen 19 December 2026; the final version records why every route ends at the same step.
 ## Citing
 
 Cite a result as: Johnny Paglino, "<title>", kolakoski-results, <folder>, version <tag>,
