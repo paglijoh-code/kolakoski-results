@@ -1,0 +1,29 @@
+Part A: crossing identities (exhaustive)
+  t=1: g1^(2^t) fixes 2t bits: True; g2^(2^t) fixes 2t+1 bits: True
+  t=2: g1^(2^t) fixes 2t bits: True; g2^(2^t) fixes 2t+1 bits: True
+  t=3: g1^(2^t) fixes 2t bits: True; g2^(2^t) fixes 2t+1 bits: True
+  t=4: g1^(2^t) fixes 2t bits: True; g2^(2^t) fixes 2t+1 bits: True
+  B_1 = 1 on all 3-bit vectors: True
+  t=2: B_t depends only on bits <= 2t-3: True; B_t is g_1-invariant: True
+  t=3: B_t depends only on bits <= 2t-3: True; B_t is g_1-invariant: True
+  t=4: B_t depends only on bits <= 2t-3: True; B_t is g_1-invariant: True
+  t=1: B_(t+1) = B_t (x_(2t-1) + F_t(x_0..x_(2t-2))): True
+  t=2: B_(t+1) = B_t (x_(2t-1) + F_t(x_0..x_(2t-2))): True
+  t=3: B_(t+1) = B_t (x_(2t-1) + F_t(x_0..x_(2t-2))): True
+  t=2: sum_(q<2^t) A_t(g_1^q x) = B_(t-1)(x): True
+  t=3: sum_(q<2^t) A_t(g_1^q x) = B_(t-1)(x): True
+  t=4: sum_(q<2^t) A_t(g_1^q x) = B_(t-1)(x): True
+  s=2 (Q=5, H=6): g_Q = g_1 on H-1 bits: True; differ at bit H-1 by A_s: True; identity (2.5): True
+  s=3 (Q=9, H=8): g_Q = g_1 on H-1 bits: True; differ at bit H-1 by A_s: True; identity (2.5): True
+  s=4 (Q=17, H=10): g_Q = g_1 on H-1 bits: True; differ at bit H-1 by A_s: True; identity (2.5): True
+Part B: random self-readers over {1, 2, Q}
+  s=2 Q=5 H=6: literal self-reading on 38297 runs: True; Q letters among 80000: 11868
+    cuts checked 2110: g_c on H bits failures 0; g_r(c) on H-1 bits failures 0; left-to-right X_H failures 0
+    toggles 180: Delta_H change != C_s failures 0; X_(H-1) on the run changed 0
+  s=3 Q=9 H=8: literal self-reading on 35121 runs: True; Q letters among 80000: 7940
+    cuts checked 335: g_c on H bits failures 0; g_r(c) on H-1 bits failures 0; left-to-right X_H failures 0
+    toggles 61: Delta_H change != C_s failures 0; X_(H-1) on the run changed 0
+Part C: the Kolakoski sequence
+  square half-lengths <= 60 in the first 600000 letters: [1, 2, 3, 9, 27]
+  largest phase-agreement depth at a square: 1 (half-length 2)
+  inequality (5.2) on rows g = 10..23, all depths n >= 2 available: 189 cases, 0 violations, max q/bound = 0.027
