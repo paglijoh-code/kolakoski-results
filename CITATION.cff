@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite them as below."
+title: "Kolakoski results: results on the density of the Kolakoski sequence"
+type: software
+authors:
+  - family-names: Paglino
+    given-names: Johnny
+repository-code: "https://github.com/paglijoh-code/kolakoski-results"
+abstract: >-
+  Verified results on the Kolakoski sequence, most bearing on Keane's question
+  of whether the sequence has density 1/2. Each result is a standalone note with
+  a proof, and computer-assisted results include code that reproduces them.
+keywords:
+  - Kolakoski sequence
+  - Keane's question
+  - symbolic dynamics
+  - combinatorics on words
+  - discrepancy
+license: CC-BY-4.0

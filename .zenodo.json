@@ -1,0 +1,9 @@
+{
+  "title": "Kolakoski results: results on the density of the Kolakoski sequence",
+  "upload_type": "software",
+  "description": "Verified results on the Kolakoski sequence, most bearing on Keane's question of whether the sequence has density 1/2. Each result is a standalone note with a proof, and computer-assisted results include code that reproduces them. Text is licensed CC BY 4.0 and code MIT (see LICENSE-text and LICENSE-code).",
+  "creators": [{"name": "Paglino, Johnny"}],
+  "keywords": ["Kolakoski sequence", "Keane's question", "symbolic dynamics", "combinatorics on words", "discrepancy"],
+  "license": "cc-by-4.0",
+  "access_right": "open"
+}
