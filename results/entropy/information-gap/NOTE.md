@@ -41,7 +41,7 @@ Throughout, ν = ν_sym is the measure of Definition 1.3 and Ξ is the ergodic c
 >   h_back = ∫_{η locked} h₂((1+μ_η[2])/3) dσ(η),
 >
 > where σ is the law of the level-1 component Ξ₁ (Definition 3.1), μ_η is either graph lift of η, and μ[2] is the
-> density of the letter 2 in μ. Moreover p·h₂(4/9) ≤ h_back ≤ p, so h_back ≥ 0.495538030….
+> density of the letter 2 in μ. Moreover p·h₂(4/9) ≤ h_back ≤ p, so h_back ≥ 0.495538029….
 
 Both are conditional statements about a measure whose ergodicity is unknown: an *information gap*. A bound
 liminf I(T_n;Ξ)/n < 0.4591479… along a subsequence would contradict nonergodicity. No such bound is proved here.
@@ -253,7 +253,7 @@ H(B_i|Ξ_{i+1}=η)=h₂((1+ξ₊[2])/3) on locked η, 0 on free η, and h_back=�
 (1/n)Σ_i H(B_i|Ξ_{i+1},A_n) ≤ G_b+(b+1)/n; take n→∞ then b→∞. The i=0 term has law ν rather than σ and is O(1).
 (5) So I(A_n;Ξ₀)=n h_back+o(n), and I(T_n;Ξ₀)=I(A_n;Ξ₀) by Theorem A.3.
 (6) Every run in a point of X has length ≤ 2, so every three consecutive letters contain a 2 and a 1, giving μ[2]∈[1/3,2/3] for every invariant μ on X. Then (1+μ[2])/3∈[4/9,5/9],
-h_back ≥ p h₂(4/9)=0.99107606p ≥ 0.495538030 for p ≥ 1/2. Also h₂≤1 gives h_back ≤ p. ∎
+h_back ≥ p h₂(4/9)=0.9910760598…·p ≥ 0.4955380299 for p ≥ 1/2. Also h₂≤1 gives h_back ≤ p. ∎
 
 **Remark 5.2.** The upper bound I(A_n;Ξ) ≤ p n+1 also holds (a free level has one lift, a locked level two). Better constants than 0.4955 would follow from a uniform bound on the density
 of 2 in invariant measures closer to 1/2; none is proved here.
