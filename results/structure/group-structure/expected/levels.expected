@@ -1,0 +1,10 @@
+n=1 log2|G_n|=1 |G_n/N_n|=2 dihedral=true H'<=N: true
+n=2 log2|G_n|=2 recursion=2 |G_n/N_n|=4 dihedral=true H'<=N: true
+n=3 log2|G_n|=3 recursion=3 |G_n/N_n|=4 dihedral=true H'<=N: true Kab=[  ] d(K)=0
+n=4 log2|G_n|=5 recursion=5 |G_n/N_n|=8 dihedral=true H'<=N: true Kab=[ 2 ] d(K)=1
+n=5 log2|G_n|=8 recursion=8 |G_n/N_n|=8 dihedral=true H'<=N: true Kab=[ 2, 2, 2 ] d(K)=3
+n=6 log2|G_n|=14 recursion=14 |G_n/N_n|=16 dihedral=true H'<=N: true Kab=[ 2, 2, 2, 2, 4 ] d(K)=5
+n=7 log2|G_n|=25 recursion=25 |G_n/N_n|=16 dihedral=true H'<=N: true Kab=[ 2, 2, 4, 4, 4 ] d(K)=5
+n=8 log2|G_n|=47 recursion=47 |G_n/N_n|=32 dihedral=true H'<=N: true Kab=[ 4, 4, 4, 4, 8 ] d(K)=5
+n=9 log2|G_n|=90 recursion=90 |G_n/N_n|=32 dihedral=true H'<=N: true Kab=[ 4, 4, 8, 8, 8 ] d(K)=5
+n=10 log2|G_n|=176 recursion=176 |G_n/N_n|=64 dihedral=true H'<=N: true Kab=[ 4, 4, 8, 8, 16 ] d(K)=5

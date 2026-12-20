@@ -1,0 +1,15 @@
+n=8 depth 1 rigid copies in K: [ true ] in K': [ false ]
+n=8 depth 2 rigid copies in K: [ true ] in K': [ false ]
+n=8 depth 3 rigid copies in K: [ true ] in K': [ false ]
+n=8 depth 4 rigid copies in K: [ true ] in K': [ true ]
+n=8 N orbits: 4
+n=9 depth 1 rigid copies in K: [ true ] in K': [ false ]
+n=9 depth 2 rigid copies in K: [ true ] in K': [ false ]
+n=9 depth 3 rigid copies in K: [ true ] in K': [ false ]
+n=9 depth 4 rigid copies in K: [ true ] in K': [ true ]
+n=9 N orbits: 4
+n=10 depth 1 rigid copies in K: [ true ] in K': [ false ]
+n=10 depth 2 rigid copies in K: [ true ] in K': [ false ]
+n=10 depth 3 rigid copies in K: [ true ] in K': [ false ]
+n=10 depth 4 rigid copies in K: [ true ] in K': [ true ]
+n=10 N orbits: 4

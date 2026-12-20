@@ -58,6 +58,7 @@ Conditional criteria, frameworks, a general probability tool, and results about 
 19. **[When a regular biased fixed law exists](results/measures/biased-fixed-laws/NOTE.md)**: A regular biased fixed law exists if and only if some double root satisfies three explicit conditions; includes a three-edge lemma. This is a conditional framework.
 20. **[Sturmian and tier-3 sibling sequences](results/relatives/sibling-sequences/NOTE.md)**: 63 relatives of K (8 Sturmian, 55 tier-3) satisfy the inheritance hypothesis.
 21. **[MacAulay's conjecture on run-length decoding groups](results/structure/macaulay-conjecture/NOTE.md)**: For every n and every letter pair p, q with p + q odd, the group of n-fold iterated run-length decoding equals MacAulay's explicit recursive group, which proves Conjecture 1 of arXiv:2605.14234. Hence its order is 2^⌈(2ⁿ+3n)/6⌉, and the first-level stabiliser is a fibre product over a dihedral group. The pair 1, 2 is the Kolakoski case.
+22. **[The Kolakoski run-length decoding group](results/structure/group-structure/NOTE.md)**: G contains Z², so it is not virtually free; its first-level stabiliser is the full fibre product of two copies of G over D∞ × C₃; G is weakly regular branch over K₀ = H′; and the last-bit-odd level module is two copies of one absolutely irreducible representation.
 
 ## Research programme (conditional)
 

@@ -1,0 +1,11 @@
+2 ok; ord r 1 ord t 1 ord p 1 ord x 2
+3 ok; ord r 1 ord t 1 ord p 2 ord x 2
+4 ok; ord r 2 ord t 2 ord p 2 ord x 4
+5 ok; ord r 2 ord t 2 ord p 4 ord x 4
+6 ok; ord r 4 ord t 4 ord p 4 ord x 8
+7 ok; ord r 4 ord t 4 ord p 8 ord x 8
+8 ok; ord r 8 ord t 8 ord p 8 ord x 16
+9 ok; ord r 8 ord t 8 ord p 16 ord x 16
+10 ok; ord r 16 ord t 16 ord p 16 ord x 32
+11 ok; ord r 16 ord t 16 ord p 32 ord x 32
+12 ok; ord r 32 ord t 32 ord p 32 ord x 64
