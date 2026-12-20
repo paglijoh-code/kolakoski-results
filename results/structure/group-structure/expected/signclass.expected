@@ -1,0 +1,41 @@
+[1] Theorem 5.2, (11): dim K_{n,d} for d = 0..n-2, exact rank modulo 1000003
+  n = 2 dims [1]
+  n = 3 dims [2, 1]
+  n = 4 dims [4, 2, 1]
+  n = 5 dims [8, 4, 2, 1]
+  n = 6 dims [16, 8, 4, 2, 1]
+  n = 7 dims [32, 16, 8, 4, 2, 1]
+  n = 8 dims [64, 32, 16, 8, 4, 2, 1]
+  n = 9 dims [128, 64, 32, 16, 8, 4, 2, 1]
+[2] Theorem 5.3: two-reflection plane
+  control, 8 steps: min rho 2.250077  max p 0.111508
+  eta = pi/2^11, 8 steps: min rho 2.250052  max p 0.111514  (rho > 9/4: True, p < 1/5: True)
+  eta = pi/2^7, 0 lifts: theta^i[r,t] vanish for i <= 0 (residual < 1e-10); |slot 0 of theta^1[r,t]| = 0.1116635486
+  eta = pi/2^7, 1 lifts: theta^i[r,t] vanish for i <= 1 (residual < 1e-10); |slot 0 of theta^2[r,t]| = 0.1116635486
+  eta = pi/2^7, 2 lifts: theta^i[r,t] vanish for i <= 2 (residual < 1e-10); |slot 0 of theta^3[r,t]| = 0.1116635486
+  eta = pi/2^7, 3 lifts: theta^i[r,t] vanish for i <= 3 (residual < 1e-10); |slot 0 of theta^4[r,t]| = 0.1116635486
+  eta = pi/2^7, 4 lifts: theta^i[r,t] vanish for i <= 4 (residual < 1e-10); |slot 0 of theta^5[r,t]| = 0.1116635486
+  eta = pi/2^7, 5 lifts: theta^i[r,t] vanish for i <= 5 (residual < 1e-10); |slot 0 of theta^6[r,t]| = 0.1116635486
+  |(13)| = 0.1116635486
+[3] Theorem 5.6: rational constants
+  c_5 = 30821263410783/976562500000 < 31.57;  gamma_5 bound 343/2000;  p bound 9173/307200 < 3/100;  rho bound 3373871/1428480 > 2.36
+[4] identities (17) and (18) on levels 1-7, random vectors: max error < 1e-12: True
+[5] Section 5.4: minimum angle a_n (directed walk), kappa_n, s_min(97I - 100 Psi) on H_{n-1}
+  n =  1  a_n = 1.000000  kappa_n = 2.000000  s_min = 197.00000  (null-space check agrees to 1e-10)
+  n =  2  a_n = 0.500000  kappa_n = 1.000000  s_min = 97.00000  (null-space check agrees to 1e-10)
+  n =  3  a_n = 0.333333  kappa_n = 0.500000  s_min = 59.12836  (null-space check agrees to 1e-10)
+  n =  4  a_n = 0.333333  kappa_n = 0.500000  s_min = 59.12836  (null-space check agrees to 1e-10)
+  n =  5  a_n = 0.205681  kappa_n = 0.301599  s_min = 34.03013  (null-space check agrees to 1e-10)
+  n =  6  a_n = 0.208864  kappa_n = 0.225049  s_min = 33.04775  (null-space check agrees to 1e-10)
+  n =  7  a_n = 0.181030  kappa_n = 0.200173  s_min = 29.72842  (null-space check agrees to 1e-10)
+  n =  8  a_n = 0.138259  kappa_n = 0.165714  s_min = 22.86246  (null-space check agrees to 1e-10)
+  n =  9  a_n = 0.122490  kappa_n = 0.129178  s_min = 19.37255  (null-space check agrees to 1e-10)
+  n = 10  a_n = 0.107815  kappa_n = 0.112104  s_min = 16.97669
+  n = 11  a_n = 0.108147  kappa_n = 0.101046  s_min = 16.76036
+  n = 12  a_n = 0.101282  kappa_n = 0.095903  s_min = 15.67807
+[6] Remark 5.10: dihedral pair, cos = 55/73: (97I-50(A+B))^T(97I-50(A+B)) - 9I, exact pivots
+  depth 0 positive definite: True  minimum angle (directed walk) 0.0318354
+  depth 1 positive definite: True  minimum angle (directed walk) 0.0308532
+  depth 2 positive definite: True  minimum angle (directed walk) 0.0376440
+  depth 3 positive definite: False  minimum angle (directed walk) 0.0161643
+signclass: all checks passed

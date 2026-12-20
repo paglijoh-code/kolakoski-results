@@ -1,4 +1,4 @@
-# The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, and weak regular branching
+# The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, weak regular branching, and the harmonic sign class
 
 **Author:** Johnny Paglino
 
@@ -9,10 +9,11 @@
 3. The quotient of G by the normal closure of an explicit element p is D∞ × C₃. Through its two sections, H is the *full* fibre product of two copies of G over this quotient, glued by an explicit involution. The factor C₃ is invisible in every finite tree-level quotient G_n, since these are 2-groups; it is detected by the abstract finite quotient χ mod 3.
 4. The derived subgroup K₀ = H′ contains a copy of K₀ × K₀ acting independently below the two children. In other words, G is weakly regular branch over K₀; MacAulay suggested this for the closure in Aut(T) (the tree-level profinite limit). Moreover, K₀ needs exactly five generators and (K₀)_ab ≅ Z³ ⊕ C₄².
 5. From level three onwards, the last-bit-odd part of the level permutation module is two copies of one absolutely irreducible representation σ_n of dimension 2^{n−2}. We give an explicit real matrix recursion for σ_n.
+6. *(New in version 2.)* On these last-bit-odd modules, the cocycle equations given by the lifted commutators θ^i[r, t], i < d, cut the space of symmetric harmonic cocycle values at level n down to dimension exactly 2^{n−2−d}; at full depth only the line of the class induced from the sign character remains. No bounded depth suffices: for every fixed depth and window there are finite-image irreducible representations of G whose harmonic classes satisfy all relations to that depth and behave like the trivial-character control. On the actual modules, a uniform spectral gap is equivalent to a uniform positive floor for one minimum angle, and any fixed-window bound over all competitors would already imply it; the explicit matrix inequality s_min(97I − 50(A + B)) ≥ 3 at every level is, up to constants, the same statement as a uniform gap.
 
 These are structural facts about one group; none of them bounds the density of the Kolakoski sequence.
 
-**Status:** Every result is proved here. Finite computations check the statements level by level for n ≤ 10 (§6), in GAP and Python. Refereed: an independent blind referee checked every proof, rebuilt w* of Lemma 2.2, and tested (3) and Theorems 3.2 and 4.1 in GAP; its repairs are applied.
+**Status:** Every result is proved here, except three earlier results that §5 uses without proof; they are listed in §5.0 and marked [earlier result, stated without proof] where used. Finite computations check the statements level by level for n ≤ 10 (§7), in GAP and Python. Refereed: an independent blind referee checked every proof, rebuilt w* of Lemma 2.2, and tested (3) and Theorems 3.2 and 4.1 in GAP; its repairs are applied. Section 5 (new in version 2) was refereed separately by an independent referee, who rechecked its proofs and reran its computations with independent code; its repairs are applied. The few sentences of §5 that are not in the refereed version are marked as such.
 
 **Disclosure:** This note was produced with AI research tools, directed by the author; proofs refereed by an independent blind referee; computations rerun.
 
@@ -23,7 +24,9 @@ These are structural facts about one group; none of them bounds the density of t
 - **Weak branching of the closure** of G (weakly branch, not regular) follows from a theorem of Fariña-Asategui [FA, Thm C], since the closure is self-similar, level-transitive and of positive Hausdorff dimension by the order recursion of [MC]. Weak branching of G itself is new.
 - **G is not elementary amenable.** This follows from Juschenko's criterion [Ju, Cor. 3] applied to K₀ (Remark 3.3).
 - **Multiplicity two** of every spectrum on the last-bit-odd spaces was found in the author's companion project on self-similar groups (unpublished). Irreducibility, absolute irreducibility and the matrix recursion are new.
-- **New:** the quotient D∞ × C₃, the full discrete fibre product, the generator count and abelianisation of K₀.
+- **Fixed-window dihedral behaviour** (§5.2). That dihedral representations without invariant vectors have fixed-window growth tending to the trivial-character control as the angle tends to 0 was observed in the author's earlier unpublished work. Theorem 5.3 adds finite image, absolute irreducibility, vanishing on the formal relations to a given depth, and the exact first failed relation.
+- **Inputs to §5.** Inequality (D), the signed-cover bound and the certified gap values used in §5 come from the author's earlier unpublished work (§5.0).
+- **New:** the quotient D∞ × C₃, the full discrete fibre product, the generator count and abelianisation of K₀; in §5, the exact dimension law for the lifted commutators (Theorem 5.2), the bounded-depth obstruction (Theorem 5.3), the equivalence of a uniform gap with the angle and window statements (Theorems 5.6 and 5.8), and the single-matrix form (T) of the angle floor.
 
 ---
 
@@ -241,15 +244,217 @@ and put (S_{n+1}, X_{n+1}) = I(S_n, X_n). Write σ_n for the representation s �
 
 **Remark 4.2.** Theorem 4.1 recovers and strengthens the multiplicity-two phenomenon for spectra found in the author's companion work. The spectral gap κ_n of the random walk by A^{±1}, B^{±1} on V_n is the bottom of ¼((I − A)ᵀ(I − A) + (I − B)ᵀ(I − B)) on one copy σ_n. Here A = S_nX_n and B = S_nX_n² by (6), which halves the dimension of every spectral computation.
 
-## 5. Questions
+## 5. Harmonic cocycles on the last-bit-odd modules
+
+This section studies first cohomology classes of G with coefficients in the modules V_n of §4. It describes exactly which relations of G single out the class induced from the sign character (Theorem 5.2), shows that no bounded number of them suffices (Theorem 5.3), and turns the question of §6 on a uniform spectral gap into equivalent statements about one angle and one explicit matrix inequality (Theorems 5.6 and 5.8).
+
+**Notation inside this section.** The letters C, D, L, P⁺, R, Ω, Π, T and Θ denote linear operators, not the groups of §§2–3. The group elements U, V, r, t, p are those of §1, and θ, μ, W_d are those of §2.1 and §2. The angle of a vector is written p(z), always with its argument; the matrix of the element p in a representation is written π(p).
+
+### 5.0 Setting and the results used without proof
+
+**The tower.** Let ℋ_n = V_{n+1}, a real space of dimension 2ⁿ with the probability norm, and write S and X for the matrices of s and x. By §4, ℋ₀ = R with S = −1, X = 1, and ℋ_{n+1} = ℋ_n ⊕ ℋ_n with
+  S′ = swap,  X′ = diag(A, B),  A = SX,  B = SX²,  ‖(f₀, f₁)‖² = ½(‖f₀‖² + ‖f₁‖²).
+Define an involution τ by τ = 1 on ℋ₀ and τ′ = diag(Sτ, Sτ). By induction on n, S and τ are commuting orthogonal involutions and τXτ = X⁻¹. Put
+  Θ = Xτ,  P⁺ = (I + S)/2,  D = (I − X)P⁺,
+  L z = (Sz, S(I + X)z),  C f = ((I − A)f, (I − B)f),  ι f = (f, f).
+Θ is an involution, since τXτ = X⁻¹.
+
+**Cocycles.** For z ∈ ℋ_n let β_z be the cocycle of the free product P = ⟨s, x | s² = 1⟩ (§0) with β_z(s) = 0 and β_z(x) = z; it obeys β(gh) = β(g) + π(g)β(h), where π is the representation. It is a cocycle of G exactly when it vanishes on every word of P that acts trivially. The gradients are the cocycles g ↦ F − π(g)F with SF = F; their values at x form ran D. Adding a gradient to z changes no value of β_z on a word that acts trivially. Call z *harmonic* if it is orthogonal to ran D, that is P⁺(I − X⁻¹)z = 0, and let Π be the orthogonal projection onto the harmonic vectors. The induced cocycle of β_z on ℋ_{n+1} takes the value Lz at x. One checks directly:
+  D′ι = C,  L D f = D′ ι P⁺ f,  Π′L = Π′LΠ,  Θ′L = LΘ,  Θ(I − X) = −(I − X)τ.
+The last identity shows that Θ preserves ran D, so Π commutes with Θ.
+
+**The sign class.** Put T_n z = Π′Lz on harmonic z ∈ ℋ_n, h₀ = 1 ∈ ℋ₀ and h_{n+1} = T_n h_n. Then h_n is the harmonic representative of the cocycle induced n times from β₁ on ℋ₀; we call it the *harmonic sign class*. It is Θ-fixed, since Θ1 = 1, Θ′L = LΘ and Π commutes with Θ. Define
+  𝒦_n = {z ∈ ℋ_n : z harmonic, Θz = z},
+  p(z) = ‖(I − P⁺)z‖²/‖z‖²  (the angle),  ρ(z) = ‖T_n z‖²/‖z‖²,
+  a_n = min p on 𝒦_n ∖ 0,  M_n = max ρ on 𝒦_n ∖ 0.
+For n ≥ 1 let κ_n be the spectral gap of Remark 4.2: the bottom of ¼((I − A)ᵀ(I − A) + (I − B)ᵀ(I − B)) on ℋ_{n−1} = V_n. Then
+  δ_m² := min{‖(I − X)F‖² : F ∈ ℋ_m, SF = F, ‖F‖ = 1} = 2κ_m  (m ≥ 1),  (7)
+because F = ιf and ‖(I − X)ιf‖² = ½(‖(I − A)f‖² + ‖(I − B)f‖²). Every κ_n is positive, since V_n has no invariant vector (see the proof of Lemma 5.1).
+
+**Descent operators.** For z = (Sa, Sb) ∈ ℋ_{n+1} put
+  Rz = ½X⁻¹((I + X)b − (I + X²)a),  Ωz = ½X⁻¹((I + X)a − b).
+Direct substitution gives RL = I, ΩL = 0, RCf = Df, ΩCf = −(I − P⁺)f, ‖R‖ ≤ 2, ‖Ω‖ ≤ √(5/2) and RΘ′ = ΘR. If P⁺Ωz = 0, the inversion formulas a = Rz + (I + X)Ωz and b = (I + X)Rz + (I + X²)Ωz give
+  z = L Rz − C Ωz.  (8)
+**T is injective on harmonic vectors, with ‖Tz‖ ≥ ‖z‖/2.** Indeed Tz = Lz − Cf for some f, because the gradients at level n + 1 are ran C; so ΠRTz = Πz − ΠDf = z, and ‖R‖ ≤ 2. In particular h_n ≠ 0 for every n.
+
+**The control tower** is built by the same rules from ℋ₀^c = R with S = X = τ = 1 and h₀^c = 1; it is the trivial character in place of the sign. Splitting L1 = (1, 2) = (3/2)(1, 1) + ½(−1, 1) into its constant and odd parts shows that the control tower is the orthogonal sum of the constants and of rescaled copies of the sign tower, and
+  ‖h^c_{j+1}‖² = (9/4)‖h^c_j‖² + ‖h_j‖²/4.
+So the control growth ρ^c_j = ‖h^c_{j+1}‖²/‖h^c_j‖² is strictly above 9/4 at every j.
+
+**Results used without proof.** §5 uses three earlier results of the author, which are not proved in this note. Each is marked where it is used.
+- **[E1] Inequality (D)** [earlier result, stated without proof]. In any tower built by the rules above from a bottom on which S and τ are commuting orthogonal involutions and τXτ = X⁻¹ (in particular the sign tower and the control tower), every nonzero harmonic Θ-fixed z satisfies
+    ρ(z) ≤ 5/2 − (5/4) p(z).  (D)
+  The proof uses one permitted gradient direction and only the identities of this subsection.
+- **[E2] Signed-cover bound** [earlier result, stated without proof]. δ_m ≥ 2^{−m} for m ≥ 1. The idea: lift to the two sheets of the signed cover, join a vertex to the opposite sheet by a simple path of length less than 2·2^m in the connected graph of S and X, and apply Cauchy–Schwarz to the telescoping difference.
+- **[E3] Certified gaps** [earlier result, stated without proof]. κ_m ≥ 0.094 for 1 ≤ m ≤ 17, by an exact-arithmetic certificate. (The floating values of §7 agree for m ≤ 12.)
+
+### 5.1 The commutator [r, t] and the sign line
+
+**Lemma 5.1.** Let m ≥ 2 and z ∈ ℋ_{m+1}. Then
+  β_z([r, t]) = 0  if and only if  P⁺Ωz = 0.  (9)
+
+*Proof.* Write z = (Sa, Sb). The first slot of β_z(U) is (I + AB⁻¹)Sa − AB⁻¹Sb = 2SΩz. Since U = (s, sx³) by Lemma 1.1, the first slot of β_z(r) = β_z(U²) is 2SΩz + 2Ωz = 4P⁺Ωz. Since r = (1, p) and t = (p, 1), the first slot of β_z([r, t]) is 4(I − π(p))P⁺Ωz. It therefore remains to show that
+  Fix S ∩ Fix π(p) = {0}  on ℋ_m, m ≥ 2.  (10)
+A common fixed vector is (f, f) with f fixed by both B³A³ and A³B³, since p = y³x³ = (B³A³, A³B³). These two words fix the next bit. On bit 0 their two sections, in some order, are (BAB)(A²B²A²) and (B²A²B²)(ABA); on bit 1 they are (ABA)(B²A²B²) and (A²B²A²)(BAB). On either bit the exponent vectors of the two sections modulo 2 are (1, 0) and (0, 1), in some order. So each pair generates the whole image of ⟨A, B⟩ = G on the remaining bits. Indeed that image is a finite 2-group, a proper subgroup lies in a maximal subgroup, a maximal subgroup of a finite 2-group is normal of index 2, and the resulting nonzero map to C₂ cannot kill both words. (For the index: a proper subgroup of a finite 2-group is properly contained in its normaliser, by counting the fixed cosets of its own action.)
+The remaining odd space has no invariant vector, also when just one bit remains: on ℋ₀, S = −1, and an invariant vector of ℋ_{k+1} has the form (f, f) with f invariant under the image of H at a child, which is all of G. So both slices of f vanish, which proves (10) and the necessity in (9). Conversely, the induced cocycle of any downstairs cocycle vanishes on W₁ by the section rule, and [r, t] ∈ W₁. If P⁺Ωz = 0, then by (8) z differs from the induced vector L Rz by the gradient C Ωz, which changes no value on [r, t]. ∎
+
+The hypothesis m ≥ 2 is sharp: on ℋ₁, X = −I, so π(p) = I and (10) fails. (This one-line justification is not in the refereed version, where the failure at m = 1 was found numerically.)
+
+**Theorem 5.2.** Let n ≥ 2 and 0 ≤ d ≤ n − 2. Let 𝒦_{n,d} be the subspace of 𝒦_n cut out by the ordered list of equations
+  β_z(θ^i [r, t]) = 0,  i = 0, 1, …, d − 1,
+one lifted commutator for each depth. Then
+  𝒦_{n,d} = T_{n−1} ⋯ T_{n−d} 𝒦_{n−d},  dim 𝒦_{n,d} = 2^{n−2−d}.  (11)
+On 𝒦_n these d equations are equivalent to β_z(W_d) = 0. At full depth, 𝒦_{n,n−2} is the line spanned by the harmonic sign class h_n.
+
+*Proof.* Note θ^i[r, t] ∈ W_{i+1}: [r, t] ∈ W₁ because the formal sections of r and t are (1, p) and (p, 1) (§2.1), so those of [r, t] are trivial; this is the case g = h = 1 of (4); and θ maps W_d into W_{d+1} because θ(g) has formal sections (g, μ(g)) and μ preserves every W_d (the formal section maps intertwine μ with μ followed by conjugation by s).
+
+Let d ≥ 1 and z ∈ 𝒦_{n,d}; then n ≥ 3, so Lemma 5.1 applies with m = n − 1. By (9) and (8), z = T_{n−1}z′ with z′ = ΠRz harmonic; z′ is Θ-fixed because RΘ′ = ΘR and Π commutes with Θ. Since θg has sections (g, μ(g)), the first slot of the induced cocycle on θg is the downstairs cocycle on g; correcting either representative by a gradient changes nothing on these relators. Hence z′ ∈ 𝒦_{n−1,d−1}. Repeating proves that 𝒦_{n,d} lies in the right side of (11). Conversely, a d-fold induction kills W_d, and T preserves Θ-fixed harmonic vectors; this gives the reverse containment and the equivalence with β_z(W_d) = 0.
+
+For the dimension: for n ≥ 1, S is a swap, so Fix S has dimension 2^{n−1}, and I − X is injective on Fix S because ℋ_n has no invariant vector. So D has rank 2^{n−1}, and the harmonic space has dimension 2^{n−1}. On ℋ₂, split the preceding S into its eigenvalues σ = ±1: the two blocks have S₂ = swap, X₂ = diag(−σ, σ), τ₂ = −σI. The map ε that exchanges the blocks and swaps their two coordinates commutes with S₂ and X₂ and anticommutes with τ₂. Replacing ε by diag(ε, ε) at each lift keeps these properties. So it anticommutes with Θ, preserves the harmonic space and exchanges its two Θ-eigenspaces. Hence dim 𝒦_n = 2^{n−2} for n ≥ 2, and the injectivity of T gives (11).
+
+The sign class lies in 𝒦_{n,n−2}: h_n is Θ-fixed and harmonic, and its raw vector Lⁿ1 is an n-fold induction, so β_{h_n} kills W_n and hence every W_d with d ≤ n, because the W_d are nested. Since h_n ≠ 0 and dim 𝒦_{n,n−2} = 1, the last claim follows. This does not need a presentation of G by the union of the W_d. In fact β_{h_n} kills every W_d: on E the bottom cocycle β₁ is w ↦ i − j, which is well defined on H by Proposition 1.3, so β₁ is a cocycle of G, and so are its inductions. (This last sentence is not in the refereed version; the proof above needs only d ≤ n − 2.) ∎
+
+*Remarks.* (i) Cutting the list at any fixed depth leaves a whole harmonic space of dimension 2^{n−2−d}. Keeping the equations to depth n − 2 forces the sign class. Theorem 5.2 does not claim that this list is optimal among other choices of relators. (ii) On the control tower, (10) fails on the constants, and the symmetry that halves the dimension is absent.
+
+### 5.2 Bounded depth does not single out the sign class
+
+**Theorem 5.3.** Let d ≥ 0 and k ≥ 1. There is a tower of absolutely irreducible orthogonal representations of G, without invariant vectors and each factoring through a finite level G_n, built by the rules of §5.0, such that on k consecutive steps every input is harmonic, Θ-fixed, kills W_d, and has
+  p < 1/5,  ρ > 9/4.  (12)
+These cocycles fail a deeper relation, which is located exactly in (13). So they are not counterexamples to any statement about the actual sign class; they show that relations of bounded depth cannot by themselves force sign-class behaviour.
+
+*Proof.* **The plane.** Write the real plane as C, put η = π/2^m with m large, and take
+  Sz = z̄,  Xz = e^{2iη} z̄,  τ = I,  h = e^{iη}.
+The vector h is X-fixed, hence harmonic and Θ-fixed. The two reflection axes differ, so there is no invariant vector; this persists under induction, because an invariant pair must be (f, f) with Af = Bf = f.
+
+**The dihedral representations D_ψ.** Let D_ψ be C with S = conjugation, X = rotation by ψ and τ = S. By Theorem 2.1(a), G maps onto D∞ by s ↦ σ, x ↦ ρ, so D_ψ is a representation of G for every real ψ. (This use of Theorem 2.1 is not in the refereed version, which obtains the same fact from the divisibility argument below.) On H the rotation exponent is i − j, where (i, j) are the exponent sums of Proposition 1.3. For ψ = 2π/2^a, D_ψ factors through a finite level. Let Γ_l be the kernel of G → G_l, and suppose χ(Γ_l) ⊆ 2^a Z. For g ∈ Γ_{l+1} ⊆ H, the two sections lie in Γ_l and have characters i + 2j and 2i + j by (1); so i ≡ j ≡ 0 mod 2^a. For g ∈ Γ_{l+2}, both sections lie in Γ_{l+1} ⊆ H. Their values of i − j are opposite, by (2), since λ inverts ρ. Their characters sum to 3χ(g), and each is congruent to its own i − j modulo 2^{a+1}, because i + j − (i − j) = 2j. Hence χ(Γ_{l+2}) ⊆ 2^{a+1}Z. Starting from χ(Γ₀) ⊆ Z, i − j vanishes modulo 2^a on Γ_{2a+1}, so D_ψ factors through G_{2a+1}. An induction of a representation that factors through a level factors through the next level.
+
+**The plane is a G-representation.** With ψ = 4η, the isometry Ξz = (e^{−3iη}z, e^{−3iη}z̄) intertwines the plane with a summand of I D_ψ: the two X blocks of I D_ψ are reflections with axes −2η and −4η. So for η = π/2^m every level of the tower built on the plane is a representation of G with finite image.
+
+**Absolute irreducibility.** In the plane, X preserves neither complex eigenline of S. At each lift, the restrictions to H of the two blocks are irreducible, because both section maps H → G are onto. They are inequivalent as long as p acts nontrivially downstairs, because r = (1, p); and s exchanges them. On the plane, π(p) is a nontrivial rotation. One lift up its blocks B³A³ and A³B³ are reflections, since A is a rotation and B a reflection. After two or more lifts, the proof of (10) applies verbatim: the image is still a finite 2-group generated by A and B with no invariant vector. So π(p) never acts trivially.
+
+**The cocycle kills W₁.** Induce the free cocycle with value e^{2iη} at x on D_ψ; it kills W₁ upstairs. Pull it back by Ξ* and take the harmonic representative. The harmonic space of the plane is exactly the X-fixed line, and the component along h is (1 + 2cos 2η)/2 ≠ 0. So β_h kills all of W₁. No vanishing theorem for H¹(G, D_ψ) is used.
+
+**The first failed relation.** Let ω = e^{4iη} and q = e^{3iη} − e^{iη}. The affine maps of β_h at θ(x) and θ(y) have linear parts ω, ω⁻¹ and translations q, ω⁻¹q. At θ(r) and θ(t) the linear parts are ω⁶, ω⁻⁶ and the translations are v, ω⁻⁶v, with v = (1 + ω³)(1 − ω + ω²)q. Thus
+  β_h(θ[r, t]) = 2(1 − ω⁻⁶) v ≠ 0  (13)
+for m ≥ 3. After j lifts and harmonic projection all of W_{j+1} vanish, while the slot of the all-zero string at θ^{j+1}[r, t] equals (13) on the unnormalised lift. So the first failed formal depth is j + 2.
+
+**Convergence to the control.** As η → 0, the direction of h tends to the constant bottom of the control tower. For every fixed number of lifts, the harmonic projections of these translations converge to the corresponding control projections. This needs an argument, because a singular value tends to 0. For Θ-fixed translations it suffices to project out gradients of S-even, τ-odd primitives, by Θ(I − X) = −(I − X)τ. This domain does not depend on η. At η = 0 the only kernel on S-even primitives is the constant lift of the real axis, which is τ-even. So the restricted gradient stays injective, and its orthogonal range projection varies continuously. Hence p and ρ converge, including at the singular endpoint.
+
+**Conclusion.** In the control, ρ^c_j > 9/4 at every j (§5.0), so (D) [E1] gives p^c_j < 1/5. Choose η small enough, after fixing the window of k steps starting at level j = d; the inputs there kill W_{d} because j + 1 > d. This proves (12). ∎
+
+**Remark 5.4 (credit).** That dihedral pairs without invariant vectors have fixed-window growth tending to the control value as the angle tends to 0 was already observed in the author's earlier unpublished work. Theorem 5.3 adds finite image, absolute irreducibility, vanishing on W_d, and the location of the first failed relator θ^{j+1}[r, t].
+
+### 5.3 Two projection estimates on the odd modules
+
+Fix a *record* m ≥ 1: δ := δ_m ≤ δ_i for 1 ≤ i ≤ m. A minimiser F₀ in (7) can be chosen τ-even for m ≥ 2: τ commutes with S and preserves ‖(I − X)F‖ because τXτ = X⁻¹, and the symmetry of the proof of Theorem 5.2 commutes with S and X and anticommutes with τ.
+
+In this subsection j counts *down* from m. Recursively write F_j = ιf and put F_{j+1} = P⁺f; each F_j is S-even and τ-even at its own level m − j. Put e_j = 2^j δ, d_j = ‖(I − X)F_j‖ and
+  γ_j = ‖(I − Π)F_j‖,  γ′_j = ‖(I − Π′)L F_j‖.
+All estimates are used with m − j ≥ 1. From RCf = Df and ΩCf = −(I − P⁺)f,
+  d_j ≤ e_j,  ‖(I − P⁺)f‖ ≤ √(5/2) d_j,  ‖F_j‖² ≥ 1 − (5/6)e_j².  (14)
+For the last, sum the lost squares (5/2)4^i δ² over i < j.
+
+**Lemma 5.5.** The gradient parts of the descended vectors and of their lifts satisfy
+  γ_j ≤ (2/3)^j + c_j δ,  c₀ = 0,  c_{j+1} = (2/3)(√(5/2) c_j + √(17/8) 2^j),  (15)
+  γ′_{j+1} ≤ (5/3)γ_j + 2d_j.  (16)
+
+A small defect alone gives no useful bound on the gradient projection by direct inversion when the spectral gap is small. Descent reduces the effect of a low singular value by the factor 2/3 per step.
+
+*Proof of (15).* For an S-even test vector Z downstairs, put u = (u₀, u₁) = Cf, a = Su₀, b = Su₁. Then
+  ⟨F_j, D′ιZ⟩ − (3/2)⟨P⁺f, DZ⟩ = (1/4)⟨a + X⁻¹(3a − b), DZ⟩.  (17)
+Indeed the vector paired with DZ on the left is (I + X⁻¹/2)Sf − (3/2)P⁺f, and four times it is Sf − 3f + 2X⁻¹Sf. The right side has absolute value at most √(17/8) d_j ‖DZ‖ in the pair norm. Also ‖D′ιZ‖ ≤ √(5/2)‖DZ‖. Induct on (17), starting from |⟨F₀, DZ⟩| = |⟨(I − X⁻¹)F₀, P⁺Z⟩| ≤ δ‖Z‖. This gives
+  |⟨F_j, DZ⟩| ≤ (2/3)^j δ ‖Z‖ + c_j δ ‖DZ‖.
+The record assumption gives δ‖Z‖ ≤ ‖DZ‖. Taking the dual norm over gradients proves (15).
+
+*Proof of (16).* Write h = P⁺f, v = Cz with z arbitrary, and a, b as above. Then
+  ⟨Lh − (5/3)ιf, v⟩ = −(1/12)(⟨Sr₀, v₀⟩ + ⟨Sr₁, v₁⟩),
+  r₀ = (5 − X + 4X⁻¹)a + (1 − 4X⁻¹)b,
+  r₁ = (5 − 2X + 3X⁻¹)a + (2 − 3X⁻¹)b.  (18)
+For a short derivation put f₋ = (I − P⁺)f. Then ⟨h, v₁ − 2v₀⟩ = −⟨h, (I − X)²z⟩ = ⟨SDh, v₁ − v₀⟩, so the left side of (18) equals −⟨SDh, v₀ + 2v₁⟩/6 − 5⟨f₋, v₀ + v₁⟩/6. Insert Dh = Ru, f₋ = −Ωu and Sf₋ = −f₋ to obtain (18). At a spectral value e^{iφ} of X, the squared Frobenius norm of the 2 × 2 Laurent coefficient matrix of (r₀, r₁) in (a, b) is 130 + 20cos φ − 40cos²φ ≤ 132.5. After division by 6 for the pair norm, its operator norm is below 2. So the bilinear form in (18) is bounded by 2d_j‖v‖. Since v is an arbitrary upstairs gradient, (16) follows. ∎
+
+### 5.4 An angle floor, and a single matrix test
+
+**Theorem 5.6.** If δ_m ≤ 1/800 at a record m, then
+  a_{m−5} < 0.03  and  M_{m−6} > 2.36.  (19)
+Such an m satisfies m ≥ 10 by [E2] (and m ≥ 18 by [E3], which gives δ_m > 0.43 for m ≤ 17), so the levels in (19) exist.
+
+*Proof.* Put B_Θ = (I + Θ)/2 and Z_j = ΠB_ΘF_j, the orthogonal projection of F_j onto 𝒦_{m−j} (the two projections commute). Since τF_j = F_j, ‖(I − B_Θ)F_j‖ = d_j/2. Hence
+  ‖F_j − Z_j‖² ≤ γ_j² + d_j²/4,  p(Z_j) ≤ (γ_j² + d_j²/4)/‖F_j‖².  (20)
+The second inequality bounds p(Z_j) by the squared sine of the angle between Z_j and F_j, because F_j is S-even and Z_j is an orthogonal projection of F_j. The vectors used below are nonzero by (14)–(15).
+
+For j = 5, e₅ ≤ 1/25. In (15), bounding the square roots by 1.582 and 1.458 gives c₅ < 31.57 and γ₅ < 343/2000. By (20), using the weaker denominator 1 − e₅², p(Z₅) ≤ 9173/307200 < 0.03.
+
+For j = 6, e₆ ≤ 2/25, and (16) gives γ′₆ < 439/1200. For any j, ‖LF_j‖² = (5/2)‖F_j‖² − d_j²/2. The part of Π′LF_j coming from (I − B_Θ)F_j is orthogonal to TZ_j by the Θ-intertwining, and its square is at most (5/2)d_j²/4. Using Π′LΠ = Π′L,
+  ‖TZ_j‖² ≥ (5/2)‖B_ΘF_j‖² − d_j²/2 − γ′_j².
+Divide by ‖Z_j‖² ≤ ‖B_ΘF_j‖². Since the numerator is positive at j = 6,
+  ρ(Z₆) ≥ 5/2 − ((439/1200)² + e₆²/2)/(1 − 5e₆²/4) = 3373871/1428480 > 2.36. ∎
+
+**Corollary 5.7.** If a_n ≥ 0.03 for all n ≥ 1, or M_n ≤ 2.36 for all n ≥ 1, then κ_m > 1/1,280,000 for all m.
+
+*Proof.* Otherwise take the first m with κ_m ≤ 1/1,280,000. It is a record, and δ_m = √(2κ_m) ≤ 1/800 by (7). Now apply Theorem 5.6. ∎
+
+An eventual bound can be combined with checked earlier levels, keeping the offset of five or six levels in (19).
+
+**The angle as a directed walk.** On ℋ_{n−1} put Ψ = (A + B)/2 and Ψ₋ = (A − B)/2. Writing a vector of ℋ_n as (u + v, u − v), harmonicity reads (I − Ψ*)u = Ψ₋*v, and p = ‖v‖²/(‖u‖² + ‖v‖²). I − Ψ is invertible: a fixed vector of Ψ is fixed by A and B, by equality in the norm bound, and there is no such vector. So the minimum of p over all harmonic vectors is 1/(1 + ‖Ψ₋(I − Ψ)⁻¹‖²).
+
+The same minimum holds on 𝒦_n. On harmonic vectors P⁺Θz = τP⁺z, since P⁺X⁻¹z = P⁺z. So the two Θ-eigenspaces have orthogonal S-even projections, and the angle is a weighted mean of the angles of the two components. The symmetry from the proof of Theorem 5.2 exchanges the eigenspaces for n ≥ 2, and Θ = I at n = 1. Using Ψ₋*Ψ₋ = I − Ψ*Ψ, for 0 < a < 1:
+  a_n ≥ a  ⟺  (I − Ψ)*(I − Ψ) ≥ a(2I − Ψ − Ψ*)
+         ⟺  s_min((1 − a)I − Ψ) ≥ a,  (21)
+the last because (I − Ψ)*(I − Ψ) − a(2I − Ψ − Ψ*) = ((1 − a)I − Ψ)*((1 − a)I − Ψ) − a²I. At a = 0.03 this gives the equivalence of a_n ≥ 0.03 with the test
+  s_min(97I − 100Ψ) ≥ 3 on ℋ_{n−1} = V_n,  that is  ‖97v − 50(Av + Bv)‖² ≥ 9‖v‖² for every v ∈ V_n.  (T)
+In terms of c = (I − A)f and e = (I − B)f, the first inequality in (21) reads ‖c + e‖² ≥ 2a(‖c‖² + ‖e‖²) for every f. Since A⁻¹B = X, this is also ‖(I − X)f‖² ≤ 2(1 − a)(‖c‖² + ‖e‖²). So (T) asks for a 3% improvement over the elementary squared triangle inequality for these two gradients. It involves only three signed permutations and no harmonic projection. The choice of representation is essential: on the control tower Ψ has a fixed vector, the inversion of I − Ψ fails, and the minimum angle is 0.
+
+**Relation with the spectral gap.** From (21) and Cauchy–Schwarz, ‖(I − Ψ)v‖ ≥ Re⟨(I − Ψ)v, v⟩/‖v‖, so
+  a_n ≥ κ_n/2.  (22)
+Hence:
+- κ_n ≥ 0.06 at every n implies (T) at every n, by (22);
+- (T) at every n implies κ_n > 1/1,280,000 at every n, by Corollary 5.7.
+
+So (T) is not a weaker target than a uniform spectral gap. Up to constants it is the same statement, in an explicit single-matrix form. With a fixed margin the conclusion is immediate: T*T − 9I ≤ 9700(2I − Ψ − Ψ*) for T = 97I − 100Ψ, by Ψ*Ψ ≤ I, so s_min ≥ s > 3 gives κ_n ≥ (s² − 9)/19400 directly. The point of Lemma 5.5 and Theorem 5.6 is that the threshold 3 itself suffices, with no margin.
+
+[C] For n ≤ 12, a_n ≥ 0.1012 and s_min(97I − 100Ψ) ≥ 15.678 (§7, with the values of κ_n). By (22) and [E3], a_n ≥ 0.047 for n ≤ 17. None of this proves a bound for all n.
+
+### 5.5 What a fixed-window bound would prove
+
+**Theorem 5.8.** On the modules V_n,
+  inf_n κ_n = 0  ⟺  inf_{n≥1} a_n = 0  ⟺  limsup_n M_n = 5/2.  (23)
+If these hold, then for every fixed d ≥ 0 and k ≥ 1 there are arbitrarily high starting levels n and nonzero z ∈ 𝒦_{n,d} such that the k successive vectors z, Tz, …, T^{k−1}z all have angle strictly below 1/5 and all k ratios ρ are strictly above 9/4. All these vectors satisfy the relations defining 𝒦_{·,d}.
+
+*Proof.* **inf κ = 0 implies the other two.** Take records δ = δ_m → 0. For fixed j, (14)–(15) give ‖F_j‖ → 1, d_j → 0 and limsup γ_j ≤ (2/3)^j. Choosing j → ∞ slowly gives unit vectors F at levels l → ∞ with
+  SF = τF = F,  ‖(I − X)F‖ → 0,  ‖(I − Π)F‖ → 0.  (24)
+For an explicit choice take j = ⌊log(1/δ)/log 3⌋ and l = m − j, and normalise F_j. Then c_j = O(2^j) by (15), and l → ∞ because δ ≥ 2^{−m} [E2]. Both errors are O(δ^ν) with ν = log(3/2)/log 3. Then (20) gives a_l → 0, and (16) at the next descent gives M_{l−1} → 5/2 by the computation in Theorem 5.6. The upper bound M_n ≤ 5/2 holds for all vectors, since ‖Lz‖² ≤ (5/2)‖z‖².
+
+**Conversely,** if M_n → 5/2 along a subsequence, then a_n → 0 there by (D) [E1]. If a_n → 0 along a subsequence, take unit z ∈ 𝒦_n with p(z) → 0. Then ‖(I − X)z‖ ≤ 2√p(z), because τz = X⁻¹z and the τ-odd part of z is S-odd by harmonicity. So ‖(I − X)P⁺z‖ ≤ 4√p(z), whence 2κ_n(1 − p(z)) ≤ 16p(z), and κ_n → 0 along the subsequence. Since every κ_n is positive, this proves (23).
+
+**The window.** We must control the harmonic projection after induction, since a new small singular value could otherwise remove a component of the limit. Take F from (24) and a fixed b ≥ 0. If h^c_b is the unnormalised control harmonic vector, then
+  Π_{l+b} L^b F = h^c_b ⊗ F + o(1)  (25)
+in the probability norm. Here the tensor notation lists the scalar slots of the control vector, each multiplied by F, and L^b denotes b consecutive induction maps.
+
+First, acting on a ⊗ F with any fixed word at level l + b agrees up to o(1) with applying the control word to a and leaving F alone, because each section acts by a fixed word and (24) applies. Hence the raw lift approximates the control raw lift times F. Subtracting the gradient of a fixed minimising control primitive times F leaves h^c_b ⊗ F + o(1). It remains to show that h^c_b ⊗ F has vanishing gradient projection. For any S-even primitive Z at level l + b with ‖DZ‖ = 1, descend it b times as in §5.3, to a primitive z at level l, with
+  ‖Dz‖ ≤ 2^b,  Z = ι^b z + Y,  ‖Y‖ ≤ √(5/2)(2^b − 1).
+The estimate sums the norms of the omitted odd parts using Ω, even if ‖Z‖ is very large. Since D*(h^c_b ⊗ F) = o(1) by control harmonicity, the pairing with DY is o(1) uniformly. The other pairing is
+  ⟨h^c_b ⊗ F, L^b Dz⟩ = ⟨(L^b)*(h^c_b ⊗ F), Dz⟩ = ‖h^c_b‖² ⟨F, Dz⟩ + o(1),
+where the scalar is the pairing of the control raw lift with its harmonic projection. This tends to zero uniformly by (24) and ‖Dz‖ ≤ 2^b. This proves (25).
+
+Now start from Z = Π(I + Θ)F/2, which differs from F by o(1). Its b-fold T-image has the same approximation, by Π′LΠ = Π′L. Take b = d, …, d + k. The norms and angles converge to those at the corresponding control levels, where every inequality is strict (ρ^c > 9/4 by §5.0 and p^c < 1/5 by (D) [E1]). So the same strict inequalities hold for sufficiently late records. The b-th image kills W_b by induction, so it lies in 𝒦_{l+b, d} for b ≥ d. This proves the window claim with n = l + d. ∎
+
+**Corollary 5.9 (every fixed-window bound is a gap bound).** Fix d and k. Suppose that at every sufficiently large level n, every nonzero z ∈ 𝒦_{n,d} satisfies either ∏_{i<k} ρ(T^i z) ≤ (9/4)^k or (1/k)Σ_{i<k} p(T^i z) ≥ 1/5. Then inf κ_n > 0.
+
+*Proof.* Contrapositive of Theorem 5.8. ∎
+
+Two points about the quantifiers. (i) The competitors of Theorem 5.8 are produced only along late records, so the bound is needed at every sufficiently large level (or at least at those levels). (ii) The bound must hold on all of 𝒦_{n,d}, not only on the orbit h_n. So a proof through a fixed window and fixed depth over all competitors is, up to constants, a proof of a uniform gap. What remains open by this route are estimates specific to the orbit h_n, or using relations to a depth that grows with n. Corollary 5.9 does not say that the failure of a uniform gap would force anything about the orbit itself.
+
+**Remark 5.10 (three levels do not propagate (T)).** Take S = diag(1, −1) and X the rotation with cos = 55/73, sin = 48/73. This is a genuine representation of G by Theorem 2.1(a) (s ↦ σ, x ↦ ρ in D∞; see the proof of Theorem 5.3), with infinite image since cos⁻¹(55/73) is not a rational multiple of π. Build its tower by (6). At depths 0, 1, 2 the matrix (97I − 50(A + B))*(97I − 50(A + B)) − 9I is positive definite, and at depth 3 it is not (exact rational elimination, §7). Strictness persists under a small change of the angle to a dyadic one, which gives a finite-image example. [C] The minimum angles at the four depths, from the directed-walk formula of §5.4, are 0.0318354, 0.0308532, 0.0376440 and 0.0161643. So no implication "(T) at three consecutive levels ⟹ (T) at the next", valid for all representations of G, can prove (T).
+
+## 6. Questions
 
 - Is G amenable?
-- Do the level Schreier graphs on V_n have a uniform spectral gap?
+- Do the level Schreier graphs on V_n have a uniform spectral gap? Equivalently (Theorem 5.8), is inf a_n > 0? Does the matrix test (T) of §5.4 hold at every level?
 - Is every action relation of G already formally trivial at some depth? Equivalently, is E/W ≅ H?
 
-## 6. Computations
+## 7. Computations
 
-All four checks are deterministic and run in a few minutes.
+All five checks are deterministic and run in a few minutes.
 - `code/sections.py` (NumPy). On the actual action at depths 2–12 it checks:
   - s = AB⁻¹A, x = sA = A⁻¹B, A = sx, B = sx²;
   - the sections of x, y, U, V, r, t and p;
@@ -265,6 +470,13 @@ All four checks are deterministic and run in a few minutes.
   - tr V_n(w) = 2 tr σ_n(w) on random words;
   - the commutant of σ_n has dimension 1 (n ≤ 7);
   - the commutant of V_n has dimension 4 (n ≤ 6).
+- `code/signclass.py` (NumPy only; added in version 2), for §5:
+  - the dimension law (11) for 2 ≤ n ≤ 9 and every d ≤ n − 2, by exact rank modulo the prime 1000003 of the lifted-commutator equations, written directly as affine words; and that the raw sign vector satisfies them;
+  - for the plane of Theorem 5.3 at η = π/2¹¹, eight steps with ρ > 9/4 and p < 1/5 (min ρ = 2.250052, max p = 0.111514; control 2.250077 and 0.111508); at η = π/2⁷ and 0 to 5 lifts, all earlier relators vanish to 10⁻¹⁰ and the first failed slot has modulus |(13)| = 0.1116635486;
+  - the rational constants of Theorem 5.6, in exact arithmetic: c₅ < 31.57, p(Z₅) ≤ 9173/307200, ρ(Z₆) ≥ 3373871/1428480;
+  - the identities (17) and (18) on random vectors at levels 1–7 (error below 10⁻¹²);
+  - for 1 ≤ n ≤ 12: a_n from the directed-walk formula (cross-checked against a direct null-space computation for n ≤ 9), κ_n, s_min(97I − 100Ψ), the inequality (22), and the equivalence (21) at a = 0.03. The values a₅, …, a₁₂ are 0.2057, 0.2089, 0.1810, 0.1383, 0.1225, 0.1078, 0.1081, 0.1013, and s_min(97I − 100Ψ) ≥ 15.678 throughout;
+  - Remark 5.10 in exact rational arithmetic (symmetric elimination with Fractions).
 
 ## References
 
