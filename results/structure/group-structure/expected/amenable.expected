@@ -1,0 +1,12 @@
+D = 10123/5000 = 2.0246
+R1 = 1981/1250  R2 = 5467/5000
+det W = 76078181/25000000 = 3.04312724  tr(WJMJ) = 10.6121
+Rayleigh quotient >= 0.8926, so kappa_G <= 0.1074: True
+Rayleigh quotient (float) = 0.89269
+conditional gap constant 2(1-sqrt3/2)/(29+3 sqrt65) = 0.005038
+hanging pair m1 = (m2, n1), m2 = (m1, n2); n1 n2^-1 = P[x^-1,y^-1]P^-1; f fixes 3 levels and flips bit 3 everywhere: levels 3..14 ok
+k=3: [A^(2^k), x^(2^(k-2))] fixes 6 levels; its flip at bit 6 is one cylinder of length 2 with four free bits
+k=4: [A^(2^k), x^(2^(k-2))] fixes 8 levels; its flip at bit 8 is one cylinder of length 4 with four free bits
+k=5: [A^(2^k), x^(2^(k-2))] fixes 10 levels; its flip at bit 10 is one cylinder of length 6 with four free bits
+k=6: [A^(2^k), x^(2^(k-2))] fixes 12 levels; its flip at bit 12 is one cylinder of length 8 with four free bits
+comparison group: [(A')^(2^k), (x')^(2^(k-2))] = insertion of [(A')^4, x'] at 0^(2k-4), k = 3..6

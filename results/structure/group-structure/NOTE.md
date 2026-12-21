@@ -1,4 +1,4 @@
-# The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, weak regular branching, and the harmonic sign class
+# The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, weak regular branching, the harmonic sign class, and amenability
 
 **Author:** Johnny Paglino
 
@@ -10,10 +10,11 @@
 4. The derived subgroup K₀ = H′ contains a copy of K₀ × K₀ acting independently below the two children. In other words, G is weakly regular branch over K₀; MacAulay suggested this for the closure in Aut(T) (the tree-level profinite limit). Moreover, K₀ needs exactly five generators and (K₀)_ab ≅ Z³ ⊕ C₄².
 5. From level three onwards, the last-bit-odd part of the level permutation module is two copies of one absolutely irreducible representation σ_n of dimension 2^{n−2}. We give an explicit real matrix recursion for σ_n.
 6. *(New in version 2.)* On these last-bit-odd modules, the cocycle equations given by the lifted commutators θ^i[r, t], i < d, cut the space of symmetric harmonic cocycle values at level n down to dimension exactly 2^{n−2−d}; at full depth only the line of the class induced from the sign character remains. No bounded depth suffices: for every fixed depth and window there are finite-image irreducible representations of G whose harmonic classes satisfy all relations to that depth and behave like the trivial-character control. On the actual modules, a uniform spectral gap is equivalent to a uniform positive floor for one minimum angle, and any fixed-window bound over all competitors would already imply it; the explicit matrix inequality s_min(97I − 50(A + B)) ≥ 3 at every level is, up to constants, the same statement as a uniform gap.
+7. *(New in version 3.)* Amenability of G remains open, but: every proper quotient of G is virtually abelian, so G, H and K₀ are amenable or not together, and a non-amenable G would be just non-amenable. The simple random walk satisfies log Fol(R) ≥ cR^{d_*} log R and returns with probability at most C exp(−c n^{a_*}(log n)^{1−a_*}), where d_* = 2 + 1/log₂(9/5) ≈ 3.179 and a_* = d_*/(d_* + 2) ≈ 0.614, and an explicit trial function gives the spectral gap bound κ_G < 0.1074. The closure of G in Aut(T) is tree-conjugate to the closure of an amenable bounded-automaton group, so no argument using only the closure can prove that G is non-amenable. The subgroup L = ⟨B⁴, AB³A⟩, whose freeness would make G non-amenable, is not elementary amenable; this rests on an exact finite certificate (128 sections onto the closure with pairwise incomparable kernels, character rank 15).
 
-These are structural facts about one group; none of them bounds the density of the Kolakoski sequence.
+These are structural facts about one group and its random walk; none of them bounds the density of the Kolakoski sequence.
 
-**Status:** Every result is proved here, except three earlier results that §5 uses without proof; they are listed in §5.0 and marked [earlier result, stated without proof] where used. Finite computations check the statements level by level for n ≤ 10 (§7), in GAP and Python. Refereed: an independent blind referee checked every proof, rebuilt w* of Lemma 2.2, and tested (3) and Theorems 3.2 and 4.1 in GAP; its repairs are applied. Section 5 (new in version 2) was refereed separately by an independent referee, who rechecked its proofs and reran its computations with independent code; its repairs are applied. The few sentences of §5 that are not in the refereed version are marked as such.
+**Status:** Every result is proved here, except three earlier results that §5 uses without proof; they are listed in §5.0 and marked [earlier result, stated without proof] where used. Finite computations check the statements level by level for n ≤ 10 (§8), in GAP and Python. Refereed: an independent blind referee checked every proof, rebuilt w* of Lemma 2.2, and tested (3) and Theorems 3.2 and 4.1 in GAP; its repairs are applied. Section 5 (new in version 2) was refereed separately by an independent referee, who rechecked its proofs and reran its computations with independent code; its repairs are applied. Section 6 (new in version 3) was refereed by independent referees, in two reports, who checked every proof, recomputed the constants exactly and checked the word identities by machine; their repairs are applied. The few sentences of §§5–6 that are not in the refereed version are marked as such. The ball computation of §6.3 (Computation 6.6) and the numerical value of ρ(C₂ ∗ Z) quoted there were not refereed; the former is rerun by the checks of §8.
 
 **Disclosure:** This note was produced with AI research tools, directed by the author; proofs refereed by an independent blind referee; computations rerun.
 
@@ -26,7 +27,8 @@ These are structural facts about one group; none of them bounds the density of t
 - **Multiplicity two** of every spectrum on the last-bit-odd spaces was found in the author's companion project on self-similar groups (unpublished). Irreducibility, absolute irreducibility and the matrix recursion are new.
 - **Fixed-window dihedral behaviour** (§5.2). That dihedral representations without invariant vectors have fixed-window growth tending to the trivial-character control as the angle tends to 0 was observed in the author's earlier unpublished work. Theorem 5.3 adds finite image, absolute irreducibility, vanishing on the formal relations to a given depth, and the exact first failed relation.
 - **Inputs to §5.** Inequality (D), the signed-cover bound and the certified gap values used in §5 come from the author's earlier unpublished work (§5.0).
-- **New:** the quotient D∞ × C₃, the full discrete fibre product, the generator count and abelianisation of K₀; in §5, the exact dimension law for the lifted commutators (Theorem 5.2), the bounded-depth obstruction (Theorem 5.3), the equivalence of a uniform gap with the angle and window statements (Theorems 5.6 and 5.8), and the single-matrix form (T) of the angle floor.
+- **Amenability (§6).** MacAulay [Mac] does not discuss amenability. Theorem 6.2 is the standard normal-subgroup argument for branch groups [Gr], run on the weak branching of §3. Amenability of G′ in §6.4 is the theorem of Bartholdi, Kaimanovich and Nekrashevych on bounded automata [BKN]. The passage from Følner sizes to return probabilities in Theorem 6.3 is the standard truncation argument, and Kesten's criterion [Ke] links κ_G to amenability. The hanging pair m₁, m₂ of §6.2 and the subgroup L = ⟨B⁴, AB³A⟩ of §6.5 come from the author's earlier unpublished work, which also asked whether L is free. G itself is not generated by bounded automata (every section of A and B is nontrivial), so [BKN] does not apply to it. The phenomenon of Corollary 6.8 has a profinite analogue: Kionke and Schesler [KS] construct amenable and non-amenable groups with isomorphic profinite completions.
+- **New:** the quotient D∞ × C₃, the full discrete fibre product, the generator count and abelianisation of K₀; in §5, the exact dimension law for the lifted commutators (Theorem 5.2), the bounded-depth obstruction (Theorem 5.3), the equivalence of a uniform gap with the angle and window statements (Theorems 5.6 and 5.8), and the single-matrix form (T) of the angle floor; in §6, the virtually abelian quotients of G, the Følner and return-probability bounds of Theorem 6.3, the bound κ_G < 0.1074, the comparison group G′ with tree-conjugate closure, and Theorem 6.10 on L.
 
 ---
 
@@ -210,7 +212,7 @@ For K₀ = H′, both section characters vanish by (1), which gives the second d
 
 5. **Five are needed.** (K₀)_ab ⊗ F₂ has dimension 5, which gives the matching lower bound. ∎
 
-**Remark 3.3 (not elementary amenable).** Apply [Ju, Cor. 3] with G = K = K₀ on the binary tree. K₀ is finitely generated (Theorem 3.2), infinite, and non-abelian: an abelian K₀ would be ≅ Z³ ⊕ C₄², contradicting the torsion-freeness of H. Also K₀ ⊇ K₀ × K₀, and K₀ fixes the vertex 0, where it projects onto L₀ ⊇ K₀. Hence K₀, and so G, is not elementary amenable. Whether G is amenable is open.
+**Remark 3.3 (not elementary amenable).** Apply [Ju, Cor. 3] with G = K = K₀ on the binary tree. K₀ is finitely generated (Theorem 3.2), infinite, and non-abelian: an abelian K₀ would be ≅ Z³ ⊕ C₄², contradicting the torsion-freeness of H. Also K₀ ⊇ K₀ × K₀, and K₀ fixes the vertex 0, where it projects onto L₀ ⊇ K₀. Hence K₀, and so G, is not elementary amenable. Whether G is amenable is open (see §6).
 
 ## 4. The last-bit-odd permutation modules
 
@@ -246,7 +248,7 @@ and put (S_{n+1}, X_{n+1}) = I(S_n, X_n). Write σ_n for the representation s �
 
 ## 5. Harmonic cocycles on the last-bit-odd modules
 
-This section studies first cohomology classes of G with coefficients in the modules V_n of §4. It describes exactly which relations of G single out the class induced from the sign character (Theorem 5.2), shows that no bounded number of them suffices (Theorem 5.3), and turns the question of §6 on a uniform spectral gap into equivalent statements about one angle and one explicit matrix inequality (Theorems 5.6 and 5.8).
+This section studies first cohomology classes of G with coefficients in the modules V_n of §4. It describes exactly which relations of G single out the class induced from the sign character (Theorem 5.2), shows that no bounded number of them suffices (Theorem 5.3), and turns the question of §7 on a uniform spectral gap into equivalent statements about one angle and one explicit matrix inequality (Theorems 5.6 and 5.8).
 
 **Notation inside this section.** The letters C, D, L, P⁺, R, Ω, Π, T and Θ denote linear operators, not the groups of §§2–3. The group elements U, V, r, t, p are those of §1, and θ, μ, W_d are those of §2.1 and §2. The angle of a vector is written p(z), always with its argument; the matrix of the element p in a representation is written π(p).
 
@@ -286,7 +288,7 @@ So the control growth ρ^c_j = ‖h^c_{j+1}‖²/‖h^c_j‖² is strictly above
     ρ(z) ≤ 5/2 − (5/4) p(z).  (D)
   The proof uses one permitted gradient direction and only the identities of this subsection.
 - **[E2] Signed-cover bound** [earlier result, stated without proof]. δ_m ≥ 2^{−m} for m ≥ 1. The idea: lift to the two sheets of the signed cover, join a vertex to the opposite sheet by a simple path of length less than 2·2^m in the connected graph of S and X, and apply Cauchy–Schwarz to the telescoping difference.
-- **[E3] Certified gaps** [earlier result, stated without proof]. κ_m ≥ 0.094 for 1 ≤ m ≤ 17, by an exact-arithmetic certificate. (The floating values of §7 agree for m ≤ 12.)
+- **[E3] Certified gaps** [earlier result, stated without proof]. κ_m ≥ 0.094 for 1 ≤ m ≤ 17, by an exact-arithmetic certificate. (The floating values of §8 agree for m ≤ 12.)
 
 ### 5.1 The commutator [r, t] and the sign line
 
@@ -412,7 +414,7 @@ Hence:
 
 So (T) is not a weaker target than a uniform spectral gap. Up to constants it is the same statement, in an explicit single-matrix form. With a fixed margin the conclusion is immediate: T*T − 9I ≤ 9700(2I − Ψ − Ψ*) for T = 97I − 100Ψ, by Ψ*Ψ ≤ I, so s_min ≥ s > 3 gives κ_n ≥ (s² − 9)/19400 directly. The point of Lemma 5.5 and Theorem 5.6 is that the threshold 3 itself suffices, with no margin.
 
-[C] For n ≤ 12, a_n ≥ 0.1012 and s_min(97I − 100Ψ) ≥ 15.678 (§7, with the values of κ_n). By (22) and [E3], a_n ≥ 0.047 for n ≤ 17. None of this proves a bound for all n.
+[C] For n ≤ 12, a_n ≥ 0.1012 and s_min(97I − 100Ψ) ≥ 15.678 (§8, with the values of κ_n). By (22) and [E3], a_n ≥ 0.047 for n ≤ 17. None of this proves a bound for all n.
 
 ### 5.5 What a fixed-window bound would prove
 
@@ -444,17 +446,242 @@ Now start from Z = Π(I + Θ)F/2, which differs from F by o(1). Its b-fold T-ima
 
 Two points about the quantifiers. (i) The competitors of Theorem 5.8 are produced only along late records, so the bound is needed at every sufficiently large level (or at least at those levels). (ii) The bound must hold on all of 𝒦_{n,d}, not only on the orbit h_n. So a proof through a fixed window and fixed depth over all competitors is, up to constants, a proof of a uniform gap. What remains open by this route are estimates specific to the orbit h_n, or using relations to a depth that grows with n. Corollary 5.9 does not say that the failure of a uniform gap would force anything about the orbit itself.
 
-**Remark 5.10 (three levels do not propagate (T)).** Take S = diag(1, −1) and X the rotation with cos = 55/73, sin = 48/73. This is a genuine representation of G by Theorem 2.1(a) (s ↦ σ, x ↦ ρ in D∞; see the proof of Theorem 5.3), with infinite image since cos⁻¹(55/73) is not a rational multiple of π. Build its tower by (6). At depths 0, 1, 2 the matrix (97I − 50(A + B))*(97I − 50(A + B)) − 9I is positive definite, and at depth 3 it is not (exact rational elimination, §7). Strictness persists under a small change of the angle to a dyadic one, which gives a finite-image example. [C] The minimum angles at the four depths, from the directed-walk formula of §5.4, are 0.0318354, 0.0308532, 0.0376440 and 0.0161643. So no implication "(T) at three consecutive levels ⟹ (T) at the next", valid for all representations of G, can prove (T).
+**Remark 5.10 (three levels do not propagate (T)).** Take S = diag(1, −1) and X the rotation with cos = 55/73, sin = 48/73. This is a genuine representation of G by Theorem 2.1(a) (s ↦ σ, x ↦ ρ in D∞; see the proof of Theorem 5.3), with infinite image since cos⁻¹(55/73) is not a rational multiple of π. Build its tower by (6). At depths 0, 1, 2 the matrix (97I − 50(A + B))*(97I − 50(A + B)) − 9I is positive definite, and at depth 3 it is not (exact rational elimination, §8). Strictness persists under a small change of the angle to a dyadic one, which gives a finite-image example. [C] The minimum angles at the four depths, from the directed-walk formula of §5.4, are 0.0318354, 0.0308532, 0.0376440 and 0.0161643. So no implication "(T) at three consecutive levels ⟹ (T) at the next", valid for all representations of G, can prove (T).
 
-## 6. Questions
+## 6. Amenability: normal subgroups, return probabilities and the spectral radius
 
-- Is G amenable?
+*(New in version 3.)* Whether G is amenable is open, and this section does not decide it. It proves that every proper quotient of G is virtually abelian (so a non-amenable G would be just non-amenable), a lower bound for the Følner function that gives return probabilities at most exp(−c n^{0.61}), an explicit upper bound κ_G < 0.1074 for the spectral gap of the simple random walk, and that the closure of G in Aut(T) is tree-conjugate to the closure of an amenable automaton group. So no argument that uses only the closure can prove that G is non-amenable. It also shows that the subgroup L = ⟨B⁴, AB³A⟩, whose freeness would make G non-amenable, is not elementary amenable, using an exact finite certificate.
+
+**Notation inside this section.** Let μ be the uniform measure on {A^{±1}, B^{±1}} and M = ¼Σ_{a=A,B}(R_a + R_a⁻¹) the simple random walk operator on ℓ²(G), where (R_a f)(g) = f(ga). Write μ^{*2n}(1) for the return probability after 2n steps, ρ_G = ‖M‖ = limsup_n μ^{*2n}(1)^{1/2n} for the spectral radius, and
+  κ_G = 1 − ρ_G = inf_{‖f‖=1} ¼ Σ_{a=A,B} ‖R_a f − f‖².
+By Kesten's criterion [Ke], G is amenable if and only if κ_G = 0. For R ≥ 1 let Fol(R) be the least size of a nonempty finite F ⊂ G with ε_F := max_a |aF △ F|/(2|F|) ≤ 1/R, the maximum over the four generators (Fol(R) = ∞ if there is none). Length |g| is word length in A^{±1}, B^{±1}. St(j) is the pointwise stabiliser of level j. Bits are numbered from 0. For g ∈ St(j), ∂_j(g) is the F₂-valued function on the 2^j prefixes of length j whose value at v is 1 when g flips bit j below v. It is a homomorphism on St(j), and ∂_j(hgh⁻¹) = ∂_j(g)∘h⁻¹. Write ε(g) for the root flip and δ(g) = χ(g) mod 2. For a vertex v, ι_v inserts an automorphism into the subtree below v, as ι₀, ι₁ do in §3, and
+  K₀^{(j)} = ∏_{|v|=j} ι_v(K₀).
+By Corollary 3.1 and induction, K₀^{(j+1)} ≤ K₀^{(j)} ≤ K₀ ≤ G. The letters m₁, m₂, n₁, n₂, b_i, c_i, U_k, h_v, u, ψ_z and w_i are local to this section, and C denotes the closure of G in §§6.4–6.5 only.
+
+**Two section facts.** Both immediate sections of g ∈ G have root flip δ(g), and their characters sum to 3χ(g). This holds for A = s·(A, B) and B = s·(A², B²) and is preserved by products. Hence every g acts on the first two bits by translation by (ε(g), δ(g)), and squaring gains two fixed levels: if g ∈ St(j), then g² ∈ St(j + 2).
+
+### 6.1 Normal subgroups
+
+**Lemma 6.1.** K₀^{(4)} ≤ K₀′.
+
+*Proof.* By Theorem 3.2, K₀/[H, K₀] ≅ C₄ is detected by q. For g ∈ K₀^{(1)} = K₀ × K₀ both sections lie in K₀, so l(g) = m(g) = 0, and q vanishes on K₀^{(2)}. Hence K₀^{(2)} ≤ [H, K₀]. Since L₀ projects onto H at each child (Corollary 3.1), commuting a lift in L₀ with an element of ι₀(K₀) or ι₁(K₀) gives ι_b([H, K₀]) ≤ [L₀, K₀]; so K₀^{(3)} ≤ [L₀, K₀]. Since K₀ projects onto L₀ at each child, the same argument gives ι_b([L₀, K₀]) ≤ K₀′, so K₀^{(4)} ≤ K₀′. ∎
+
+**Theorem 6.2.** Let 1 ≠ M ⊴ G.
+(a) If an element of M moves a vertex of length j, then K₀^{(j+4)} ≤ M.
+(b) G/M is virtually abelian, and M is finitely generated.
+(c) G is amenable if and only if M is amenable. In particular G, H and K₀ are all amenable or all non-amenable. If G is not amenable, it is *just non-amenable*: every proper quotient of G is amenable.
+
+*Proof.* (a) Let g ∈ M move v, |v| = j, and let h, k ∈ ι_v(K₀). Then [h, g] = h·(gh⁻¹g⁻¹) ∈ M, and gh⁻¹g⁻¹ is supported below g(v) ≠ v, so it commutes with h and k. Hence [[h, g], k] = [h, k], and ι_v(K₀′) ≤ M. By Lemma 6.1, ι_w(K₀) ≤ M for every w four levels below v. Conjugation by a ∈ G sends ι_w(K₀) to ι_{a(w)}(a|_w K₀ a|_w⁻¹) = ι_{a(w)}(K₀), since K₀ is normal in G. As G is level-transitive (Corollary 3.1), K₀^{(j+4)} ≤ M.
+
+(b) An element of St_G(d) whose sections at level d all lie in K₀ is a product of insertions, so K₀^{(d)} is exactly the kernel of the map sending g to its level-d permutation and its sections modulo K₀. So G/K₀^{(d)} embeds in the wreath product (G/K₀) ≀ Sym(2^d). Since H/K₀ ≅ Z² has index 2 in G/K₀, this group is virtually abelian, and so is its quotient G/M by (a). M is finitely generated because K₀^{(j+4)} is (Theorem 3.2) and subgroups of finitely generated virtually abelian groups are finitely generated.
+
+(c) Amenability passes to subgroups and quotients, and is preserved by extensions; G/M is amenable by (b). ∎
+
+This is the standard argument for branch groups [Gr], here run on the weak branching of §3. No proper quotient of G can witness non-amenability.
+
+### 6.2 Return probabilities
+
+**Theorem 6.3.** Put λ = 9/5, d_* = 2 + 1/log₂ λ = 3.179… and a_* = d_*/(d_* + 2) = 0.6138…. There are constants c, C > 0 such that
+  log Fol(R) ≥ c R^{d_*} log R  (R ≥ 2),  μ^{*2n}(1) ≤ C exp(−c n^{a_*} (log(2 + n))^{1−a_*}).  (26)
+
+The second bound is still compatible with ρ_G = 1. The proof has two independent costs. A short word can have a very deep first flip in one chosen subtree, but it may act on many other subtrees. A second word, supported entirely in the chosen subtree, removes all this other action in one commutator. The two lengths add rather than multiply.
+
+**Step 1: power flips.** For w ∈ G, ∂₂(w²) is the constant ε(w)δ(w). Indeed, if ε(w) = 1, each immediate section of w² is w|_{1−b}w|_b, of character 3χ(w); if ε(w) = 0, each immediate section of w² is a square, whose root flip at depth 1 is 0. Fix α, β ∈ G with (ε, δ)(α) = (1, 1) and (ε, δ)(β) = (0, 1), and put
+  b_i = ∂_{2i}(α^{2^i})  (i ≥ 1),  c_i = ∂_{2i+1}(β^{2^i})  (i ≥ 0).
+Then, over F₂, for some functions F_i, J_i of the indicated bits,
+  b₁ = c₀ = 1,  b_{i+1}(z) = b_i(z)(z_{2i−1} + F_i(z₀, …, z_{2i−2})),  c_{i+1}(z) = c_i(z)(z_{2i} + J_i(z₀, …, z_{2i−1})).  (27)
+To see this, let w ∈ St(j) be the current power and u its section at a prefix v = v′z_{j−1}. Then ∂_{j+2}(w²) at an extension of v is ε(u)δ(u). Here ε(u) = ∂_j(w)(v), the two children of v′ have root flip δ(w|_{v′}), and their δ values sum to δ(w|_{v′}) mod 2. So when ε(u) = 1, δ(u) is z_{j−1} plus a function of the earlier bits; when ε(u) = 0 the product vanishes.
+
+The conditions in (27) fix successively one odd bit (for b) and one even bit (for c), each with coefficient one once the earlier conditions hold. So there is a ray ξ with b_i(ξ) = c_i(ξ) = 1 for all i. At ξ the power α^{2^i} switches the two children of the 2i-prefix of ξ, and β^{2^i} those of the (2i+1)-prefix; the costs are O(2^{j/2}) for bit j. Building a word bit by bit, right-multiplying by the switch whenever the next bit needs correcting, maps ξ's j-prefix to any prefix of length j at cost C 2^{j/2}.
+
+For k ≥ 3,
+  U_k := [α^{2^k}, β^{2^{k−2}}] ∈ St(2k),  ∂_{2k}(U_k) = b_{k−1} c_{k−2}.  (28)
+Indeed U_k = α^{2^k}·(β^{2^{k−2}} α^{−2^k} β^{−2^{k−2}}), so ∂_{2k}(U_k) = b_k + b_k∘β^{−2^{k−2}}. The power β^{2^{k−2}} fixes the first 2k − 3 bits and flips bit 2k − 3, the last variable of b_k, exactly where c_{k−2} = 1. The support of (28) is a single cylinder of length 2k − 4 times all 16 patterns of the last four bits: the constraints fix the odd bits 1, 3, …, 2k − 5 and the even bits 0, 2, …, 2k − 6 one at a time. Equation (28) says nothing about the action of U_k below level 2k.
+
+**Step 2: a hanging pair.** Put
+  m₁ = y x⁻² y⁻² x⁻¹ y x,  m₂ = y x⁻¹ y⁻² x⁻² y x,  n₁ = y⁻¹ x⁻² y⁻¹ x⁻¹ y⁻¹ x²,  n₂ = y⁻¹ x⁻¹ y⁻¹ x⁻² y⁻¹ x².
+Then
+  m₁ = (m₂, n₁),  m₂ = (m₁, n₂).  (29)
+For example, using BA⁻¹ = y, A⁻¹B⁻¹ = x⁻¹y⁻², B⁻¹A⁻¹ = x⁻²y⁻¹ and BA = y²x, the 0-section of m₁ is y(x⁻¹y⁻²)(x⁻²y⁻¹)(y²x) = m₂; the other three sections are similar. Both n₁ and n₂ have exponent sums (i, j) = (−1, −3), so by Proposition 1.3 they fix two levels, and their sections at depth 1 have characters −7 and −5. Hence every section at depth 2 flips the root. Moreover n₁n₂⁻¹ = P[x⁻¹, y⁻¹]P⁻¹ with P = y⁻¹x⁻¹. The element f = [x, y] = ([A, B], [B, A]) fixes three levels and flips bit 3 below every prefix: [A, B] = yxy⁻² has (i, j) = (1, −1), so it fixes two levels, and its depth-1 sections have odd characters. This property is invariant under conjugation, so it holds for n₁n₂⁻¹ as well. Hence at every vertex bc of length 2, the sections of n₁ and n₂ flip the root and have complementary δ. (This derivation of the section types from Proposition 1.3 is not in the refereed version, which checks these identities by direct multiplication.)
+
+By (29), m₁ and m₂ fix every vertex v = 0^l 1 b c, and their sections there are n₁|_{bc} and n₂|_{bc} in an order set by the parity of l. Taking the one with odd character, and the product of the two, gives words α_v, β_v of length bounded independently of l, b, c that fix v and induce there elements of types (1, 1) and (0, 1).
+
+**Step 3: short paths.** Let D_j be the diameter of the level-j Schreier graph. Then
+  D_j ≤ 2^{O(√j)}.  (30)
+Let T_i be the least length of a word sending the ray 0^∞ to a ray whose first 1 is at bit i. If w does this at bit i, then w(0^∞) begins 0^i 1 b c. By Step 1 applied to α_v, β_v at v = 0^i1bc, a word h in m₁, m₂ of length C 2^{L/2} fixes v and changes exactly the L-th following bit of w(0^∞) while keeping the first L − 1. Then w⁻¹hw makes the first change at bit i + 2 + L, so
+  T_{i+2+L} ≤ 2T_i + C 2^{L/2}  (L ≥ 1).
+With step L ≈ √j, at most √j + 1 steps reach any i ≤ j, so all T_i with i ≤ j are 2^{O(√j)}. Right-multiplying by these switches from the zero ray, as in Step 1, proves (30). The bound (30) is far from sharp, but it suffices: below, all transport costs are 2^{o(k)}.
+
+**Step 4: an exact lift at cost O(λ^d).** Every fixed g ∈ G has, for each d, a word of length O(λ^d) that fixes 0^d and has section exactly g there. The constant depends on g. Write a₀ = A⁻¹ and b₀ = B⁻¹ in this step only. The substitution
+  A ↦ a₀B = x,  B ↦ Ba₀ = y,  a₀ ↦ b₀A = x⁻¹,  b₀ ↦ Ab₀ = y⁻¹
+turns a word into a word fixing the first bit with that word as its 0-section, since x|₀ = A and y|₀ = B. Compress it: for each occurrence of BA in the input, use AA in place of the lifted pair yx, and for a₀b₀ use a₀a₀ in place of x⁻¹y⁻¹. This is exact since yx = A². For a freely reduced input, let n be its length, t the number of sign changes between adjacent letters, and c the number of changes between the classes {B, a₀} and {A, b₀}. A sign change and a class change at the same place would be an inverse pair, so t + c ≤ n − 1. The compressed pairs are exactly the class changes from {B, a₀} to {A, b₀}, so their number e satisfies |2e − c| ≤ 1. Counting before free reduction gives
+  n′ = 2n − c + O(1),  t′ = 2n − 2c − t + O(1),  c′ ≥ t − c − 1.
+For V = n − t/10 − 7c/25 this gives
+  V′ ≤ (9/5)n − (9/50)t − (13/25)c + O(1) ≤ (9/5)V + O(1),
+since 13/25 ≥ (9/5)(7/25). Free reduction only lowers V: deleting an inverse pair saves two letters and destroys at most three changes of each kind, and −2 + 3/10 + 21/25 < 0. On reduced words V ≥ (18/25)n. Iterating d times proves the claim. (Computation shows that iterated reduced lifts grow at a rate of about 1.797 per step, so λ = 9/5 is close to optimal for this lift.)
+
+**Step 5: exactly rigid words.** For every vertex v of length d there is h_v of length O(λ^d), supported below v, whose section at v fixes four levels and flips bit 4 below every prefix. First take v = 0^d. For d = 0, 1, 2, 3 use h_v = ι_{v0}(f). This fixes four levels below v and flips bit 4 at least below the prefix 0000. Suppose h_v has this weaker property, and put w = 0000. By Step 4 choose g fixing v with g|_v = ι_{w0}(f). Then [h_v, g] is supported below vw: outside v both factors act trivially, and inside v its section is ι_{w1}(f′)ι_{w0}(f⁻¹), where f′ is a conjugate of f. Both factors fix three levels and flip bit 3 everywhere below their vertices, so [h_v, g] has the strong property at vw. Its length obeys L_{d+4} ≤ 2L_d + Cλ^d, which is O(λ^d) since λ⁴ > 2. For other v of the same length, conjugate by a word of length D_d = 2^{O(√d)}.
+
+**Step 6: the two costs add.** Fix a large k and put
+  d = ⌊k/log₂ λ⌋,  m = d + 2k,  v = 0^{d−3}100.
+Apply (28) at v with α_v, β_v of Step 2, and call the resulting word U. It fixes v, acts there by U_k, and has length O(2^k). Put u = [U, h_v]. Both factors of (Uh_vU⁻¹)h_v⁻¹ are supported below v, where the section is U_k times a conjugate of U_k⁻¹. So u ∈ St(m), and ∂_m(u) is the indicator of two disjoint cylinders of length m − 4 inside v: the cylinder of (28) and its image under h_v. Their first difference is at bit d + 4, because h_v changes bit 4 of the relative prefix, whose length 2k − 4 exceeds 4. The length of u is O(2^k + λ^d) = O(2^k). By (30) the first cylinder can be moved to any prefix of length m − 4 with bit d + 4 equal to 0, at extra cost 2^{o(k)}, and then the second cylinder has bit d + 4 equal to 1. Call the 2^{m−5} prefixes of length m − 4 with bit d + 4 equal to 0 the *sites*. The other half of the level absorbs the unwanted cylinders.
+
+**Step 7: k + 1 independent binary digits per site.** For each site choose an extension z of length m, and let u_z be the transported u, so that ∂_m(u_z) is 1 on the site's cylinder C_z and on one cylinder in the other half. Transport a bounded word with section of type (0, 1) at 0^{m−3}100 (Step 2) to a word g fixing z, at cost 2^{o(k)}. Then g fixes both children of z, and
+  b_z = χ(g|_{z0}) − χ(g|_{z1})
+is odd, since the two characters sum to 3χ(g|_z), which is odd. For 0 ≤ i ≤ k put
+  v_i = [g^{2^i}, u_z],  w_i = [v_i, u_z].
+Then v_i ∈ St(m), w_i ∈ St(m + 1), and on St(m + 1) the additive coordinates ψ_{z′}(h) = χ(h|_{z′0}), one for each chosen z′, satisfy
+  ψ_z(w_i) = 2^{i+1} b_z,  ψ_{z′}(w_i) = 0  (z′ ≠ z).  (31)
+Indeed g fixes z, so it preserves C_z and keeps the other cylinder of u_z in the other half. On C_z the two flips in v_i cancel. Expanding the commutator, the sections of v_i at z0 and z1 have characters 2^i b_z and −2^i b_z, and commuting once more with u_z, which swaps z0 and z1, takes the difference. At every other chosen z′ both v_i and u_z fix both children, so the sections of w_i there are commutators, of character 0. Each w_i has length O(2^k).
+
+**Step 8: entropy.** Give a finite nonempty F ⊂ G its uniform law. Write each g ∈ F as g = ht with h ∈ St(m + 1) and t a fixed representative of the right coset St(m + 1)g. Record t and the binary digits 1, …, k + 1 of every ψ_z(h). Order these digits site by site, least significant first. Left multiplication by w_i adds 2^{i+1}b_z to ψ_z, with b_z odd. So it toggles digit i + 1 at z and changes neither t, nor the lower digits at z, nor any digit at another site; higher digits at z may change. Let p be the conditional probability that the selected digit is 1, given t and all digits earlier in the order. Since w_i toggles that digit and fixes everything it is conditioned on, E|2p − 1| is at most the total variation distance between the uniform laws on F and on w_iF, which is at most |w_i| ε_F ≤ C 2^k ε_F. Binary entropy is at least 1 − |2p − 1| in bits. The chain rule over the ordered digits gives
+  log₂|F| ≥ 2^{m−5}(k + 1)(1 − C 2^k ε_F).  (32)
+No commutation between words at different sites is used. Take k largest with C 2^k ≤ R/2. Since m ≥ d_* k − 1, (32) proves the first bound of (26) for large R, and small R are absorbed in the constants.
+
+**Step 9: return probabilities.** Inverting the first bound of (26), with ℒ(N) = log(e²N),
+  ε_F ≥ c (log ℒ(|F|)/ℒ(|F|))^{1/d_*}  for every finite nonempty F.  (33)
+Let Q = (I + M)/2, u_j = Q^j δ₁, A_j = ‖u_j‖² and v = (u_j − A_j/4)₊. Then |supp v| ≤ 4/A_j and ‖u_j − v‖² ≤ A_j/4, since ‖u_j‖₁ = 1. Put Y_j = log(4e³/A_j). Applying (33) to the level sets of v² and integrating gives
+  Σ_a ‖v² − (av)²‖₁ ≥ c (log Y_j/Y_j)^{1/d_*} ‖v‖².
+Each term is at most 2‖v‖‖v − av‖, and ‖v‖ ≥ √A_j/2. Truncation decreases the Dirichlet energy and 0 ≤ Q ≤ I, so
+  A_j − A_{j+1} ≥ ⟨u_j, (I − Q)u_j⟩ ≥ c A_j (log Y_j/Y_j)^{2/d_*}.
+So Y_{j+1} − Y_j ≥ c(log Y_j/Y_j)^{2/d_*}, and summing gives Y_n^{1+2/d_*} ≥ c n (log Y_n)^{2/d_*}. Discard the logarithm to get log Y_n ≥ c′ log n, then substitute back. Every generator flips the root, so the walk is bipartite and the spectral measure of M at 1 is symmetric about 0. On [0, 1], t ≤ (1 + t)/2, so μ^{*2n}(1) ≤ 2A_n. This proves (26). ∎
+
+*Remarks.* (i) The commutator [A^{2^k}, x^{2^{k−2}}] of (28) alone, transported to all prefixes of length 2k − 4, already gives log Fol(R) ≥ cR² and μ^{*2n}(1) ≤ C exp(−c√n). (ii) An argument of this type cannot prove amenability or non-amenability by itself. There are at most 1 + 4 + ⋯ + 4^R words of length at most R, so the number of independent binary coordinates that such words can toggle is bounded for each R. For a fixed boundary ratio this gives lower bounds on |F| only up to a finite size.
+
+### 6.3 The spectral radius
+
+**Proposition 6.4.** ρ_G > 0.8926, that is, κ_G < 0.1074.
+
+*Proof.* G is a quotient of P = ⟨s, x | s² = 1⟩ ≅ C₂ ∗ Z (§0), with A = sx and B = sx². We build finitely supported trial functions on P and push them to G.
+
+1. **Pushing forward.** For real functions f₁, f₂ on P, let F(g) = (f₁(g)² + f₂(g)²)^{1/2}. By Cauchy–Schwarz in R², F(g)F(ga) ≥ f₁(g)f₁(ga) + f₂(g)f₂(ga), and ‖F‖² = ‖f₁‖² + ‖f₂‖². Then push F to G by taking the ℓ² norm over each fibre of P → G. Since g ↦ ga is a bijection between fibres, Cauchy–Schwarz again can only increase each ⟨F, R_aF⟩. So ρ_G is at least the combined Rayleigh quotient Σ_k⟨Mf_k, f_k⟩/Σ_k‖f_k‖².
+
+2. **The Cayley graph of P.** P is a tree of lines g⟨x⟩ joined by s-edges. Each right multiplication by A = sx or B = sx² crosses exactly one s-edge and then moves 1 or 2 steps along the new line. On a line entered through an s-edge, label the arrival point 0 and the other points by their x-powers. For real f, ⟨Mf, f⟩ = ½(⟨f, R_Af⟩ + ⟨f, R_Bf⟩). This is a sum over s-edges. Across the edge at position i of a line with values f_•, to a child line with values f′_•, the four moves (A and B from i, and A and B from the child's 0 back to i + 1 and i + 2) contribute v_iᵀ J t′. Here v_i = (f_i, f_{i+1} + f_{i+2})ᵀ, t′ = (f′₀, f′₁ + f′₂)ᵀ and J exchanges the two coordinates.
+
+3. **The profile.** On each occupied line, for a parameter t = (a, c)ᵀ, put the values
+  a/25, 2a/25, a/5, 2a/5, a, c/2 + 2a/25, c/2 − 2a/25, 9c/50 − a/50, 2c/25, c/25
+at positions −4, …, 5, and 0 elsewhere. Then v₀ = t. Take two functions with root parameters (1, 1)ᵀ and (0, 1/√2)ᵀ, so that their summed parameter moment is M₀ = [[1, 1], [1, 3/2]]. On the root line ignore the s-edge at its own point 0. Whenever the parameters of one generation have summed moment M₀, the sums over both functions and all lines of the generation are
+  D = Σ f_i² = 2.0246,  R₁ = Σ f_i f_{i+1} = 1.5848,  R₂ = Σ f_i f_{i+2} = 1.0934,
+  W = Σ_{i≠0} v_i v_iᵀ = [[D − 1, R₁ + R₂ − 1], [R₁ + R₂ − 1, 2D + 2R₁ − 3/2]].
+These decimals are exact.
+
+4. **Propagation.** Give the child at position i ≠ 0 the parameter t′ = Rv_i, with R = M₀^{1/2} O W^{−1/2} and O orthogonal maximising tr(JRW). Then RWRᵀ = M₀, so the next generation again has moment M₀. The edge sum per generation is tr(JRW) = T, the sum of the singular values of W^{1/2}JM₀^{1/2}, and
+  T² = tr(WJM₀J) + 2√(det W · det M₀) = 10.6121 + 2√(det W/2) > 13.07,  det W = 76078181/25000000.
+Keep N = 2000 generations, including the root, and give the last generation no children. The functions are finitely supported, and their combined Rayleigh quotient is (N − 1)T/(2ND) > 0.8926. (In exact arithmetic it is 0.89269…; see §8.) By step 1, ρ_G > 0.8926. ∎
+
+The trial lives in P, so it also bounds ρ(C₂ ∗ Z) for these generators from below. Since G is a quotient of P, ρ_G ≥ ρ(P) [Ke]. [C] A numerical computation of ρ(P) by excursion generating functions gives ρ(P) ≈ 0.893852, which would give κ_G ≤ 0.1062. This value is not interval-certified and is not used anywhere in this note. (This paragraph is not in the refereed version.)
+
+**Remark 6.5 (a conditional lower bound).** Let L = ⟨B⁴, AB³A⟩. If L is free of rank two, then
+  κ_G ≥ 2(1 − √3/2)/(29 + 3√65) > 0.005.
+Indeed, the restriction of the regular representation of G to L is a multiple of the regular representation of L, so Kesten's value √3/2 for the free group on two generators gives Σ_{u = B⁴, AB³A}‖R_u f − f‖² ≥ 4(1 − √3/2) for unit f. With a = ‖R_A f − f‖ and c = ‖R_B f − f‖, the two displacements are at most 4c and 2a + 3c. So the sum is at most 4a² + 12ac + 25c² ≤ ((29 + 3√65)/2)(a² + c²), and a² + c² = 4κ(f) in the normalisation above. Whether L is free is open; §6.5 shows that it is not elementary amenable.
+
+**Computation 6.6 (balls).** [C] The ball of radius 16 in the Cayley graph of G with respect to A^{±1}, B^{±1} coincides with the ball of radius 16 of P = C₂ ∗ Z: no two distinct elements of P of length at most 16 are equal in G. So every relator of G of length at most 33 is a consequence of s² = 1, and μ^{*2n}(1) agrees with the return probability on P for 2n ≤ 32. The word
+  AbABAbaBBAbaBAbABabaBaBabbABabaBAb  (a = A⁻¹, b = B⁻¹),
+of length 34, is trivial in G but not in P. So the shortest relators of G not implied by s² = 1 have length 34. Agreement on balls says nothing about amenability: the amenable finite quotients G_n also agree with G on balls of any given radius once n is large. (This computation was not refereed; `check.sh` reruns it, see §8.)
+
+### 6.4 An amenable group with the same closure
+
+Change only the right section of x: put
+  x′ = (A′, s),  A′ = sx′,  G′ = ⟨s, x′⟩.
+(Here G′ is a new group, not a derived subgroup.)
+
+**Theorem 6.7.**
+(a) G′ is amenable.
+(b) For k ≥ 3 and e = 2k − 4, [(A′)^{2^k}, (x′)^{2^{k−2}}] = ι_{0^e}([(A′)⁴, x′]), an element of infinite order. (34)
+(c) There is an automorphism T₀ of the binary tree, fixing the first bit, with T₀ C T₀⁻¹ = C′ and T₀ s T₀⁻¹ = s, where C and C′ are the closures of G and G′ in Aut(T).
+
+*Proof.* (a) A′ = s·(A′, s), and s has trivial sections. So A′ has at most two nontrivial sections on each level and finitely many states, and s and A′ are bounded automata. The group of bounded automatic automorphisms is amenable [BKN, Thm 1.2].
+
+(b) We have (A′)² = (x′, y′) with y′ = sx′s, and (x′)² = ((A′)², 1). So for i ≥ 1 the power (A′)^{2^{i+1}} has sections ((A′)^{2^i}, 1, 1, (A′)^{2^i}) at the four vertices of length 2. Hence, on level e, (A′)^{2^k} has section (A′)⁴ at the prefixes made of equal successive pairs, and the identity elsewhere. The power (x′)^{2^{k−2}} acts nontrivially only on prefixes with z₀ = 0 and equal shifted pairs (1, 2), …, (e − 3, e − 2), with section x′ or y′ there. The two sets of prefixes meet only at 0^e, where the second section is x′. The commutator [(A′)⁴, x′] has section (A′)² at 00, since x′ exchanges 00 and 01 and (A′)⁴ is trivial at 01, so it has infinite order. In particular, the power identities of Step 1 and genuine rigid commutators at cost O(2^k) do not by themselves force non-amenability.
+
+(c) Treat both groups at once. For b ∈ {2, 0} let x_b = (sx_b, sx_b^b) and G_b = ⟨s, x_b⟩, so that G₂ = G and G₀ = G′, and put ℓ = 1 + b and e_b = 1 − b. For a word g in s, x_b let χ(g) be its exponent sum in x_b and δ = χ mod 2.
+
+*A formal identity.* The immediate sections of g have character sum ℓχ(g), and the second bit is translated by δ. Moreover
+  2Σ_{p=0,1} χ(g|_{p0}) = ℓ²χ(g) + ℓ e_b δ(g).  (35)
+To see this, write g = s^ε h with h a word in x_b, y_b = sx_bs and their inverses. Each letter contributes one sx_b and one sx_b^b across the two children, or their inverses, and they alternate the next input bit j together. A positive letter contributes ℓc_j to the undoubled sum, and a negative letter −ℓc_{1−j}, where (c₀, c₁) = (1, b). So the doubled contribution is ±ℓ² + ℓe_b(−1)^j. The alternating part sums to ℓe_bδ, and the leading s has no sections.
+
+*Divisibility and a dihedral quotient.* If g fixes n bits, then 2^{⌊n/2⌋} divides χ(g), by induction using (35), since δ = 0 for n ≥ 2 and ℓ is odd. So χ is well defined on G_b and extends continuously to the closure, with values in Z₂. On n bits, x_b has order exactly 2^{⌊n/2⌋}. There is a dihedral quotient with rotation R of this order and reflection S, given by
+  Δ(g) = S^ε R^l,  l = (ℓχ(g) − 2χ(g|₁))/e_b.  (36)
+It is the formal map s ↦ S, x_b ↦ R, and it descends by the divisibility just proved, applied also to the section at 1, which fixes n − 1 levels.
+
+*Fibre product.* In the action on n + 1 bits, n ≥ 1, the first-level stabiliser consists, through its two sections, of exactly the full fibre product of two copies of the n-bit group over this dihedral quotient, glued by
+  R ↦ R⁻¹,  S ↦ SR^ℓ.  (37)
+Indeed the section pairs of the generators are (u, v) and (v, u) with u = sx_b and v = sx_b^b. Each projection is onto, since b − 1 = ±1. The two kernels of the projections are equal by symmetry, and modulo them the pairs form the graph of an automorphism exchanging u and v. That automorphism must invert x_b and send s to sx_b^ℓ. The involution relation forces s to invert x_b^ℓ, hence x_b, since the order of x_b is a power of 2. So the common quotient is at most the dihedral group above, and it equals it because (37) exchanges the images of u and v. By induction, G_n and G′_n have the same order for every n (§8 checks this for n ≤ 9).
+
+*The conjugator.* Define 2-adic constants, for i ≥ 0,
+  c_i = 3^{−i},  d_i = −3^{−i−1},  t_i = (1 − 3^{−i})/2,  r_i = 2t_i,
+and tree automorphisms fixing the first bit by
+  T_i = (T_{i+1}, (x′)^{t_i} T_{i+1}).
+The 2-adic powers are taken in the procyclic closure of ⟨x′⟩, and each finite truncation is uniquely defined. Put F_i(g) = T_i g T_i⁻¹. We claim that F_i maps C onto C′ and satisfies
+  χ′(F_i(g)) = c_i χ(g),  l′(F_i(g)) = d_i l(g) + r_i ε(g).  (38)
+We prove membership and (38) at all indices i together, by induction on the depth n, reading both coordinates modulo 2^{⌊n/2⌋}. Depths 0 and 1 are immediate. The new section at p is
+  (x′)^{(p⊕ε)t_i} F_{i+1}(g|_p) (x′)^{−p t_i}.
+For the gluing (37) it suffices to check s and x. For s the two sections are opposite powers, as required. For x, the two section images in the dihedral quotient are reflections with indices r_{i+1} + d_{i+1} and r_{i+1} + 2d_{i+1} − 2t_i. Their sum is 1, which is exactly the gluing (37) for b = 0. Since the orders agree, F_i is onto at each depth.
+
+For the extra digit of χ at even depth, apply (35) in the target. Each T_i fixes two bits, and the grandchild at input p0 has output bits (p ⊕ ε, δ) under g. The correcting grandchild sections of T_i contribute δ(−t_i + 2t_{i+1}) in total to the target character sum at p0. The rest is the original sum scaled by c_{i+2}, by induction. Since (35) reads 9χ − 3δ in the source and χ′ + δ in the target, the identities
+  9c_{i+2} = c_i,  −3c_{i+2} − 2t_i + 4t_{i+1} = 1
+give the first formula of (38). At child 1 the character transforms as c_{i+1}χ(g|₁) − εt_i modulo the child precision, and substituting in (36) gives the second formula. This completes the induction. ∎
+
+**Corollary 6.8.** The closure C of G contains a dense, finitely generated, amenable subgroup, namely T₀⁻¹G′T₀. So no argument that uses only the closure C, as a closed subgroup of Aut(T) up to conjugacy, can prove that G is non-amenable. This covers level orders, Hausdorff dimension and the branch structure of the closure. Such an argument must use the marked discrete group.
+
+The conjugation does not identify the marked groups, and transfers no spectral radius between their walks. The right section of x′ has order two, while that of x is B, of infinite order. Conjugation by T₀ preserves the order of this section, because T₀ and x both fix the first bit. At the finite levels, x ∉ G′_n for 5 ≤ n ≤ 9 (§8). Compare Kionke and Schesler [KS], who construct amenable and non-amenable finitely generated groups with isomorphic profinite completions. (The comparison with [KS] is not in the refereed version.)
+
+### 6.5 The subgroup L = ⟨B⁴, AB³A⟩
+
+By Remark 6.5, freeness of L would make G non-amenable. Write C for the closure of G in Aut(T), 𝔇 for the closure of K₀ and L̄ for the closure of L. Let S = St_{L̄}(7), and let π_i: S → C be the section at the vertex i, for the 128 vertices of level 7.
+
+**Lemma 6.9 (the closure).**
+(a) χ extends to a continuous character C → Z₂, and every continuous homomorphism C → Q₂ is a multiple of χ.
+(b) On the closure H̄ of H, the pair of section characters (χ(h|₀), χ(h|₁)) has kernel exactly 𝔇.
+(c) C is a pro-2 group with Frattini subgroup Φ(C) = St_C(2). So a closed subgroup that maps onto C/St_C(2) ≅ (Z/2)², by (ε, δ), is all of C.
+(d) Every continuous homomorphism St_C(2) → Q₂ is a linear combination of the four characters g ↦ χ(g|_{ab}), a, b ∈ {0, 1}, and these span a space of dimension at most 3.
+(e) Every nontrivial closed normal subgroup of C contains ∏_{|v|=j} ι_v(𝔇) for some j.
+
+*Proof.* (a) Divisibility (Lemma 0.1, or (35)) makes χ continuous. A continuous homomorphism to the torsion-free group Q₂ kills s, so it is determined by its value at x.
+
+(b) H̄/𝔇 is abelian and topologically generated by x and y, so it is a quotient of Z₂². The section characters send x ↦ (1, 2) and y ↦ (2, 1), and this matrix is invertible over Z₂.
+
+(c) The level groups are 2-groups. C is topologically generated by two elements, so C/Φ(C) has dimension at most 2, and C/St_C(2) ≅ (Z/2)² by the translations (ε, δ). So Φ(C) = St_C(2).
+
+(d) Let φ: St_C(2) → Q₂ be continuous. By the fibre theorem (2), both child projections of St_G(2) are onto H: given h ∈ H, choose h′ ∈ H with image λ(h̄) in Q, which is possible since λ preserves the image ⟨ρ⟩ × C₃ of H. So conjugation by St_C(2) induces all of H̄ on ι₀(𝔇). Then φ∘ι₀ is an H̄-invariant character of 𝔇, so it vanishes on the closure of [H, K₀]. By Theorem 3.2 this has finite index in 𝔇, so φ∘ι₀ = 0, and likewise φ∘ι₁ = 0. So φ vanishes on 𝔇 × 𝔇, which by (b) is the common kernel of the four characters on St_C(2). The image of St_C(2) under the four characters is a closed subgroup of Z₂⁴, so it is a Z₂-submodule, and φ is the restriction of a linear functional. Finally, for g = (g₀, g₁) ∈ St_C(2) both g_b lie in H̄, and by (2) their coordinates i − j are opposite, since λ inverts ρ. This is one linear relation among the four characters, which are determined by the abelian coordinates through (1). (This proof of (d) is not in the refereed version, which states (d) without the invariance argument.)
+
+(e) The proof of Theorem 6.2(a) works in C, with closed derived subgroups, using Lemma 6.1 and continuity. ∎
+
+**Theorem 6.10.**
+(a) L acts on level 7 through a group of order 16. Each of the 128 sections π_i is onto C, and their kernels are pairwise distinct; none contains another.
+(b) L̄ contains ∏_{|v|=d} ι_v(𝔇) for some d ≥ 7.
+(c) The continuous homomorphisms S → Q₂ form a space of dimension 15, although S is topologically generated by 17 Schreier generators.
+(d) L is not elementary amenable.
+
+*Proof.* (a) The certificate `verify_L9.py` (§8) works with exact integers on level 9. It builds the 16-element Schreier transversal of L on level 7 and its 17 Schreier generators, which topologically generate S. It reads each χ(g|_i), |i| = 7, as one ninth of the sum of the four characters two levels further down, since the section characters sum to 3χ at each level. It certifies the following.
+- For every i, the images of the Schreier generators in C/St_C(2) span (Z/2)². The root flip of π_i(g) is the parity of the sum of the characters at i and its sibling, and the second-bit translation is the parity of χ(g|_i). So π_i is onto, by Lemma 6.9(c).
+- The 128 × 17 matrix of values χ(π_i(g)) has rank 15.
+- Whenever the columns of two vertices i ≠ j are proportional, the eight characters at the four vertices two levels below i and j, evaluated on the squares and commutators of the Schreier generators, have rank greater than 3.
+
+Suppose ker π_i = ker π_j. Then π_j = α∘π_i for a continuous automorphism α of C, so χ∘α is a multiple of χ by Lemma 6.9(a), and the two columns are proportional. The squares and commutators lie in Φ(S), so π_i maps them into Φ(C) = St_C(2), which α preserves. By Lemma 6.9(d), all eight characters are then functionals of π_i(g) in a space of dimension at most 3, contradicting the certificate. If ker π_i ⊆ ker π_j, then π_j factors through a continuous surjection C → C, which is injective because a finitely generated profinite group is Hopfian: pullback permutes its finitely many open normal subgroups of each index, and these intersect trivially.
+
+(b) Fix i. For j ≠ i, π_i(ker π_j) is a closed normal subgroup of C, nontrivial by (a). By Lemma 6.9(e), each contains ∏_{|v|=d_j} ι_v(𝔇) for some d_j. The closed commutator of two such products contains a deeper one, by Lemma 6.1 and continuity. So the iterated closed commutator Y_i of the groups ker π_j, j ≠ i, maps under π_i onto a group containing a deep product of copies of 𝔇. Since [X, Y] ≤ X ∩ Y for normal X and Y, Y_i lies in every ker π_j, j ≠ i, so Y_i = ι_i(π_i(Y_i)). Take a common depth over the 128 vertices.
+
+(c) Let φ: S → Q₂ be continuous. It vanishes on the product in (b): for |v| = d, the stabiliser of v in S maps onto C through the section at v (π_i is onto, and vertex stabilisers of C map onto C through their sections), so φ∘ι_v is a C-invariant character of 𝔇, which vanishes as in the proof of Lemma 6.9(d). On the open subgroup of S fixing level d + 1, the portrait g ↦ (χ(g|_v))_{|v|=d+1} has kernel exactly that product, by Lemma 6.9(b). So φ is a linear functional of the portrait there. Average it over the finite permutation image of S on level d + 1; conjugation permutes the portrait entries. Below each vertex of level 7 there is a single S-orbit, since π_i is onto C, which is level-transitive. The averaged functional is therefore a combination of the sums over these orbits, 3^{d−6}χπ_i. A character vanishing on an open subgroup vanishes, so the space is spanned by the 128 characters χπ_i, and its dimension is the rank 15 from (a).
+
+(d) Let 𝒱 be the class of closed subgroups V ≤ C that are supported in a nonempty union Y of cylinders of some depth e and contain ι_w(𝔇) for each of these cylinders w.
+1. Each V ∈ 𝒱 is topologically finitely generated. The product of the copies of 𝔇 is, by Theorem 3.2, and the quotient embeds in a finite permutation extension of copies of C/𝔇, which is virtually Z₂².
+2. Every nontrivial closed normal subgroup N of V ∈ 𝒱 lies in 𝒱. The orbits of V on the rays through Y are clopen and finite in number. This is because 𝔇 fixes three levels and its sections at depth 3 map onto C, which is transitive on the rays of the binary tree. In each orbit on which N moves a point, take a deep moved vertex. Double commutators with the copy of 𝔇 there, as in Theorem 6.2(a), give a full copy of 𝔇 four levels further down. Conjugating by V and passing to a common depth covers the orbit. Outside these orbits N acts trivially.
+3. No V ∈ 𝒱 has a dense elementary amenable subgroup. Use the hierarchy of elementary amenable groups that starts from finite and abelian groups and closes under extensions and directed unions; its classes are closed under subgroups. Suppose some V ∈ 𝒱 has a dense elementary amenable subgroup. We may take it finitely generated, by choosing elements that span V/Φ(V), which is finite by step 1. Among all such pairs, choose Λ ≤ V of least class. Λ is infinite and nonabelian, since V ⊇ ι_w(𝔇) and K₀ is nonabelian (Remark 3.3). A finitely generated directed union is attained at one stage, so Λ is an extension of a group of lower class by a normal subgroup N of lower class. If N = 1, Λ itself has lower class. Otherwise the closure of N is a nontrivial closed normal subgroup of V, so it lies in 𝒱 by step 2. It contains N as a dense subgroup, and hence a finitely generated dense subgroup of lower class. Either way, minimality is contradicted.
+4. By (b), L̄ ∈ 𝒱 (with Y the whole tree), and L is dense in L̄. So L is not elementary amenable. ∎
+
+*Remarks.* (i) This uses no passage of amenability to or from the closure. Whether L is amenable, or free, is open. A relation of L̄ in the pro-2 sense need not come from a word, so (c) does not show that L is not free. (ii) A free pro-2 group of rank r has open subgroups of index 16 that are free pro-2 of rank 1 + 16(r − 1). L̄ is topologically generated by two elements, so r ≤ 2 and the rank would be 17 or 1. So (c) shows that L̄ is not a free pro-2 group. (Remark (ii) is not in the refereed version.)
+
+## 7. Questions
+
+- Is G amenable? Equivalently (Theorem 6.2), is K₀ amenable? Is κ_G > 0?
+- Is L = ⟨B⁴, AB³A⟩ free? Is the hanging pair J = ⟨m₁, m₂⟩ of §6.2 free? Either would make G non-amenable.
 - Do the level Schreier graphs on V_n have a uniform spectral gap? Equivalently (Theorem 5.8), is inf a_n > 0? Does the matrix test (T) of §5.4 hold at every level?
 - Is every action relation of G already formally trivial at some depth? Equivalently, is E/W ≅ H?
 
-## 7. Computations
+## 8. Computations
 
-All five checks are deterministic and run in a few minutes.
+All ten checks are deterministic and together run in about five minutes.
 - `code/sections.py` (NumPy). On the actual action at depths 2–12 it checks:
   - s = AB⁻¹A, x = sA = A⁻¹B, A = sx, B = sx²;
   - the sections of x, y, U, V, r, t and p;
@@ -477,10 +704,24 @@ All five checks are deterministic and run in a few minutes.
   - the identities (17) and (18) on random vectors at levels 1–7 (error below 10⁻¹²);
   - for 1 ≤ n ≤ 12: a_n from the directed-walk formula (cross-checked against a direct null-space computation for n ≤ 9), κ_n, s_min(97I − 100Ψ), the inequality (22), and the equivalence (21) at a = 0.03. The values a₅, …, a₁₂ are 0.2057, 0.2089, 0.1810, 0.1383, 0.1225, 0.1078, 0.1081, 0.1013, and s_min(97I − 100Ψ) ≥ 15.678 throughout;
   - Remark 5.10 in exact rational arithmetic (symmetric elimination with Fractions).
+- `code/amenable.py` (NumPy and the standard library; added in version 3), for §6:
+  - the trial function of Proposition 6.4 in exact rational arithmetic: D = 10123/5000, R₁ = 1981/1250, R₂ = 5467/5000, det W = 76078181/25000000, tr(WJM₀J) = 10.6121, and a proof that the Rayleigh quotient exceeds 0.8926 (its value is 0.89269);
+  - the constant of Remark 6.5;
+  - on the level actions for n ≤ 14: the sections (29) of the hanging pair, n₁n₂⁻¹ = P[x⁻¹, y⁻¹]P⁻¹, and that f = [x, y] fixes three levels and flips bit 3 below every prefix;
+  - (28) with α = A, β = x for k = 3, …, 6, under both commutator conventions: U_k fixes 2k levels and its flip at bit 2k is one cylinder of length 2k − 4 with four free bits;
+  - the identity (34) for G′, k = 3, …, 6.
+- `code/comparison.g` (GAP; added in version 3): |G_n| = |G′_n| for 2 ≤ n ≤ 9 (2², 2³, 2⁵, 2⁸, 2¹⁴, 2²⁵, 2⁴⁷, 2⁹⁰), with the same s, while x ∉ G′_n for n ≥ 5.
+- `code/verify_L9.py` (Python standard library only; added in version 3): the certificate of Theorem 6.10(a), in exact integer and rational arithmetic on level 9. Output: `OK: index 16, 128 surjections, rank 15, 128 distinct kernels`. SHA-256 `c8197fee37d0960c48ea37be1a3d81d85465550525f8cb0e02e51a60660f6d76`.
+- `code/ball.cpp` (C++17; added in version 3), for Computation 6.6. It enumerates the ball of radius 16 of G by breadth-first search. Elements are compared through exact level-24 permutation tables. Two words are merged only after a proof of equality, either equal normal forms in C₂ ∗ Z or an exact section test, and they are kept apart only if some level-24 vertex has different images. Every merge through radius 16 is explained by C₂ ∗ Z normal forms, which gives the coincidence of balls. It also prints the exact return counts 4^{2n}μ^{*2n}(1) for 2n ≤ 32. About 15 seconds and 1.6 GB of memory.
+- `code/relator34.py` (NumPy; added in version 3): the relator of Computation 6.6 and two others of length 34 are trivial in G, by an exact section test (their section closure has three words), and on the level actions for n ≤ 14; their normal forms in C₂ ∗ Z are nontrivial.
 
 ## References
 
-- [FA] J. Fariña-Asategui, arXiv:2505.23142, Theorem C.
+- [BKN] L. Bartholdi, V. A. Kaimanovich and V. V. Nekrashevych, *On amenability of automata groups*, Duke Math. J. 154 (2010), 575–598, arXiv:0802.2837, Theorem 1.2.
+- [FA] J. Fariña-Asategui, *On a question of Abért and Virág*, Proc. Amer. Math. Soc. (2026, online first), doi:10.1090/proc/17651, arXiv:2505.23142, Theorem C.
+- [Gr] R. I. Grigorchuk, *Just infinite branch groups*, in: M. du Sautoy, D. Segal and A. Shalev (eds.), New Horizons in pro-p Groups, Progr. Math. 184, Birkhäuser (2000), 121–179.
 - [Ju] K. Juschenko, *Non-elementary amenable subgroups of automata groups*, arXiv:1504.00610, Corollary 3.
+- [Ke] H. Kesten, *Symmetric random walks on groups*, Trans. Amer. Math. Soc. 92 (1959), 336–354; *Full Banach mean values on countable groups*, Math. Scand. 7 (1959), 146–156.
+- [KS] S. Kionke and E. Schesler, *Amenability and profinite completions of finitely generated groups*, Groups Geom. Dyn. 17 (2023), 1235–1258, arXiv:2106.08742, Theorem 1.1.
 - [Mac] N. MacAulay, *Group Theory of the Kolakoski Sequence*, arXiv:2605.14234 (May 2026): §§3.2–3.5, Definitions 5–13, Theorems 1–2.
 - [MC] J. Paglino, *MacAulay's conjecture on the groups of iterated run-length decoding*, kolakoski-results, results/structure/macaulay-conjecture (2026).

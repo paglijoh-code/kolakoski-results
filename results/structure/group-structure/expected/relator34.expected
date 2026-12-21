@@ -1,0 +1,3 @@
+AbABAbaBBAbaBAbABabaBaBabbABabaBAb trivial in G: True (section closure 3 words); normal form in C2*Z: [2, -1, 1, 2, -1, 2, -2, 1, -2, -1, 1, -2, 1, -1, 0] nontrivial: True
+aBAbbaBAbAbaBAbABabABBabABaBabABab trivial in G: True (section closure 3 words); normal form in C2*Z: [1, -1, -2, 1, -2, 2, -1, 2, 1, -1, 2, -1, 1, -2, 0] nontrivial: True
+AbAbABBabABAbAbABabaBAbbaBaBabaBaB trivial in G: True (section closure 3 words); normal form in C2*Z: [0, -1, 2, 1, -1, 2, -1, 1, -2, 1, -1, -2, 1, -2, 2] nontrivial: True

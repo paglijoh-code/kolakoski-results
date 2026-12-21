@@ -1,0 +1,8 @@
+n=2 log2|G_n|=2 log2|G'_n|=2 s equal: true x in G'_n: true
+n=3 log2|G_n|=3 log2|G'_n|=3 s equal: true x in G'_n: true
+n=4 log2|G_n|=5 log2|G'_n|=5 s equal: true x in G'_n: true
+n=5 log2|G_n|=8 log2|G'_n|=8 s equal: true x in G'_n: false
+n=6 log2|G_n|=14 log2|G'_n|=14 s equal: true x in G'_n: false
+n=7 log2|G_n|=25 log2|G'_n|=25 s equal: true x in G'_n: false
+n=8 log2|G_n|=47 log2|G'_n|=47 s equal: true x in G'_n: false
+n=9 log2|G_n|=90 log2|G'_n|=90 s equal: true x in G'_n: false
