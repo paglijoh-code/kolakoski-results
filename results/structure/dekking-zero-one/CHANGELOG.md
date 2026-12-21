@@ -1,0 +1,3 @@
+# Changelog
+
+v1 (draft): first release. Refereed blind (Theorems 1–3 and the hierarchy by one referee; the finite-height form by two; the minimising-history lemma and Theorem 4 twice, the second referee also supplying the proof of the tile-embedding lemma). Repairs applied: invariance mod π in passing from positive to full mass; scope of the uniform forcing statement; alternative I stated as stronger than Dekking's conjecture, with the proved hierarchy; Dekking's exact finite-derivative convention; trimming loss and margins in the radius-4 proof; the checker's scoring convention. Appendix B reruns a referee computation and is marked as not part of any proof.

@@ -2,20 +2,22 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1221121221221… be the Kolakoski sequence and X_K its two-sided hull. A *typed key of depth h* at a cut i of K is the letter K_{i+1} together with the h parity bits of i, P(i), …, P^{h−1}(i), where P(i) is the sum of the first i letters. If K omits some smooth word (that is, if Dekking's conjecture fails), then K misses a typed key of some depth h, given a tile-embedding lemma that we do not reprove. We prove that if some typed key of depth h is missing, then:
+**Abstract.** Let K = 1221121221221… be the Kolakoski sequence and X_K its two-sided hull. A *typed key of depth h* at a cut i of K is the letter K_{i+1} together with the h parity bits of i, P(i), …, P^{h−1}(i), where P(i) is the sum of the first i letters. If K omits some smooth word (that is, if Dekking's conjecture fails), then K misses a typed key of some depth h (Lemma 0.2, the tile-embedding lemma, proved here in version 2). We prove that if some typed key of depth h is missing, then:
 
 1. every factor of K has *two-return rank* at most S₀ = 2^h − 2 (Lemma 2.1; the rank counts nested pairs of repeated factors with independent letter-count parities);
 2. for **every** ergodic invariant law ξ on X_K, the support of ξ or the support of its run-length derivative Dξ contains a *parity marker*, a word all of whose occurrences in any one point are at even distance (Theorem C). Hence every adjacent pair of levels of the derivative chain of ξ carries a measurable parity lock, found almost surely by a finite search;
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
-**Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. One input, the tile-embedding lemma, is used only to pass from "K omits a smooth word" to "K misses a typed key", and is not proved here (§0).
+**Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
 **Prior art.**
 - **Measurable versus continuous eigenvalues.** A parity lock is an eigenfunction for the eigenvalue −1. For linearly recurrent and finite-rank Cantor systems, Bressaud, Durand and Maass characterise measurable and continuous eigenvalues by summability conditions on return times, and give systems with measurable eigenvalues that are not continuous [BDM1, Theorem 1 and Proposition 12], [BDM2, Theorem 3 and §5]. Theorem C is of a different kind: a combinatorial hypothesis on K (a missing key) forces a *finite* marker on every ergodic support, and the minimal case upgrades it to a continuous lock. K is not known to be linearly recurrent or of finite rank.
 - **Dekking's question.** That K contains every smooth (C^∞) word is part of Dekking's conjecture [De]; Dekking shows that it is equivalent to complement (mirror) invariance of the language of K [De, p. 7 of the 1995 report].
+- **The tile-embedding lemma.** Its proof is the usual induction on height through the finite derivative, as in the proofs that every smooth word occurs in a smooth sequence [CH, Theorem 1.30] or in the two-sided smooth hull [MWW, Lemma 2.3]. We found the tile form (a factor of an expansion of one letter with prescribed colours) stated nowhere.
+- **Lifting both parities.** Lemma 3.2 uses that occurrences of a word at both parities emit complementary expansions; for one-sided smooth sequences this is Henry's Lemma 8.2.2(iii) [He, p. 111].
 - **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic; this is from the author's earlier unpublished work, and is not used here.
 - **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), and Theorem C.
 
@@ -31,7 +33,25 @@
 
 There are 2^{h+1} possible keys. We say K *misses a key of depth h* if one of them occurs at no cut of K.
 
-**Smooth words and the embedding input.** A finite word is smooth (a C^∞-word [De]) if it and all its iterated run-length derivatives are words over {1, 2}. Applying the run rule h times to a letter c with phases b₁, …, b_h gives the *tile word* W_h(c; b₁…b_h), the word occupying [P^h(i), P^h(i+1)) when the key at i is (c; b). If a tile word W_h(Y) is omitted from K, then the key Y is missing. The **tile-embedding lemma** says that every smooth word is a factor of some tile word. With it, *if K omits a smooth word then K misses a key of some depth h*. We use the lemma only for this translation and do not prove it here; all results below are stated under the hypothesis "K misses a key of depth h", which does not need it.
+**Smooth words.** A finite word is smooth (a C^∞-word [De]) if it and all its iterated finite derivatives are words over {1, 2}, with Dekking's convention for the finite derivative D: for a word w with run lengths r₁, …, r_m, all at most 2, D(ε) = ε; if m = 1 then D(w) = 2 when r₁ = 2 and D(w) = ε when r₁ = 1; if m ≥ 2 then D(w) = (r₁, …, r_m) with r₁ deleted if r₁ = 1 and r_m deleted if r_m = 1. (Deleting both boundary runs regardless of length gives a larger class, for which Dekking's conjecture is false.) Factors of K are smooth [De].
+
+**Tile words.** For a letter a ∈ {1, 2} and a word v, E_a(v) is the word with runs of lengths v₁, v₂, … and letters a, 3 − a, a, …. Put W₀(c) = c and W_h(c; b₁…b_h) = E_{1+b_h}(W_{h−1}(c; b₁…b_{h−1})), the *tile word*. Applying the run rule h times to a letter c with phases b₁, …, b_h gives W_h(c; b), the word occupying [P^h(i), P^h(i+1)) when the key at i is (c; b). If a tile word W_h(Y) is omitted from K, then the key Y is missing.
+
+*[Lemmas 0.1–0.2 and Corollary 0.3 are new in version 2. Not in the refereed version of this note: the proof was written and checked by the blind referee of another note that uses the same lemma.]*
+
+*Concatenation rule.* E_a(xvy) = E_a(x)·E_{a′}(v)·E_{a″}(y), where a′ is a flipped |x| times and a″ is a′ flipped |v| times. If x ≠ ε the last letter of E_a(x) is 3 − a′; if v ≠ ε the first letter of E_{a″}(y) is opposite to the last letter of E_{a′}(v).
+
+**Lemma 0.1 (interior re-embedding).** If v is a factor of a tile word W_h(c; b), then for some a ∈ {0,1}^h the tile word W_{h+4}(2; 0000a) can be written x·W_h(c; b)·y with x, y nonempty.
+
+*Proof.* W₄(2; 0000) = 12211 =: U. Let q = 1 if c = 2 and q = 3 if c = 1, so U[q] = c with 0 < q < 4 (zero-based). Put V₀ = U and I₀ = [q, q+1). Given V_{j−1}[s, e) = W_{j−1}(c; b₁…b_{j−1}) with s ≥ 1 and e < |V_{j−1}|, choose a_j ≡ b_j + s (mod 2) and V_j = E_{1+a_j}(V_{j−1}). By the concatenation rule the block expands starting with colour 1 + b_j, so to W_j(c; b₁…b_j), and it is preceded and followed by the expansions of nonempty words, which are nonempty. After h steps V_h = W_{h+4}(2; 0000a₁…a_h) contains W_h(c; b) with nonempty words on both sides. ∎
+
+**Lemma 0.2 (tile embedding).** Every smooth word w is a factor of a tile word W_h(c; b) with h ≥ 4.
+
+*Proof.* Induction on |w|; w = ε is trivial.
+- If D(w) = ε and w ≠ ε, then w is one run of length 1 or two runs of length 1, so w ∈ {1, 2, 12, 21}, each a factor of 12211 = W₄(2; 0000).
+- Otherwise v := D(w) is smooth (its derivatives are those of w) and |v| < |w| (|D(w)| ≤ m ≤ |w|, and if m = |w| then r₁ = 1 is deleted). By induction and Lemma 0.1 there is a tile word T = W_h(c; b) = xvy with x, y nonempty. Let α be the first run of w if m ≥ 2 and it has length 1, and α = ε otherwise; let β be the last run of w if m ≥ 2 and it has length 1, and β = ε otherwise. The runs of w between α and β have lengths v and alternate in colour; let γ be the letter of the first of them. Then w = α·E_γ(v)·β, where α, if present, is the single letter 3 − γ, and β, if present, is the letter opposite to the last letter of E_γ(v). Choose b′ ∈ {0, 1} such that 1 + b′ flipped |x| times is γ. By the concatenation rule E_{1+b′}(T) = E(x)·E_γ(v)·E(y) = W_{h+1}(c; b, b′), where E(x) is nonempty and ends with 3 − γ, and E(y) is nonempty and begins with the letter opposite to the last letter of E_γ(v). So w = α·E_γ(v)·β is a factor of W_{h+1}(c; b, b′). ∎
+
+**Corollary 0.3.** *If K omits a smooth word, then K misses a typed key of some depth h.* Indeed, take w ∉ L(K) smooth and W_h(c; b) ∋ w by Lemma 0.2; if the key (c; b) occurred at a cut i of K, the tile K[P^h(i), P^h(i+1)) = W_h(c; b) would contain w. So the results below, stated under the hypothesis "K misses a key of depth h", apply whenever Dekking's conjecture fails.
 
 **The hull.** X_K is the set of two-sided sequences all of whose finite factors occur in K. It is compact and shift-invariant; S is the shift and C the letter complement. Every point of X_K is mixed (contains both letters) and has runs of length at most 2. A factor of a point of X_K extends to arbitrarily long factors on the left, so it occurs in K arbitrarily far from the start; in particular L(X_K) ⊆ L(K), where L denotes the language (set of finite factors).
 
@@ -104,7 +124,7 @@ In particular D(y) ∈ supp Dξ for every run start y ∈ supp ξ, and every wor
 (b) for every such ξ and every j ≥ 0, one of D^jξ, D^{j+1}ξ has a measurable lock, given by the parity of the position of any occurrence of a marker; a marker occurs almost surely, at a distance that may depend on the point;
 (c) for every minimal subsystem A of X_K, either A or DA has a continuous lock.
 
-The proof uses the phase group only at the fixed depth h of the missing key. If K omits a smooth word, the hypothesis holds for some h, given the tile-embedding lemma (§0).
+The proof uses the phase group only at the fixed depth h of the missing key. If K omits a smooth word, the hypothesis holds for some h, by Corollary 0.3.
 
 *Proof.* Write Y = supp ξ and Z = supp Dξ. By Lemma 3.1(c), Dξ is ergodic and Z = D(Y ∩ B). Since L(Y), L(Z) ⊆ L(K), every factor of a point of Y or Z has rank at most S₀.
 
@@ -130,7 +150,7 @@ This proves (a). The disjunction cannot be collapsed: when λ = length, the lift
 
 The uniqueness hypothesis is not supplied by a lock on one subsystem.
 
-**Contrapositive.** If, for a single ergodic law ξ on X_K, neither supp ξ nor supp Dξ has a parity marker, then K contains every typed key of every depth (and hence, given the tile-embedding lemma, every smooth word).
+**Contrapositive.** If, for a single ergodic law ξ on X_K, neither supp ξ nor supp Dξ has a parity marker, then K contains every typed key of every depth (and hence, by Corollary 0.3, every smooth word).
 
 ## 5. A remark for experiments
 
@@ -157,5 +177,9 @@ On row 15 the program also checks its minimal-word shortcut against an exhaustiv
 
 - [BDM1] X. Bressaud, F. Durand, A. Maass, *Necessary and sufficient conditions to be an eigenvalue for linearly recurrent dynamical Cantor systems*, J. London Math. Soc. 72 (2005), 799–816; arXiv:0801.4619. Theorem 1, Proposition 12.
 - [BDM2] X. Bressaud, F. Durand, A. Maass, *Eigenvalues of finite rank Bratteli–Vershik dynamical systems*, arXiv:1208.3348 (preprint). Theorem 3, §5.
+- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorem 1.30.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
+- [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Lemma 8.2.2 (p. 111).
 - [Ko] W. Kolakoski, Problem 5304, Amer. Math. Monthly 72 (1965), 674.
+- [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). Lemma 2.3.
+
