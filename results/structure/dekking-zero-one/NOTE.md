@@ -17,11 +17,21 @@ Version 2 adds §9, *Complexity and periodic obstructions*:
 8. **Periodic obstructions (Theorem 7, Propositions 9.1–9.3).** X contains a linearly recurrent point if and only if a finite cyclic graph condition holds, if and only if X has a proper linearly recurrent Δ-periodic subshift; each would give alternative II and an unbalanced invariant measure. Δ is topologically mixing on X. If every shift-invariant probability on X has mean letter 3/2, then X has no proper minimal Δ-periodic subshift at all; and a minimal Δ-periodic cycle is linearly recurrent if and only if it has no free step, if and only if it has linear complexity.
 9. **A minimality criterion (Theorem 8).** X is minimal if and only if no minimal subshift of X has a continuous eigenvalue −1.
 
+Version 3 adds §10, *Rates, palindromes and a hitting formulation*:
+
+10. **One target (Theorems 9–10).** Two explicit maps σ (shift) and Υ act on binary rays, the ray at a cut recording the letter after it and its first-child colours. Minimality of X, alternative I, N and the existence of a linearly recurrent point of X are equivalent, respectively, to: for every d, one cost at which every ray is mapped to a ray beginning with 1^d 2; such hits at a density-one set of costs, uniformly; a hit for each ray; and a finite orbit of one ray. X is minimal if and only if every minimal subshift of X contains arbitrarily long palindromes, and a minimal subshift with arbitrarily long palindromes has third derivative equal to the orbit closure of the centred Kolakoski point.
+11. **Two growth rates (Theorem 11, Proposition 10.1).** The shortest and the longest n-fold expansions of a letter 2 have lengths λ₋^{n+o(n)} and λ₊^{n+o(n)}, where λ₋ and λ₊ are the least and the largest mean letter of a law fixed by the Palm derivative. λ₋ ≤ 3/2 ≤ λ₊, both lie in [1.49992, 1.50008], and if λ₋ = λ₊ then X has no proper minimal Δ-periodic subshift (in particular no linearly recurrent point). An exact recursion reduces the summability of the ratio of the two lengths to the discrepancies of expansions near the length extremes.
+12. **Reformulations of λ₋ = λ₊ (Theorems 12–15).** A closed-path test on a graph with two edges per state, whose value Θ satisfies G/2 ≤ Θ ≤ 2G with G = log(λ₊/λ₋), and its finite truncations; one-sided finite certificates for each rate; a bounded ratio of the two lengths ⟺ a solution of one eigenvalue equation that is bounded above and away from zero; an entropy formula for λ₊; and two explicit witnesses, one of which any gap must produce.
+13. **A self-similar measure (Theorems 16–17).** The lengths of the expansions of a 2 are the cylinder masses of the unique stationary law ν of an iterated function system with exact overlaps. The ratio of the two lengths is bounded exactly when the density of ν with respect to the fair measure is bounded above and below, and the two rates are equal exactly when ν has uniform local dimension 1. ν is either equivalent or singular to the fair measure, with a square-sum criterion.
+14. **The entropy inequality for special laws (Theorems 18–20).** The inequality equivalent to λ₊ = 3/2 holds strictly for every reflection-symmetric law (whose mean excess cost is then at least 73/102), quantitatively near symmetry, for laws with positive transitions and memory variation δ_d with Σδ_d < ∞ and liminf 2^d δ_d = 0 (including positive finite-order Markov laws), and for stationary Markov laws of order at most two. It is sharp, so a proof in general must be exact at an extremal law, which numerically lies far from symmetry.
+
 None of these settles Dekking's conjecture, and we do not know whether Γ is 0 or 1.
 
 **Status.** Every theorem is proved here. Theorems 1–3, Corollary 1.1 and Proposition 6.1 were refereed blind by one independent referee, and Propositions 2.1–2.2 by two; the minimising-history lemma (§3) and Theorem 4 were refereed blind twice (once in an earlier form, once in the form used here); no step was found wrong and no gap was found. All referee repairs are applied, in particular: the passage from positive mass to full mass by ergodicity (§4.1, §4.4); the scope of the uniform forcing statement (§3, (v)); the up-front statement that alternative I is stronger than Dekking's conjecture (abstract and Corollary 1.1); Dekking's exact convention for finite derivatives (§0.1); the trimming loss and margins in §7. The tile-embedding lemma (Lemma 0.3), which earlier versions of this argument used as an unproved input, is proved here; the proof was written and checked by the second referee of Theorem 4. The two descriptions of the minimising history (for X in Theorem 1, for K's hull in Theorem 4) come from two refereed write-ups of one argument; joining text is marked. Text added for readability that no referee saw is marked *[Not in the refereed version]*. `check.sh` reruns the computations.
 
 **Status of version 2 (§9).** Theorem 5, Theorem 7, Propositions 9.1–9.3 and the proof of Theorem 8 given here come from one write-up, refereed blind once; Theorem 6, its computation (Appendix C) and a second proof of Theorem 8 come from an independent write-up, refereed blind once. No step was found wrong and no gap was found in a stated result. Repairs applied: the order of quantifiers, the single fixed history and the backward genericity in Lemma 9.5; the margin induction for the markers in §9.7; the output bits included in the graph count J(C₀); the order of the hypotheses in Theorem 6 (Theorem 4's hypothesis ⟹ (P) ⟸ (C), not "(C) is weaker"); the inputs of the second proof of Theorem 8 named exactly; and, on a referee's recommendation, the band form of Theorem 5(b), which upgrades the conclusion of Theorem 6 to alternative I. The two write-ups overlap in Theorem 8 and in Theorem 5(b) ⊇ Theorem 6; both are credited.
+
+**Status of version 3 (§10).** Theorems 9–11, Proposition 10.1 and Lemma 10.4 come from one write-up (Lemma 10.4 from the write-up behind §9), Theorems 12–15 from a second, Theorems 16–17 and Proposition 10.2 from a third, and Theorems 18–20 from a fourth; each was refereed blind once. No step was found wrong. The referee of the third write-up found two gaps in stated proofs and closed both (Theorem 17(a) and (b) below), and one gap in a converse, which is omitted; no gap was found in the other three write-ups' results stated here. Repairs applied: the ray at a cut includes the letter after the cut, the convention under which (10.1) holds (the referee checked (10.1) numerically; §10.0, Lemma 10.1); the invariant and the bounded start of the growing double (Lemma 10.2); the interior-ancestor estimate in Theorem 9(iv) and the use of T-invariance of spatial minimality in Theorem 9(i); the exact scope of the exclusion in Theorem 11(c), and the remark that finite tables cannot decide whether λ₋ = λ₊; the lower bound G/2 ≤ Θ in Theorem 12(a); the closing argument through prefix agreement after l labels, the one-term truncation error and the repetition argument (§10.7); the one-sided certificates of Theorem 12(c), added on the referee's recommendation with the referee's proof; regular conditional laws and the use of Kac's formula in Theorem 14; the embedding of smooth words and the conditional fairness of colours in Theorem 15; the monotonicity of the extreme cylinder densities in Theorem 17(a), without which the proof gives only the square of the ratio; the referee's proof that ν ≪ 𝔪 implies 𝔪 ≪ ν, replacing an invalid symmetric argument (Theorem 17(b)); the injectivity of the maps χ_{k,i}; the exceptions to the exact two-fold overlap; the citations for Weakley's conjecture and for the {1, 3} substitution; in Theorems 18–20, the quantified size of the excluded neighbourhood of symmetry and the sharpness of (10.8) (Remark 10.3), the reason some section of ρ changes a letter, the choice of a starting prefix of positive mass, and the general forms of the cylinder identities in Theorem 20. Omitted: the converse of the discrepancy criterion in the third write-up (a gap; §10.9), its heuristic remarks on quasi-compactness and finite-type presentations, the fourth write-up's information-dimension identity and its consequences (correct, but not needed here) and its reformulation of the remaining case, results of the first write-up proved only at sketch level or not needed here, and the numerical tables of the write-ups.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
@@ -33,7 +43,8 @@ None of these settles Dekking's conjecture, and we do not know whether Γ is 0 o
 - *Smooth words and their factors.* L(X) is the set of smooth words [MWW, Lemma 2.3], [CH, Theorem 1.30] (one-sided). The proof of the tile-embedding lemma (Lemma 0.3) is the usual induction on height used there; we found the tile form (a factor of an expansion of one letter, for prescribed colours) stated nowhere.
 - *Own earlier work.* The rank and the key-forcing lemma are from our note [OM]. The opposite-parity score, Γ and its finite-height form (§2) are from the author's unpublished work and are proved here in full.
 - *Complexity and recurrence (§9).* The factor complexity of smooth words is Ω(n^{2.7095}) and O(n^{2.7095+0.00023}) [CH, Thm 1.31, Cor. 1.38]; Theorem 5(a) is a weaker self-contained bound. The band (9.0) is from the letter-frequency bound [CH, Prop. 5.1]. Cassaigne and Henry prove that if K is uniformly recurrent and omits a smooth word, then K is linearly recurrent and morphic [CH, Thm 1.40(ii)]; Theorem 7 and Proposition 9.3 are statements of this kind for arbitrary points and minimal subshifts of X. Over same-parity alphabets the Δ-periodic smooth sequences are linearly recurrent and every smooth sequence has linear complexity [He, Cor. 8.1.4, Thm 8.1.6]; the {1, 3} contrast in Remark 9.1 is from Henry's thesis. The proof of Theorem 8 is the two-sided form of Henry's induction on word length with the both-parity lifting [He, Lemma 8.2.2, proof of Thm 8.1.5]. Mitchell, Walton and Whittaker prove chain mixing of (X, S) [MWW, Theorem A]; we found no statement about mixing of Δ.
-- **New, to our knowledge:** Theorem 1 and Corollary 1.1, Theorem 2, Theorem 3, Theorem 4 and Proposition 6.1; in version 2, Theorems 5–8 and Propositions 9.1–9.3 (for version 2 we rechecked our reading notes on [CH], [He], [MWW] and [JMPR]; no new search was run). Searches: arXiv API (all fields "kolakoski", newest 60; "smooth words"; S-adic minimality), the full texts of [MWW] v2, [CH] v6, [JMPR], [He], [BD], and our reading notes on the sources in the references.
+- *Rates, palindromes and the length measure (§10).* The inequalities λ₋ ≤ 3/2 ≤ λ₊ and the fair mean 2(3/2)^{n−1} of the lengths of expansions of a 2 are elementary (complementary last colours). The nearest published statement about the spread of these lengths is Weakley's conjecture on bispecial lengths [We], [CH, Theorem 1.23, Conjecture 1.24] (Remark 10.2); the normalisation of (10.9) is the fair-average identity behind [CH, Theorem 1.31], so Theorem 16(b) is its measure-theoretic form. The point z_K is the classical two-sided fixed point built from K. The {1, 3} substitution of §10.11 and its Perron root are Baake and Sing's [BS]; the same-parity comparison is from Henry's thesis [He]. Uniqueness of the stationary law uses the backward-iteration principle [Le], [Hu]; singularity of distinct Bernoulli measures is Kakutani's theorem [Ka]; the martingale facts are standard [Du].
+- **New, to our knowledge:** Theorem 1 and Corollary 1.1, Theorem 2, Theorem 3, Theorem 4 and Proposition 6.1; in version 2, Theorems 5–8 and Propositions 9.1–9.3 (for version 2 we rechecked our reading notes on [CH], [He], [MWW] and [JMPR]; no new search was run); in version 3, Theorems 9–20 and Propositions 10.1–10.2, except as stated in the previous item (for version 3 no systematic search was run; the referee of Theorems 16–17 knew of no such statement in [CH], [BS], Dekking's papers or the literature on random substitutions). Searches: arXiv API (all fields "kolakoski", newest 60; "smooth words"; S-adic minimality), the full texts of [MWW] v2, [CH] v6, [JMPR], [He], [BD], and our reading notes on the sources in the references.
 
 ---
 
@@ -560,6 +571,485 @@ Conversely, suppose X is not minimal and let u be a shortest avoidable word. The
 
 The second write-up proves the same equivalence differently: through the rank, using the step D(V) = ∅ of the proof of [OM, Lemma 2.1] for arbitrary words, Steps 1, 2 and 4 of the proof of [OM, Theorem C] for spatially minimal Y ⊆ X with bounded rank on L(ΔY), and the tile-embedding Lemma 0.3. Neither proof bounds the length at which parity pins must disappear. A shortest avoidable word u = a′Wb′ of length at least 3 has a bispecial interior W, since a′W and Wb′ occur in the avoiding minimal system together with their other extensions; this reduces the induction to the first parity pin, which is the open step.
 
+---
+
+## 10. Rates, palindromes and a hitting formulation
+
+*[New in version 3.]* This section adds results from four further write-ups, each refereed blind once. First, minimality of X, alternative I, N and the cycle condition (9.4) all reduce to one hitting problem for two explicit maps on binary rays, and long palindromes force the orbit closure of the centred Kolakoski point (Theorems 9–10). Second, the extreme lengths of the n-fold expansions of a 2 grow at two rates λ₋ ≤ 3/2 ≤ λ₊, which are the extreme mean letters of laws fixed by the Palm derivative; if the rates are equal, X has no proper minimal Δ-periodic subshift (Theorem 11, Proposition 10.1). Several exact reformulations of λ₋ = λ₊ follow (Theorems 12–15). Third, the tower lengths are the cylinder masses of the stationary law of an iterated function system with exact overlaps (Theorems 16–17, Proposition 10.2). Fourth, the entropy inequality equivalent to λ₊ = 3/2 holds for laws near symmetry and for regular laws (Theorems 18–20). None of these results proves λ₋ = λ₊, alternative I or minimality of X.
+
+### 10.0 Notation
+
+- **Rays.** A ray is r = r₀r₁r₂… ∈ {1, 2}^ℕ; σ deletes the first letter and C exchanges the letters. For a letter c put g_c(iu) = (3 − i)·g_i^c(u) (i ∈ {1, 2}). Each g_c maps prefixes of length n to prefixes of length n bijectively and is a homeomorphism of rays. Under r_j = 1 + β_j this is the phase update of §0.3: crossing a letter c maps the string of first-child colours at the cut before c to the string at the cut after c.
+- **The ray at a cut.** Let x₀, x₁, … be a chain of lifts in X (Δx_{j+1} = x_j, shifted to run starts as in §0.3). The ray at a cut of x_t **includes the letter after the cut**: r₀ is that letter, and r_j (j ≥ 1) is the colour of the run that expands its first-child descendant in x_{t+j}. So r is the infinite typed key (r₀; r₁ − 1, r₂ − 1, …) of §0.3 at that cut. The cut persists in x_{t+1}, as the boundary between the runs that expand the two letters next to it, and its ray there is σr. (The pasts of Lemma 9.3 and the strings g_W act on strings that exclude the letter; we keep the two conventions apart.)
+- **Transitions.** A cut between two unequal letters is a **transition**. Exactly one of the two letters is a 2 (the **double** of the transition). It is on the right if and only if r₀ = 2. In the next row the double has two equal children, so the cut between them is not a transition; one row later it is one.
+- **Expansions of a 2.** An **orientation ray** v ∈ {1, 2}^ℕ at a letter 2 lists the colour v_j of the first run of row j + 1 of its expansions. Write W_n(v) = W_n(2; v₀ − 1, …, v_{n−1} − 1) (§0.2) and L_n(v) = |W_n(v)|, which depends only on v₀, …, v_{n−2}. So L₀ = 1 and L₁ = 2. If the double of a transition with ray r is on the right, its orientation ray is σr. Put
+  ℓ₋(n) = min_v L_n(v),  ℓ₊(n) = max_v L_n(v),
+  so ℓ₋(1) = ℓ₊(1) = 2. For a word W put ω(W) = #₂(W) − #₁(W). Then |E_γ(W)| = |W| + #₂(W) = (3|W| + ω(W))/2, and replacing the last colour of an expansion by the other one replaces W_n(v) by C·W_n(v), which has the same length and the opposite ω.
+- **Palm derivative.** For a spatially invariant probability μ on X put Λμ(φ) = ∫ 1[x₋₁ ≠ x₀]·φ(Δx) dμ(x), and Δ̂μ = Λμ/‖Λμ‖. Then Δ̂μ is a spatially invariant probability on X, and ‖Λμ‖ = 1/b(Δ̂μ) (the density of run starts is the reciprocal of the mean run length at a run start, which is the mean of (Δx)₀). Λ is linear, and Δ̂ is continuous. [Standard facts about Palm measures and induced systems.] μ is **Palm-fixed** if Δ̂μ = μ. b(μ) is the mean letter, as in §9.0.
+- **The centred Kolakoski point** z_K and its orbit closure A_K = O(z_K) are defined in §10.3. (We avoid "J", which is used in §9.7.)
+- Spatially minimal, T-periodic, cycles, free and determined steps, alternatives I and II, and N are as in §§1, 9.0 and Corollary 1.1.
+
+### 10.1 Statements
+
+**Two maps on rays.** Define
+
+  Υ(r) = g_{r₁}(σ²r) if r₀ = 2,  Υ(r) = g_{3−r₁}^{−1}(σ²r) if r₀ = 1. (10.1)
+
+Give σ cost 1 and Υ cost 2. For t ≥ 0 let 𝒪_t(r) be the set of images of r under compositions of σ and Υ of total cost exactly t (𝒪₀(r) = {r}); the (σ, Υ)-orbit of r is the union of the 𝒪_t(r). For d ≥ 1, say that **t hits d for r** if some member of 𝒪_t(r) begins with 1^d 2. By §10.2, σr is the ray of the same cut one row later and Υ(r) is the ray of the cut between the two children of the double, two rows later, which is then a transition. So every member of 𝒪_t(r) is the ray of a transition in row t of any chain of lifts that realises r at a transition of row 0. The first d + 1 letters of a member of 𝒪_t(r) depend only on r₀ … r_{t+d}.
+
+**Theorem 9 (one target).** The following are equivalences.
+- (i) X is minimal ⟺ for every d there is t such that t hits d for every r.
+- (ii) Alternative I ⟺ for every d, sup_r n^{−1}·#{0 ≤ t < n : t does not hit d for r} → 0 as n → ∞.
+- (iii) N ⟺ for every d and every r there is t such that t hits d for r.
+- (iv) A cycle (9.4) exists (equivalently, by Theorem 7, X contains an LR point) ⟺ some ray has a finite (σ, Υ)-orbit.
+
+In (i), if t works then so does every larger cost, since 𝒪_{t+1}(r) ⊇ 𝒪_t(σr). So, for given (d, t), the condition in (i) is a finite test on the words of length t + d + 1. In (ii) the converse holds even with the limit taken for each r separately. In (iii) t can be bounded by a function of d alone, by compactness of the space of rays.
+
+*Remark 10.1.* (a) *One-sequence form.* (i) fails if and only if, for some d, there is one left-infinite sequence … a₋₂a₋₁a₀a₁ … a_d such that, for every t, no ray with prefix a[−t, d] is hit at cost t. (A word that misses at cost t, with its first letter deleted, misses at cost t − 1, since one may shift first; the lists of missing words are finite and nonempty, and König's lemma applies.) In this form the target row is fixed; in (iii) the starting row is fixed.
+(b) *Prefix counts.* A cycle (9.4) exists if and only if, for some ray r and some k ≥ 1, at most k distinct words of length k occur as prefixes of members of the (σ, Υ)-orbit of r. (The orbit is closed under σ and contains rays beginning with each letter, since Υ(1^∞) begins with 21 and Υ(2^∞) with 1. If the count fails to increase from some length k to k + 1, each prefix of length k has a unique continuation in the orbit, so the orbit is finite. Conversely a finite orbit has bounded prefix counts.)
+
+**Theorem 10 (palindromes).** Let Z ⊆ X be spatially minimal, and suppose that Z contains arbitrarily long palindromes, or arbitrarily long words w equal to the complement of their reversal. Then T³Z = A_K. Consequently:
+- (a) A spatially minimal T-periodic Z with this property equals A_K. A_K is T-fixed, and if it is proper it has no free step and is LR (Proposition 9.3). In every spatially minimal T-periodic cycle other than A_K, and in particular in every cycle with both free and determined steps, both kinds of palindromes have bounded length, with one bound for all members of the cycle.
+- (b) X is minimal if and only if every spatially minimal subshift of X contains arbitrarily long palindromes (equivalently, arbitrarily long words of one of the two kinds).
+- (c) In a spatially minimal T-periodic cycle other than A_K, the strings of equal consecutive first-child colours (along chains of lifts inside the cycle) have bounded length. Hence there is c′ > 0 such that, within the cycle, every h-fold expansion of a letter, even of a 1, has length at least c′(71/50)^h.
+- (d) If the ergodic minimiser π of §3 (Z = X) gives positive probability to subshifts with arbitrarily long words of one of the two kinds, then π = δ_{A_K}.
+
+**Theorem 11 (two growth rates).** (a) The limits λ₋ = lim_n ℓ₋(n)^{1/n} and λ₊ = lim_n ℓ₊(n)^{1/n} exist, and
+
+  λ₋ = min{b(μ) : μ Palm-fixed},  λ₊ = max{b(μ) : μ Palm-fixed}.
+
+For every spatially invariant probability μ on X and n ≥ 1,
+
+  ℓ₋(n)/3 ≤ ∏_{j=1}^{n} b(Δ̂^j μ) ≤ ℓ₊(n), (10.2)
+
+and ℓ₋(n)/ℓ₊(n) ≤ 3(λ₋/λ₊)ⁿ.
+(b) 71/50 ≤ λ₋ ≤ 3/2 ≤ λ₊ ≤ 79/50. With Input (9.0), 1.49992 ≤ λ₋ and λ₊ ≤ 1.50008.
+(c) Let Z ⊊ X be spatially minimal and T-periodic, with cycle Y₀, …, Y_{p−1}, f free steps, and means b_i as in Proposition 9.2 (so 2^f∏b_i is an algebraic integer). Then λ₋^p ≤ ∏_{i<p} b_i ≤ λ₊^p. Consequently, **if λ₋ = λ₊, then X has no proper spatially minimal T-periodic subshift**: no cycle (9.4) and no LR point (Theorem 7), and no minimal periodic cycle with free steps.
+
+*Scope.* The exclusion in (c) concerns spatially minimal periodic subshifts only. It does not exclude a proper T-periodic subshift that is not spatially minimal and has a determined step with no continuous selector, nor the case of alternative II without any proper periodic subshift. *Numerics.* By (b) the two rates differ, if at all, by a factor λ₊/λ₋ ≤ 1.000107; over 33 levels that is a factor of at most about 1.0035. So finite tables of ℓ±(n) (they are known exactly for n ≤ 33, with ℓ₊(n)/ℓ₋(n) growing slowly from 4.000 at n = 13 to about 4.109 at n = 33) cannot decide whether λ₋ = λ₊.
+
+The rates are equal if the ratio ℓ₊(n)/ℓ₋(n) is bounded, or merely if log(ℓ₊(n)/ℓ₋(n)) = o(n). An intermediate condition is
+
+  (Σ) Σ_{n≥1} ℓ₋(n)/ℓ₊(n) = ∞,
+
+which follows from a bounded ratio and implies λ₋ = λ₊ (otherwise (a) makes the series converge).
+
+**Proposition 10.1 (discrepancies near the extremes).** (a) For i ≥ 1, with W ranging over the i-fold expansions W_i(v) of a 2 and L_W = |W|, put
+
+  u_i = max_W (|ω(W)| − 3(ℓ₊(i) − L_W))/ℓ₊(i),  v_i = max_W (|ω(W)| − 3(L_W − ℓ₋(i)))/ℓ₋(i).
+
+Then u_i, v_i ∈ [0, 1], ℓ₊(i + 1) = ℓ₊(i)(3 + u_i)/2 and ℓ₋(i + 1) = ℓ₋(i)(3 − v_i)/2 exactly. With A_n = Σ_{1≤i<n} log((3 + u_i)/(3 − v_i)) = log(ℓ₊(n)/ℓ₋(n)),
+
+  (Σ) ⟺ Σ_{k≥0} 2^k exp(−A_{2^k}) = ∞. (10.3)
+
+In particular (Σ) holds if u_i + v_i ≤ 3/i + 3/(i log i) for all large i, and so if |ω(W)|/|W| ≤ 3/(2i) + 3/(2i log i) for all i-fold expansions W of a 2 and all large i. Only expansions W within |ω(W)|/3 of ℓ₊(i) or of ℓ₋(i) can make u_i or v_i positive.
+(b) Expand a 2 or a 1, chosen fairly, n times with independent fair colours; let L_n be the length of the result, l_n = L_n/(3/2)ⁿ, δ_n = |ω|/L_n for the result, and α_n = E(l_n δ_n). Then α_n is nonincreasing and
+
+  n·α_{n−1}² ≤ 18 log(ℓ₊(n)/(3/2)ⁿ). (10.4)
+
+So λ₊ = 3/2 forces α_n → 0.
+
+**Two edges at a double.** Reflecting the whole expansion of a 2 in space gives the expansion with orientation ray ρv, where
+
+  ρ(iu) = i·C·g_i²(u).
+
+ρ is an involution, fixes the first letter and changes the second, and L_n(ρv) = L_n(v). A **state** is a pair x = [v] = {v, ρv}; c₀(x) is its member with second letter 1 and c₁(x) = ρc₀(x). States carry the prefix metric of c₀. A **table** of memory d is a function of the first d letters of c₀(x); tables are taken strictly positive. For a member w of a state let k(w) be one plus the index of the first 2 in w (k(w) = ∞ if w = 1^∞), and y(w) = [σ^{k(w)}w]. The two members of [v] are the two children of the 2: following a child through singletons to its first descendant 2 takes k(w) rows and reaches a 2 whose state is y(w) (§10.7). If v₀ = 2 the two costs are 1 and 1; if v₀ = 1 they are 2 and some k ≥ 3, possibly ∞. For t > 1/2 and functions f ≥ 0 on states put
+
+  𝒜_t f(x) = Σ_{w∈x, k(w)<∞} t^{−k(w)} f(y(w)),  𝒜 = 𝒜_{3/2},  e_f = log(𝒜f/f). (10.5)
+
+For k ≥ 1 and i ∈ {0, 1} put χ_{k,i}(y) = [1^{k−1} 2 c_i(y)]; every edge x → y(w) with k(w) < ∞ has x = χ_{k(w),i}(y(w)) for exactly one i. A **closed path** is given by a cyclic list of labels (k_j, i_j), 0 ≤ j < r: the equations x_j = χ_{k_j,i_j}(x_{j+1}), x_r = x₀, have exactly one solution (§10.7). For a table f let Θ(f) be the supremum over closed paths of |r^{−1}Σ_{j<r} e_f(x_j)|, and Θ = inf_f Θ(f). For d ≥ 2 let Θ_d be the minimum, over tables of memory d with values in [1, (3/2)^d], of the maximum over the lists of length d³ with 1 ≤ k_j ≤ 3d of the same absolute average, where e_f is computed with only the terms of cost at most 3d in (10.5).
+
+**Theorem 12 (a closed-path test).** Put G = log(λ₊/λ₋).
+- (a) max{log(2λ₊/3), log(3/(2λ₋))} ≤ Θ ≤ 2G. Hence G/2 ≤ Θ ≤ 2G, and λ₋ = λ₊ if and only if Θ = 0.
+- (b) Θ_d → Θ as d → ∞. Hence λ₋ = λ₊ ⟺ liminf_d Θ_d = 0. Exact vanishing at a finite d is impossible:
+  Θ_d ≥ arsinh(((3/2)^{−d−3} − (3/2)^{−3d})/2) > 0.
+- (c) (One-sided certificates.) λ₊ = inf{t > 1 : 𝒜_t f ≤ f for some table f} and λ₋ = sup{t > 1 : 𝒜_t f ≥ f for some table f}.
+
+So the remaining step for λ₋ = λ₊ is an explicit inequality: for every ε > 0 and arbitrarily large d, one table of memory d for which the product of the local ratios 𝒜f/f along every listed closed path lies between exp(−εd³) and exp(εd³). Each certificate in (c) is a finite computation on a table of memory d (about 3d·2^d exact terms and one tail bound). *[Not a result: the referee's floating-point computation of one-sided certificates gave 1.4907 ≤ λ₋ and λ₊ ≤ 1.5083 at d = 10, much weaker than Input (9.0). By (b), a certificate of this kind can only ever give a strict band around 3/2.]*
+
+**Theorem 13 (bounded ratio).** The following are equivalent.
+- (i) sup_n ℓ₊(n)/ℓ₋(n) < ∞.
+- (ii) There is a function f on states, bounded above and away from zero, with 𝒜f = f everywhere (no regularity is required).
+- (iii) There are tables f_j with sup_j max f_j/min f_j < ∞ and ‖e_{f_j}‖_∞ → 0.
+
+Moreover (Σ) holds if there are tables f_j and δ_j ↓ 0 with
+
+  ‖e_{f_j}‖_∞ ≤ δ_j,  sup_j δ_j·(max f_j/min f_j)² < ∞. (10.6)
+
+A solution in (ii) cannot be locally constant: if f ≥ 1, 𝒜f = f, and osc_l is the supremum of |f(x) − f(x′)| over states whose canonical members share l letters, then osc_{l+2} + (3/2)^{−2}osc_l ≥ (3/2)^{−l−3} for l ≥ 2; so osc_l is not o((3/2)^{−l}).
+
+**Theorem 14 (an entropy formula for λ₊).** Call a Borel probability β on rays w with k(w) < ∞ **admissible** if E_β k < ∞ and the states [w] and [σ^{k(w)}w] have the same distribution. Then
+
+  log λ₊ = max_β H_β(w₁ | [w]) / E_β k, (10.7)
+
+where the conditional entropy uses a regular conditional law; given [w], the letter w₁ determines w. Consequently λ₊ = 3/2 if and only if every admissible β satisfies
+
+  JS(β, ρ_*β) + log(3/2)·E_β(k − 1) ≥ log(4/3), (10.8)
+
+where JS is the Jensen–Shannon divergence with equal weights and natural logarithms. Only β with E_β(k − 1) < log(4/3)/log(3/2) ≈ 0.7095 need to be tested. Theorems 18–20 (§10.10) prove (10.8) for laws near ρ-symmetry and for regular laws.
+
+**Theorem 15 (two witnesses).** For a two-sided sequence (ξ_j)_{j∈ℤ} of spatially ergodic probabilities on X with Δ̂ξ_j = ξ_{j+1}, and t > 0, put w₀(t) = 1 and w_{j+1}(t) = t·w_j(t)/b(ξ_{j+1}) for all j ∈ ℤ. Then λ₋ = λ₊ if and only if neither of the following exists:
+- (a) such a sequence with Σ_{j∈ℤ} w_j(t) < ∞ for some t ≠ 3/2;
+- (b) a spatially ergodic ξ, a number 0 < t < 3/2 and n_i → ∞ with Δ̂^{n_i}ξ → ξ weakly and ∏_{j=1}^{n_i} b(Δ̂^jξ)/t^{n_i} → 1.
+
+Moreover, if λ₊ > 3/2, then (a) holds for every t ∈ (3/2, λ₊), and for each such t there is a Palm-fixed law of mean t with full support on X and at most countably many spatially ergodic components; these laws can be chosen mutually absolutely continuous. So full support alone cannot exclude λ₊ > 3/2.
+
+**The fair measure and the length measure.** Let 𝔪̃ be the uniform Bernoulli measure on rays and 𝔪 its image on states (the **fair measure**); ρ preserves 𝔪̃. Write [p] for the cylinder of rays with prefix p, and ν̃ for the ρ-symmetric lift ½Σ_i (c_i)_*ν of a law ν on states.
+
+**Theorem 16 (the tower-length measure).** (a) *Duality.* For t > 1/2 and bounded measurable f, g ≥ 0 on states,
+  ∫ g·𝒜_t f d𝔪 = ∫ f·ℒ_t g d𝔪,  ℒ_t g(y) = Σ_{k≥1, i∈{0,1}} (2t)^{−k} g(χ_{k,i}(y)).
+Each χ_{k,i} is injective and 𝔪(χ_{k,i}E) = 2^{−k}𝔪(E). In particular ∫ 𝒜_t f d𝔪 = (2/(2t − 1))∫ f d𝔪, so a positive 𝔪-integrable solution of 𝒜_t f = f exists only for t = 3/2; and ℒ = ℒ_{3/2} is the transition operator of the random iterated function system that applies χ_{k,i} with probability 3^{−k}.
+(b) *The length measure.* This system has exactly one stationary probability ν, and for every word p of length r ≥ 1
+
+  ν̃[p] = L_{r+1}(p)/(2·3^r). (10.9)
+
+The fair measure 𝔪 is the stationary probability of the same maps with probabilities 2^{−k−1}.
+
+So 𝔪 and ν are the images of two Bernoulli measures on the coding space (ℕ × {0, 1})^ℕ under the same coding map, and the coding has exact overlaps: a state x equals χ_{k,i}(y) for at most two pairs ((k, i), y), one for each member w of x with k(w) < ∞. So the fibres of the coding map are binary trees, full except over the countable set of states from which a path of edges reaches [1^∞]. On the coding space the two Bernoulli measures are mutually singular [Ka]; all the difficulty lies in the overlaps.
+
+**Theorem 17 (densities).** Write h = dν/d𝔪 when ν ≪ 𝔪.
+- (a) sup_n ℓ₊(n)/ℓ₋(n) = ess sup h / ess inf h, read as ∞ unless ν ≪ 𝔪. Also log λ₊ = log 3 + lim_n n^{−1} log max_{|p|=n} ν̃[p] and log λ₋ = log 3 + lim_n n^{−1} log min_{|p|=n} ν̃[p]. So λ₋ = λ₊ if and only if max_{|p|=n} |log(2ⁿν̃[p])| = o(n), that is, every lower and upper dyadic local dimension of ν̃ equals 1, uniformly.
+- (b) Either ν ≪ 𝔪 or ν ⊥ 𝔪; and ν ≪ 𝔪 implies ν ~ 𝔪.
+- (c) The nonnegative f ∈ L¹(𝔪) with 𝒜f = f 𝔪-almost everywhere are exactly the multiples of h (zero if ν ⊥ 𝔪). Every bounded nonnegative solution of 𝒜f = f agrees 𝔪-almost everywhere with such a multiple. In particular a solution as in Theorem 13(ii) forces ν ~ 𝔪 with h and 1/h bounded.
+- (d) With ω_n = ω(W_n(v)) and L_n = L_n(v): ν ≪ 𝔪 ⟺ 𝔪̃(Σ_n (ω_n/L_n)² < ∞) > 0 ⟺ 𝔪̃(Σ_n (ω_n/L_n)² < ∞) = 1. A sufficient condition is Σ_n E_{𝔪̃}[ω_n²]·(4/9)ⁿ < ∞.
+
+So bounded ratio says that dν/d𝔪 exists and is bounded above and below. An integrable solution of 𝒜f = f, which is what Perron–Frobenius-type theorems produce, carries no L^∞ information: by (a), ℓ₊(n)/ℓ₋(n) is governed exactly by ess sup h/ess inf h. The individual extremal rays play no role, since L_n is a cylinder function.
+
+**Proposition 10.2 (uniform balance).** Let ε(N) = sup{|ω(u)|/|u| : u smooth, |u| ≥ N}. (ε(N) → 0 is uniform balance in the sense of §9.0, by the empirical-measure argument of §9.7.)
+- (a) If ε(N) → 0, then λ₋ = λ₊ = 3/2.
+- (b) If Σ_n ε(c·(71/50)ⁿ) < ∞ for some (equivalently every) c > 0, then sup_n ℓ₊(n)/ℓ₋(n) < ∞.
+
+Uniform balance implies Keane's frequency statement for K, so this route to equal rates is at least as strong as that statement.
+
+*Remark 10.2 (the nearest published statement).* Weakley [We, Cor. 9], as restated by Cassaigne and Henry [CH, Theorem 1.23], bounds the complexity of smooth words between C₁n^ρ and C₂n^ρ, ρ = log 3/log(3/2), on windows L_i + 1 ≤ n ≤ ℓ_{i+1} + 1, where ℓ_i and L_i are the least and largest lengths of bispecial smooth words of height i. Weakley's conjecture is L_i ≤ ℓ_{i+1} [CH, Conjecture 1.24]. Those are lengths of bispecial words, not of expansions of a 2, and ℓ₊(n)/ℓ₋(n) ≈ 4.1 > 3/2 in the data, so the conjecture is not literally a bounded ratio; it is the nearest published statement about the spread of lengths at one height. Cassaigne and Henry prove their lower complexity bound [CH, Thm 1.31] through the *average* length in each generation; the normalisation Σ_{|p|=r} L_{r+1}(p) = 2·3^r of (10.9) is the same fair-average identity, so Theorem 16(b) is its measure-theoretic form.
+
+### 10.2 The cut calculation
+
+**Lemma 10.1 (rays at transitions).** Let x₀, x₁, … be a chain of lifts in X, and let r be the ray at a transition of x_t.
+- (a) The cut is a transition of x_{t+1}, with ray σr.
+- (b) The cut between the two children of the double is not a transition of x_{t+1}; it is a transition of x_{t+2}, with ray Υ(r) as in (10.1).
+- (c) Every ray occurs: for every r there is a chain of lifts with a transition of x₀ whose ray is r.
+
+*Proof.* (a) The runs that expand the two letters next to the cut have opposite colours, and the run after the cut is coloured r₁.
+(b) *Double on the right (r₀ = 2).* Its children in x_{t+1} are r₁r₁. In x_{t+2} the first child expands to a run of colour r₂ (the cut of (a) has ray σr), so the string of first-child colours at the cut between the two children (which excludes the letter) is obtained by crossing the letter r₁: it is g_{r₁}(σ²r). In x_{t+2} this cut is a transition, and its ray (which includes the letter) is that string. *Double on the left (r₀ = 1).* Its children are (3 − r₁)(3 − r₁), followed by the first child r₁ of the letter after the cut. If z is the string at the cut between the two children, crossing the second child gives the string at the old cut: g_{3−r₁}(z) = σ²r. So z = g_{3−r₁}^{−1}(σ²r).
+(c) Take x₀ ∈ X with a transition whose letter after the cut is r₀ (both letters occur in every point), and lift with the first-child colours r₁, r₂, … (Lemma 0.1). ∎
+
+`code/rays_and_towers.py` checks (10.1) on 3000 random towers of height 9 (Appendix D).
+
+**Lemma 10.2 (the growing double).** Let r be a ray, and consider a chain of lifts realising r at a transition of x₀.
+- (a) *Bounded start.* Some composition of σ and Υ of cost at most 4 maps r to a ray r′ with r′₀ = r′₁. (If r_k = r_{k+1} for some k ≤ 4, apply σ^k. Otherwise r₀ … r₅ alternate; apply σ at most once to reach a ray beginning with 21212; Υ maps it to a ray beginning with 122, and σ then gives 22.)
+- (b) At a transition with ray r′, r′₀ = r′₁, the double emits 22. Take as **root** the member of this 22 nearer to the transition, a 2 in the next row. Then, in every later row t, every cut of the descendant interval of the root, including the two exterior cuts, satisfies: a transition has its ray in 𝒪_t(r); a cut that is not a transition is one in row t + 1, with ray in 𝒪_{t+1}(r). From two rows after the root on, both exterior cuts are transitions.
+
+*Proof of (b).* The outer cut of the root is the old transition, with ray σr′; the inner cut is the cut inside the 22, which becomes a transition one row later with ray Υ(r′). Induction on t: a transition persists with ray σ applied (Lemma 10.1(a)), and a non-transition becomes a transition with its ray in 𝒪_{t+1}(r) by the induction hypothesis. The new cuts of row t + 1 are the cuts between the two children of the 2s of row t. Every 2 has a transition among its two neighbouring cuts in the interval (222 is not smooth, and a 2 inside a 22 has a transition on its other side), and Lemma 10.1(b) at that transition gives the ray of the new cut in 𝒪_{t+2}(r). Costs are counted from r. ∎
+
+The descendant interval of the root in row t is an expansion of a 2, of length at least c(71/50)^t (Lemma 9.2).
+
+**Markers.** For every prefix p of length k there is a smooth word U with a marked position such that, in every chain of lifts, an occurrence of U at the marked position of a row x_s with s ≥ k − 1 certifies a transition in x_{s−k+1} whose ray begins with p, located at a position determined by the occurrence. (Realise p at a transition of a chain of lifts, and let U be a factor of row k − 1 with a collar long enough to decode the k − 1 derivatives below it and the intervening cuts, as for the padded markers of §9.7.) We may enlarge U to contain, in addition, the complete descendant intervals of the two letters next to the certified transition, so that an occurrence of U inside the descendant interval of the root of Lemma 10.2 certifies a transition that lies within the root's descendant interval of row s − k + 1, or on one of its exterior cuts. We may also make U longer than every tile W_j(2; ·) with j below any prescribed bound, so that U cannot occur in the first rows of an expansion.
+
+### 10.3 The centred Kolakoski point
+
+**Lemma 10.3.** (a) There is z_K ∈ X such that for every R there is n₀ with (E₀ⁿy)[−R, R] = z_K[−R, R] for all y ∈ X and n ≥ n₀. Moreover E₀z_K = z_K, Δz_K = z_K, z_K[−j] = z_K[j] for all j, and z_K[0, ∞) = K.
+(b) If a transition of a chain of lifts has a ray beginning with 1^d 2, then d rows later the row agrees with C·z_K on [−R(d), R(d)] around the first-child descendant of the letter after the cut, where R(d) → ∞ depends only on d.
+(c) A_K := O(z_K) satisfies T A_K = A_K. If C·z_K ∈ A_K, then A_K = X. So if A_K is proper, C·z_K ∉ A_K.
+
+*Proof.* (a) After one application of E₀ the letter at 0 is 1 and the letter at −1 is 2. After two, the letter at 0 is a singleton 1 between two 2s (the block 2212 on [−2, 1]). From then on the fixed central block expands, with its central colour fixed, to a longer fixed block; since the letters at −1 and 1 are 2s, each expansion adds at least one letter on each side. This gives the uniform convergence, and E₀z_K = z_K, Δz_K = z_K. Expanding a block symmetric about a singleton central 1 of colour 1 gives a block of the same kind, so z_K is symmetric. Since E₀z_K = z_K, the runs of z_K from 0 on have lengths z_K[0], z_K[1], … and colours 1, 2, 1, …; this self-reading property with first letter 1 defines K.
+(b) Centre the rows at the first-child descendants of the letter after the cut. If the ray begins with 1^d 2, rows t + 1, …, t + d − 1 are obtained from row t by applying E₀ at the centre, and row t + d by E₁ = C·E₀. Apply (a).
+(c) T A_K = O(Δz_K) = A_K by §0.4. If C·z_K ∈ A_K, then C·A_K ⊆ A_K, so C·A_K = A_K. A complement-invariant subshift with T A_K = A_K contains both lifts of each of its points (Lemma 0.1), hence every tile W_h(2; b), hence every smooth word (Corollary 0.4(b)), and A_K = X. ∎
+
+### 10.4 Proof of Theorem 9
+
+**Lemma 10.4 (bounded hitting under N).** Assume N. For every smooth word U there is H such that, for every b ∈ {0, 1}^H, U is a factor of W_j(2; b) for some j ≤ H.
+
+*Proof.* Otherwise, by König's lemma, there is an infinite string b with U not a factor of any W_j(2; b). Embed the rows in points of X and centre them along a descendant path through site 3 of W₇, as in the proof of (4.2), so that the margins grow without bound on both sides. A weak limit of the centred rows of large index gives a point x all of whose derivatives Δ^i x omit U (each window of Δ^i x is, for large j, a window of row j − i). The closure of the union of the orbit closures O(Δ^i x), i ≥ 0, is a subshift Y with ΔY ⊆ Y that omits U, so it is proper. This contradicts N. ∎
+
+*Proof of Theorem 9.* Fix d, and let U_d be a marker (§10.2) for the prefix 1^d 2, enlarged as described there. An occurrence of U_d in row s of the root's descendant interval (Lemma 10.2) certifies a transition of row s − d, in that interval or on its boundary, whose ray begins with 1^d 2. By Lemma 10.2(b) this ray lies in 𝒪_{s−d}(r): s − d hits d for r.
+
+(i) ⟹. If X is minimal, it is uniformly recurrent, so U_d occurs in every smooth word longer than some N_d. The root lies in a row at most 5, so its descendant interval in row s has length at least c(71/50)^{s−5}, uniformly in r. So every large cost hits d, for every r.
+(i) ⟸. Let Z ⊆ X be spatially minimal and z ∈ Z. Choose t with t hits d for every r. Row 0 of the chain Δ^{t+d}z, …, Δz, z has a transition; its ray in this chain is known to length t + d + 1; extend the chain beyond z arbitrarily, which gives a ray r. A member of 𝒪_t(r) beginning with 1^d 2 is the ray of a transition of row t (Lemma 10.1), and its first d + 1 letters depend only on the chain up to z. By Lemma 10.3(b), z contains the central block of C·z_K of radius R(d). Letting d → ∞, C·z_K ∈ Z. So every spatially minimal subshift of X contains C·z_K, and they all coincide: X has a unique spatially minimal subshift Z₀. C·Z₀ and T Z₀ are spatially minimal (§9.0), so C·Z₀ = Z₀ = T Z₀. As in Lemma 10.3(c), Z₀ contains every tile W_h(2; b), so Z₀ = X, and X is minimal.
+(ii) ⟹. Under I, by (4.2) and §4.3, d(U_d) = 1, and the fraction of levels j < n at which U_d is not a factor of W_j(b) tends to 0 uniformly in the string b and over translated windows of levels. The rows of the root's descendant interval are W_j(b′) for a string b′ read off the chain. With the bounded start (the root lies in a row at most 5) and the fixed decoding depth d, the misses among costs t < n are o(n) uniformly in r.
+(ii) ⟸. Under II let π be the ergodic minimiser of §3 (Z = X); π ≠ δ_X (§4.4). We claim C·z_K ∉ Y for π-almost every Y. The event E = {A_K ⊆ Y} satisfies E ⊆ T^{−1}E (T A_K = A_K), so it is invariant mod π and π(E) ∈ {0, 1}. If C·z_K ∈ Y with positive probability, then z_K = Δ(C·z_K) ∈ TY, so π(T^{−1}E) > 0 and π(E) = 1. Then δ_{A_K} is a stationary law with ∫f dδ_{A_K} ≤ ∫f dπ, with equality only if Y = A_K almost surely (f is strictly increasing); by minimality of π, Y = A_K almost surely. Since π ≠ δ_X, A_K is proper, and C·z_K ∉ A_K (Lemma 10.3(c)), a contradiction. So some central block of C·z_K is absent from L(Y) with positive probability, and by Lemma 3.1(ii) it is absent from L(Y_j) for a positive density of j, in a history as in Lemma 3.1. Choose d with R(d) at least the radius of that block. Take z₀ ∈ Y₀ with a transition of ray r, and lifts z_j ∈ Y_j (Lemma 3.1(iv)). A hit at cost t would place the block in Y_{t+d} (Lemma 10.3(b)), so t misses d for a positive density of t, for this one r.
+(iii) ⟹. Apply Lemma 10.4 to U_d inside the descendant interval of the root; U_d is longer than every tile of the first rows, so it occurs at a depth where it decodes to a hit.
+(iii) ⟸. If N fails, let Y ⊊ X with ΔY ⊆ Y. If A_K is proper, take a chain of lifts inside A_K (T A_K = A_K), and if A_K = X, inside the proper subshift Y* = ⋂_n TⁿY, which satisfies T Y* = Y* (Δ is continuous and the intersection is decreasing). In the second case C·z_K ∉ Y*, since otherwise z_K ∈ T Y* = Y* and X = A_K ⊆ Y*. In both cases some central block of C·z_K is missing from every row, so, for d with R(d) at least its radius, no cost hits d for the ray of any transition of row 0.
+(iv) ⟹. Given a cycle (9.4), realise a two-sided path of G₀ and its iterated children as a chain of lifts (the rows are bi-infinite label sequences of the G_i, i mod p; they are smooth by §9.7). The ray of a transition is determined by the vertex after the cut and the row index mod p, so there are finitely many such rays, and by Lemma 10.1 they are closed under σ and Υ. Transitions exist, since bits alternate along edges.
+(iv) ⟸. Let r have a finite orbit O. In the chain of Lemma 10.2 (whose start stays in O), the letter-including ray of every site of the root's descendant interval, read at the cut to its left, lies in O if that cut is a transition, and is a letter followed by a member of O otherwise; so there are at most 2|O| of them. Centre row t at a site of the descendant interval at distance at least c(71/50)^t/2 from its ends, and take a limit point x ∈ X as t → ∞. For fixed h, the ancestor in row t − h of the centre is at distance at least c(71/50)^t/(2C₀(79/50)^h) → ∞ from the ends (each site has at most C₀(79/50)^h descendants h rows later, Lemma 9.2), so every typed key of depth h of x is a prefix of one of these rays. Hence |K_h(x)| ≤ 2|O| for every h, and Theorem 7 ((ii) ⟹ (iii)) gives a cycle (9.4). ∎
+
+### 10.5 Proof of Theorem 10
+
+Take centred limits of the long words. *A palindrome of odd length* gives a point x ∈ Z with x[−j] = x[j]. The run containing 0 is symmetric about 0, so it is a singleton, and Δx is again symmetric about 0 with a 1 at 0; so is every further derivative. Each derivative is then E₀ or E₁ of the next at the central site, with E₀ from the first derivative on (central letter 1), so Δx = z_K by Lemma 10.3(a), and x ∈ {z_K, C·z_K}. *A palindrome of even length* gives x[−1 − j] = x[j]; the run containing −1 and 0 is a 22, and Δx is symmetric about a central 2, so Δx = C·z_K by the previous case. *A word equal to the complement of its reversal* has even length and gives x[−1 − j] = C·x[j]; the centre is a transition and the run lengths are symmetric about it, so Δx has a palindrome of even length about its centre and Δ²x = C·z_K. In all cases Δ³x is a shift of z_K, so z_K ∈ T³Z, and T³Z = A_K by minimality (§9.0).
+(a) If T^pZ = Z, then Z = T^{3p}Z = T^{3p−3}A_K = A_K. A_K is T-fixed; if it were free it would contain both lifts of every point and equal X, so if proper it has no free step, and Proposition 9.3 (p = 1) applies. A cycle other than A_K, and in particular a cycle with free and determined steps, therefore has bounded palindromes of both kinds in each of its finitely many members.
+(b) If X is minimal, it contains the central blocks of z_K, which are palindromes. Conversely, given a spatially minimal W, take a spatially minimal subset Z of the closed shift-invariant set Δ^{−3}W; then T³Z is a spatially minimal subset of W, so T³Z = W. If every spatially minimal subshift has long palindromes of one kind, then W = A_K for every spatially minimal W. So A_K is the unique spatially minimal subshift; C·A_K and T A_K are spatially minimal, hence equal to A_K, and A_K = X as in Lemma 10.3(c). So X is minimal.
+(c) If arbitrarily long strings of first-child colour 1 occurred, then by compactness (the cycle has finitely many members) one member would contain points that agree with E₀ⁿy, centred at the site, on larger and larger windows, and so would contain z_K (Lemma 10.3(a)). That member is spatially minimal, so it equals A_K, and then the cycle is {A_K}, since T A_K = A_K. For strings of colour 2, follow instead the last child of the left neighbour; reflection exchanges first and last children and preserves smoothness, and z_K is symmetric. So both kinds of strings are bounded. A letter 1 keeps a single descendant only while its colours are 1, so after a bounded number of rows it reaches a 2, which then grows at least like c(71/50)^h (Lemma 9.2).
+(d) The centring argument puts A_K in T³Y with positive probability. As in the proof of Theorem 9(ii), the event A_K ⊆ Y then has probability 1, and strict minimisation against δ_{A_K} gives Y = A_K almost surely. ∎
+
+So under II with no proper periodic subshift, the rows of the minimiser have, almost surely, a finite bound on both kinds of palindromes (we do not obtain one bound for all rows).
+
+### 10.6 Palm-fixed laws: proofs of Theorem 11 and Proposition 10.1
+
+*Proof of (10.2).* For a spatially invariant μ, the density of run starts is ‖Λμ‖ = 1/b(Δ̂μ). Iterating, the density of n-starts (images of the cuts of Δⁿx) is ∏_{j=1}^n 1/b(Δ̂^jμ), so the mean length of the n-tile at an n-start, under the Palm law of n-starts, is ∏_{j=1}^n b(Δ̂^jμ). The n-tile of a source letter 2 has length between ℓ₋(n) and ℓ₊(n). A source 1 either keeps a single descendant or reaches a 2 after j ≥ 1 rows, and then has length at most ℓ₊(n − j) ≤ ℓ₊(n), since ℓ₊ is nondecreasing. At least a third of the source letters are 2s (no 111). ∎
+
+*Proof of Theorem 11(a).* Let 𝒫 be the compact convex set of spatially invariant probabilities on X; Δ̂ maps 𝒫 continuously into itself. For a Δ̂-invariant probability Π on 𝒫, integrating the logarithm of (10.2) gives n∫log b dΠ ≤ log ℓ₊(n) and log(ℓ₋(n)/3) ≤ n∫log b dΠ for every n. Conversely, for each n choose v with L_n(v) = ℓ₊(n), and realise W₀(v), …, W_n(v) at [0, L_i(v)) in points x_i of a chain of lifts. The site sums ξ_i = Σ_{0≤j<L_i(v)} δ_{S^j x_i} satisfy Λξ_i = ξ_{i−1} exactly, because each expanded interval consists of complete runs. For η_i = ξ_i/L_i(v) this gives Δ̂η_i = η_{i−1} and b(η_{i−1}) = L_i(v)/L_{i−1}(v), so Σ_{i<n} log b(η_i) = log ℓ₊(n). Since L_i(v) ≥ c(71/50)^i, every weak limit of the empirical laws n^{−1}Σ_{i<n} δ_{η_i} is carried by 𝒫, and it is Δ̂-invariant by telescoping (Λ is continuous on these laws, whose run-start mass is at least ½). Its drift ∫log b dΠ is the limit of n^{−1}log ℓ₊(n) along the subsequence. Together with the first inequality, n^{−1}log ℓ₊(n) converges to the largest drift of a Δ̂-invariant Π; likewise n^{−1}log ℓ₋(n) converges to the smallest.
+
+*From invariant Π to fixed laws.* Let log λ be an extreme drift, attained (by compactness and convexity) at an ergodic Π, and take a two-sided sequence (η_i)_{i∈ℤ} in 𝒫 with Δ̂η_i = η_{i+1}, generic for Π in both time directions. Put w₀ = 1 and w_{i+1} = λw_i/b(η_{i+1}) for i ∈ ℤ. By Birkhoff's theorem in both directions, log w_i = o(|i|), so Z_N = Σ_{|i|≤N} w_i grows subexponentially, and along a subsequence (Z_{N+1} − Z_{N−1})/Z_N → 0 (a positive lower bound would force geometric growth every two steps). Since Λη_i = η_{i+1}/b(η_{i+1}), the laws ν_N = Z_N^{−1}Σ_{|i|≤N} w_iη_i satisfy
+
+  λΛν_N − ν_N = (w_{N+1}η_{N+1} − w_{−N}η_{−N})/Z_N,
+
+which tends to 0 along the subsequence. A limit ν satisfies λΛν = ν, so ‖Λν‖ = 1/λ, Δ̂ν = ν and b(ν) = λ. Conversely δ_μ is Δ̂-invariant for every Palm-fixed μ, with drift log b(μ). So λ₋ and λ₊ are the least and largest means of Palm-fixed laws. Applying (10.2) to these two laws gives ℓ₋(n)/3 ≤ λ₋ⁿ and λ₊ⁿ ≤ ℓ₊(n), hence ℓ₋(n)/ℓ₊(n) ≤ 3(λ₋/λ₊)ⁿ. ∎
+
+*Proof of Theorem 11(b).* ℓ₊(1) = ℓ₋(1) = 2. For n ≥ 1, the two expansions W and C·W with complementary last colours have equal length and next lengths summing to 3|W|, so ℓ₊(n + 1) ≥ (3/2)ℓ₊(n) and ℓ₋(n + 1) ≤ (3/2)ℓ₋(n). The outer bounds are Lemma 9.2 and Input (9.0). ∎
+
+*Proof of Theorem 11(c).* Let v₀ and the means b_i = b(μ_i) be as in §9.8, and let μ⁰ be any spatially invariant probability on Y₀ with window vector v₀. Put μ^{j+1} = L_{j mod p}μ^j (the lifting laws of §9.8). Since v(L_iμ) depends only on v(μ) and v₀ is fixed by the composition around the cycle, b(μ^j) = b_{j mod p}. Λ(L_iμ)(ψ) = b(μ)^{−1}∫Σ_e w(z, e) ψ(ΔE_e z) dμ(z) = b(μ)^{−1}∫ψ dμ, since the run starts of the lifted law are the sites s = 0 and ΔE_e z = z; so Δ̂(L_iμ) = μ. Hence Δ̂^j μ^n = μ^{n−j}, and (10.2) at n = kp gives ℓ₋(kp)/3 ≤ (∏_{i<p} b_i)^k ≤ ℓ₊(kp). Taking k-th roots, λ₋^p ≤ ∏b_i ≤ λ₊^p. If λ₋ = λ₊, both equal 3/2 by (b), so 2^f∏b_i = 3^p/2^{p−f} with f < p (Proposition 9.2), a rational non-integer that is an algebraic integer, which is impossible. ∎
+
+*Proof of Proposition 10.1.* (a) By §10.0, the next lengths of W and C·W are (3L_W ± |ω(W)|)/2. So ℓ₊(i + 1) = max_W (3L_W + |ω(W)|)/2 = ℓ₊(i)(3 + u_i)/2, and likewise ℓ₋(i + 1) = ℓ₋(i)(3 − v_i)/2. An extreme W gives u_i, v_i ≥ 0, and |ω(W)| ≤ L_W gives u_i, v_i ≤ 1. A_n = log(ℓ₊(n)/ℓ₋(n)) (ℓ±(1) = 2) is nondecreasing, so ℓ₋(n)/ℓ₊(n) = e^{−A_n} is nonincreasing and Cauchy's condensation test gives (10.3). If u_i + v_i ≤ 3/i + 3/(i log i) eventually, the Taylor remainders of log((3 + u)/(3 − v)) are summable and A_n ≤ log n + log log n + O(1), so the condensed series diverges. A bound ε_i on |ω(W)|/|W| gives u_i ≤ ε_i and v_i ≤ ε_i/(1 − ε_i/3).
+(b) Reveal first the source letter and then, at each step, the colour of the last row needed. Given the past, l_{n+1} = l_n(1 ± δ_n/3) with a fair sign, since the newest colour complements the current row and so changes the sign of ω and not δ_n (l₀ = δ₀ = 1). By (1 + s)log(1 + s) + (1 − s)log(1 − s) ≥ s²,
+  E l_{n+1}log l_{n+1} − E l_n log l_n ≥ E(l_nδ_n²)/18.
+Since E l_n = 1 and l_n ≤ ℓ₊(n)/(3/2)ⁿ, summing gives Σ_{k<n} E(l_kδ_k²) ≤ 18 log(ℓ₊(n)/(3/2)ⁿ), and α_k² ≤ E(l_kδ_k²) by Cauchy–Schwarz. α_n is nonincreasing: the (n+1)-fold expansion of the source is the concatenation of the n-fold expansions of its children, each child has a fair source and, given it, fair remaining colours (the colour strings at the children are images of the global one under the bijections g), and the expected number of children is 3/2; so E|ω_{n+1}| ≤ (3/2)E|ω_n| by the triangle inequality. ∎
+
+### 10.7 The two-edge graph: proofs of Theorems 12 and 13
+
+Write q = 3/2 in this subsection and the next two.
+
+*The reflection.* Reflecting the expansion of a 2 in space keeps the two first children ii (v₀ = i) and reverses each later row. The colours at the cut after them are g_i²(u) for v = iu, and reading leftwards changes each later starting colour to the opposite one (every old cut is a run boundary after expansion). This gives ρ(iu) = i·C·g_i²(u) at every depth, including the order of children. C·g_a·C = g_a^{−1} (induction on length), so ρ is an involution; it fixes the first letter and changes the second, since g_i² fixes the first letter of its argument. `code/rays_and_towers.py` checks ρ against the reflected towers for all rays of length at most 12.
+
+*The edges.* For the first child of the root, an initial string of 1s in v represents singletons, each with one child; the first 2 of v, at index k(v) − 1, marks the first descendant 2, in row k(v), whose orientation ray is σ^{k(v)}v. For the second child apply the same rule to the reflected tower, that is, to ρv. So the expansion tree of a 2, with its descendant 2s as nodes, is the tree of paths of edges x → y(w), and
+
+  L_n(v) = Σ_{w∈{v, ρv}} [ L_{n−k(w)}(σ^{k(w)}w) if k(w) ≤ n; 1 otherwise ]  (n ≥ 1). (10.10)
+
+(The second case counts the single descendant of a child that has not reached a 2, including a child that never does.) Every state has an edge of cost at most 2, so 𝒜1 ≥ q^{−2}. For bounded continuous f, 𝒜_t f is continuous (truncate the costs uniformly).
+
+*Closing.* If two states have the same first letter, their canonical members agree on two letters (the second letter is 1), and so do their other members, because ρ preserves the length of common prefixes. χ_{k,i}(y) has first letter 1 if k ≥ 2 and 2 if k = 1, and a further map χ_{k′,i′} adds k′ ≥ 1 letters to a common prefix. So the images of any two states under a composition of l maps agree on at least l + 1 letters. Hence a cyclic list of labels has exactly one solution (iterate the list backwards from any state and use compactness), and a state is determined, to its first l letters (l ≥ 2), by its next l edge labels.
+
+*Proof of Theorem 12(a), lower bound.* Fix a table f of memory d and put D_f = Θ(f). For a path x₀ → x₁ → … → x_j of finite edges, close its own labels into a closed path x′₀, …, x′_{j−1}. At distance l ≥ 2 from the end, x_i and x′_i agree on at least l letters. For l ≥ d the tables agree, edges of cost at most l − d have the same cost and the same next table entry, and the longer edges contribute at most 2 max(f) q^{d−l}, while 𝒜f ≥ q^{−2}min(f). So |e_f(x_i) − e_f(x′_i)| is summable in l, and
+
+  |Σ_{i<j} e_f(x_i)| ≤ jD_f + C_f, (10.11)
+
+with C_f independent of j and of the costs. Use the probabilities p(w | x) = q^{−k(w)}f(y(w))/𝒜f(x) on the finite edges (zero on an infinite one). Starting at a 2, they define a probability on the paths of its expansion tree (singletons are followed deterministically), and a path of j completed edges of total depth h has mass exactly
+
+  q^{−h}·(f(x_j)/f(x₀))·exp(−Σ_{i<j} e_f(x_i)). (10.12)
+
+Let B = max f/min f. A 2 at depth n is reached after j ≤ n edges with h = n, so by (10.11) its mass is at least B^{−1}e^{−C_f}(q e^{D_f})^{−n}. These masses sum to at most 1, so there are at most Be^{C_f}(qe^{D_f})ⁿ 2s at depth n, and since every three consecutive letters contain a 2, ℓ₊(n) ≤ 3Be^{C_f}(qe^{D_f})ⁿ + 2. Hence λ₊ ≤ q e^{D_f}. For the other side take any site at depth n ≥ 1 with positive mass; if it is a singleton, finish its chain to the next 2, which has the same mass, total depth h ≥ n and at most n completed edges (the last choice was made before depth n). By (10.11) and (10.12) its mass is at most Be^{C_f}q^{−n}e^{nD_f}. The masses of the sites at depth n sum to 1, so ℓ₋(n) ≥ B^{−1}e^{−C_f}(q e^{−D_f})ⁿ and λ₋ ≥ q e^{−D_f}. Take the infimum over f. ∎
+
+*Proof of Theorem 12(a), upper bound.* Let a_j = 𝒜^j 1: the sum of q^{−h} over the j-th returns to a 2 (at most 2^j of them), each at its depth h ≥ j. Uniformly in the starting state,
+
+  a_j ≤ Σ_{h=j}^{2j} ℓ₊(h)q^{−h} + 2^j q^{−2j}.
+
+For t > λ₊ choose C_t with ℓ₊(l) ≤ C_t t^l for all l ≥ 0. The sites at depth 2j either lie below a j-th return at depth h ≤ 2j (at most C_t t^{2j−h} each, and t^{−h} ≤ q^{−h}) or below a path with fewer than j completed returns; the choices made along the latter form a prefix-free set of strings of length at most j, so there are at most 2^j of them. So ℓ₋(2j) ≤ 2^j + C_t t^{2j}a_j. Since λ₋ ≥ 71/50 > √2, 2^j = o(ℓ₋(2j)), and
+
+  limsup_j j^{−1}log max a_j ≤ 2 log(λ₊/q) ≤ 2G,  liminf_j j^{−1}log min a_j ≥ −2G.
+
+For α > 2G put f_N = Σ_{j=0}^{2N} e^{−α|j−N|}a_j. Choose γ strictly between 2G and α and C with C^{−1}e^{−γj} ≤ a_j ≤ Ce^{γj}. In 𝒜f_N = Σ_j e^{−α|j−N|}a_{j+1} the coefficients differ from those of f_N by factors in [e^{−α}, e^{α}], except for the missing term e^{−αN}a₀ and the extra term e^{−αN}a_{2N+1}. Both are o(a_N) uniformly: a_{2N+1} = 𝒜^N a_{N+1} ≤ (max a_{N+1})a_N by positivity. So e^{−α} − o(1) ≤ 𝒜f_N/f_N ≤ e^{α} + o(1). Approximating the positive continuous f_N by tables with small relative error and letting α ↓ 2G gives Θ ≤ 2G. ∎
+
+*Proof of Theorem 12(b).* A fixed table, rescaled into [1, q^d], is admissible for every large d; the lists of length d³ are closed paths, and truncating the costs above 3d omits at most one term of (10.5) (only the member without an edge of cost at most 2 can have cost above 3d), which changes e_f by at most B q^{1−3d}. So limsup Θ_d ≤ Θ. Conversely, take a table f attaining Θ_d (memory d, values in [1, q^d]), a closed path with any costs, and N repetitions of it, cut into consecutive blocks of d³ edges. In each block replace costs above 3d by 3d, keeping i, and close the block's list. Compare the original states x_i (with untruncated e_f) with the states x′_i of the closed list (with truncated e_f). Except at the last 3d positions of a block they agree on at least 3d − 1 letters: a changed label itself prescribes 3d − 1 initial 1s on both sides, and unchanged labels propagate agreement. Edges of cost at most 2d − 1 then see the same next d-letter entry, longer edges contribute at most 2q^{−d} to 𝒜f (f ≤ q^d), and 𝒜f ≥ q^{−2}; so the error is O(q^{−d}) per position. At the last 3d positions the error is O(d) per position, by the range of f and the edge of cost at most 2. A leftover partial block contributes O(d⁴/(N·r)) to the average over N repetitions of an r-cycle, which tends to 0 as N → ∞. So |average of e_f over the path| ≤ Θ_d + O(1/d) + O(q^{−d}), with absolute constants, and liminf Θ_d ≥ Θ.
+For the lower bound on Θ_d, take the constant lists (k, 0) with k = d + 3 and k = 3d. The state is the class of (1^{k−1}2)^∞ (canonical since k ≥ 3); its long edge returns to it, and its other edge has cost 2 and the same next d-letter entry in both cases, since the two words share 1^{d+2}. So both ratios 𝒜f/f equal c + q^{−k} with the same c, and both costs are retained. If both logarithms have absolute value at most δ, then q^{−d−3} − q^{−3d} ≤ e^{δ} − e^{−δ} = 2 sinh δ. ∎
+
+*Proof of Theorem 12(c) (the referee's corollary).* *Soundness.* If 𝒜_t f ≤ f, use p(w | x) = t^{−k(w)}f(y(w))/𝒜_t f(x). The mass (10.12), with t in place of q, of a path to a 2 at depth n is at least t^{−n}/B, so there are at most Bt^n such 2s and λ₊ ≤ t. If 𝒜_t f ≥ f, every site of positive mass at depth n has mass at most Bt^{−n} (finish its edge; t > 1), so ℓ₋(n) ≥ t^n/B and λ₋ ≥ t. *Sharpness.* For t > 1 put F_N(x) = Σ_{n=0}^{N} t^{−n}L_n(x), a strictly positive table of memory N. Decomposing at the first return to a 2 by (10.10),
+
+  F_N ≤ 1 + 2/(t − 1) + 𝒜_t F_N.
+
+If t > λ₊, F_N converges uniformly to F with 𝒜_t F ≤ F, so 𝒜_t F_N ≤ (1 + o(1))F_N uniformly. For t′ > t, 𝒜_{t′} ≤ (t/t′)𝒜_t since every cost is at least 1, so 𝒜_{t′}F_N ≤ F_N for large N. Hence the infimum is at most every t′ > λ₊. If 1 < t < λ₋, min F_N → ∞, so 𝒜_t F_N ≥ (1 − o(1))F_N, and for 1 < t′ < t, 𝒜_{t′} ≥ (t/t′)𝒜_t gives 𝒜_{t′}F_N ≥ F_N for large N. ∎
+
+*Proof of Theorem 13.* For any positive f (a table or not) with range ratio B and ‖e_f‖_∞ ≤ δ, (10.12) with D_f = δ and C_f = 0 gives, for n ≥ 1,
+
+  ℓ₋(n) ≥ B^{−1}qⁿe^{−nδ},  ℓ₊(n) ≤ 3Bqⁿe^{nδ} + 2.
+
+This proves (ii) ⟹ (i) (δ = 0) and (iii) ⟹ (i) (δ → 0 at fixed n); no measurability is needed, since the counts concern single expansion trees. Under (10.6), on each interval [1/(2δ_j), 1/δ_j] the terms ℓ₋(n)/ℓ₊(n) are at least of order 1/B_j², so the sum over the interval is bounded below by a positive constant; disjoint intervals give (Σ).
+(i) ⟹ (iii). The fair average of L_n over the colours is 2qⁿ⁻¹ (n ≥ 1), because complementary last colours give lengths summing to 3 times the previous one. So under (i) the normalised lengths l_n(x) = L_n(x)/qⁿ lie between two positive constants. By (10.10),
+  l_n(x) = Σ_{w∈x} [ q^{−k(w)}l_{n−k(w)}(y(w)) if k(w) ≤ n; q^{−n} otherwise ]  (n ≥ 1, l₀ = 1).
+The averages f_N = N^{−1}Σ_{n<N} l_n are tables with ‖𝒜f_N − f_N‖_∞ = O(1/N): the omitted term n = 0 costs 1 before division by N, the terms with k > n are bounded by two geometric sums, and for each finite k the shift loses at most k terms of size q^{−k}max l, which is bounded uniformly in k.
+(iii) ⟹ (ii). Normalise the tables to minimum 1; a subnet converges pointwise in the compact product ∏_x [1, B], and since 𝒜f(x) involves at most two values of f, the limit satisfies 𝒜f = f.
+*The oscillation bound.* Compare the states of 1^∞ and of (1^{l+2}2)^∞; their canonical members share l + 2 letters. The first has no finite long edge; the second has one of cost l + 3, contributing at least q^{−l−3}. Their edges of cost 2 lead to states whose members share l letters (ρ preserves common prefixes and σ² removes two letters). Subtracting the two equations 𝒜f = f gives osc_{l+2} ≥ q^{−l−3} − q^{−2}osc_l. ∎
+
+### 10.8 Proofs of Theorems 14 and 15
+
+*Proof of (10.7), upper bound.* For t > λ₊ the series F = Σ_{n≥0} t^{−n}L_n(x) converges uniformly, F is positive and bounded, and by (10.10) F ≥ 𝒜_t F. For an admissible β and a state x, the log-sum inequality applied to the conditional law of w given [w] = x and the weights t^{−k(w)}F(y(w))/F(x), whose sum is at most 1, gives
+  H(w₁ | [w] = x) ≤ E[k(w) log t + log F(x) − log F(y(w)) | [w] = x].
+Integrating, and using that [w] and y(w) = [σ^{k(w)}w] have the same law, gives H_β(w₁ | [w]) ≤ log t·E_β k. Let t ↓ λ₊.
+
+*Attainment.* Use **full states**: a site label followed by its orientation ray. The children of au are u, and also ϑ(u) if a = 2, where ϑ(iv) = i·g_i(v); label an edge by its child index. Take an expansion of maximal length ℓ₊(n), extend its colours arbitrarily, choose a uniform site of row n, and average the n successive edge laws along the path to it. A weak limit has equal starting and ending marginals (telescoping). Its conditional entropy of the edge given the full starting state is at least log λ₊: the n choices have joint entropy log ℓ₊(n), given the root the previous choices determine the current state, conditioning on that state can only increase each term, averaging the laws can only increase the average conditional entropy (concavity), and conditional entropy given an infinite state is the infimum over finite prefixes, hence upper semicontinuous. The limiting conditional edge probabilities and state transitions define a stationary Markov chain, extended to both time directions. Every such chain has conditional entropy at most log λ₊ (from any full state there are at most ℓ₊(n) paths of length n, also from a singleton root, which stalls or reaches a 2), so the maximising chain has entropy exactly log λ₊. Almost every path visits 2s infinitely often in both directions: the only possible exception is the constant singleton state 1·1^∞, which is closed with zero entropy and receives no mass from outside, so removing its mass would increase the entropy. Condition on a 2. The induced chain from 2 to the next 2 is stationary, with mean return time 1/p, where p is the mass of 2s (Kac's formula, which here needs only that almost every path visits 2s; ergodicity is not used). Map each chosen branch to the edge w of §10.1, reflecting the second branch; its target is the state of the next 2. This gives an admissible β. Given the full state of the 2, the chosen w₁ is a bijective recoding of the chosen child, and conditioning only on the class [w] cannot decrease the entropy; unary steps contribute zero. So H_β(w₁ | [w]) ≥ (log λ₊)/p = log λ₊·E_β k. ∎
+
+*Proof of (10.8).* Replacing w by ρw preserves [w] and changes w₁, so the mixture (β + ρ_*β)/2 has the same law of [w] as β and is uniform on the two members of each class. Hence JS(β, ρ_*β) = log 2 − H_β(w₁ | [w]). Since λ₊ ≥ 3/2 always, λ₊ = 3/2 if and only if H_β(w₁ | [w]) ≤ log(3/2)·E_β k for every admissible β, which rearranges to (10.8). ∎
+
+*Proof of Theorem 15.* We use the ergodic decomposition of spatially invariant laws and that Δ̂ maps spatially ergodic laws to spatially ergodic laws (inducing on run starts and passing to a factor preserve ergodicity) [standard].
+*Two identities.* Let μ be Palm-fixed with mean λ and ergodic decomposition α. Since Λμ = μ/λ and Λ is linear, uniqueness of the decomposition gives
+
+  Δ̂_*α(dη) = (b(η)/λ)·α(dη),  and by induction  ∫ λⁿ/∏_{j=1}^n b(Δ̂^jξ) dα(ξ) = 1.
+
+*Sufficiency.* If (a) holds for some t ≠ 3/2, then μ = Σ_j w_j(t)ξ_j/Σ_j w_j(t) satisfies tΛμ = μ (shift the absolutely convergent series; the chain need not consist of ergodic laws for this step), so μ is Palm-fixed with mean t ≠ 3/2, and λ₋ < λ₊ by Theorem 11(b). If (b) holds, (10.2) gives ℓ₋(n_i)/3 ≤ ∏_{j≤n_i} b(Δ̂^jξ), so λ₋ ≤ t < 3/2.
+*The high end.* Suppose λ₊ > 3/2 and let μ be Palm-fixed with mean λ₊ (Theorem 11(a)). By the identity above with λ = λ₊, Markov's inequality and the Borel–Cantelli lemma, α-almost every ξ has liminf_n (∏_{j=1}^n b(Δ̂^jξ))^{1/n} ≥ λ₊, and (10.2) gives the matching upper limit. Fix such a ξ and put ξ_j = Δ̂^jξ for j ≥ 0. Every spatially ergodic η has a spatially ergodic lift ζ with Δ̂ζ = η and b(ζ) ≤ 3/2: choose the starting colour fairly over η, take an ergodic component of the resulting two-colour expansion (each projects to η), and of ζ and C·ζ, which both lift η and have means summing to 3, take the one with the smaller mean. This gives ξ₋₁, ξ₋₂, … with means at most 3/2. For 3/2 < t < λ₊ the forward tail of w_j(t) decays exponentially, and w_{−n}(t) = t^{−n}∏_{j=−n+1}^{0} b(ξ_j) ≤ b(ξ₀)(3/2)^{n−1}/tⁿ; so (a) holds for all such t at once. For full support keep ξ_j (j ≥ 0) and use instead, at every negative index, the fair lift (both colours averaged, then weighted by the height), of mean exactly 3/2. Over an ergodic base the two-colour extension has at most two ergodic components (the fibre count of an invariant set is constant almost surely), so the k-th fair lift has at most 2^k components. At each level of the fair lift the colour is conditionally fair, so every k-fold expansion of a 2 has positive probability in the k-th lift, and every smooth word is a factor of such an expansion (Corollary 0.4(b)). So the series Σ_j w_j(t)ξ_j/Σ_j w_j(t) is a Palm-fixed law of mean t with full support and countably many ergodic components, and the laws for different t have the same null sets.
+*The low end.* Suppose λ₋ < 3/2 and that (a) fails; we produce (b) with t = λ₋ = λ. Let μ be Palm-fixed with mean λ and decomposition α. Define a law P on two-sided sequences (ξ_j)_{j∈ℤ}: ξ₀ has law α, ξ_j = Δ̂^jξ₀ for j > 0, and the earlier coordinates are sampled successively from the conditional law of ζ given Δ̂ζ = η under ζ ~ α (equivalent to α by the identity above). Let 𝒯 advance the index by one. Then
+
+  d(𝒯_*P)/dP = b(ξ₀)/λ,  P(𝒯^jE) = ∫_E w_j(λ) dP  for all j ∈ ℤ. (10.13)
+
+(The shifted coordinate zero has law Δ̂_*α, its conditional past uses the same kernel, and its future is deterministic; multiply the cocycles.) There is no wandering set W of positive measure: its disjoint translates would give ∫_W Σ_j w_j(λ) dP ≤ 1, hence (a). If a positive mass is 𝒯-periodic, some period p has positive mass, w_p(λ) = 1 almost surely on its fixed set by (10.13), and the multiples of p give (b). On the aperiodic part we show: for every set E of positive measure and r > 1, almost every point of E returns to E at some j ≥ 1 with r^{−1} < w_j(λ) < r. Otherwise let B ⊆ E be a positive set of exceptions. Along one orbit, give the visit 𝒯^jx ∈ B the weight w_j(x); the weights of distinct visits are separated by factors at least r (the ratio of a later to an earlier weight is the forward cocycle at the earlier visit), and changing the reference point rescales all weights by one factor. On orbits with bounded weights the visits of largest weight form a wandering set, which is null. On the others, map each visit to the visit of next larger weight; this map is injective, measurable, and on the piece using 𝒯^j has Jacobian w_j ≥ r by (10.13), so it maps a part of B of finite positive measure into itself while multiplying its measure by at least r, which is impossible. Returns arbitrarily late follow by applying this to positive pieces disjoint from their first N translates (such pieces cover the aperiodic part). Taking countably many neighbourhoods of ξ₀ from a base of the weak topology and r ↓ 1, almost every sequence has times n_i → ∞ with Δ̂^{n_i}ξ₀ → ξ₀ and w_{n_i}(λ) → 1, which is (b) at t = λ₋. ∎
+
+### 10.9 The length measure: proofs of Theorems 16 and 17 and Proposition 10.2
+
+*Proof of Theorem 16(a).* Let V have law 𝔪̃. Then [ρV] = [V], ρV has law 𝔪̃, and ρV ≠ V, so ∫ g·𝒜_t f d𝔪 = 2E[g([V])·t^{−k(V)}f([σ^{k(V)}V])]. Under 𝔪̃, V = 1^{k−1}2U with P(k) = 2^{−k} and U fair and independent of k; given [U] = y, U is c₀(y) or c₁(y) with probability ½ each, by ρ-invariance; and [1^{k−1}2c_i(y)] = χ_{k,i}(y). Summing gives the duality, and ℒ_t1 = Σ_k 2(2t)^{−k} = 2/(2t − 1). *Injectivity.* For k ≥ 2 the words 1^{k−1}2c_i(y) and their reflections differ in the second letter. For k = 1, χ_{1,i}(y′) = χ_{1,i}(y) with y′ ≠ y would need 2c_i(y′) = ρ(2c_i(y)), that is c_i(y′) = C·g₂²(c_i(y)), whose second letter is 3 − c_i(y)₁; so the type i would change. *The Jacobian* 𝔪(χ_{k,i}E) = 2^{−k}𝔪(E) follows from the same decomposition. ∎
+
+*Proof of Theorem 16(b).* By the closing paragraph of §10.7, any composition of l maps χ_{k,i} sends all states into one cylinder of length at least l + 1. By the backward-iteration principle [Le], [Hu, §4.4], the random system has exactly one stationary probability ν, the law of lim χ_{a₀}∘…∘χ_{a_n}(x*) for independent labels. Define μ̃[p] by the right side of (10.9). It is a probability on rays: the two continuations of p give complementary rows r + 1, so Σ_c L_{r+2}(pc) = 3L_{r+1}(p), and L₁ = 2. It is ρ-symmetric, since reflection preserves lengths. Stationarity under the system reads, in cylinder form,
+
+  μ̃[p] = Σ_k 3^{−k}(μ̃(β_k^{−1}[p]) + μ̃(β_k^{−1}[ρp])),  β_k u = 1^{k−1}2u,
+
+because a sample of [χ_{κ,ι}(y)] lifts to β_κ applied to a uniform member, followed by a fair choice between the result and its reflection. For w ∈ {p, ρp} only k = k(w) contributes when k(w) ≤ r, giving 3^{−k}μ̃[σ^k w]; when w = 1^r, all k > r contribute Σ_{k>r}3^{−k} = 1/(2·3^r). Multiplied by 2·3^r, the identity becomes (10.10) at n = r + 1, including the cases L₀ = 1 and "1 otherwise". The sets [p] ∪ [ρp] form a π-system generating the σ-algebra of states, so μ is stationary, and μ = ν by uniqueness. The same computation with 2^r in place of L_{r+1}(p) shows that 𝔪 is stationary for the probabilities 2^{−k−1}. ∎
+
+`code/rays_and_towers.py` checks the ρ-symmetry and the cylinder form of stationarity as exact rational identities for all words of length at most 10 (Appendix D).
+
+*Proof of Theorem 17(a).* For |p| = r put l(p) = ν̃[p]/𝔪̃[p] = L_{r+1}(p)/(2q^r), so that max_{|p|=r} l(p)/min_{|p|=r} l(p) = ℓ₊(r + 1)/ℓ₋(r + 1). Since l(p) = ½Σ_c l(pc), b_r = max_{|p|=r} l(p) is nondecreasing and a_r = min_{|p|=r} l(p) is nonincreasing, so sup_n ℓ₊(n)/ℓ₋(n) = lim b_r/lim a_r. If ν ≪ 𝔪, l(p) is the 𝔪̃-average over [p] of the density h̃ of ν̃, so a_r ≥ ess inf h and b_r ≤ ess sup h; and by Doob's martingale convergence theorem l(v[0, r)) → h̃(v) almost surely, so lim b_r ≥ ess sup h and lim a_r ≤ ess inf h. If ν is not ≪ 𝔪, the martingale tends to ∞ on a set of positive ν̃-measure, so b_r → ∞, while a_r ≤ 1. The formulas for log λ± are (10.9) with n = r + 1, and the last statement uses λ₋ ≤ 3/2 ≤ λ₊. ∎
+
+*Proof of Theorem 17(c).* By monotone convergence the duality extends to nonnegative f ∈ L¹(𝔪). If 𝒜f = f almost everywhere, then ∫ ℒg·f d𝔪 = ∫ g·f d𝔪 for bounded g ≥ 0, so f·𝔪 is stationary for the system and is a multiple of ν. Conversely ∫ g·𝒜h d𝔪 = ∫ ℒg dν = ∫ g dν = ∫ g·h d𝔪 for all g, so 𝒜h = h almost everywhere. If f is a solution as in Theorem 13(ii), then f = c·h almost everywhere with c > 0, so ν ≪ 𝔪 with h bounded above and away from 0. ∎
+
+*Proof of Theorem 17(b).* (χ_{k,i})_* maps measures carried by 𝔪-null sets to measures carried by 𝔪-null sets (𝔪(χ_{k,i}N) = 2^{−k}𝔪(N)), and maps measures ≪ 𝔪 to measures ≪ 𝔪 (𝔪(χ_{k,i}^{−1}E) ≤ 2^k𝔪(E), by injectivity and the Jacobian). So the Lebesgue decomposition ν = ν_a + ν_s splits the stationarity equation into one for ν_a and one for ν_s; comparing masses, each nonzero part, normalised, is stationary, and by uniqueness one part vanishes. *ν ≪ 𝔪 implies 𝔪 ≪ ν (the referee's proof).* Let Q₀ = {h = 0} and Q₊ = {h > 0}. By (c), 𝒜h = h off an 𝔪-null set N′. If y ∈ Q₊, then x = χ_{k,i}(y) has an edge of cost k to y, so 𝒜h(x) ≥ q^{−k}h(y) > 0, and x ∉ N′ forces x ∈ Q₊. So Q₊ ⊆ χ_{k,i}^{−1}(Q₊) up to the 𝔪-null set χ_{k,i}^{−1}(N′). Since 𝔪 is stationary for the probabilities 2^{−k−1}, 𝔪(Q₊) = Σ 2^{−k−1}𝔪(χ_{k,i}^{−1}Q₊) ≥ 𝔪(Q₊), so χ_{k,i}^{−1}Q₊ = Q₊ and χ_{k,i}^{−1}Q₀ = Q₀ modulo 𝔪 for all (k, i). Then 𝔪 restricted to Q₀ is stationary for these probabilities, so 𝔪(Q₀) ∈ {0, 1} by uniqueness; 𝔪(Q₀) = 1 would give ν = 0. So 𝔪(Q₀) = 0. ∎
+
+*Proof of Theorem 17(d).* L_{n+1} = L_n + #₂(W_n) = (3L_n + ω_n)/2, so with l_n = L_n/(2q^{n−1})
+
+  l_{n+1}/l_n = 1 + ω_n/(3L_n),  |ω_n|/(3L_n) ≤ 1/3.
+
+Changing v_{n−1} complements row n, so given v₀, …, v_{n−2} the factor is 1 ± δ_n with δ_n = |ω_n|/(3L_n) and a fair sign. So log l_n is a martingale with bounded increments plus a drift comparable to −½Σδ_j². On {Σδ_j² < ∞} the martingale part converges (conditional variances δ_j²), so l_n has a positive limit; on {Σδ_j² = ∞}, log(1 + s) ≤ s − (7/18)s² for |s| ≤ 1/3 and the strong law for martingales give l_n → 0 [Du, Ch. 4]. The density of the absolutely continuous part of ν̃ is lim l_n almost surely [Du, Ch. 4]. With (b), ν ≪ 𝔪 if and only if this limit is positive with positive probability, and then with probability 1, since 𝔪 ≪ ν. For the sufficient condition: l_{n+1} − l_n = ω_n/(6q^{n−1}), so Σ_n E[ω_n²](4/9)ⁿ < ∞ makes l_n bounded in L², so lim l_n has mean 1 and is positive with positive probability. ∎
+
+*Proof of Proposition 10.2.* The rows W_n(v) are smooth, of length L_n(v) ≥ c(71/50)ⁿ (Lemma 9.2), so |ω_n|/(3L_n) ≤ ε(c(71/50)ⁿ)/3. Since |log(1 + s)| ≤ (3/2)|s| for |s| ≤ 1/3, |log l_n(v)| ≤ C + ½Σ_{j<n} ε(c(71/50)^j) uniformly in v. Under (a) the right side is o(n), so λ₋ = λ₊ by Theorem 17(a); under (b) it is bounded, which is a bounded ratio. Since ε is nonincreasing, changing c shifts the index of the series, so (b) does not depend on c. ∎
+
+The converse direction stated in the write-up (uniform balance follows from uniform smallness of |ω_n|/L_n over all rays) was found by the referee to have a gap and is not included.
+
+### 10.10 Laws near symmetry and regular laws: Theorems 18–20
+
+*[New in version 3; from a fourth write-up, refereed blind once.]* Theorem 14 reduces λ₊ = 3/2 to the inequality (10.8) for all admissible laws. The results of this subsection prove (10.8) for three classes of admissible laws. None of them proves (10.8) in general, and Remark 10.3 explains why the general case is of a different kind.
+
+Throughout, β is admissible (Theorem 14), q = 3/2, and
+
+  JS(β) = JS(β, ρ_*β) = log 2 − H_β(w₁ | [w]),  u = E_β(k − 1),  s = β{w₀ = 1},
+
+so (10.8) reads JS(β) + u·log q ≥ log(4/3). β is **ρ-symmetric** if ρ_*β = β, that is, JS(β) = 0. H₂ is the binary entropy function (natural logarithms). Since w₀ = 1 forces k ≥ 2, u ≥ s.
+
+**Theorem 18 (laws near symmetry).** For every admissible β:
+- (a) E_β min(k − 1, 4) ≥ 73/102 − √(2·JS(β)·V(s)), where V(s) = ((1 − s)·182² + s·335²)/204²; (10.16)
+- (b) JS(β) ≥ (1 − s)·[log 2 − H₂(min{s/(1 − s), ½})] (read as 0 for s = 1); (10.17)
+- (c) for every t > 0,
+  JS(β) + u·log q ≥ log 2 + s·log t − (1 − s)·log(1 + t) − s·log M(t),  M(t) = q^{−1}·max{1 + q^{−2}, t + q^{−1}, t(1 + q^{−1})}; (10.18)
+  for s ≤ 7/23 the supremum over t of the right side is at least
+  (1 − s)·(log 2 − H₂(s/(1 − s))) + s·log(27/13). (10.19)
+
+Consequently (10.8) holds strictly for every ρ-symmetric admissible β, which has E_β(k − 1) ≥ 73/102 = 0.71569… > log(4/3)/log(3/2) = 0.70951… (already (5/7)·log(3/2) > log(4/3), since 3¹² > 2¹⁹). An admissible β violating (10.8) satisfies
+
+  0 < s < log(4/3)/log(9/5) = 0.4894…,  (73/102 − log(4/3)/log q)²/(2V(s)) < JS(β) < log(4/3) − s·log q,
+
+and the left bound on JS(β) exceeds 1.1·10⁻⁵.
+
+**Theorem 19 (regular laws).** Let β be admissible. For a word v with β[v] > 0 (a **positive prefix**) put ψ(v) = 2β(w_{|v|} = 2 | w begins with v) − 1. Suppose there are ε₀ > 0 and n₀ such that after every positive prefix of length at least n₀ both letters have conditional probability at least ε₀, and let δ_d bound |ψ(v) − ψ(v′)| over positive prefixes v, v′ of lengths at least n₀ + d (not necessarily equal) with the same last d letters.
+- (a) If Σ_d δ_d < ∞ and liminf_d 2^d·δ_d = 0, (10.20)
+  then β satisfies (10.8). This holds in particular if, after a finite initial segment, the letters of β follow a homogeneous Markov kernel of some finite order with all transition probabilities positive (the initial distribution is arbitrary), and whenever δ_d = O(θ^d) with θ < 1/2.
+- (b) Every probability on rays with E k < ∞ that is invariant under both σ and w ↦ σ^{k(w)}w is a mixture of i.i.d. laws. If β is as in (a) and also σ-invariant, then β is i.i.d.
+
+**Theorem 20 (Markov laws of order at most two).** Every admissible β that is σ-invariant and Markov of order at most two is i.i.d. (the law of the constant ray 2^∞ included), and satisfies (10.8). No positivity is assumed.
+
+Admissible laws, and the maximisers in (10.7), need not be σ-invariant, so Theorem 19(b) and Theorem 20 are side results; Theorem 19(a) does not assume σ-invariance.
+
+*Remark 10.3 (size and sharpness).* (i) Theorem 18 excludes only a small neighbourhood of symmetry: the referee found numerically that (10.16)–(10.18) and u ≥ s together still allow JS(β) + u·log q ≈ 0.222 < log(4/3) ≈ 0.288 (near s ≈ 0.27), and that 73/102 is the optimum of the linear program "minimise E min(k − 1, 4) at symmetry" over the nine classes of Table 10.1, so the constant cannot be improved without longer prefixes. (ii) (10.8) is sharp: by Theorem 14 the maximum in (10.7) is attained and λ₊ ≥ 3/2, so some admissible β has H_β(w₁ | [w]) ≥ log q·E_β k, that is, JS(β) + u·log q ≤ log(4/3). So (10.8) says exactly that the infimum of its left side over admissible laws is log(4/3). The referee's numerics point to an equality case far from symmetry: the admissible law whose incoming edge label (k, i) (x = χ_{k,i}(y)) is independent of the target y with probability 3^{−k} for each (k, i), whose state law is the length measure ν of Theorem 16 (s = 1/3, u = 1/2, JS ≈ 0.085). We do not prove that this law attains equality. Any proof of λ₊ = 3/2 through (10.8) must therefore be exact at an extremal law, which numerically lies far from symmetry, where the bounds of Theorem 18 say nothing, and no finite relaxation of (10.8) can certify it.
+
+*Proof of Theorem 18.* In this proof the **representative** of a state x is its member c₁(x) with second letter 2, and the prefix of a state means the prefix of its representative. A state is of **type 1** or **type 2** according to its first letter, which both members share; so s is the probability that [w] has type 1. A type-2 state has two edges of cost 1: the representative's edge goes to a type-2 state and its mate's edge to a type-1 state. At a type-1 state the representative 12… has k = 2, and its mate 11… has k ≥ 3 or k = ∞. A bar denotes letter exchange.
+
+*Prefix formulas.* For every ray,
+
+  ρ(1 a b d e …) = 1 ā b̄ d e′ …, with e′ = e if a = b and e′ = ē otherwise;
+  ρ(2 2 i j a f …) = 2 1 ī j̄ a f′ …, with f′ = f̄ if i = j and f′ = f otherwise; (10.14)
+
+and ρ does not change the fifth letter of a ray that starts with 2. Indeed, start at a single 2. The reflection changes the colour at level j exactly when the length after j expansions is even: crossing the current word changes the starting colour by the parity of its length, and reversal changes it once more. For a first letter 1 the lengths after the first three expansions are 2, 2, 3, and the fourth is ab + (3 − a)(3 − b), which is even exactly when a ≠ b. For a first letter 2 the lengths are 2, 4, 6, and the fourth is 9 whatever the second letter, since the six-letter row has three letters of each kind. For 22ij… the third row is i i ī ī i ī, the fourth has 3 + i copies of j and 6 − i of j̄, and the fifth length (3 + i)j + (6 − i)(3 − j) is even exactly when i = j.
+
+*Classes.* Partition the type-1 states by the prefix of the representative; the entries follow the representative's edge, then its mate's, and give k − 1 (not k):
+
+| class | k − 1 | target types |
+|---|---|---|
+| 1212 | 1, 2 | 1, 2 |
+| 1211 | 1, 2 | 1, 1 |
+| 12222 | 1, 3 | 2, 2 |
+| 12221 | 1, 3 | 2, 1 |
+| 1221 | 1, ≥ 4 | 2, any |
+
+**Table 10.1.** In the last row the mate's edge may have k = ∞. The entries follow by deleting through the first 2 in (10.14); for example the mate of 12222… begins 11122. Write the representative of a type-2 state as 2 2 i j a f … and split the type-2 states into the classes 22ij1 (a = 1), 22ii2 (a = 2, i = j), 22122 and 22212. The type-2 edge leaves the ray 2 i j a f …, the type-1 edge leaves 1 ī j̄ a f′ … (replaced by its reflection if its second letter is 1). Consequently 22ij1 sends its type-1 edge to 1211 or 1221, 22ii2 to 12222 or 12221, and 22122 and 22212 to 1212; 22122 sends its type-2 edge to 22ii2 or 22ij1, and 22212 to 22122 or 22ij1 (normalise 2 i j 2 f … by (10.14) and the invariance of the fifth letter). Moreover
+
+  if the type-1 edge of a state goes to 12222, its type-2 edge goes to 22ij1. (10.15)
+
+Indeed the type-1 successor must begin 12222 or 11122, so i = j, a = 2 and f′ = 2; then f = 1, and the fifth letter of the type-2 successor, 1, is unchanged by normalisation. This pairs a cheap return with a forced later cost on the other branch.
+
+*A potential.* Give the classes the integer values U below; the last column gives lower bounds for the values of
+
+  Z = 204·min(k − 1, 4) + U(y(w)) − U([w])
+
+on the two edges (at type-2 states the type-2 edge first; at type-1 states in the order of Table 10.1). An edge with k = ∞ may be given target value 0; it has probability 0.
+
+| class | U | lower bounds for Z |
+|---|---|---|
+| 22ii2 | 3 | 33, 259 if the type-1 target is 12222; −3, 390 if it is 12221 |
+| 22122 | 1 | 2, 290 |
+| 22212 | 0 | 1, 291 |
+| 22ij1 | 36 | −36, 328 |
+| 12222 | 262 | −58, 350 |
+| 1212 | 291 | 175, 117 |
+| 1211 | 422 | 44, 248 |
+| 1221 | 364 | −160, 452 |
+| 12221 | 393 | −189, 481 |
+
+**Table 10.2.** The bounds follow by substitution, using that U is at least 262 on type-1 classes and at least 0 on type-2 classes, and (10.15) for the first line. Lowering 390 to 295 in the second case of the first line, every pair has mean exactly 146, and its entries differ from 146 by at most 182 at type-2 states and at most 335 at type-1 states.
+
+*Proof of (10.16).* Let p(x) be the conditional probability, given [w] = x, of the first listed edge. If the pair at x has mean 146 and entries 146 ± a(x), the conditional mean of Z is at least 146 − 2a(x)|p(x) − ½|. By Pinsker's inequality, JS(β) = E[log 2 − H₂(p)] ≥ 2E(p − ½)². Since [w] and y(w) have the same law and U is bounded, E[U(y(w)) − U([w])] = 0; neither orientation needs to be stationary on its own. So, by the Cauchy–Schwarz inequality,
+
+  204·E min(k − 1, 4) ≥ 146 − 2√(E a²)·√(E(p − ½)²) ≥ 146 − √(2·JS(β)·((1 − s)·182² + s·335²)),
+
+which is (10.16). For JS(β) = 0 it gives E(k − 1) ≥ 73/102.
+
+*Proof of (10.17).* At a type-2 state the bit w₁ decides whether the next state has type 1, and the total probability of moving from a type-2 state to a type-1 state is at most s. Jensen's inequality over the type-2 states, and nonnegativity of log 2 − H₂ at type-1 states, give (10.17).
+
+*Proof of (10.18) and (10.19).* For t > 0 give an edge the weight q^{−(k−1)}·t^{1[y(w) has type 1]}. By the two-point log-sum inequality, at each state x,
+
+  H₂(p(x)) − log q·E[k − 1 | x] + log t·P(y(w) has type 1 | x) ≤ log(sum of the two edge weights at x).
+
+At a type-2 state the sum is 1 + t. At a type-1 state Table 10.1 bounds it by M(t): the classes 12222, 1212 and 1211 give the three terms of the maximum; 12221 gives q^{−1}(1 + tq^{−2}), and 1221 at most q^{−1}(1 + max(1, t)·q^{−3}), both covered by the first term for t ≤ 1 and by the third for t ≥ 1. Integrating, and using that y(w) has type 1 with probability s, gives (10.18). For s ≤ 7/23 take t = s/(1 − 2s) ≤ 7/9 (the limit at s = 0); the first term of the maximum is then the largest, and substitution gives exactly (10.19).
+
+*The consequences.* At t = 1, M(1) = 10/9 and (10.18) gives JS(β) + u·log q ≥ s·log(9/5). If β violates (10.8), then s > 0 by (10.17) (at s = 0 it gives JS(β) ≥ log 2), s < log(4/3)/log(9/5) < 1/2 because 2·log(4/3) < log(9/5), and JS(β) < log(4/3) − u·log q ≤ log(4/3) − s·log q. Also E min(k − 1, 4) ≤ u < log(4/3)/log q, so (10.16) gives √(2·JS(β)·V(s)) > 73/102 − log(4/3)/log q, which is the stated lower bound; with s < 0.4895 it exceeds 1.1·10⁻⁵. ∎
+
+`code/near_symmetry.py` checks (10.14) on all prefixes of length 8, and Tables 10.1–10.2 and (10.15) on all rays of length 16 (Appendix D).
+
+*Proof of Theorem 19.* *Sections.* A **prefix permutation** Ψ is a bijection of finite words that preserves lengths and prefixes; ρ is one. Its **section** at v is the prefix permutation Ψ|v with Ψ(vz) = Ψ(v)·(Ψ|v)(z), and e_v(Ψ) ∈ {0, 1} records whether Ψ changes the letter after v. Every section Ψ of ρ, ρ included, satisfies at every word v
+
+  e_{v1}(Ψ) = e_{v2}(Ψ),  e_{v11}(Ψ) ⊕ e_{v21}(Ψ) = 1 ⊕ e_{v1}(Ψ). (10.21)
+
+Indeed, as in the proof of (10.14), a change occurs exactly when the current length is even, and the parity of the next length is known before the last colour is chosen. The two choices for that colour give complementary rows of the same length l, whose next lengths sum to 3l, so their parities differ exactly when l is odd. (10.21) passes to limits of sections in the topology of agreement on every finite level.
+
+*Transitivity.* Suppose Ψ satisfies (10.21) and e_v(Ψ) = 0 at some nonempty v. Then the group generated by the sections of Ψ (Ψ included) acts transitively on every level; so the graph on the words of length d + 1 whose edges are given by these sections and their inverses is connected, with diameter at most 2^{d+1} − 1. To prove this, call (e_∅, e_1) the **pair** of a map satisfying the first identity of (10.21). Pairs add modulo 2 under composition, because the two child changes agree, and the first identity persists under composition and inversion. Replace the constant 1 in the second identity by a parameter κ. It also adds under composition and passes unchanged to sections: a map sends v11 and v21 into opposite child subtrees of the image of v, their last letters do not matter by the first identity, and the chain rule for changes gives the addition rule. A zero at a nonempty word gives two sibling zeros, by the first identity; by (10.21) their sections have pairs (0, 0) and (0, 1) in some order. Some further section has pair (1, ·): if every change vanished, the second identity would read 0 = 1. So the subgroup of products of an even number of sections and their inverses has full pair image and κ = 0. In any group with these two properties choose h with pair (0, 1) and g with a root change. The two sections of h at the children of the root have pairs (1, 0) and (1, 1) in some order, by the second identity with κ = 0. Conjugation by g exchanges these, since (ghg⁻¹)|1 = (g|2)(h|2)(g|2)⁻¹ and pairs are unchanged under conjugation. So the sections at either child of the root stabiliser again form a group with full pair image and κ = 0, and induction on the depth proves transitivity.
+
+The other possibility, that every change at a nonempty word equals 1, makes both child sections equal to C. It does not occur for an actual section of ρ. Every nonempty section of ρ is C∘g_W, where g_W is the composition of the maps g_c over the letters c of a nonempty word W, read from left to right: ρ|i = C∘g_i², and the crossing recursion g_c(iu) = (3 − i)·g_i^c(u) gives g_W|i = g_{E_i(W)}, where E_i(W) is the expansion of W whose first run has colour i. No such g_W is the identity. If g_W were, so would be both g_{E_i(W)}, and N = Σ_j W_j would be even, since each expansion has length N and a trivial crossing has even length. We show by induction on m that a nonempty W with trivial g_W has letter sum divisible by 2^m. Put x = E₁(W) and y = E₂(W); they are complementary, so the letter sums of E₁(x) and E₁(y) add to Σ_{j<N}(x_j + y_j)(1 + (j mod 2)) = 9N/2. Both terms are divisible by 2^m by induction, so 2^{m+1} divides N. This is impossible for N > 0.
+
+*A transitive section forces a fair predictor.* For a word v of length d choose ψ_d(v) to be ψ at some positive prefix of length at least n₀ + d ending in v; one exists by positivity, and every such choice is within δ_d of ψ on that suffix class. Suppose every section Ψ′ of some Ψ satisfying (10.21) (Ψ included) satisfies, for |v| = d,
+
+  |ψ_d(Ψ′v) − (−1)^{e_v(Ψ′)}·ψ_d(v)| ≤ c₀δ_d, (10.22)
+
+with c₀ independent of d, Ψ′ and v. Give the words v2 and v1 the values ψ_d(v) and −ψ_d(v). An edge of the level graph changes this value by at most c₀δ_d. If Ψ has a zero at a nonempty word, joining v1 to v2 by a shortest path gives 2 max_v |ψ_d(v)| ≤ (2^{d+1} − 1)c₀δ_d. By (10.20) the right side is small for infinitely many d. Comparing a positive prefix v of length n₀ + d′ with arbitrarily long positive prefixes ending in its last d′ letters gives |ψ(v)| ≤ δ_{d′}. So the likelihood ratios of the cylinders of β against the fair measure 𝔪̃ are bounded by a constant times ∏_{d≥1}(1 + δ_d), and β has bounded density with respect to 𝔪̃.
+
+*Bounded density gives (10.8).* Let β have bounded density with respect to 𝔪̃, and put L_n(x) = L_n(c₀(x)). Averaging over fair rays gives E L_n = 2qⁿ⁻¹ for n ≥ 1 (complementary last colours), so for t > q the function R = Σ_{n≥0} t^{−n}L_n is integrable under the state law of β, and R ≥ 1. By (10.10), R ≥ 𝒜_t R. The proof of the upper bound in (10.7) now applies with R in place of F: log R is integrable, so its two ends cancel because [w] and y(w) have the same law, and H_β(w₁ | [w]) ≤ log t·E_β k. Letting t ↓ q gives (10.8).
+
+*From admissibility to transport.* Let β′ be the law of σ^{k(w)}w under β, and η = β − β′. Since (μ + ρ_*μ)/2 depends only on the state law of μ, admissibility says exactly
+
+  ρ_*η = −η. (10.23)
+
+After a positive β′-prefix of length at least n₀ + d, the predictor of β′ is also within δ_d of ψ_d at the suffix, since it is a mixture of predictors of β at the prefixes 1^{k−1}2v; and both letters have β′-probability at least ε₀ after n₀.
+
+*Case η ≠ 0.* Write η[v] for the signed mass of a cylinder. The probability m′ = (β + β′ + ρ_*β + ρ_*β′)/4 is ρ-invariant. There are a > 0 and arbitrarily long prefixes v₀ with β[v₀] + β′[v₀] > 0, |η[v₀]| ≥ a·m′[v₀] and |η[ρv₀]| ≥ a·m′[ρv₀] (refine a cylinder of nonzero signed mass and average the signed ratios; the second bound follows from (10.23)). At both prefixes |η| ≥ (a/4)(β + β′). Along all continuations the ratio of the β- and β′-masses changes by a factor between e^{−r} and e^{r}, with r → 0 as the length of v₀ grows, since the differences of log transition probabilities after v are at most δ_{|v|−n₀}/ε₀, which is summable. A zero starting mass stays zero, and the positivity of the descendant cylinders comes from whichever of β, β′ is positive at v₀. As (z − 1)/(z + 1) is a Lipschitz function of log z, a long enough v₀ gives |η[v]| ≥ (a/8)(β[v] + β′[v]) > 0 throughout both descendant trees, and every finite continuation occurs. So the signed predictor (η[v2] − η[v1])/η[v] is within 8δ_d/a of ψ_d at the suffix whenever |v| ≥ n₀ + d. By (10.23) the signed predictors at v and ρv agree up to the next change. Applied at v = v₀sz with arbitrary s and |z| = d, this gives (10.22) for Ψ = ρ|v₀ and all its sections, with c₀ = 16/a. An actual section of ρ has a zero at a nonempty word (*Transitivity* above), so β has bounded density and satisfies (10.8).
+
+*Case η = 0.* If β and ρ_*β are mutually singular, then JS(β) = log 2 and (10.8) holds. Otherwise put m″ = (β + ρ_*β)/2 and take a typical ray in the part where both densities with respect to m″ are positive. Along its prefixes v the conditional suffix laws of β and ρ_*β merge in total variation: the conditional distance to m″ is at most the conditional mean absolute deviation of the relevant density divided by its conditional mean, the denominator has a positive limit, and the numerator tends to 0 by martingale convergence applied to the bounded density and its square. The conditional suffix law of ρ_*β after v is the image under ρ|ρv of the conditional suffix law of β after ρv. Along a subsequence the sections converge on every finite level and both suffix laws of β converge weakly; by positivity both limits charge every cylinder, and the limiting section Ψ carries the first limit law to the second. At every descendant and after any d-letter extension the limiting predictors are within δ_d of ψ_d at the suffix, which gives (10.22) with c₀ = 2. If Ψ has a zero at a nonempty word, we conclude as before. Otherwise a child section of Ψ is C, and (10.22) gives |ψ_d(Cv) + ψ_d(v)| ≤ 2δ_d: positive histories of β and of C_*β of length at least n₀ + d with the same last d letters have next-letter probabilities within 2δ_d. Couple β and C_*β letter by letter after n₀ by maximal agreement. At every step the probability of agreement is at least 2ε₀, and after d consecutive agreements it is at least 1 − 2δ_d; so from any restart there is a fixed positive probability of agreeing forever, and almost surely there are only finitely many mismatches. Since η = 0, β is invariant under w ↦ σ^{k(w)}w, and the Birkhoff theorem for k gives an almost sure limit M ≥ 1 of the average gap between consecutive 2s, with E M = E k; so the frequency of 2 exists and is 1/M. Under the coupled complement this frequency has the reflected law and agrees almost surely with the first, so E(1/M) = 1/2 and E k = E M ≥ 2 by Jensen's inequality. Then u ≥ 1 > log(4/3)/log q, and (10.8) holds. The examples in (a) satisfy (10.20): for finite order r, δ_d = 0 for d ≥ r.
+
+*Proof of (b).* Let μ be invariant under σ and under w ↦ σ^{k(w)}w, with E k < ∞. Its σ-ergodic components are invariant under the second map, since that map shifts by finitely many places and preserves the empirical word frequencies that label the components. On a component, p = μ[2] > 0, and for a bounded cylinder function f the average of f over the first n images of w under the second map samples the shifts immediately after the successive 2s; by the ergodic theorem, dividing by the number of 2s, it tends to p^{−1}∫ 1[w₀ = 2]·f(σw) dμ(w), and by invariance under the second map and bounded convergence this equals ∫ f dμ. So w₀ is independent of σw, and σ-invariance makes μ i.i.d. If β is as in (a) and σ-invariant, then η ≠ 0 is impossible: the proof of (a) gave β bounded density with respect to 𝔪̃, and σ-invariance then forces β = 𝔪̃ (integrate the fair word frequencies), for which η = 0. So η = 0 and β is a mixture of i.i.d. laws. In the two-sided stationary extension the infinite past determines the parameter p by the law of large numbers, and the predictor given the past is 2p − 1, the limit of the finite-past predictors by martingale convergence; so ε₀ ≤ p ≤ 1 − ε₀ almost surely. On the event that the past ends in 1^d the essential range of 2p − 1 has diameter at most δ_d, and conditioning on this event weights the mixing law by (1 − p)^d > 0, which does not change the essential range. Letting d → ∞, p is constant. ∎
+
+*Proof of Theorem 20.* Keep β′ and η. Since ρ fixes the first letter, (10.23) gives η[1] = η[2] = 0. Let s = β[1] and t = β[12] = β[21]. If s = 0, β is the law of 2^∞. Otherwise t > 0, because k is finite, and β[22] > 0, because without 22 the letter after the deleted word 1^{k−1}2 would be 1 almost surely, forcing s = 1. Write a, b₁, c₁, d for the probabilities of a next letter 1 after 11, 21, 12, 22 respectively (a only if β[11] > 0). If β[11] > 0, then a < 1, since k is finite. Also d > 0: if d = 0, then 22 is followed only by 2s, so the mass of 22 is the mass of the atom at 2^∞; this atom is itself admissible, and after removing it the normalised stationary law has no 22, which is impossible. The deleted word consists of a single 2 or ends in 12, so
+
+  β′[1] = t + s·c₁,  β′[11] = b₁·β′[1],  β′[21] = d·(β[22] + s(1 − c₁)),  t = t·c₁ + β[22]·d,
+
+the last by stationarity of 21. With η[1] = 0 these give s = t + s·c₁, so β[11] = s − t = s·c₁, β′[11] = s·b₁ and η[11] = s(c₁ − b₁); and β′[21] = (1 − s)d, η[21] = t(c₁ − d). On a cylinder of length at least 2 with nonzero signed mass the signed conditional continuation is the Markov kernel: subtract the continuation formulas for β and β′, and note that a prefix seen under β′ occurs as a factor under β, hence as a prefix, by σ-invariance. If η[11] ≠ 0, then η[112] ≠ 0 since a < 1. The reflection pairs 112 with 121 and keeps the fourth letter, so by (10.23) the signed predictors at 112 and 121 agree, c₁ = b₁, a contradiction. So b₁ = c₁. If η[21] ≠ 0, the reflection pairs 21 with 22 and changes the third letter, so b₁ + d = 1; since d > 0 the cylinder 212 has nonzero signed mass, its mate is 221 and the fourth letter changes, so c₁ + b₁ = 1. Hence d = c₁, a contradiction. So b₁ = c₁ = d > 0, and β[11] = s·c₁ > 0. Stationarity at 11 gives β[11](1 − a) = t·b₁, hence a = c₁. All four transition probabilities agree, and σ-invariance makes β i.i.d. A nondegenerate i.i.d. law satisfies (10.8) by Theorem 19(a), and the ray 2^∞ differs from its reflection, so its law has JS = log 2. ∎
+
+`code/near_symmetry.py` also checks the three pairings used here (Appendix D).
+
+### 10.11 Where 1 and 2 enter, and the alphabet {1, 3}
+
+Length 2 gives a double exactly one internal cut, length 1 gives none, and at a transition exactly one neighbour is a double: this is why (10.1) needs only two maps. The odd complementary sum 1 + 2 = 3 gives λ₋ ≤ 3/2 ≤ λ₊, the fair sign in Proposition 10.1(b) and Theorem 17(d), the exponent in Theorem 11(c) (3^p/2^{p−f} is not an integer), the single bit w₁ in (10.7), the paired costs {1, 1} or {2, k} at a double and the uniform short edge. The count 2^j in §10.7 uses two children per 2, and the passage from counts of 2s to lengths uses that 111 is not smooth. In §10.10 the binary choice at a double gives the orientation bit, the two outgoing edges and the two incoming labels of each cost, and the mixed-parity restrictions (10.14)–(10.15) force the positive cost at symmetry (equal probabilities alone would not). The odd sum 1 + 2 makes the two parities in (10.21) differ when the common length is odd; this gives the full pair image and the odd coefficient 9 in the proof of Theorem 19. Both steps fail for 1 + 3 = 4.
+
+Over {1, 3} the second bit of the two-bit phase update equals the first (Appendix A); a 3 has two internal cuts and a middle child fixed by reflection; a centred palindrome can have a central 3; complementary lengths sum to 4, and the fair mean 2 makes 2^f·2^p an integer, so the arithmetic obstruction of Theorem 11(c) disappears. Henry's thesis supplies the same-parity comparison [He, Theorem 8.1.5, Lemma 8.2.7, and Proposition 8.2.8: over a same-parity alphabet no smooth sequence contains both u and its complement once D(u) is "almost long"]; see also Remark 9.1. Moreover, over {1, 3} the Palm-fixed laws do not all have the fair mean 2. Grouping aligned pairs of letters (A = 11, B = 13, C = 33), expanding with colour 1 at the first letter of each pair gives the substitution A → B, B → BC, C → ABC, with characteristic polynomial z³ − 2z² − 1 and Perron root s = 2.2055694…; it is primitive (its cube is positive). The law μ obtained from its invariant law by averaging the two positions within a pair satisfies Δ̂μ = μ and b(μ) = s ≠ 2. This is the substitution of the Kolakoski sequence over {1, 3} studied by Baake and Sing [BS, eqs. (2), (5)] (they write the letters in the order 3, 1, with A = 33, B = 31, C = 11). Over {1, 2} the pairing fails already on 12, whose two runs have odd total length. *(Credit for the same-parity comparison: R. Henry's thesis [He]; for the {1, 3} substitution: Baake–Sing [BS].)*
 
 ---
 
@@ -589,13 +1079,33 @@ So F_n(2ⁿ) = 3, 4, 5, 7, 9 for n = 4, …, 8 (and F₃(8) = 3).
 
 `check.sh` reruns n = 3, …, 7 (about two seconds; `expected/phase_visits.expected`); `check.sh --full` adds n = 8 (about a minute on four cores; `expected/phase_visits_n8.expected`). The values lie below 2^{n/2}, but the o(n) term in Theorem 4 is ineffective, so no finite computation bears on its hypothesis; the table is test data.
 
+## Appendix D. Computation: rays and towers
+
+*[Version 3. The programs consolidate the referees' exact checks of §10; no theorem depends on them.]*
+
+`code/rays_and_towers.py` (standard-library Python, deterministic, about twenty-five seconds) checks: formula (10.1) on 3000 random towers of height 9 (0 mismatches); the reflection formula ρ(iu) = i·C·g_i²(u) against the reflected towers for every orientation ray of length at most 12; the first-return recursion (10.10) and L_n(ρv) = L_n(v) on 300 random rays, and, over all rays, the values
+
+  n:      1  2  3  4  5   6   7   8   9   10   11   12   13   14   15    16
+  ℓ₋(n):  2  2  3  4  5   7  10  14  21   31   45   66   99  148  221   331
+  ℓ₊(n):  2  4  6  9 14  22  33  50  77  116  174  263  396  594  891  1338
+
+with fair mean exactly 2(3/2)^{n−1}; and Theorem 16(b) (the ρ-symmetry of (10.9) and the cylinder form of stationarity in §10.9) as exact rational identities for every word of length at most 10. `check.sh` compares the output with `expected/rays_and_towers.expected`.
+
+`code/near_symmetry.py` (standard-library Python, deterministic, about one second) checks the prefix formulas (10.14) and the invariance of the fifth letter on all prefixes of length 8; on all rays of length 16, the class of every state, the costs and target types of its two edges (Table 10.1), the restriction (10.15) and the lower bounds of Table 10.2 (edges not determined by 16 letters are skipped; all nine classes occur); the three reflection pairings used in the proof of Theorem 20; and, in floating point, the numerical constants of Theorem 18 and the identity behind (10.19). The tables are proved by hand in §10.10; the program confirms them. `check.sh` compares the output with `expected/near_symmetry.expected`.
+
 ## References
 
 - [BD] V. Berthé, V. Delecroix, *Beyond substitutive dynamical systems: S-adic expansions*, RIMS Kôkyûroku Bessatsu B46 (2014), 81–123; arXiv:1309.3960. Definition 5.1, Theorem 5.2.
-- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint, v6). Conjecture 1.16, Theorem 1.30, Theorem 1.31, Corollary 1.38, Theorem 1.40, Proposition 5.1.
+- [BS] M. Baake, B. Sing, *Kolakoski-(3,1) is a (deformed) model set*, Canad. Math. Bull. 47 (2004), 168–190; arXiv:math/0206098. Eqs. (2), (5).
+- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint, v6). Conjecture 1.16, Theorem 1.23, Conjecture 1.24, Theorem 1.30, Theorem 1.31, Corollary 1.38, Theorem 1.40, Proposition 5.1.
 - [De95] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
-- [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Prop. 6.1.12, Conjecture 7.0.1 (p. 89), Ex. 7.1.7, Cor. 8.1.4 (p. 110), Theorem 8.1.5 and its proof, Theorem 8.1.6 (p. 110), Lemma 8.2.2 (p. 111), Lemma 8.2.7 (p. 113).
+- [Du] R. Durrett, *Probability: Theory and Examples*, 5th ed., Cambridge University Press, 2019. Ch. 4 (convergence of martingales with bounded increments; Radon–Nikodym derivatives as martingale limits).
+- [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Prop. 6.1.12, Conjecture 7.0.1 (p. 89), Ex. 7.1.7, Cor. 8.1.4 (p. 110), Theorem 8.1.5 and its proof, Theorem 8.1.6 (p. 110), Lemma 8.2.2 (p. 111), Lemma 8.2.7 (p. 113), Proposition 8.2.8 (p. 113).
+- [Hu] J. E. Hutchinson, *Fractals and self-similarity*, Indiana Univ. Math. J. 30 (1981), 713–747. §4.4.
 - [JMPR] D. Jamet, I. Marcovici, L. Poirier, T. de la Rue, *Frequency of patterns in smooth sequences over the alphabet {1, 3}*, arXiv:2604.11387 (preprint). Definition 2.11, Proposition 2.14.
+- [Ka] S. Kakutani, *On equivalence of infinite product measures*, Ann. of Math. 49 (1948), 214–224.
+- [Le] G. Letac, *A contraction principle for certain Markov chains and its applications*, Contemp. Math. 50 (1986), 263–273.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). p. 1–2, Theorem A, Lemma 2.3, Proposition 3.1.
 - [OM] J. Paglino, *If the Kolakoski sequence misses a phase type, every ergodic law has a parity marker*, kolakoski-results, results/structure/omission-markers. §§0–2, Lemma 2.1, Theorem C (proof, Steps 1, 2 and 4).
 - [SH] J. Paglino, *Invariant measures of the smooth Kolakoski hull*, kolakoski-results, results/structure/smooth-hull. §0.
+- [We] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62. Corollary 9 (as restated in [CH, Theorem 1.23]; not read in the original).

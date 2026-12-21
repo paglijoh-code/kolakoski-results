@@ -1,0 +1,8 @@
+prefix formulas (10.14) and fifth-letter invariance, 8-letter prefixes, failures 0
+classes seen: 9 of 9
+Tables 10.1-10.2 and (10.15), all rays of length 16 failures 0
+pairings 112-121, 21x-22x', 212y-221y', failures 0
+73/102 > log(4/3)/log(3/2): True  3^12 > 2^19: True
+2 log(4/3) < log(9/5): True  log(4/3)/log(9/5) = 0.4894
+lower bound on JS for a violator: 1.10e-05
+(10.19) = value of (10.18) at t = s/(1-2s), s <= 7/23: True

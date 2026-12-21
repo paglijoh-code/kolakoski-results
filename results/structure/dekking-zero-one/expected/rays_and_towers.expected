@@ -1,0 +1,16 @@
+formula (10.1): 3000 towers, mismatches 0
+reflection formula = reflected tower, rays of length <= 12, mismatches 0
+recursion (10.10) and reflection invariance, 300 random rays, mismatches 0
+l_-(n), n=1..16: 2 2 3 4 5 7 10 14 21 31 45 66 99 148 221 331
+l_+(n), n=1..16: 2 4 6 9 14 22 33 50 77 116 174 263 396 594 891 1338
+fair mean 2(3/2)^(n-1), n=1..16: exact
+Theorem 16(b), words of length 1 failures 0
+Theorem 16(b), words of length 2 failures 0
+Theorem 16(b), words of length 3 failures 0
+Theorem 16(b), words of length 4 failures 0
+Theorem 16(b), words of length 5 failures 0
+Theorem 16(b), words of length 6 failures 0
+Theorem 16(b), words of length 7 failures 0
+Theorem 16(b), words of length 8 failures 0
+Theorem 16(b), words of length 9 failures 0
+Theorem 16(b), words of length 10 failures 0
