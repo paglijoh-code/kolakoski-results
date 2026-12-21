@@ -10,9 +10,18 @@
 4. **Small radii (Theorem 3).** For radius M ≤ 4 the guaranteed score is at least n − 84 at height n ≥ 84 (computer-assisted: two exact graph identities).
 5. **A second criterion (Theorem 4).** Let F_n(R) be the largest number of visits to one n-bit phase made by a smooth word of length at most R. If liminf_n log₂F_n(2ⁿ)/n < ½, then Dekking's conjecture holds. The proof uses the same minimising histories as Theorem 1.
 
+Version 2 adds §9, *Complexity and periodic obstructions*:
+
+6. **A complexity gap (Theorem 5).** Under alternative II some minimal subshift of X has, together with all its derivatives, at most s^{1.9884+o(1)} factors of length s (at most s^{1.8549+o(1)} with a published letter-frequency bound), while X has at least s^{2.515}. Hence alternative I is equivalent to a finite test with no prescribed word: for arbitrarily large s, every long enough stack of derivatives has at least half of its rows with s² distinct factors of length s.
+7. **A complexity criterion (Theorem 6).** Let κ_min(n) be the least number of depth-n typed keys of a point of X, and p_min(ℓ) the least number of length-ℓ factors of a point of X. If κ_min(n) > 2^{(½+δ)n} for infinitely many n, Dekking's conjecture holds. This hypothesis follows from that of Theorem 4, and from limsup log p_min(ℓ)/log ℓ > θ* = 1.85513…; and limsup log p_min(ℓ)/log ℓ > 1.85487 already implies alternative I (both thresholds use a published letter-frequency bound).
+8. **Periodic obstructions (Theorem 7, Propositions 9.1–9.3).** X contains a linearly recurrent point if and only if a finite cyclic graph condition holds, if and only if X has a proper linearly recurrent Δ-periodic subshift; each would give alternative II and an unbalanced invariant measure. Δ is topologically mixing on X. If every shift-invariant probability on X has mean letter 3/2, then X has no proper minimal Δ-periodic subshift at all; and a minimal Δ-periodic cycle is linearly recurrent if and only if it has no free step, if and only if it has linear complexity.
+9. **A minimality criterion (Theorem 8).** X is minimal if and only if no minimal subshift of X has a continuous eigenvalue −1.
+
 None of these settles Dekking's conjecture, and we do not know whether Γ is 0 or 1.
 
 **Status.** Every theorem is proved here. Theorems 1–3, Corollary 1.1 and Proposition 6.1 were refereed blind by one independent referee, and Propositions 2.1–2.2 by two; the minimising-history lemma (§3) and Theorem 4 were refereed blind twice (once in an earlier form, once in the form used here); no step was found wrong and no gap was found. All referee repairs are applied, in particular: the passage from positive mass to full mass by ergodicity (§4.1, §4.4); the scope of the uniform forcing statement (§3, (v)); the up-front statement that alternative I is stronger than Dekking's conjecture (abstract and Corollary 1.1); Dekking's exact convention for finite derivatives (§0.1); the trimming loss and margins in §7. The tile-embedding lemma (Lemma 0.3), which earlier versions of this argument used as an unproved input, is proved here; the proof was written and checked by the second referee of Theorem 4. The two descriptions of the minimising history (for X in Theorem 1, for K's hull in Theorem 4) come from two refereed write-ups of one argument; joining text is marked. Text added for readability that no referee saw is marked *[Not in the refereed version]*. `check.sh` reruns the computations.
+
+**Status of version 2 (§9).** Theorem 5, Theorem 7, Propositions 9.1–9.3 and the proof of Theorem 8 given here come from one write-up, refereed blind once; Theorem 6, its computation (Appendix C) and a second proof of Theorem 8 come from an independent write-up, refereed blind once. No step was found wrong and no gap was found in a stated result. Repairs applied: the order of quantifiers, the single fixed history and the backward genericity in Lemma 9.5; the margin induction for the markers in §9.7; the output bits included in the graph count J(C₀); the order of the hypotheses in Theorem 6 (Theorem 4's hypothesis ⟹ (P) ⟸ (C), not "(C) is weaker"); the inputs of the second proof of Theorem 8 named exactly; and, on a referee's recommendation, the band form of Theorem 5(b), which upgrades the conclusion of Theorem 6 to alternative I. The two write-ups overlap in Theorem 8 and in Theorem 5(b) ⊇ Theorem 6; both are credited.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
@@ -23,7 +32,8 @@ None of these settles Dekking's conjecture, and we do not know whether Γ is 0 o
 - *Minimality of S-adic systems.* X carries an S-adic-type structure: the derivative is conjugate to a shift on codings by staggered substitutions [MWW, Prop. 3.1]. For S-adic words, minimality is equivalent to a weak primitivity of the directive sequence [BD, Theorem 5.2]. Alternative I is a density version of such a primitivity condition, required against every directive sequence (Remark 1.2); we know no S-adic result of this measure-theoretic kind.
 - *Smooth words and their factors.* L(X) is the set of smooth words [MWW, Lemma 2.3], [CH, Theorem 1.30] (one-sided). The proof of the tile-embedding lemma (Lemma 0.3) is the usual induction on height used there; we found the tile form (a factor of an expansion of one letter, for prescribed colours) stated nowhere.
 - *Own earlier work.* The rank and the key-forcing lemma are from our note [OM]. The opposite-parity score, Γ and its finite-height form (§2) are from the author's unpublished work and are proved here in full.
-- **New, to our knowledge:** Theorem 1 and Corollary 1.1, Theorem 2, Theorem 3, Theorem 4 and Proposition 6.1. Searches: arXiv API (all fields "kolakoski", newest 60; "smooth words"; S-adic minimality), the full texts of [MWW] v2, [CH] v6, [JMPR], [He], [BD], and our reading notes on the sources in the references.
+- *Complexity and recurrence (§9).* The factor complexity of smooth words is Ω(n^{2.7095}) and O(n^{2.7095+0.00023}) [CH, Thm 1.31, Cor. 1.38]; Theorem 5(a) is a weaker self-contained bound. The band (9.0) is from the letter-frequency bound [CH, Prop. 5.1]. Cassaigne and Henry prove that if K is uniformly recurrent and omits a smooth word, then K is linearly recurrent and morphic [CH, Thm 1.40(ii)]; Theorem 7 and Proposition 9.3 are statements of this kind for arbitrary points and minimal subshifts of X. Over same-parity alphabets the Δ-periodic smooth sequences are linearly recurrent and every smooth sequence has linear complexity [He, Cor. 8.1.4, Thm 8.1.6]; the {1, 3} contrast in Remark 9.1 is from Henry's thesis. The proof of Theorem 8 is the two-sided form of Henry's induction on word length with the both-parity lifting [He, Lemma 8.2.2, proof of Thm 8.1.5]. Mitchell, Walton and Whittaker prove chain mixing of (X, S) [MWW, Theorem A]; we found no statement about mixing of Δ.
+- **New, to our knowledge:** Theorem 1 and Corollary 1.1, Theorem 2, Theorem 3, Theorem 4 and Proposition 6.1; in version 2, Theorems 5–8 and Propositions 9.1–9.3 (for version 2 we rechecked our reading notes on [CH], [He], [MWW] and [JMPR]; no new search was run). Searches: arXiv API (all fields "kolakoski", newest 60; "smooth words"; S-adic minimality), the full texts of [MWW] v2, [CH] v6, [JMPR], [He], [BD], and our reading notes on the sources in the references.
 
 ---
 
@@ -339,9 +349,225 @@ The proof uses only the upper bound in Lemma 3.1(vi) and q ≤ ½. In words: if,
 
 ---
 
+## 9. Complexity and periodic obstructions
+
+*[New in version 2.]* This section adds three kinds of information about alternative II and about minimality of X: a gap in factor complexity (Theorems 5 and 6), constraints on linearly recurrent and Δ-periodic subshifts (Theorem 7, Propositions 9.1–9.3), and an exact criterion for minimality of X (Theorem 8). The results come from two independent write-ups, each refereed blind once. Where they overlap, both are credited: Theorem 5(b) contains the main step of Theorem 6, and Theorem 8 was proved in both, by different arguments; the shorter proof is given.
+
+### 9.0 Notation
+
+- For a subshift Y, p_Y(s) is the number of factors of length s, and p_x(s) = p_{O(x)}(s) for a point x. The **upper** and **lower complexity exponents** are ē(Y) = limsup_s log p_Y(s)/log s and e̲(Y) = liminf_s log p_Y(s)/log s.
+- A subshift is **spatially minimal** if it is minimal for S. If Y is spatially minimal, so is TY: every point of TY is Δx with x ∈ Y, and O(Δx) = T O(x) = TY (§0.4).
+- A point or subshift is **linearly recurrent (LR)** if there is an integer C ≥ 1 such that for every ℓ ≥ 1, every factor of length Cℓ contains every factor of length ℓ. An LR subshift is minimal and has p(s) ≤ (C + 1)s.
+- A subshift Z is **T-periodic** if T^pZ = Z for some p ≥ 1. Its **cycle** is Y_i = T^{p−i}Z (indices mod p), so that ΔY_{i+1} = Y_i; step i is **free** if CY_{i+1} = Y_{i+1}, as in §0.4.
+- **Keys of a point.** For x ∈ X and n ≥ 0, K_n(x) is the set of typed keys (c; t) where c is the letter at a cut m of Δⁿx and t ∈ {0,1}ⁿ is the phase at cut m along the chain Δⁿx, …, Δx, x, shifted to run starts (§0.3). The tile W_n(c; t) occurs in x at the image of the cut, which we call an **n-start** of x. Shifting x does not change K_n(x). Put κ_min(n) = min_{x∈X} |K_n(x)| and p_min(ℓ) = min_{x∈X} p_x(ℓ).
+- For a spatially invariant probability μ on X, b(μ) = ∫ x₀ dμ is its **mean letter**; μ is **balanced** if b(μ) = 3/2. **Uniform balance** means that every spatially invariant probability on X is balanced.
+- **Input (9.0) (band).** There are constants c, C > 0 such that |W_n(c′; t)| ≤ C·1.50008ⁿ for every letter c′ and t ∈ {0,1}ⁿ, and |W_n(2; t)| ≥ c·1.49992ⁿ. This follows from Cassaigne and Henry's bound on the letter frequencies of long smooth words [CH, Prop. 5.1] (preprint; it quotes two machine computations), as in §9.2 below, since the alternating expansion of v has length |v| + #₂(v). It is used only in Theorem 6 and in the second bound of Theorem 5(b).
+
+### 9.1 Statements
+
+**Theorem 5 (a quadratic complexity gap).**
+(a) e̲(X) ≥ 1 + log 2/log(79/50) > 2.515.
+(b) If alternative II holds, there is a spatially minimal subshift Z ⊆ X such that for every j ≥ 0
+
+  ē(T^jZ) ≤ 1 + log 2/(2 log(71/50)) < 1.98836. (9.1)
+
+With Input (9.0) the bound becomes 1 + log 2/(2 log 1.49992) < 1.85487.
+(c) Call an **m-stack** any sequence of bi-infinite binary rows x₀, …, x_{m−1} with Δx_{i+1} = x_i (the row x_{m−1} is otherwise arbitrary), and say that a row **passes at size s** if it has at least s² distinct factors of length s. Let B_s(m) be the least number of passing rows in an m-stack. Then b_s = lim_m B_s(m)/m exists and
+
+  b_s = min {π{Y : p_Y(s) ≥ s²} : π a stationary subshift law on 𝒮_X}. (9.2)
+
+Under I, b_s = 1 for all large s; under II, b_s → 0. Hence alternative I is equivalent to
+
+  for arbitrarily large s there is m such that every m-stack has at least m/2 rows passing at size s, (9.3)
+
+and ½ may be replaced by any fixed number in (0, 1).
+
+So (9.3) decides between I and II with no prescribed word, no parity test and no choice of path. Its failure at fixed (s, m) is a finite question: it says that for some choice of more than m/2 levels, and of at most s² − 1 allowed words of length s at each, the corresponding finite-memory constraints, pulled back through the stack and trimmed as in §6 and §7.1, leave a nonempty system. We do not propose an efficient way to decide it. By (b), excluding even one spatially minimal subshift of X with upper exponent at most 1.98836 (or 1.85487, given Input (9.0)) would prove I; we do not claim this sufficient condition is necessary. Part (a) is a self-contained bound; Cassaigne and Henry prove the sharper p_X(s) = Ω(s^{2.7095}) [CH, Thm 1.31, Cor. 1.38].
+
+**Theorem 6 (a complexity criterion).** Put θ* = (½ + log₂ 1.50008)/log₂ 1.49992 = 1.85513…, and consider
+
+  (P) limsup_n log₂ κ_min(n)/n > ½;  (C) limsup_ℓ log p_min(ℓ)/log ℓ > θ*.
+
+Assume Input (9.0). Then the hypothesis of Theorem 4 implies (P), (C) implies (P), and (P) implies Dekking's conjecture. Moreover, by Theorem 5(b), limsup_ℓ log p_min(ℓ)/log ℓ > 1.85487 implies alternative I; in particular (C) implies I.
+
+The order of the hypotheses is: Theorem 4's hypothesis ⟹ (P) ⟸ (C). We do not know whether Theorem 4's hypothesis implies (C): the comparison through key counts loses the width of the band (9.0). (P) and (C) bound the number of distinct objects (keys, factors), not multiplicities, and need no window. We know of no unconditional lower bound beyond p_min(ℓ) ≥ ℓ + 1, which holds because X has no periodic point (Lemma 9.3(a)).
+
+
+**Theorem 7 (linearly recurrent smooth sequences).** Consider the finite condition:
+
+  there is a cycle of p ≥ 1 nonempty finite directed graphs G₀, …, G_{p−1} (G_p = G₀) in which every vertex lies on a two-sided infinite path, every vertex v carries a label a(v) ∈ {1, 2} and a bit e(v) ∈ {0, 1}, bits alternate along every edge, every vertex v of G_i is assigned a path of a(v) consecutive vertices of G_{i+1} (its **children**), all with label 1 + e(v), and for every edge u → v of G_i the last child of u and the first child of v form an edge of G_{i+1}. (9.4)
+
+The following are equivalent.
+(i) X contains an LR point.
+(ii) For some C₀ and arbitrarily large n there is x ∈ X with |K_h(x)| ≤ C₀ for all 0 ≤ h ≤ n.
+(iii) A cycle (9.4) exists.
+(iv) There is a spatially minimal LR subshift Z ⊊ X with T^pZ = Z for some p ≥ 1.
+
+Each implies alternative II, the failure of N (there is a proper subshift Y ⊊ X with ΔY ⊆ Y), and the existence of a spatially invariant probability on X that is not balanced. Moreover, if X contains no LR point, then every x ∈ X has max_{h≤n} |K_h(x)| ≥ c·log n/log log n for all large n.
+
+Condition (9.4) involves finite integer data and local checks only. No assertion that every proper T-periodic subshift is LR is needed; see Proposition 9.3.
+
+**Proposition 9.1 (Δ is topologically mixing on X).** For nonempty open sets U, V ⊆ X there is n₀ such that U ∩ Δ^{−n}V ≠ ∅ for all n ≥ n₀. Consequently a closed set F ≠ X with Δ^pF ⊆ F for some p ≥ 1 has empty interior, and a finite union of such sets is not X.
+
+Mitchell, Walton and Whittaker prove that (X, S) is chain mixing [MWW, Theorem A]; Proposition 9.1 concerns the derivative, not the shift.
+
+**Proposition 9.2 (integer transfer).** Let Z ⊊ X be spatially minimal and T-periodic, with cycle Y₀, …, Y_{p−1} and f free steps. Then f < p, and there are spatially invariant probabilities μ_i on Y_i such that
+
+  2^f·∏_{i=0}^{p−1} b(μ_i) (9.5)
+
+is an eigenvalue of a product of p nonnegative integer matrices. Hence some μ_i is not balanced; the output of a free step is balanced, so the bias sits after a step that is not free. In particular, **uniform balance excludes every proper spatially minimal T-periodic subshift of X**, with or without free steps.
+
+**Proposition 9.3 (minimal periodic cycles).** Let Z ⊊ X be spatially minimal and T-periodic, with cycle Y₀, …, Y_{p−1} and f free steps. Then for every i
+
+  p_{Y_i}(s) ≥ c·s^{1 + (f/p)·log 2/log(79/50)}, (9.6)
+
+and the following are equivalent: there are no free steps; one (equivalently every) Y_i is LR; one (equivalently every) Y_i has p(s) = O(s). A proper spatially minimal subshift with TZ = Z is LR.
+
+So a minimal periodic obstruction is either LR (then Theorem 7 and Proposition 9.2 apply) or has a free step and superlinear complexity. We do not exclude cycles mixing free and determined steps.
+
+**Theorem 8 (a criterion for minimality).** X is minimal if and only if no spatially minimal subshift Z ⊆ X carries a continuous function β: Z → {0, 1} with β∘S = 1 − β (equivalently, a continuous eigenfunction for the eigenvalue −1).
+
+*Remark 9.1 (the alphabet {1, 3}).* Over {1, 3} the analogue of Proposition 9.2 is false. The smooth sequence E((13)^ω) is fixed by the square of the derivative [He, Prop. 6.1.12], is linearly recurrent [He, Cor. 8.1.4] and misses the smooth word 33 [He, Ex. 7.1.7], so its orbit closure is a proper LR Δ²-periodic subshift; every smooth sequence over {a, a + 2} has linear complexity [He, Thm 8.1.6(ii)]. The integer obstruction (9.5), and the bias argument of Theorem 7, disappear there because the mean letter of a balanced law is the integer 2 rather than the non-integer 3/2. Henry also shows that over same-parity alphabets every smooth sequence whose derivatives are eventually periodic is linearly recurrent [He, Cor. 8.1.4], the analogue of the LR conclusion of Proposition 9.3, and his parity lemma [He, Lemma 8.2.7] pins the words x₀x̄₀ of a smooth sequence to one parity, consistent with the analogue of Theorem 8, both of whose sides fail over {1, 3}. These are consistency checks only: the arguments above use that the run values are 1 and 2 (Appendix A). (Credit for the {1, 3} facts: R. Henry's thesis [He].)
+
+### 9.2 Lengths of expansions
+
+**Lemma 9.2 (growth).** Let r₀ = 2/3 and r_{k+1} = ½ + r_k/(4(2 − r_k)²). For each k there is C_k such that every smooth word u has #₁(u), #₂(u) ≤ r_k|u| + C_k. In particular r₁ = 19/32 and r₂ = 0.57506… < 29/50. With a = 71/50 and b = 79/50 there is C such that a|v| − C ≤ |E_γ(v)| ≤ b|v| + C for every smooth v and letter γ; every tile word W_n(2; t) has length at least c·aⁿ; and every n-fold expansion of a word of bounded length, with a bounded number of letters added at each step, has length O(bⁿ).
+
+*Proof.* r₀ works because smooth words have no 111 or 222. Suppose r works. Let u be smooth, v = D(u) and w = D(v) (§0.1); both are smooth. Since |u| ≥ Σv = |v| + #₂(v) ≥ (2 − r)|v| − O(1), we get |v| ≤ |u|/(2 − r) + O(1), and likewise |w| ≤ |v|/(2 − r) + O(1). Runs of u alternate in colour, so #₂(u) − #₁(u) = ±Σ_i (−1)^i v_i + O(1). Write v_i = 1 + 1[v_i = 2]: the alternating sum of the constant part is O(1), and two adjacent 2s of v (a run of length 2 of v) cancel, so |Σ(−1)^i v_i| ≤ s₂ + O(1), where s₂ is the number of runs of length 1 of the letter 2 in v. Writing v_i = 2 − 1[v_i = 1] gives |Σ(−1)^i v_i| ≤ s₁ + O(1) in the same way. So |#₂(u) − #₁(u)| ≤ ½(s₁ + s₂) + O(1) = ½·#₁(w) + O(1) ≤ ½·r|w| + O(1) ≤ ½·r|u|/(2 − r)² + O(1), and #_c(u) ≤ |u|/2 + r|u|/(4(2 − r)²) + O(1). The constants grow at each step, but only finitely many steps are used. The numbers are exact arithmetic.
+
+With r = 29/50, |E_γ(v)| = |v| + #₂(v) lies between (2 − r)|v| − C and (1 + r)|v| + C. For tiles of a 2: |W₃(2; t)| ≥ 3 and |W_{j+1}| ≥ |W_j| + ⌊|W_j|/3⌋ for j ≥ 3 (every three adjacent letters contain a 2), so the length passes 2C/(a − 1) after boundedly many steps, after which L′ ≥ aL − C iterates to L ≥ c·aⁿ. The upper bound iterates L′ ≤ bL + C′. ∎
+
+Input (9.0) is the same computation with the frequency bound of [CH, Prop. 5.1] in place of r = 29/50.
+
+### 9.3 Branching pasts and selectors
+
+A **past** of a subshift Y is a left-infinite word y(−∞, −1] of a point y ∈ Y; it is **branching** if it is the past of points y, y′ ∈ Y with y₀ = 1 and y′₀ = 2.
+
+**Lemma 9.3.** (a) Every nonempty subshift Y ⊆ X has a branching past, and X has no periodic point.
+(b) If P is a branching past of X and γ ∈ {1, 2}, let P^γ be the expansion of P into alternating runs in which the run after P has colour γ, followed by one letter γ. Then P^γ is a branching past of X, and (P, γ) ↦ P^γ is injective. If the suffixes of length l distinguish two pasts, the suffixes of length bl + C distinguish their lifts.
+(c) e̲(X) ≥ 1 + log 2/log b, which is Theorem 5(a).
+
+*Proof.* (a) A periodic x ∈ X would have a periodic derivative with a smaller period (the number of runs in a period; not every run has length 1, since …111… ∉ X), which is impossible by descent. If Y had no branching past, then by compactness some L would make the last L letters of a past determine the next letter (otherwise limits of pasts agreeing on longer and longer suffixes, with different next letters, give a branching past, since Y is closed). Then the right half of every point is determined by a finite deterministic rule on L-blocks, so it is eventually periodic, and a limit of its shifts is a periodic point of Y ⊆ X.
+(b) If the next letter of P is 1, the run after P is γ and the next letter of P^γ is 3 − γ; if it is 2, the next letter is γ. Both continuations of P occur in X, and the lifts of points of X lie in X (Lemma 0.1), so both continuations of P^γ occur. From P^γ one reads γ at its end and decodes the complete runs before it, which gives back P. The distinguishing length grows as stated by Lemma 9.2, with one extra letter to certify the last boundary.
+(c) From one branching past of X, h lifts with both colours give 2ʰ branching pasts pairwise distinguished by suffixes of length C₁bʰ. For binary words p(s + 1) − p(s) is the number of right-special words of length s, so p_X(s + 1) − p_X(s) ≥ 2ʰ for s ≥ C₁bʰ. Summing over [s/2, s), with h as large as permitted there, gives p_X(s) ≥ c·s^{1 + log 2/log b}. ∎
+
+**Lemma 9.4 (selectors).** Let Y, Y′ ⊆ X be spatially minimal with ΔY′ = Y and CY′ ≠ Y′. Then there is a continuous β: Y → {0, 1} with β∘S = 1 − β such that, for z ∈ Y and e ∈ {0, 1}, E_e z ∈ Y′ if and only if e = β(z). Points of Y with the same past have the same value of β.
+
+*Proof.* Every z ∈ Y has a lift in Y′ (Lemma 0.1). If both E₀z and E₁z = CE₀z lay in Y′, then Y′ ∩ CY′ would be a nonempty closed invariant subset of the minimal sets Y′ and CY′, so Y′ = CY′. Hence the closed sets {z : E₀z ∈ Y′} and {z : E₁z ∈ Y′} partition Y, and β is continuous. Since S^{z₀}E_e z = E_{1−e}(Sz), β(Sz) = 1 − β(z). If z, z′ have the same past, S^{−N}z and S^{−N}z′ agree on a window around 0 that grows with N, so β(S^{−N}z) = β(S^{−N}z′) for large N, and β(z) = β(z′). ∎
+
+Consequently, in a sequence of spatially minimal subshifts with ΔY_{i+1} = Y_i, a branching past P of Y_i has the branching lift P^γ in Y_{i+1} for γ = 1 + β_i(P) at a step that is not free, and for both γ at a free step. This proves (9.6): around a cycle with f free steps, kp lifts give 2^{kf} branching pasts of Y_i distinguished at length C·b^{kp}, and the summation of Lemma 9.3(c) applies.
+
+### 9.4 Counting from the past to the present
+
+Assume II, and let (Y_i)_{i∈ℤ} be a history as in Lemma 3.1 for the ergodic minimiser on 𝒮_X (§4.4), with free density q ≤ ½; it is typical for π̂, generic in both time directions. Lemmas 9.5 and 9.6 are statements about this one fixed history. Let Φ⁻_h be the set of phase strings (b_{−h+1}, …, b₀) of first-child paths z_{−h}, …, z₀ with z_j ∈ Y_j and z_{j+1} = E_{b_{j+1}} z_j, started at an arbitrary point of Y_{−h} and using arbitrary allowed colours.
+
+**Lemma 9.5.** |Φ⁻_h| = 2^{qh + o(h)} as h → ∞.
+
+*Proof.* The lower bound: at a free step both colours are allowed along every path. For the upper bound, first the analogue of Lemma 3.1(v) with a moving bottom row: *for every ε > 0 there are R and h₀ such that for every h ≥ h₀ and every path (z_{−h}, …, z₀) with z_j ∈ Y_j and Δz_{j+1} = z_j, at most εh indices −h ≤ j < 0 are violations at radius R.* The quantifiers are in this order (ε, then R, then all large h), and the statement concerns the one fixed history. The proof is that of Lemma 3.1(v), with the averages λ_k = n_k^{−1}Σ_{j=−n_k}^{−1} δ_{(Y_j, z^k_j)} taken over [−n_k, 0): their first marginals converge to π, and λ_k(N) → π(N), by genericity in the backward direction (Lemma 3.1(ii); this uses the two-sided natural extension). Ψ-invariance of the limit follows by telescoping, z is dense in Y almost surely by Lemma 3.1(i), and the contradiction is the same.
+
+Then count as in Lemma 3.1(vi): the radius-R window of z_j and the bit determine the radius-R window of z_{j+1}, so the window sequences form a forest with at most 2^{2R+1} roots, which forks only at free steps or at violations. The number of free steps in [−h, 0) is qh + o(h) by Lemma 3.1(ii). Splitting mass at forks gives |Φ⁻_h| ≤ 2^{2R+1}·2^{qh + εh + o(h)}; let ε → 0. ∎
+
+**Lemma 9.6.** p_{Y₀}(s) ≤ 128·s·Σ_{j=1}^{h(s)} |Φ⁻_j| ≤ s^{1 + q·log 2/log a + o(1)}, where h(s) = log_a s + O(1) and a = 71/50.
+
+*Proof.* Take an occurrence of a factor of length s > 6 in a point y ∈ Y₀, and project its interval back along Δy ∈ Y_{−1}, Δ²y ∈ Y_{−2}, …: at depth j it meets the sites of Δ^jy whose j-tiles meet the interval. Let j be the first depth at which it meets at most six sites; j ≥ 1. If the interval meets at least seven sites at depth j′, it contains the j′-tiles of a complete triple of consecutive sites, which contains a 2; so c·a^{j′} ≤ s, and j ≤ h(s). At depth j − 1 the interval met at least seven sites, and a site has at most two children, so at depth j it meets at least four, hence has at least three internal j-boundaries. Record the 4–6 letters at depth j (at most 112 < 128 words), the phase string at the first of them, which lies in Φ⁻_j (recentre, §0.3), and the position in the occurrence of the first internal j-boundary (at most s values, however long the first tile is). The letters and the phase determine the concatenated j-tiles, and the position then determines the factor. The second inequality is Lemma 9.5. ∎
+
+*Proof of Theorem 5(b).* π̂-almost every history is typical in the sense above, and so are its shifts by every integer (countably many conditions, by stationarity). So Lemmas 9.5–9.6 hold with Y₀ replaced by any Y_k, so ē(Y_{−j}) ≤ 1 + q·log 2/log a for every j. Take any spatially minimal Z ⊆ Y₀. Then T^jZ ⊆ T^jY₀ = Y_{−j} is spatially minimal, and q ≤ ½ gives (9.1): 1 + log 2/(2 log 1.42) = 1.988355… For the minimising history itself the exponent is at most 1 + q·log 2/log a. With Input (9.0), Lemma 9.6 holds with a = 1.49992 (for every a′ < 1.49992, which suffices), giving 1 + log 2/(2 log 1.49992) = 1.854868… ∎
+
+### 9.5 Finite stacks: proof of Theorem 5(c)
+
+*Superadditivity.* Cutting an (m + m′)-stack into its first m rows and its last m′ rows gives an m-stack and an m′-stack, since the last row of a stack is arbitrary. So B_s(m + m′) ≥ B_s(m) + B_s(m′), and b_s = lim B_s(m)/m = sup_m B_s(m)/m.
+
+*(9.2), ≤.* Let π be stationary with natural extension (Y_i). Take x_{m−1} ∈ Y_{m−1} and x_i = Δ^{m−1−i}x_{m−1} ∈ Y_i. Factors of x_i lie in L(Y_i), so B_s(m) ≤ #{i < m : p_{Y_i}(s) ≥ s²}; take expectations.
+
+*(9.2), ≥.* Take stacks of heights m_k → ∞ attaining B_s(m_k), pointed so that Δx_{i+1} = x_i, and let λ_k be their empirical row laws. A factor of length ℓ of x_i is smooth once i ≥ ℓ (its iterated derivatives are factors of the rows below, and |D(w)| < |w|), so every limit μ of λ_k is carried by X. It is Δ-invariant by telescoping (Δ is continuous on rows with runs at most 2). Passing is an open property of a point, so μ{pass} ≤ liminf λ_k{pass} = b_s. Then O_*μ is stationary (§4.5) and p_{O(x)} = p_x, so (O_*μ){p_Y(s) ≥ s²} ≤ b_s. The minimum is attained because {Y : p_Y(s) ≥ s²} is clopen.
+
+*Under I,* b_s = 1[p_X(s) ≥ s²] = 1 for large s, by Theorem 5(a). *Under II,* take the ergodic minimiser π: b_s ≤ π{p_Y(s) ≥ s²} → 0 by Lemma 9.6 (p_{Y₀}(s) ≤ s^{1.99} for large s, for π̂-almost every history) and dominated convergence. So (9.3) with any fixed threshold θ ∈ (0, 1), which says b_s ≥ θ for arbitrarily large s, holds under I and fails under II. ∎
+
+### 9.6 Keys and factors: proof of Theorem 6
+
+**Lemma 9.7.** Assume Input (9.0), with constants c, C. For x ∈ X, n ≥ 1 and ℓ ≤ c·1.49992ⁿ,
+
+  p_x(ℓ) ≤ 8·Σ_{κ∈K_n(x)} |W_n(κ)| ≤ 8C·1.50008ⁿ·|K_n(x)|.
+
+*Proof.* An occurrence of a factor of length ℓ starts inside the n-tile of some cut m of Δⁿx. Record the key at m, the offset in its tile, and the letters at the cuts m + 1, m + 2, m + 3 (eight possibilities). The keys at those cuts follow from the phase update g (§0.3), and one of the three letters is a 2, so their tiles cover at least c·1.49992ⁿ ≥ ℓ letters after the tile of m. So the record determines the factor. ∎
+
+*Proof of Theorem 6.* *Theorem 4's hypothesis ⟹ (P).* For any x ∈ X, a window of 2ⁿ cuts of Δⁿx is a smooth word W of length 2ⁿ, and its 2ⁿ + 1 cut phases visit each phase at most F_n(2ⁿ) times, so x has at least 2ⁿ/F_n(2ⁿ) distinct n-keys. If F_n(2ⁿ) ≤ 2^{(½−δ)n} for infinitely many n, then κ_min(n) ≥ 2^{(½+δ)n} for those n.
+
+*(C) ⟹ (P).* Choose n with c·1.49992^{n−1} < ℓ ≤ c·1.49992ⁿ. Lemma 9.7 at a point attaining κ_min(n) gives κ_min(n) ≥ p_min(ℓ)/(8C·1.50008ⁿ). If p_min(ℓ) ≥ ℓ^{θ*+δ}, then since ℓ^{θ*} ≥ c′·2^{n/2}·1.50008ⁿ, κ_min(n) ≥ 2^{(½ + δ·log₂1.49992)n − O(1)}.
+
+*(P) ⟹ Dekking.* Suppose Dekking's conjecture fails. Then K misses a typed key (Corollary 0.4(a)), the ranks of factors of K are bounded (Lemma 0.5), and §8 gives a history (Y_i) in 𝒮_{X_K} as in Lemma 3.1, with q ≤ ½. For x ∈ Y_n the chain Δⁿx, …, x, shifted to run starts, is a first-child path of length n from a point of Y₀ inside the history, so by Lemma 3.1(vi) every phase at a cut of Δⁿx lies in Φ_n. Keys are (letter, phase), so κ_min(n) ≤ |K_n(x)| ≤ 2|Φ_n| ≤ 2^{n/2 + o(n)} for every n, and (P) fails.
+
+*The exponent 1.85487.* Under II, Theorem 5(b) with Input (9.0) gives a spatially minimal Z with p_Z(ℓ) ≤ ℓ^{1.85487 + o(1)}, and p_min(ℓ) ≤ p_Z(ℓ). Since 1.85487 < θ*, (C) implies I. ∎
+
+(The refereed version of Theorem 6 obtained "(C) ⟹ Dekking" through (P); the observation that Theorem 5(b) with the band gives the stronger conclusion I, at a lower threshold, is the referee's.)
+
+### 9.7 Proof of Theorem 7 and Proposition 9.1
+
+*(i) ⟹ (ii): padded markers.* Let x be LR with constant C. Fix h. For an h-start of x with source letter at cut m of Δ^hx, build markers μ₀, …, μ_h: μ₀ is the letter at m; μ_{k+1} is the expansion of μ_k in the next row, with one more letter of the actual row appended at each end. The appended letters are singleton exterior runs, so D(μ_{k+1}) = μ_k and every run of μ_{k+1} other than the end letters is complete. By induction, any occurrence of μ_h in any point y ∈ X certifies an h-start of y at the marked offset, with the same key (the colours are read from the letters of the markers).
+
+*Margins.* Claim: μ_k lies inside the k-tiles of the seven letters of Δ^hx at cuts m − 3, …, m + 3, with at least three letters of the current row to spare on each side. For k = 0 the margins are the three neighbours. If a margin has at least three letters, its expansion has at least four (three adjacent letters of a smooth word contain a 2), and the appended pad uses one, leaving at least three. So each marker lies in seven consecutive h-tiles.
+
+*Count.* Let l be the shortest marker length among h-starts of x. Every interval of length Cl contains a shortest marker, hence an h-start, so every h-tile has length at most Cl + 1 and every marker at most 7(Cl + 1). One interval I of length 7C(Cl + 1) contains every factor of x of that length, hence every marker, so every key of x is certified at an h-start in I. Seven consecutive h-tiles span at least l letters (they contain the marker of the middle one), so I contains at most 7(7C(Cl + 1)/l + 2) ≤ 7(7C(C + 1) + 2) h-starts. So |K_h(x)| is bounded independently of h.
+
+*(ii) ⟹ (iii): graphs.* Take a witness x for n. For 1 ≤ k ≤ n let Γ_k have vertex set K_k(x) (the decorations "letter and remaining phase string down to x" of the sites of Δ^kx), with the letter as label, the first phase bit as output bit, and an edge κ → κ′ when κ, κ′ are the keys at two adjacent cuts. A site with key (c; β t) has c children in Δ^{k−1}x, with letter 1 + β and keys (1 + β; t) and, if c = 2, (1 + β; g_{1+β}t), by the phase update g_c(β t) = (1 − β, g_{1+β}^c t). So the children are determined by the key, bits alternate along edges, every edge is realised by an adjacent pair whose children are adjacent, and every vertex lies on a two-sided path (the rows are bi-infinite). The successor of a key is determined by the next letter, so each vertex has at most two successors. Hence the number of isomorphism types of such graphs with at most C₀ vertices, with labels, bits and edges, is at most J(C₀) = Σ_{r=1}^{C₀} [4(r + 1)²]^r. If n > J(C₀), two of Γ_n, …, Γ₁ are isomorphic, say Γ_k ≅ Γ_{k′} with k > k′, by an isomorphism preserving labels, bits and edges. Then G_i = Γ_{k−i} (0 ≤ i < k − k′), with the children map from Γ_{k′+1} composed with the isomorphism Γ_{k′} → Γ_k, is a cycle (9.4). Conversely, without an LR point no such cycle exists, so max_{h≤n}|K_h(x)| > C₀ whenever n > J(C₀) = exp(O(C₀ log C₀)), which gives the bound c·log n/log log n.
+
+*(iii) ⟹ (iv): a substitution.* Composing the children maps around the cycle gives a nonerasing substitution σ on the vertices of G₀ that maps paths to paths. The labels along σⁿ(v) spell a tile word W_{pn}(a(v); t), so they are smooth. Some vertex has label 2: along a two-sided path of G_{p−1} the bits alternate, so the children (vertices of G₀) carry both labels. The labels along any path have no three equal in a row, so a vertex whose image ever has length at least 2 grows without bound (a tile word of length 2 reaches length 3 within two steps, and then |W_{j+1}| ≥ |W_j| + ⌊|W_j|/3⌋); a vertex with bounded images stays a single vertex of label 1 at every step. Call such vertices B; σ maps B into B letter by letter, and at most two B's are adjacent in any image. Every growing vertex has a growing vertex in its image. Take a terminal strongly connected class of growing vertices for the relation "occurs in the image", pass to a power τ = σ^r and to one cyclic class A, so that the incidence matrix of τ on A is primitive, τ maps A into words over A ∪ B, and |τⁿ(a)| → ∞ for a ∈ A. Let l_n and L_n be the least and largest |τⁿ(a)|, a ∈ A. Primitivity gives j with l_{n+j} ≥ L_n, and l_{n+j} ≤ D·l_n with D the largest length of a τ^j-image, so L_n ≤ D·l_n.
+
+Let W be the set of factors of the words τⁿ(a), a ∈ A. For a length s choose n least with l_n ≥ s; then L_n = O(s). A word u ∈ W of length s lies in τⁿ(v) for a word v ∈ W of length at most 8 (a shortest covering interval meets at most two A-letters, since a complete interior A-image is already longer than s, and at most two B's lie in each gap or end), and by primitivity all such v occur in τ^t(a) for one fixed t and every a ∈ A. So u occurs in every τ^{n+t}(a), which has length O(s), and these images cover every interval of length C′·s in high iterates (between them lie at most two B's). Hence the subshift defined by W is minimal and LR. Its letter projection Z is minimal, LR, and contained in X (its words are factors of tile words). Since τ is pr lifts with marked first children, every z ∈ Z is Δ^{pr} of a point of Z, so Z ⊆ T^{pr}Z, and T^{pr}Z = Z by minimality of T^{pr}Z. Z ≠ X because p_Z(s) = O(s) while p_X is superlinear (Theorem 5(a)). (iv) ⟹ (i) is immediate.
+
+*Consequences.* Let Z be as in (iv), with T^{p′}Z = Z. Each T^iZ is proper (T^iZ = X would give Z = T^{p′−i}X = X), so the uniform law on T^iZ, 0 ≤ i < p′, is a stationary subshift law on proper subshifts: alternative II. The union of the T^iZ is a subshift Y with ΔY ⊆ Y, and Y ≠ X by Proposition 9.1, since each T^iZ is closed with Δ^{p′}T^iZ = T^iZ. For the bias: if every spatially invariant probability on X were balanced, then by the usual empirical-measure argument |#₂(u) − #₁(u)| = o(|u|) uniformly over smooth u, so each of the pr lifts that make up τ would multiply long lengths by 3/2 + o(1), and |τⁿ(a)|^{1/n} → (3/2)^{pr}. But |τⁿ(a)| is comparable to the number of A-letters in τⁿ(a) (at most 2·#A + 2 letters of B), whose growth rate is the Perron root of a primitive integer matrix, an algebraic integer; (3/2)^{pr} is rational and not an integer. So some spatially invariant probability on X is not balanced. (Proposition 9.2 gives the same conclusion.) ∎
+
+*Proof of Proposition 9.1.* Let U, V be nonempty open; we may take U = {x : x[−r, r] = u} for a smooth u and V a neighbourhood of a point y. Let y′ = E₁y, so Δy′ = y and the run of y′ at 0 is a 2. By Corollary 0.4(b) there is h₀ such that for every h ≥ h₀, u is a factor of some W_h(2; t). Lift y′ h times with the colours t at the tile of its letter at 0 (Lemma 0.1), and recentre at the centre of an occurrence of u inside that tile. The resulting point x lies in U, and since the origin lies in the h-tile of the letter at 0 of y′, Δ^hx = y′ and Δ^{h+1}x = y ∈ V. So U ∩ Δ^{−n}V ≠ ∅ for every n ≥ h₀ + 1. If F is closed, Δ^pF ⊆ F and F contains a nonempty open U, then for every nonempty open V and every large multiple n of p some x ∈ U has Δⁿx ∈ F ∩ V; so F is dense and F = X. A finite union of closed sets with empty interior has empty interior. ∎
+
+### 9.8 Proofs of Propositions 9.2 and 9.3
+
+*Lifting laws.* Let Y_i, Y_{i+1} be consecutive members of the cycle and μ a spatially invariant probability on Y_i. Put w(z, e) = 1[e = β_i(z)] at a step that is not free (Lemma 9.4) and w(z, e) = ½ at a free step, and define
+
+  (L_iμ)(φ) = b(μ)^{−1} ∫ Σ_{e∈{0,1}} w(z, e) Σ_{s=0}^{z₀−1} φ(S^s E_e z) dμ(z).
+
+This is a probability on Y_{i+1} (the inner sums have total weight z₀). It is spatially invariant: since S^{z₀}E_e z = E_{1−e}(Sz) and w(Sz, 1 − e) = w(z, e), the difference (L_iμ)(φ∘S) − (L_iμ)(φ) equals b(μ)^{−1}∫(ψ∘S − ψ) dμ = 0 with ψ(z) = Σ_e w(z, e)φ(E_e z). At a free step L_iμ is C-invariant, hence balanced.
+
+*Window matrices.* Fix R at least the radius of every selector β_i (they are continuous, so each depends on a finite window). Let 𝒲_i be the set of words of length 2R + 1 in L(Y_i). For w ∈ 𝒲_i and an allowed bit e (the value of β_i on w, or both bits at a free step), expand w with the central run coloured 1 + e; each of the w₀ children of the centre has a window of radius R inside this expansion, because the R letters on each side expand to at least R letters. Let M_i[w, w′] count the pairs (e, child) whose window is w′. For μ on Y_i let v(μ)_w = μ{z[−R, R] = w}; then
+
+  v(L_iμ) = v(μ)·M_i/(2^{free_i}·b(μ)), with b(μ) = Σ_w v(μ)_w·w₀,
+
+where free_i ∈ {0, 1} marks a free step. The sets K_i of vectors v(μ), μ spatially invariant on Y_i, are nonempty compact convex, and v ↦ vM_i/(2^{free_i}⟨v, w₀⟩) maps K_i continuously into K_{i+1}. By Brouwer's theorem the composition around the cycle has a fixed point v₀ ∈ K₀. With v_{i+1} the successive images and b_i = ⟨v_i, w₀⟩ = b(μ_i) for laws μ_i realising them,
+
+  v₀·M₀M₁⋯M_{p−1} = 2^f·∏ b_i·v₀,
+
+so 2^f∏b_i is an eigenvalue of a nonnegative integer matrix, hence an algebraic integer.
+
+*Proof of Proposition 9.2.* If every step were free, every lift would be allowed, so Y₀ would contain every tile word W_h(2; t) with h ≡ 0 (mod p), hence every smooth word (Corollary 0.4(b)), and Y₀ = X; so f < p. If every b_i were 3/2, then 2^f∏b_i = 3^p/2^{p−f} would be a rational non-integer algebraic integer, which is impossible. The outputs of free steps are balanced (above). Each μ_i is a spatially invariant probability on X. ∎
+
+*Proof of Proposition 9.3.* (9.6) was proved in §9.3, so a free step gives superlinear complexity in every member. If there are no free steps, take one radius R exceeding every selector radius by at least one. Let the vertices of G_i be the words of length 2R + 1 in L(Y_i) with their central letter as label, the selector value as bit, and the words of length 2R + 2 as edges; send each vertex to the windows of radius R centred on its children, which the parent window and the bit determine. Bits alternate along edges (β_i∘S = 1 − β_i), edges concatenate because each is realised by an adjacent pair in a point of Y_i and its lift in Y_{i+1}, and every vertex lies on a two-sided path. This is a cycle (9.4). Every iterated image of a vertex occurs in the language of the target member (realise the vertex in a point and lift it through the cycle), so the minimal LR subshift built from it in §9.7 is contained in Y₀, and equals Y₀ by minimality. So Y₀ (and likewise each member) is LR, hence p(s) = O(s), which in turn forces f = 0 by (9.6). If TZ = Z (p = 1) and the step were free, Z would contain every lift of every point, hence every tile word, and Z = X; so a proper spatially minimal Z with TZ = Z has no free step and is LR. ∎
+
+This is the analogue, for an arbitrary minimal subshift of X, of the statement of Cassaigne and Henry that a uniformly recurrent K omitting a smooth word is linearly recurrent [CH, Thm 1.40(ii)].
+
+### 9.9 Proof of Theorem 8
+
+Call a smooth word **avoidable** if some point of X omits it. X is minimal if and only if no smooth word is avoidable, because L(X) is the set of smooth words.
+
+**Lemma 9.8.** Let u be smooth with v = D(u) ≠ ε (§0.1), and let γ be the colour of the first run of u that D keeps. For x ∈ X with x = S^sE_b(Δx), u occurs in x if and only if v occurs in Δx at some position j with 1 + (b + j mod 2) = γ. Consequently, if v is unavoidable, then u is avoidable if and only if some spatially minimal Z ⊆ X has the property that in every point of Z all occurrences of v lie at positions of one parity.
+
+*Proof.* In an occurrence of u, every run that D keeps is a complete run of x: interior runs are bounded by other letters, and a kept exterior run has length 2. So the kept runs are consecutive runs of x with lengths v, the first of colour γ. Conversely, if v occurs in Δx at position j and run j of x has colour γ, the runs j, …, j + |v| − 1 of x spell the kept part of u, and a deleted exterior singleton of u is the adjacent letter of the neighbouring run, which has the opposite colour. Run j of E_b(Δx) has colour 1 + (b + j mod 2).
+If x omits u, let Z be a spatially minimal subset of O(Δx) = T O(x). Every z ∈ Z is Δx′ for some x′ ∈ O(x), and x′ omits u; if v occurred in z at positions of both parities, one of them would have the colour γ in x′. Conversely, given such a Z, take z ∈ Z: v occurs in z (it is unavoidable), all at one parity, and for the bit b that gives those positions the colour other than γ, E_bz ∈ X omits u. ∎
+
+The same lifting of both-parity occurrences is, for one-sided smooth sequences, Henry's Lemma 8.2.2 [He], and the induction below is the two-sided form of his induction on word length in the proof of Theorem 8.1.5 [He].
+
+*Proof of Theorem 8.* Suppose X is minimal and β: X → {0, 1} is continuous with β∘S = 1 − β; then β depends on a window of radius r. For any word w of length 2r + 1, all occurrences of w in a point x have positions of one parity (β(S^jx) = β(x) + j mod 2 takes the value fixed by w). Take a point z containing w, the two lifts E₀z and E₁z = CE₀z, and in E₀z a factor U covering the expansion of that occurrence of w with one complete run on each side; then CU covers the corresponding part of E₁z. By minimality U and CU occur in one point x. Reading complete runs back, w occurs in Δx at two run indices whose runs in x have opposite colours, that is, at positions of opposite parity, which contradicts the parity of w in Δx ∈ X.
+
+Conversely, suppose X is not minimal and let u be a shortest avoidable word. The words with D(u) = ε are 1, 2, 12 and 21, which every point of X contains; so v = D(u) ≠ ε, and |v| < |u| (§0.2, proof of Lemma 0.3), so v is unavoidable. Lemma 9.8 gives a spatially minimal Z in which v occurs in every point at positions of one parity. As Z is minimal, v occurs in each point of Z with gaps bounded by some G, so the parity β(z) of the positions of v in z is determined by z[0, G + |v|) and is continuous, and β∘S = 1 − β. ∎
+
+The second write-up proves the same equivalence differently: through the rank, using the step D(V) = ∅ of the proof of [OM, Lemma 2.1] for arbitrary words, Steps 1, 2 and 4 of the proof of [OM, Theorem C] for spatially minimal Y ⊆ X with bounded rank on L(ΔY), and the tile-embedding Lemma 0.3. Neither proof bounds the length at which parity pins must disappear. A shortest avoidable word u = a′Wb′ of length at least 3 has a bispecial interior W, since a′W and Wb′ occur in the avoiding minimal system together with their other extensions; this reduces the induction to the first parity pin, which is the open step.
+
+
+---
+
 ## Appendix A. Where the integers 1 and 2 enter
 
 The run bound gives the distance-two endpoint move (§2.1), the one- or two-letter runs read by the pullback (§7.1), the four-letter margins (§7.3) and the singleton pads that make U_h read back exactly (§5.2). The invertible map (d₁, d₂) ↦ (d₁ + d₂, d₁) of (0.1) drives q ≤ ½ (§3 (iii)), key forcing and Proposition 2.2. Over {1, 3} the corresponding map is (d₁ + d₂, d₁ + d₂), which is not invertible, and there alternative II holds (Prior art).
+
+In §9 *(version 2)*: the growth estimate (Lemma 9.2) uses that v_i differs from 1 by a zero-one indicator and that equal adjacent pairs cancel; the projection count (Lemma 9.6) and the substitution of §9.7 use that a site has at most two children; the markers of §9.7 and Lemma 9.8 use that only an exterior singleton run can be incomplete; Theorem 5(b) uses q ≤ ½, hence the invertible map (0.1); and Proposition 9.2 and the bias in Theorem 7 use that complementary runs have total length 3 and that the balanced mean 3/2 is not an integer. Over {1, 3} the balanced mean is the integer 2 and this obstruction disappears (Remark 9.1).
 
 ## Appendix B. Computation: avoidance pullbacks of short words
 
@@ -349,13 +575,27 @@ The run bound gives the distance-two endpoint move (§2.1), the one- or two-lett
 
 `code/avoidance_scan.py` applies the procedure of §7.1 without tags: G₀ is the automaton of words omitting u anywhere, and G_{r+1} = trim B(G_r). For every smooth word u of length at most 26 (3,810 words) and for the markers U₀, …, U₈ (|U₈| = 129), the graph becomes empty; the largest number of steps is 18 for words of length ≤ 26 and 24 for U₈, and the largest graph has 7,592 and 338,544 vertices respectively (`expected/avoidance_scan.expected`). By the argument of §7.2 (which does not use the tags), emptiness means that every long enough smooth word contains u, hence every point of X contains u. So, *[not in the refereed version]*, **every subshift of X contains every smooth word of length at most 26, and the markers U₀, …, U₈**; in particular d(U_h) = 1 for h ≤ 8. A proper subshift Y with ΔY ⊆ Y, or a stationary law on proper subshifts, would have to omit only longer words. This says nothing about the limit h → ∞, which is all that Theorem 2 sees. The referee's scan also found the tagged version (u at all four tags) empty for all smooth words of length ≤ 17; that would extend Theorem 3 to every path and M ≤ 8, but it is not rerun here and we make no claim.
 
+## Appendix C. Computation: phase-visit counts
+
+*[Version 2. The program and its outputs come from the write-up of Theorem 6; its referee reran it, matched the stored output byte for byte, and confirmed the values of F_n(2ⁿ) below with an independent program. No theorem depends on it.]*
+
+`code/dnr2.cpp` enumerates all smooth words W of length R (34, 142, 782, 4302, 27706 and 176138 words for R = 8, 16, …, 256) and all entering phases y ∈ {0,1}ⁿ, and computes the quantity F_n(R) of Theorem 4 (the largest number of visits to one phase among the R + 1 cut phases g_{W[0,p)}y; F_n is nondecreasing in R because smooth words extend to the right, so length exactly R suffices). It also prints the least number D_n(R) of distinct phases at the R departure cuts, and a witness for each value.
+
+  n:         3   4   5   6   7   8
+  F_n(2ⁿ):   3   3   4   5   7   9
+  2^{n/2}:  2.8  4  5.7   8  11.3  16
+
+So F_n(2ⁿ) = 3, 4, 5, 7, 9 for n = 4, …, 8 (and F₃(8) = 3).
+
+`check.sh` reruns n = 3, …, 7 (about two seconds; `expected/phase_visits.expected`); `check.sh --full` adds n = 8 (about a minute on four cores; `expected/phase_visits_n8.expected`). The values lie below 2^{n/2}, but the o(n) term in Theorem 4 is ineffective, so no finite computation bears on its hypothesis; the table is test data.
+
 ## References
 
 - [BD] V. Berthé, V. Delecroix, *Beyond substitutive dynamical systems: S-adic expansions*, RIMS Kôkyûroku Bessatsu B46 (2014), 81–123; arXiv:1309.3960. Definition 5.1, Theorem 5.2.
-- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint, v6). Conjecture 1.16, Theorem 1.30, Theorem 1.40.
+- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint, v6). Conjecture 1.16, Theorem 1.30, Theorem 1.31, Corollary 1.38, Theorem 1.40, Proposition 5.1.
 - [De95] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
-- [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Prop. 6.1.12, Conjecture 7.0.1 (p. 89), Ex. 7.1.7, Cor. 8.1.4, Theorem 8.1.5, Lemma 8.2.2 (p. 111).
+- [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Prop. 6.1.12, Conjecture 7.0.1 (p. 89), Ex. 7.1.7, Cor. 8.1.4 (p. 110), Theorem 8.1.5 and its proof, Theorem 8.1.6 (p. 110), Lemma 8.2.2 (p. 111), Lemma 8.2.7 (p. 113).
 - [JMPR] D. Jamet, I. Marcovici, L. Poirier, T. de la Rue, *Frequency of patterns in smooth sequences over the alphabet {1, 3}*, arXiv:2604.11387 (preprint). Definition 2.11, Proposition 2.14.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). p. 1–2, Theorem A, Lemma 2.3, Proposition 3.1.
-- [OM] J. Paglino, *If the Kolakoski sequence misses a phase type, every ergodic law has a parity marker*, kolakoski-results, results/structure/omission-markers. §§0–2, Lemma 2.1.
+- [OM] J. Paglino, *If the Kolakoski sequence misses a phase type, every ergodic law has a parity marker*, kolakoski-results, results/structure/omission-markers. §§0–2, Lemma 2.1, Theorem C (proof, Steps 1, 2 and 4).
 - [SH] J. Paglino, *Invariant measures of the smooth Kolakoski hull*, kolakoski-results, results/structure/smooth-hull. §0.
