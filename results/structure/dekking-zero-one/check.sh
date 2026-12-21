@@ -11,6 +11,8 @@
 #   dimension_checks.py      the identities and constants of Sections 11.1, 11.5 and 11.7 (Appendix E; not a proof step)
 #   crossing_parity.py       Lemma 11.1, the identities of Theorem 26 and a brute-force check of 26(d) up to 12 rays (Appendix E)
 #   orbitbound.c             Theorem 26(d), the exact search, here with bound 20 (Appendix E; needs a C compiler)
+#   graph_encoding.py        Lemma 9.9: prefix isometries and the prefix-tree encoding (Appendix F; not a proof step)
+#   reflection_filter.py     the reflection-shift table of Theorem 31(c), m <= 8 (Appendix F; not a proof step)
 # Run "./check.sh --full" to add n = 8 (about one minute on 4 cores; uses OpenMP if available) and
 # the search of Theorem 26(d) with bound 24 (about eleven minutes; this is the run behind Theorem 26(d)).
 set -euo pipefail
@@ -23,6 +25,8 @@ echo "38bb8e85e12f67c7f603d3a0bfee88dac49b3723574a4ef550998c9e0053566d  code/nea
 echo "b1070a3f430e75a9c62c4f27c12e529e5eb2cf234ece007575c12fe934c1c33d  code/dimension_checks.py" | sha256sum -c -
 echo "39eeea5bdec845327d58d2e92586f49fc430294461aeb03f1a2eecb3bb0c066b  code/crossing_parity.py" | sha256sum -c -
 echo "d9964486e945879a7dd4db63e9962f1e00687032ce2b3d7211a77e785e61204b  code/orbitbound.c" | sha256sum -c -
+echo "172a9ebbfd2b2c37f5c51cdd67daf0ac15833883509d7e3b5f14aa2da0fb75d8  code/graph_encoding.py" | sha256sum -c -
+echo "562b1ebc5eae01ff86c30681a689b05c74c4130a3fbf13161a02ada46ff0e9d5  code/reflection_filter.py" | sha256sum -c -
 python3 -I code/prove_parity.py | diff expected/prove_parity.expected -
 python3 -I code/single_double_verify.py < code/example_certificate_M2_H16.json | diff expected/single_double_verify.expected -
 python3 -I code/avoidance_scan.py 26 8 | diff expected/avoidance_scan.expected -
@@ -30,6 +34,8 @@ python3 -I code/rays_and_towers.py | diff expected/rays_and_towers.expected -
 python3 -I code/near_symmetry.py | diff expected/near_symmetry.expected -
 python3 -I code/dimension_checks.py | diff expected/dimension_checks.expected -
 python3 -I code/crossing_parity.py | diff expected/crossing_parity.expected -
+python3 -I code/graph_encoding.py | diff expected/graph_encoding.expected -
+python3 -I code/reflection_filter.py | diff expected/reflection_filter.expected -
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 g++ -O3 -fopenmp code/dnr2.cpp -o "$tmp/dnr2" 2>/dev/null || g++ -O3 -Wno-unknown-pragmas code/dnr2.cpp -o "$tmp/dnr2"
 { "$tmp/dnr2" 3 8; "$tmp/dnr2" 4 16; "$tmp/dnr2" 5 32; "$tmp/dnr2" 6 64; "$tmp/dnr2" 7 128; } | diff expected/phase_visits.expected -
