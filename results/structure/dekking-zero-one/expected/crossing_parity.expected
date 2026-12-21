@@ -1,0 +1,9 @@
+crossing parity (11.14) over {1,2}: 30660 cases, 0 mismatches
+over {1,3}: 7620 cases, (11.14) mismatches 0, g_W != C^|W| in 0
+parity rule f_W(x1) + f_W(x2) = f_W(x) mod 2: 15810 cases, 0 failures
+Upsilon(1^inf)  begins 21112112211212
+Upsilon(21^inf) begins 22222222222222
+g_1(1^m 2 y) = 2^m 1 g_2(y): mismatches 0
+shift identity in the proof of Theorem 26(c): 2667 random cases, 0 mismatches
+finite orbits with at most 12 rays (brute force): 8031 primitive words, unresolved 0
+p < 200 with an integer in [1.49992^p, 1.50008^p]: exactly 14..199: True
