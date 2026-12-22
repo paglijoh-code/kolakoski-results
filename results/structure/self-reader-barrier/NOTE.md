@@ -2,9 +2,13 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** For a cut i of the Kolakoski sequence K = 1,2,2,1,1,2,1,2,2,1,… let X_n(i) be the parities of i, P(i), …, P^{n−1}(i), where P(i) is the sum of the first i letters, and call the next letter c_i the *seed* of i. The *opposite-seed count* m(g,n) of row g is the largest number m such that, for some history t, at least m cuts of the row with X_n = t have seed 1 and at least m have seed 2. A reduction from the author's unpublished work (stated here as an input, not proved) says that Dekking's conjecture — every smooth word is a factor of K — follows if m(g,n) is subexponential in n at the critical depth n on some sequence of rows. We show that this bound cannot be proved from the structural properties that K shares with nearby self-reading words alone. We construct words W over {1, 2, 1+2^s} that read themselves literally (the lengths of the runs of W are the letters of W), alternate the parity of their run values as K does, agree with K on any prescribed prefix, have K's binary crossing rule through any prescribed finite depth at every cut, use the third value on a set of arbitrarily small upper Banach density, have aperiodic rays, and can in addition be taken to have polynomial factor complexity, to omit a block of phases, or both. In all of them m(g,n) ≥ c·N_g at every depth n simultaneously, where N_g is the row length, and at the critical depth the histories carrying both seeds span the whole affine space. The construction uses exactly one freedom that K lacks: an odd run value may be 1+2^s instead of 1. So a proof of the subexponential bound must use that K's run values are exactly the integers 1 and 2. For K itself we add two small facts: first returns to a phase at depth n ≥ 2 never repeat a block (their names form a square-free word), and the largest phase fibre q of an interval of N cuts satisfies q ≤ 3 + 4m·B(⌈4N/(q−1)⌉) with B(L) = 2 + 2⌈log_{4/3} L⌉, so on K the largest fibre and the opposite-seed count are equivalent up to a logarithm.
+**Version 2.** Version 2 adds §6, *A self-reader with a permanent bias* (Theorem 6.1 and Corollary 6.4), refereed separately. The text of version 1 is unchanged apart from this line, the last sentence of the abstract, a status paragraph for version 2, one prior-art item, a pointer at the end of §1.3, the renumbering of the old §6 (Computations) as §7 with one added paragraph, and new references.
+
+**Abstract.** For a cut i of the Kolakoski sequence K = 1,2,2,1,1,2,1,2,2,1,… let X_n(i) be the parities of i, P(i), …, P^{n−1}(i), where P(i) is the sum of the first i letters, and call the next letter c_i the *seed* of i. The *opposite-seed count* m(g,n) of row g is the largest number m such that, for some history t, at least m cuts of the row with X_n = t have seed 1 and at least m have seed 2. A reduction from the author's unpublished work (stated here as an input, not proved) says that Dekking's conjecture — every smooth word is a factor of K — follows if m(g,n) is subexponential in n at the critical depth n on some sequence of rows. We show that this bound cannot be proved from the structural properties that K shares with nearby self-reading words alone. We construct words W over {1, 2, 1+2^s} that read themselves literally (the lengths of the runs of W are the letters of W), alternate the parity of their run values as K does, agree with K on any prescribed prefix, have K's binary crossing rule through any prescribed finite depth at every cut, use the third value on a set of arbitrarily small upper Banach density, have aperiodic rays, and can in addition be taken to have polynomial factor complexity, to omit a block of phases, or both. In all of them m(g,n) ≥ c·N_g at every depth n simultaneously, where N_g is the row length, and at the critical depth the histories carrying both seeds span the whole affine space. The construction uses exactly one freedom that K lacks: an odd run value may be 1+2^s instead of 1. So a proof of the subexponential bound must use that K's run values are exactly the integers 1 and 2. For K itself we add two small facts: first returns to a phase at depth n ≥ 2 never repeat a block (their names form a square-free word), and the largest phase fibre q of an interval of N cuts satisfies q ≤ 3 + 4m·B(⌈4N/(q−1)⌉) with B(L) = 2 + 2⌈log_{4/3} L⌉, so on K the largest fibre and the opposite-seed count are equivalent up to a logarithm. *(Added in version 2.)* For s ≥ 12 and 0 < |η| ≤ 10⁻⁴ we also construct a word over {1, 2, 1+2^s} that equals its own run-length sequence, starts with any prescribed prefix of K, has K's crossing rule through depth 2s + 1 at every cut and at most |J|/2^{s−1} + 1 letters 1+2^s in any interval J, and in which every interval J has (#2 − #odd letters) = η|J| + O(1). So a proof of a tile-variance condition for Keane's density question that uses only these properties must use that every odd run value of K equals 1 (§6).
 
 **Status.** Theorems 1 and 2 and the results of §5 are proved here. The proofs were refereed blind by an independent referee, who found no wrong step and no gap and asked for presentation repairs; all are applied. The algebra of §2 comes from an earlier, unpublished construction by the same method, which a second blind referee checked, including by exhaustive computation at small parameters. The reduction to Dekking's conjecture in §1.2 is an input from unpublished work and is labelled as such; nothing proved here depends on it. Text added for readability that the referee did not see is marked. `check.sh` reruns finite sanity checks; no proof step depends on a computation.
+
+**Status of version 2 (§6).** Theorem 6.1 and Corollary 6.4 come from one write-up, refereed blind once by an independent referee, who found both proved, with one correction (the constant depends on the prefix as well as on s) and a narrower reading of what the construction rules out than the write-up gave; both are applied, and §6.4 follows the referee's reading. Details written out here that the referee did not see are marked "not in the refereed version".
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -13,6 +17,7 @@
 - *Self-reading words over other alphabets.* Kolakoski sequences over other two-letter alphabets are surveyed by Sing [Si]; when both letters have the same parity they are substitutive [Si], [BS]. Self-reading sequences whose letters are chosen by an auxiliary sequence were studied by Boisson, Jamet and Marcovici [BJM] (random choices). Our earlier note [SRC] is a literal three-letter self-reader over {5, 10, 15} used as a control for parity locks. We found no self-reader with a sparse third value used to separate properties of K, and no lower bound of any kind on opposite-seed counts.
 - *Barriers.* Our earlier [barrier theorem](../barrier-theorem/NOTE.md) concerns Keane's density question and words that read themselves correctly off a density-zero set; it is a different statement (approximate self-reading, balance) with a different construction. The present words read themselves exactly.
 - *Squares and returns.* The squares in smooth words over {1,2} have half-lengths 1, 2, 3, 9 and 27 only (Lepistö [Le] and Carpi [Ca], as reported by Sing [Si, p. 10] and Brent [Br]); we have not read [Le] or [Ca] and use the list as an input. Lemma 5.1 follows from it in two lines. Its version with full columns instead of n bits is Theorem 1 of our note on [marked repetitions](../marked-repetitions/NOTE.md). Right-special and bispecial smooth words are studied by Weakley [We] and Cassaigne–Henry [CH]; we found no bound on phase fibres of K in terms of opposite seeds, and Theorem 5.3 appears to be new.
+- *Biased self-readers (version 2).* Self-reading words with letter frequencies different from 1/2 are classical: the Kolakoski-(3,1) sequence is one [BS], and over {1, 3} every smooth sequence has letter frequencies that depend on its sequence of types and take many values other than 1/2 [JMPR]. So a self-reader with a bias is not new in itself; what §6 adds is the mixed alphabet {1, 2, 1+2^s} with K's crossing rule to depth 2s + 1 at every cut, a prescribed bias η, and bounded discrepancy on every interval. The closest method we know is the greedy left-to-right construction of Boisson, Jamet and Marcovici [BJM, Theorem 5 of the arXiv version], which chooses letters using block lengths already known and so moves a density; their sequence is directed by another sequence rather than self-reading, and no bias is prescribed. Earlier unpublished constructions by the same author already gave literal self-readers over {1, 2, 1+2^s} with a sparse third value; the prescribed permanent bias on every interval is what is new. We could not read Păun–Salomaa [PS] or Istrate [Is], both titled "Self-reading sequences"; they are the main remaining risk for the novelty of §6. No MathSciNet or zbMATH search was made.
 - *Searches.* arXiv API (all fields "kolakoski", newest 60, titles read); web searches for generalized and three-letter Kolakoski sequences, self-reading sequences directed by a sequence, Dekking's conjecture and barriers, and return words of the Kolakoski sequence; our reading notes on the sources listed in the references.
 
 ---
@@ -88,6 +93,8 @@ Since N_g grows exponentially in the critical depth n (§4.3), m_g ≥ cN_g is e
 **What the barrier says.** W shares with K literal self-reading, the parity alternation of run values, any prescribed prefix and K's crossing rule to any prescribed finite depth; its exceptions are arbitrarily sparse; its rays are aperiodic; it can have polynomial factor complexity, as K has [De], [CH]; it can miss a phase block (a failure of Dekking's conjecture would make K miss a typed phase key, see [omission markers](../omission-markers/NOTE.md)); and its occupied histories have full affine rank. Yet m_g is linear in N_g. So an argument that derives m_g = e^{o(n)} only from properties of this list proves a false statement for W. A proof must use that the run values of K are exactly the integers a_j = 1 + (j mod 2) ∈ {1, 2} at every j; in W an odd run value may be Q = 1 + 2^s instead of 1. Section 4.7 says where this enters.
 
 **For K itself** (§5): first returns to a phase at depth n ≥ 2 have square-free name sequences (Lemma 5.1), and the largest phase fibre is at most 3 + 4m·B(L) (Theorem 5.3).
+
+*(Added in version 2.)* §6 gives a simpler self-reader over {1, 2, Q}, aimed at Keane's density question instead of Dekking's conjecture: it has a prescribed permanent bias on every interval (Theorem 6.1), so it defeats a tile-variance condition for Keane's conjecture (Corollary 6.4).
 
 ## 2. Self-readers over {1, 2, Q} and the crossing algebra
 
@@ -403,7 +410,138 @@ So 3s/4 < m·B(L) + (s + 1)/2, which gives s < 4mB(L) + 2, that is (5.2). For th
 
 On rows of K the bound (5.2) is loose by one to two orders of magnitude (`check.sh`: rows g = 10…23, every depth n ≥ 2 available, at most 1/37 of the bound; the referee found a factor of about 50–100 on rows 12–32). Empirically q ≈ 2m. Neither Lemma 5.1 nor Theorem 5.3 bounds m or q on K unconditionally; Theorem 5.3 shows that on K the largest phase fibre and the opposite-seed count carry the same information up to a logarithm.
 
-## 6. Computations
+## 6. A self-reader with a permanent bias
+
+*[Added in version 2 and refereed separately.]*
+
+The words of §§3–4 are built against a counting argument on the Dekking side. This section gives a much simpler word over the same alphabet, aimed at Keane's question whether the letters 1 and 2 have density 1/2 in K [Ke]. It reads itself literally for ever, follows K's crossing rule to depth 2s + 1 at every cut, uses the third value sparsely, and has a prescribed small bias on every interval, with bounded discrepancy. As in §§3–4, the only line of K's rule that it breaks is "an odd run value equals 1". Unlike the words of our [barrier theorem](../barrier-theorem/NOTE.md), which read themselves correctly only off a density-zero set, W reads itself exactly at every cut.
+
+> Not in the refereed version: this introductory paragraph (a comparison for orientation only).
+
+### 6.1 Statement
+
+For a word over {1, 2, Q} put, for an interval J of cuts,
+
+  ω(J) = #{i ∈ J : c_i = 2} − #{i ∈ J : c_i ∈ {1, Q}},
+
+so Q is counted as an odd letter, through the coding r of §1.3.
+
+**Theorem 6.1.** Let s ≥ 12, G = 2^{s−1}, Q = 2^s + 1 = 2G + 1 and 0 < |η| ≤ 10⁻⁴. For every prefix of K there is a word W over {1, 2, Q} that begins with that prefix and has the following properties.
+1. W reads itself literally: run l of W has length c_l, the letter of W at cut l, for every l. Its run values are a_l = 2 for odd l and a_l ∈ {1, Q} for even l, so W is a self-reader over {1, 2, Q} in the sense of (1.1).
+2. Every interval J of cuts contains at most |J|/G + 1 letters Q.
+3. There is a constant C, depending on s and on the prefix, such that every interval J of cuts satisfies
+
+  |ω(J) − η|J|| ≤ C.  (6.1)
+
+By Lemma 2.2, at every cut of W, crossing the letter c acts on the first 2s + 1 bits of the ray as K's binary map g_{r(c)}, with Q read as 1. On 2s + 2 bits, g_Q and g_1 differ by A_s at the last bit (Lemma 2.2).
+
+*Remarks.* (i) The constant depends on the prefix because the potential Φ below starts from its value at the end of the copied prefix. (ii) The range of s comes from the inequality 1/150 − 2/G ≥ 0.005 in Lemma 6.3, which needs G ≥ 1200: s = 12 (G = 2048) is covered and s = 11 is not covered by this argument. The range of η comes from the cost bound 25|η| ≤ 0.0025 in the same lemma. Both signs of η are allowed.
+
+### 6.2 The rule
+
+Lengthen the prefix if necessary, so that it consists of the first runs 0, …, l₀ − 1 of K with l₀ ≥ 3; then P(1) = 1 and P(2) = 3. Write W run by run as in §2.1. For every cut j put
+
+  Φ(j) = −Σ_{u<j} ((−1)^u + η)·c_u = ω([0, P(j))) − η·P(j),  (6.2)
+
+the discrepancy of the first P(j) letters. When run l is about to be written (l ≥ l₀ ≥ 2), the letters at all cuts below P(l) are known, so c_l and Φ(P(l)) are known. Across run l, that is from j = P(l) to j = P(l + 1), every crossed cut carries the letter a_l, so Φ changes by
+
+  Φ(P(l+1)) − Φ(P(l)) = a_l·(σ_l·1[c_l odd] − η·c_l),  σ_l = −(−1)^{P(l)}.  (6.3)
+
+Since P(l + 1) = P(l) + c_l, the sign σ changes exactly across the indices l with c_l odd. So **σ_l alternates along the indices l with c_l odd**.
+
+*Rule.* Runs l < l₀ copy K. For l ≥ l₀:
+- odd l get the value 2;
+- an even l is *eligible* if c_l = 1 and none of the runs l − G, …, l − 1 has value Q; an eligible run gets the value Q if σ_l·Φ(P(l)) < 0, and 1 otherwise;
+- all other even l get the value 1.
+
+Taking Q instead of 1 at an eligible run changes the step (6.3) by (Q − 1)(σ_l − η) = 2G(σ_l − η), which has the sign of σ_l, that is, the sign opposite to Φ(P(l)).
+
+**Item 1.** Values of consecutive runs have opposite parity, so W reads itself literally (§2.1).
+
+**Item 2 (sparseness).** A run of value Q has length c_l = 1, and the indices of two such runs differ by more than G. Their positions P(l) therefore differ by more than G, which gives at most |J|/G + 1 letters Q in an interval J. Consequently the letters in an interval J sum to at most 2|J| + (Q − 2)(|J|/G + 1) ≤ 5|J| + Q.
+
+### 6.3 Supply and drift
+
+**Lemma 6.2 (supply).** Let I be an interval of M consecutive cuts of W, and let e be the number of even cuts in I whose letter is odd. Then e ≥ M/150 − C₁, with C₁ depending only on s.
+
+*Proof.* Let I′ be the set of runs contained in I, and M′ = |I′|; their indices form an interval of M′ cuts.
+- The runs of I′ and at most two clipped runs, each of length at most Q, cover I, so M ≤ 5M′ + 3Q by item 2 applied to the index interval of I′.
+- Runs of value 2 alternate with runs of odd value. Applying the same bound to the index interval of I′, it contains at least (M′ − 3Q)/5 complete runs, of which at least half, less 1/2, have value 2. So at least (M′ − 3Q)/10 − 1/2 indices l′ of I′ have c_{l′} = 2.
+- Call an even index l′ of I′ *bad* if its run contains an even cut. That cut has an odd letter, since even runs have odd values, so there are at most e bad indices. An even index that is not bad has a run of length 1 starting at an odd cut.
+- If c_{l′} = 2 with l′ even, then l′ is bad. If c_{l′} = 2 with l′ odd, then l′ − 1 and l′ + 1 are not both good: the starts of their runs differ by 1 + c_{l′} = 3, which is odd, while two good starts are both odd. Counting the two ends of I′ separately, I′ has at most e + 2e + 2 = 3e + 2 indices with c_{l′} = 2.
+- Comparing, 3e + 2 ≥ (M − 3Q)/50 − 3Q/10 − 1/2, so e ≥ M/150 − C₁. ∎
+
+**Lemma 6.3 (drift).** Let runs l₁, …, l₁ + M − 1 (all ≥ l₀) satisfy Φ(P(l)) < 0 at every run start. Then
+
+  Φ(P(l₁ + M)) − Φ(P(l₁)) ≥ 0.0025·M − C₂,
+
+with C₂ depending only on s. The same holds with Φ > 0 and −Φ in place of Φ.
+
+*Proof.* Let I be the index interval [l₁, l₁ + M), let e_± be the numbers of even l ∈ I with c_l odd and σ_l = ±1 (so e_+ + e_− = e of Lemma 6.2), and let q be the number of l ∈ I with c_l = Q. Sum (6.3) over I.
+- *Without values Q*, the term Σ σ_l a_l over the l ∈ I with c_l odd equals 2Σσ_l − Σ_{l even} σ_l. The first sum runs over alternating signs, so it lies in {−1, 0, 1}; the second sum is e_+ − e_−. So this part is at least e_− − e_+ − 2.
+- *Values Q.* Each run of value Q adds (Q − 1)σ_l. In the stretch, every eligible l with σ_l = +1 is taken and none with σ_l = −1. At least e_+ − q even l ∈ I have c_l = 1 and σ_l = +1. A run of value Q makes the even indices among the next G ineligible, at most G/2 of them, and runs of value Q before l₁ block at most G/2 even indices of I. So at least (e_+ − q − G/2)/(1 + G/2) runs are taken, each adding Q − 1 = 2G. This adds at least 2(e_+ − q) − 2G.
+- *Together,* the sign terms sum to at least e − 2q − 2G − 2. By Lemma 6.2 and item 2 (q ≤ M/G + 1), this is at least M/150 − 2M/G − C ≥ 0.005M − C, because G ≥ 2048.
+- *The η term* costs at most |η|·Σ_{l∈I} a_l c_l. This is |η| times the sum of the letters at the cuts P(l₁), …, P(l₁ + M) − 1, an interval of length at most 5M + Q (item 2), so by item 2 again it is at most |η|(25M + 6Q) ≤ 0.0025M + C.
+- So Φ rises by at least 0.0025M − C₂. The case Φ > 0 is the mirror image, with σ_l = −1, e_− and the opposite signs. ∎
+
+**Proof of item 3.** By (6.3), Φ changes by at most Q(1 + Q) across one run, and by at most that much between a run start and any cut inside the run. Let l ≥ l₀ with Φ(P(l)) < 0, and let l₁ ≤ l be the first index of the maximal stretch of runs with Φ < 0 at their starts that ends at l. Either l₁ = l₀, or Φ(P(l₁ − 1)) ≥ 0 and so Φ(P(l₁)) ≥ −Q(1 + Q). By Lemma 6.3, Φ(P(l)) ≥ Φ(P(l₁)) − C₂. With the mirror argument and the finitely many values on the prefix, |Φ| ≤ C₃ at every cut, where C₃ depends on s and on the prefix.
+
+By (6.2), the first P(y) letters minus the first P(x) letters give, for cuts x < y,
+
+  ω([P(x), P(y))) − η(P(y) − P(x)) = Φ(y) − Φ(x).  (6.4)
+
+An arbitrary interval J of cuts is an interval of this form plus at most two clipped runs, each of at most Q cuts, and each clipped run changes ω(J) − η|J| by at most (1 + |η|)Q. So |ω(J) − η|J|| ≤ 2C₃ + 4Q, which is (6.1). ∎
+
+> Not in the refereed version: the identity (6.2) for Φ as a prefix discrepancy, and the bounded-below argument in the proof of item 3, are written out here in more detail than in the refereed source, which states them in one line each (the referee checked the step "Φ is bounded below" and added the dependence of the constant on the prefix). The proof is otherwise the refereed one.
+
+### 6.4 The tile-variance target
+
+The rows I_g = [P^g(2), P^{g+1}(2)) and their lengths N_g are defined in §1.1 for any word that reads itself literally with P(1) = 1 and P(2) = 3. For 0 ≤ d ≤ r and a cut x ∈ I_r, the *age-d tile* of x is the interval [P^d(k), P^d(k + 1)) that contains x with k ∈ I_{r−d}; the age-d tiles of the cuts of I_r partition I_r, because P maps each row onto the run starts of the next. Choose a cut x of I_r uniformly at random, let T_d be its age-d tile, and put
+
+  y_d = ω(T_d)/|T_d|,  V_{r,d} = E y_d².
+
+An age-b tile is a union of age-a tiles for a ≤ b, so E[y_a | T_b] = y_b and
+
+  V_{r,a} − V_{r,b} = E(y_a − y_b)² ≥ 0  (a ≤ b ≤ r).  (6.5)
+
+**Target T (tile-variance target).** For every sufficiently small η′ > 0 there are disjoint age bands [a_i, b_i), with a₁ < a₂ < ⋯ → ∞, and numbers c_i > 0 with Σ_i c_i = ∞, such that for each i and every sufficiently large r (depending on i)
+
+  V_{r,a_i} > 2η′²  ⟹  V_{r,a_i} − V_{r,b_i} ≥ c_i.
+
+*Input (from the author's unpublished work; not proved here).* For K, Target T implies Keane's conjecture that 1 and 2 have density 1/2 in K. It is a sufficient condition that a proof of Keane's conjecture might aim at; nothing below depends on this implication.
+
+**Corollary 6.4.** Let W be a word of Theorem 6.1. Then for every r and every b ≤ r,
+
+  E y_b = ω(I_r)/N_r = η + O(1/N_r),  so V_{r,b} ≥ η² − O(1/N_r),
+
+uniformly in b. Target T fails for W at every η′ < |η|/√2, so it fails for W.
+
+*Proof.* The age-b tiles partition I_r, and the random site lands in a tile T with probability |T|/N_r, so E y_b = Σ_T ω(T)/N_r = ω(I_r)/N_r, which is η + O(1/N_r) by (6.1). Then V_{r,b} ≥ (E y_b)² ≥ η² − O(1/N_r). Rows grow without bound: I_{g+1} consists of the N_g complete runs with indices in I_g, and at least ⌊N_g/2⌋ of them have value 2, so N_{g+2} ≥ N_{g+1} + ⌊N_g/2⌋, while N_1 = 2.
+
+Suppose Target T held for W at some η′ with 2η′² < η². Take finitely many bands with Σ c_i > 1. Since |y_d| ≤ 1 and V_{r,d} is non-increasing in d by (6.5), Σ_i (V_{r,a_i} − V_{r,b_i}) ≤ V_{r,a₁} ≤ 1 for every r ≥ max b_i. So for every sufficiently large r some premise fails: V_{r,a_i} ≤ 2η′² for one of the finitely many i. This contradicts V_{r,a_i} ≥ η² − O(1/N_r) once N_r is large. ∎
+
+> Not in the refereed version: the definitions of this subsection, the growth of N_g and the telescoping step are written out here; the refereed source states the corollary in two lines and cites the telescoping argument from the author's unpublished work, and the referee checked it in that form.
+
+### 6.5 What the construction rules out, and what it does not
+
+"Ruled out" means that W satisfies everything the argument uses and the conclusion of the argument is false for W. The following reading is the referee's; it is narrower than the one in the refereed write-up.
+
+1. **Odd run values.** A proof of Target T for K, for small η′, that uses only literal self-reading, the alternating parity of run values (one map P, nested rows and tiles), agreement with a finite prefix of K, and K's crossing rule to some finite depth at every cut, fails on W, whatever that depth is. The depth may even depend on η′: for η′ < 7·10⁻⁵ and any depth, take η = 10⁻⁴ and s with 2s + 1 at least that depth. Such a proof must use that every odd run value of K equals 1. In W this is the only line of K's rule that fails.
+2. **Binary words are not addressed.** W is not binary. Nothing here excludes a proof of Target T that uses exact structure of K (for example, exact tiles of a height that depends on η′) together with the fact that K is a word over {1, 2}. The construction covers η-dependent depth only for arguments that also accept the letter Q.
+3. **W is not a small-error example.** The letters Q are sparse when counted (density at most 1/G), but the share of cuts lying in runs of length Q is Q times the density of Q divided by the mean letter, which is not small: for s = 12 the referee measured a density of Q of about 0.00016 and found about 30% of all cuts in runs of length Q. So W says nothing about arguments that tolerate errors on a small share of cuts. Such an argument must say in which law the errors are counted (a uniform cut of a row, a uniform site weighted by tile length, or a path law) and at what speed they vanish.
+4. **No bound on K.** Nothing here gives an estimate for K, and W is not a counterexample to Keane's conjecture.
+
+*Sampling laws.* Theorem 6.1 is a worst case over all intervals. The density of Q in item 2 is a count of cuts; Corollary 6.4 uses the uniform site of a row. No other law is used.
+
+### 6.6 Computations
+
+`code/selfread.py` (run by `check.sh`, about five seconds) builds W by the rule of §6.2 from the first 40 runs of K and checks it on 3·10⁶ letters, for (s, η) = (3, 0.01), (3, −0.02), (4, 0.01), (5, 0.001), (6, 0.02), below the proved range of s and above that of |η| (a test of the mechanism only), and for (12, ±10⁻⁴), in the proved range. In every case W equals its own run-length sequence on the whole sample. For s ≤ 6 the global value of (#2 − #odd)/n agrees with η to 1.3·10⁻⁵, |Φ| at run starts is at most about 1.4Q, and no crossing to depth 2s + 1 fails (38 to 3,998 cuts tested). For s = 12, |Φ| at run starts stays below 1.2Q; at this length the bound C of (6.1) is still large compared with η·n, so the global mean does not yet resolve η, and no cut has its depth-25 ray inside the sample, so the crossing test is empty there.
+
+The referee checked independently, for s = 12 on 9·10⁶ letters: every reading agreed; the least value of e/M over sampled windows of 20Q cuts was 0.187 (Lemma 6.2 needs 1/150); and the largest |ω(J) − η|J|| was 8,914 for η = 10⁻⁴ and 9,608 for η = −10⁻⁴, about 2.3Q. For s = 2, 3 the referee checked that g_Q and g_1 agree on 2s + 1 bits and differ on 2s + 2. None of these computations is used in a proof.
+
+> Not in the refereed version: the two runs at s = 12 in `code/selfread.py` were added for this release; the refereed source ran only s ≤ 6.
+
+## 7. Computations
 
 `check.sh` runs `code/checks.py` (standard-library Python 3, about fifteen seconds) and compares its output with `expected/checks.expected`. It checks:
 - Lemma 2.1 (i)–(iii) and Lemma 2.2 exhaustively for t ≤ 4 and s ≤ 4, and identity (2.5);
@@ -411,6 +549,8 @@ On rows of K the bound (5.2) is loose by one to two orders of magnitude (`check.
 - Input S for half-lengths ≤ 60 in the first 6·10⁵ letters of K, that phase agreement at a square never reaches bit 1 (Lemma 5.1), and (5.2) on rows 10…23 of K.
 
 None of these computations is used in a proof.
+
+*(Added in version 2.)* `check.sh` also runs `code/selfread.py` (standard-library Python 3, about five seconds) and compares its output with `expected/selfread.expected`; §6.6 describes what it checks. No proof depends on it.
 
 ## References
 
@@ -421,7 +561,11 @@ None of these computations is used in a proof.
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint).
 - [DC] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; in The Mathematics of Long-Range Aperiodic Order (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
+- [Is] G. Istrate, *Self-reading sequences*, Discrete Appl. Math. 50 (1994), 201–203. (Not read; added in version 2.)
+- [JMPR] D. Jamet, I. Marcovici, L. Poirier, T. de la Rue, *Frequency of patterns in smooth sequences over the alphabet {1, 3}*, arXiv:2604.11387 (preprint). (Added in version 2.)
+- [Ke] M. Keane, *Ergodic theory and subshifts of finite type*, in: Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces (T. Bedford, M. Keane, C. Series, eds.), Oxford Univ. Press, 1991, 35–70. (Added in version 2.)
 - [Le] A. Lepistö, *Repetitions in Kolakoski sequence*, in Developments in Language Theory, World Scientific, 1994, 130–143.
+- [PS] G. Păun, A. Salomaa, *Self-reading sequences*, Amer. Math. Monthly 103 (1996), 166–168. (Not read; added in version 2.)
 - [Si] B. Sing, *More Kolakoski sequences*, Integers 11B (2011), A14; arXiv:1009.4061.
 - [SRC] J. Paglino, *A literal three-letter self-reader with a measurable but nowhere-continuous parity lock*, kolakoski-results, [results/relatives/self-reader-control](../../relatives/self-reader-control/NOTE.md).
 - [We] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62.

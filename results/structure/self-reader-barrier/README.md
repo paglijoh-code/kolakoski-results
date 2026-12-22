@@ -4,6 +4,8 @@
 
 The note also proves two facts about K: first returns to a phase of depth n ≥ 2 have square-free name sequences, and the largest phase fibre is at most 3 + 4m·B(L), where m is the opposite-seed count and B(L) = 2 + 2⌈log_{4/3} L⌉.
 
-Only Theorems 1–2 and the three results of §5 are published here. A variant with all long interval means in a narrow window around 3/2, and several conditional tests on K from the same source work, are not part of this release.
+Version 2 adds §6: for s ≥ 12 and small η ≠ 0, a word over {1, 2, 1+2^s} that equals its own run-length sequence, follows K's crossing rule to depth 2s + 1 at every cut, uses the third value sparsely, and has #2 − #odd = η|J| + O(1) on every interval J. A tile-variance condition that would suffice for Keane's density conjecture fails for it, so a proof of that condition from these properties must use that every odd run value of K is 1.
 
-`check.sh` (about fifteen seconds; standard-library Python 3) reruns finite sanity checks: the crossing identities of §2 exhaustively at small parameters, random self-readers over {1, 2, Q}, the square list on a prefix of K and inequality (5.2) on rows of K. No proof step depends on them.
+Only Theorems 1–2, the three results of §5 and §6 are published here. A variant with all long interval means in a narrow window around 3/2, and several conditional tests on K from the same source work, are not part of this release.
+
+`check.sh` (about twenty seconds; standard-library Python 3) reruns finite sanity checks: the crossing identities of §2 exhaustively at small parameters, random self-readers over {1, 2, Q}, the square list on a prefix of K and inequality (5.2) on rows of K. No proof step depends on them. Since version 2 it also builds the word of §6 on finite samples.

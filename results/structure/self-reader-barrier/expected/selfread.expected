@@ -1,0 +1,7 @@
+s=3 Q=9 G=4 eta=0.01: n=3000006 selfreading=True (evens-odds)/n=0.010003 Phi in [-11.4,10.6] Q-density=0.05155 (1/G=0.2500) crossings to depth 7: 0 bad of 3998
+s=3 Q=9 G=4 eta=-0.02: n=3000005 selfreading=True (evens-odds)/n=-0.020000 Phi in [-10.2,12.2] Q-density=0.05108 (1/G=0.2500) crossings to depth 7: 0 bad of 3998
+s=4 Q=17 G=8 eta=0.01: n=3000005 selfreading=True (evens-odds)/n=0.009996 Phi in [-20.5,19.6] Q-density=0.02899 (1/G=0.1250) crossings to depth 9: 0 bad of 904
+s=5 Q=33 G=16 eta=0.001: n=3000005 selfreading=True (evens-odds)/n=0.000999 Phi in [-40.0,39.4] Q-density=0.01704 (1/G=0.0625) crossings to depth 11: 0 bad of 149
+s=6 Q=65 G=32 eta=0.02: n=3000000 selfreading=True (evens-odds)/n=0.019989 Phi in [-82.9,76.2] Q-density=0.00916 (1/G=0.0312) crossings to depth 13: 0 bad of 38
+s=12 Q=4097 G=2048 eta=0.0001: n=3002366 selfreading=True (evens-odds)/n=0.000581 Phi in [-4719.8,4713.8] Q-density=0.00016 (1/G=0.0005) crossings to depth 25: 0 bad of 0
+s=12 Q=4097 G=2048 eta=-0.0001: n=3000000 selfreading=True (evens-odds)/n=-0.000518 Phi in [-4150.3,4850.5] Q-density=0.00016 (1/G=0.0005) crossings to depth 25: 0 bad of 0
