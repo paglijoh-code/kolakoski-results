@@ -2,11 +2,17 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Expand a single letter over {1,2} again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. We compare the lengths on the two sides of a cut. These are the lengths of the n-fold expansions of a 2 with first letters x and with the complementary first letters. The *cut comparison* (CR) says that their ratio is bounded, uniformly in n and x. We do not prove it. We prove that it is equivalent to a weaker-looking bound: a single 1 is at most a constant times the 2 on the other side of its cut. With constant 1 and the block 22 or 221 in place of the 2, this bound would still prove (CR), by finite certificates. It is open in this form too. A computation shows it for all first letters up to depth 22, with room (ratio below .56), and says nothing about larger depths. (CR) is also equivalent to several other one-line inequalities, some by hand and some by finite certificates, and to the comparison of consecutive letters 2 in all two-sided smooth sequences. Three facts are unconditional. If the 2 is first expanded to 22, the result after n ≥ 2 expansions is longer than if it is first expanded to 11, when all later first letters are the same. Over {1,3} the cut comparison holds, although lengths at the same depth are not within a bounded factor. Over {1,2} the lengths at depth n, for any two choices of first letters, differ by a factor of at most C·e^{0.000034n} (computer-assisted). We also show that a certain class of finite inductive proofs of (CR) cannot exist. **(CR) is open. The largest ratio we have seen is 3.862, over all 2²² choices of first letters at depth 22. This number proves nothing. Nothing follows for Dekking's conjecture that the Kolakoski sequence contains every smooth word, nor for the density of 2s in it.**
+**Abstract.** Expand a single letter over {1,2} again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. We compare the lengths on the two sides of a cut. These are the lengths of the n-fold expansions of a 2 with first letters x and with the complementary first letters. The *cut comparison* (CR) says that their ratio is bounded, uniformly in n and x. We do not prove it, but prove that it is equivalent to a weaker-looking bound: a single 1 is at most a constant times the 2 on the other side of its cut. With constant 1 and the block 22 or 221 in place of the 2, this bound would still prove (CR), by finite certificates. It is open in this form too. A computation shows it for all first letters up to depth 22, with room (ratio below .56), and says nothing about larger depths. (CR) is also equivalent to several other one-line inequalities, some by hand and some by finite certificates, and to the comparison of consecutive letters 2 in all two-sided smooth sequences. Three facts on lengths are unconditional. If the 2 is first expanded to 22, the result after n ≥ 2 expansions is longer than if it is first expanded to 11, when all later first letters are the same. Over {1,3} the cut comparison holds, although lengths at the same depth are not within a bounded factor. Over {1,2} the lengths at depth n, for any two choices of first letters, differ by a factor of at most C·e^{0.000034n} (computer-assisted). We also show that a certain class of finite inductive proofs of (CR) cannot exist. **(CR) is open. The largest ratio we have seen is 3.862, over all 2²² choices of first letters at depth 22. This number proves nothing.** We also compare the biases (#2−#1)/length of the two sides. That their difference decays exponentially, uniformly in the first letters, is equivalent to |#2−#1| ≤ c|u|^γ, with some γ < 1, for all smooth words u, and would give the Kolakoski sequence density ½ of 2s. **Only the equivalence and this consequence are proved, not the decay and not the bound. The bound for smooth words is a strong form of an open conjecture, so the decay is not an easier target. Nothing unconditional follows for the density of 2s in the Kolakoski sequence, or for Dekking's conjecture that it contains every smooth word.**
 
-**Status.** Theorems 1, 2, 3, 5 and 6 and Proposition 4.1 are proved by hand. Theorem 4 rests on finite certificates that `check.sh` recomputes. Theorem 7 is proved by hand, except for the line (Q) and the lines of the table in §1.2 marked "certificate", where it uses the certificates of Theorem 4. The paragraph "Lists that imply (S1), (Q) or (B)" of §6.3 uses them too. Theorem 7 uses the homomorphism χ of [Mac], see [GS, Lemma 0.1]. Theorem 8 rests on the certificate of an earlier note [DB]. An earlier draft of version 1 was read once, line by line, by an independent blind AI referee, who rebuilt every proof, ran `check.sh`, and confirmed the certificates that version 1 has for Theorem 4 with a separate program. No step was found wrong. The repairs of wording and credits that followed were not read again, and the certificate of [DB] was not rerun for this note. That draft had a weaker Theorem 7 with a different proof. That referee did not see Theorem 7, §4.7 and §6 as published in version 1, except for Proposition 6.1. These parts, and the sentences elsewhere that describe them, were read once, line by line, by a second independent blind AI referee, who rebuilt every step and tested the identities and five small cases of the test function of §6.3 with separate programs. No step was found wrong. The repairs from that reading concern the stated scope, wording and credits. They are included here and were not read again. New in version 2 are the lines (S1), (Q) and (B) of the table in §1.2 and the text below it, their part of §3.6, the files `code/sections.py`, `code/leaves.txt` and `long.sh`, the last two paragraphs of §6.3, the sentences in the abstract and in §§1.2 and 6 that refer to these lines, and in §8 two rows of data and two remarks. These new parts were read once by a third independent blind AI referee, who rebuilt the hand proofs, ran `check.sh` but not `long.sh`, and confirmed the certificates for (S1) and (B) with a separate program. No step of a proof was found wrong; one item of the list in §6.1 was wrong and has been corrected. The repairs from that reading are included here and were not read again.
+**Status.** Theorems 1, 2, 3, 5, 6 and 9, Propositions 4.1 and 11, Lemmas 7 and 8 and Corollary 10 are proved by hand; no hypothesis of Theorem 9 or Corollary 10 is proved. Theorem 9 uses [DZO, Lemma 0.3], [GS, §§3 and 6.2] and [OR, §1.2]. Theorem 4 rests on finite certificates that `check.sh` recomputes. Theorem 7 is proved by hand, except for the line (Q) and the lines of the table in §1.2 marked "certificate", where it uses the certificates of Theorem 4, as does the last paragraph but one of §6.3. It uses the homomorphism χ of [Mac], see [GS, Lemma 0.1]. Theorem 8 rests on the certificate of an earlier note [DB], which was not rerun for this note.
 
-**Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
+*Readings*, each once, line by line, by a different independent blind AI referee.
+- *Version 1.* The first read an earlier draft, which had a weaker Theorem 7, rebuilt every proof, ran `check.sh`, and confirmed the certificates of version 1 with a separate program. The second rebuilt Theorem 7, §4.7 and §6 as published in version 1, except for Proposition 6.1, and read the sentences that describe them.
+- *Version 2.* The third read what was new, the lines (S1), (Q) and (B) of the table with the text and programs that belong to them, and in §8 two rows of data and two remarks; rebuilt the hand proofs; ran `check.sh` but not `long.sh`; and confirmed the certificates for (S1) and (B) with a separate program.
+- No step of a proof was found wrong. One item of the list in §6.1 was wrong and has been corrected. The repairs made after each reading were not read again.
+- *Version 3.* New are §9, its two programs, and the sentences on §9 elsewhere. A fourth referee checked an earlier write-up of §9 without (c) and Lemma 8, supplied these two, and found one remark circular, which was left out. A fifth referee read §9 as written for this version once, line by line; rebuilt every proof in it and the step quoted from [GS, §6.2]; compared the older sections with version 2; ran `check.sh` but not `long.sh`; and tested the new inequalities with a separate program. No step of a proof was found wrong. The repairs from that reading concern wording, a pointer in §8, a reason added in §9.2 and a label printed by a program. They were not read again.
+
+**Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees; for §9 see the status.
 
 ---
 
@@ -40,7 +46,7 @@ be its length for c = 2 and for c = 1. So L₀ = S₀ = 1, L₁ = 2 and S₁ = 1
 
 > **Theorem 2 (order by the first letter).** For every n ≥ 2 and every ray v, L_n(1v) < L_n(2v).
 
-Theorem 2 is unconditional. It changes only the first letter and keeps the rest of the ray.
+Theorem 2 is unconditional.
 
 The maps g₁, g₂ on rays used below are defined in §2.1. The table lists inequalities with one constant K, for all n ≥ 0 and all rays.
 
@@ -71,7 +77,7 @@ So none of these is a proper partial step towards (CR). (FC) reverses the inequa
 - (S1) for z = 1w reads, after one expansion, S_n(w) ≤ L_n(Cw)+L_n(g₂Cw) for all n ≥ 0 and all rays w: a 1 is never longer than the block 22 on the other side of its cut.
 - (B) says that a 1 is never longer than the block 221 on the other side of its cut. This follows from the first statement, since a positive term is added on the right.
 
-Each of them would prove (CR). **We have proved neither.** They hold for all first letters up to depth 22, with room: the largest ratios of the two sides at depth 22 are .559 for (S1), in either form, and .495 for (B), see §8. These are maxima over all first letters; no law is involved. They say nothing about larger n.
+Each of them would prove (CR). **We have proved neither.** They hold for all first letters up to depth 22, with room: the largest ratios of the two sides there are .559 for (S1), in either form, and .495 for (B), see §8. This says nothing about larger n.
 
 **Local comparison.** A *smooth row* is a two-sided sequence over {1,2} that has run lengths in {1,2}, whose sequence of run lengths again has this property, and so on for ever. A *smooth tower* is a family of rows R_i (i ∈ ℤ) such that R_i is the sequence of run lengths of R_{i+1} for every i. The *mass at height n* of a letter of R_i is the number of its descendants in R_{i+n}. The mass of a block is the sum.
 
@@ -97,24 +103,24 @@ The converse of the corollary is not claimed.
 
 implies (CR) at once. It is open too. It follows from a conjecture of Weakley on the lengths of bispecial smooth words, see §1.3. By Theorem 6 the analogue of "(CR) implies (BR)" is false over {1,3}. So a proof of this implication over {1,2} would have to use the alphabet.
 
-**What an inductive proof cannot look like.** Theorem 7 in §6 concerns finite lists of linear inequalities between lengths near a cut that hold for the true lengths from some height on and are closed under one expansion step. The step has to be valid for all positive functions on rays that obey the reflection rule S_n(Cg₁y) = S_n(y) of Lemma 1. No such list implies (SC), (S1), (Q) or (B), with one constant, for all the functions that satisfy it. And no such list contains (CR) or a line of the table. In particular, the room in (S1) and (B) with K = 1 is of no use to a proof of this kind. Inequalities may be required for given first letters only. The list may contain every identity that holds because two crossings lead to the same ray, and every relation between lengths that becomes such an identity after a bounded number of expansions, for example (6.4). Not excluded are lists with other exact relations between lengths, for all rays or for given first letters, if there are any; steps or conclusions that are valid for the true lengths only; infinite lists, for example with growing windows; constants that depend on the height; and non-linear statements or case distinctions by size. The full list is in §6.1.
+**What an inductive proof cannot look like.** Theorem 7 in §6 concerns finite lists of linear inequalities between lengths near a cut that hold for the true lengths from some height on and are closed under one expansion step. The step has to be valid for all positive functions on rays that obey the reflection rule S_n(Cg₁y) = S_n(y) of Lemma 1. No such list implies (SC), (S1), (Q) or (B), with one constant, for all the functions that satisfy it. And no such list contains (CR) or a line of the table. In particular, the room in (S1) and (B) with K = 1 is of no use to a proof of this kind. The exact scope, and what is not excluded, is in §6.1.
 
 > **Theorem 8 (slow growth; computer-assisted).** There is a constant C₀ with
 >   C₀⁻¹·e^{−0.000017n} ≤ L_n(x)/(3/2)ⁿ ≤ C₀·e^{0.000017n} for all n and all rays x.
 > Hence L_n(x) ≤ C₀²·e^{0.000034n}·L_n(y) for any two rays x, y, and in particular for y = Cx.
 
-**What is open.** (CR) itself. §8 says more.
+**Cancellation at one cut.** §9 compares the biases (#2−#1)/length of the two sides. The hypotheses of its Theorem 9 and Corollary 10 are open.
 
 ### 1.3 What is known, and credit
 
 - *The maps g_c* are the run-length decoding automata studied by MacAulay [Mac], who attributes them to Shen and a closely related automaton to Chvátal. The rule (2.1) and the reflections in Lemma 1 are in [DZO, §§10.0, 10.7]. We prove them here to keep the note self-contained.
-- *Weakley's conjecture* compares the lengths of the bispecial smooth words of consecutive generations, see [We] and [CH, Conjecture 1.24]. We read it only through [CH]. That it implies (BR), and so (CR), is [DZO, Remark 10.2]. Several equivalent forms of (BR) are in [DZO, Theorems 13 and 17].
+- *Weakley's conjecture* compares the lengths of the bispecial smooth words of consecutive generations, see [We] and [CH, Conjecture 1.24]. We read it only through [CH]. That it implies (BR), and so (CR), is [DZO, Remark 10.2]. Equivalent forms of (BR) are in [DZO, Theorems 13 and 17].
 - *Lemma 3* is close to the three-edge lemma of [BF, Lemma 2]. That lemma gives the same comparison of a 2 with three letters up to an error of one letter. The strict form and its use for Theorem 2 are the new point.
-- *Over {1,3}.* That crossing a letter exchanges the two letters in the ray is the parity fact used by Jamet, Marcovici, Poirier and de la Rue [JMPR].
 - *Growth.* A version of Theorem 8 with the larger rate log(1.50008/1.49992) = 0.000107 for two rays follows from the computer-assisted letter-frequency bound of Rao and Nilsson, as stated by Cassaigne and Henry [CH, Prop. 5.1], see [DZO, (9.0)]. The present rate comes from the certificate of [DB] and an average over rows as in [BD].
-- *Over {1,3}.* Cassaigne and Henry state that over odd alphabets the shortest and the longest bispecial words of a generation grow at different rates, and that the analogue of Weakley's conjecture is false [CH, Remark 4.7]. The two growth rates in the proof of Theorem 6 occur in [OF]. So the unbounded length ratio is known in substance. The claim (5.1) and the bounds of Theorem 6 at a cut are the new point.
-- *§4.7 and §6.* That a comparison of neighbouring masses gives a power-law lower bound is the standard passage from a doubling to a reverse doubling condition for measures. A weight that is exponential in a truncated distance is a standard test function. Only their use here is claimed. The elements r and t of (6.3) are in [GS, Lemma 1.1], and the homomorphism χ is due to MacAulay [Mac].
-- *New here, as far as we know.* We did not find Theorems 1 to 7, Proposition 4.1 or the identity (6.4) in the literature or in our earlier notes. The search was short: our list of the literature on the Kolakoski sequence and a few web searches. It was not a search of review databases.
+- *Over {1,3}.* That crossing a letter exchanges the two letters in the ray is the parity fact used in [JMPR]. Cassaigne and Henry state that over odd alphabets the shortest and the longest bispecial words of a generation grow at different rates, and that the analogue of Weakley's conjecture is false [CH, Remark 4.7]. The two growth rates in the proof of Theorem 6 occur in [OF]. So the unbounded length ratio is known in substance. The claim (5.1) and the bounds of Theorem 6 at a cut are the new point.
+- *§4.7 and §6.* The passage from a comparison of neighbouring masses to a power law (doubling to reverse doubling) and a weight that is exponential in a truncated distance are standard. Only their use here is claimed. The elements r and t of (6.3) are in [GS, Lemma 1.1].
+- *§9.* That max|r(w)| → 0 is equivalent to uniform balance is [OR, §1.2]; that a summable rate of balance gives (BR) is [DZO, Proposition 10.2]. The path from y to y° is the device of [GS, Lemma 5.0b]. Lemma 8 is the bound (30) of [GS, §6.2] with an explicit exponent.
+- *New here, as far as we know.* We did not find Theorems 1 to 7 and 9, Propositions 4.1 and 11, Lemma 7, Corollary 10 or the identity (6.4) in the literature or in our earlier notes. The search was short: our list of the literature on the Kolakoski sequence and a few web searches (for §9 too), no review databases.
 
 ## 2. Tools
 
@@ -329,7 +335,7 @@ For example, take the cut with first letters y to its right. The block 221 that 
 |---|---|---|---|---|
 | Largest D | 7 | 6 | 4 | 8 |
 
-For n ≤ 8 the ratios are at most 2⁸. This proves (CR). The program also confirms (SC), (FC), (CH) and (OP), at depths 2, 1, 3 and 6. A second program, `code/sections.py`, shares no code with the first; for (S1) and (B) both read the same list of prefixes. It writes the crossings as group elements and passes to deeper rows by (2.1). It confirms all lines except (Q), which was reduced to (S1) by hand, at the same depths. ∎
+For n ≤ 8 the ratios are at most 2⁸. This proves (CR). The program also confirms (SC), (FC), (CH) and (OP), at depths 2, 1, 3 and 6. A second program, `code/sections.py`, shares no code with the first; for (S1) and (B) both read the same list of prefixes. It confirms all lines except (Q), which was reduced to (S1) by hand, at the same depths. ∎
 
 ## 4. Local comparison: proof of Theorem 5
 
@@ -400,8 +406,6 @@ For a word w and a ray y let μ_n(w; y) be the length of the n-fold expansion of
 - Let e and t be the first and the second letter 2 after a_{r+d} in R_{−r−d}. They are at distance at most 3 and 6 from a_{r+d}. Since e has at least 6 descendants in R_{−r}, all after a_r, the segment U_r ends within the descendants of e or before. The descendants of t in R₀ lie after those of e, and in U_{r+d}.
 - So the mass of U_r is at most that of the letters from a_{r+d} to e. These are at most four letters, each of mass at most B times that of t. Hence the mass of U_{r+d} is at least 1+1/(4B) times that of U_r.
 - If 7·2^{jd} ≤ l−2, then U_{jd} lies in w, and μ_n(w; y) ≥ (1/3)(1+1/(4B))^j·L_n(y). The largest such j is at least log₂((l−2)/7)/d − 1. This gives the claim for l ≥ 9. For 3 ≤ l ≤ 8, μ_n(w; y) ≥ L_n(y) by Lemma 3. ∎
-
-No law on sites is involved: the bound holds for every segment.
 
 ## 5. The alphabet {1,3}: proof of Theorem 6
 
@@ -514,7 +518,7 @@ Suppose first that (6.2) holds with c ≥ 1 and k₀. For g in G let |g| be its 
 
   (T^{D₀}f)(vy) = Σ_{γ∈Γ(v)} f(γy).                (6.5)
 
-It has S_{D₀+1}(v) members, as f = 1 shows. Let (q; ψ) be a member of V, let v begin with q, and let n > max(n₀, D₀). Take y uniform on the strings of a fixed, sufficient length. (This fair law on strings is an auxiliary tool. It says nothing about the cuts of K.) An element η of Ĝ sends vy to η(v)·η|_v(y), and η|_v and all γ permute the strings y. So by (6.5) with f = S_{n−D₀} the mean of S_n(ηvy) is s·S_{D₀+1}(ηv), where s > 0 is the mean of S_{n−D₀}. Hence the mean of ψS_n(vy) is s·ψS_{D₀+1}(v). By (A) the values ψS_n(vy) are nonnegative. In case (i) they are not all 0 for some such n, so ψS_{D₀+1}(v) > 0.
+It has S_{D₀+1}(v) members, as f = 1 shows. Let (q; ψ) be a member of V, let v begin with q, and let n > max(n₀, D₀). Take y uniform on the strings of a fixed, sufficient length. (This fair law on strings is a tool and says nothing about the cuts of K.) An element η of Ĝ sends vy to η(v)·η|_v(y), and η|_v and all γ permute the strings y. So by (6.5) with f = S_{n−D₀} the mean of S_n(ηvy) is s·S_{D₀+1}(ηv), where s > 0 is the mean of S_{n−D₀}. Hence the mean of ψS_n(vy) is s·ψS_{D₀+1}(v). By (A) the values ψS_n(vy) are nonnegative. In case (i) they are not all 0 for some such n, so ψS_{D₀+1}(v) > 0.
 
 *Consequence.* There is δ > 0 such that T^{D₀}h satisfies V for every mass function h with
 
@@ -580,7 +584,7 @@ The proofs of Lemma 3, Theorem 2 and Step 0 use (2.2) and their lowest case. For
 
 *Lists that imply (S1), (Q) or (B) (computer-assisted, through Theorem 4).* Let V be as in Theorem 7, and take one of these lines, with T^kf and MT^kf in place of S_n and L_n; for (Q) it reads (MT^kf)(u) ≤ K·(MT^{k+2}f)(21Cu). Then there are no K and k₀ such that this inequality holds for every mass function f that satisfies V, all k ≥ k₀ and all rays of that line. Indeed, suppose it does. S_{n₀} satisfies V, so the lengths satisfy the line from height n₀+k₀ on, and below that height with a larger constant. So (CR) holds by Theorem 4. By Step 1, T^{D₀}h satisfies V for h with (6.6) and small δ. So T^kh satisfies the line for k ≥ D₀+k₀, and for smaller k with a larger constant, by (6.6). The rest of Step 6 applies without change. ∎
 
-*Laws.* The uniform law on strings in Step 1 and the counting law on first letters in Step 4 are tools inside the proof. The theorem and the paragraph before this one are statements about all rays, with no law.
+*Laws.* The laws on strings in Steps 1 and 4 are tools inside the proof. The theorem and the paragraph before this one are statements about all rays, with no law.
 
 ## 7. Slow growth: proof of Theorem 8
 
@@ -617,11 +621,11 @@ Sum over T from T₁+14 to N−1. On the left, each d_i receives the total weigh
 
 with C₂ independent of x and N. For the first N₀ heights enlarge the constant. This is the first claim. The second follows by dividing the bounds for x and y. ∎
 
-*Remark.* The exponential factor cannot be removed by this argument. The certificate has a fixed depth, so its error per row does not decrease. Boundedness of L_N(Cx)/L_N(x) needs a bound for the sum of d_i(Cx) − d_i(x) over all rows i. From (7.2) we only know that each row contributes up to about 0.0001 on average. Theorem 8 is a statement about growth rates. It uses nothing about the cut.
+*Remark.* The exponential factor cannot be removed by this argument. The certificate has a fixed depth, so its error per row does not decrease. Boundedness of L_N(Cx)/L_N(x) needs a bound for the sum of d_i(Cx) − d_i(x) over all rows i. By (7.2) each row contributes at most about 0.0001 on average.
 
 ## 8. What is open
 
-- **(CR) is open, and with it every line of the table in §1.2 and every item of Theorem 5.** We have neither a proof nor a counterexample.
+- **(CR) is open, and with it every line of the table in §1.2 and every item of Theorem 5.**
 - *Data.* `code/data.cpp` computes all lengths for all strings up to n = 22. The largest ratios are:
 
 | n | 8 | 12 | 16 | 20 | 22 |
@@ -633,30 +637,149 @@ with C₂ independent of x and N. For the first N₀ heights enlarge the constan
 | S_n(1w)/L_n(2Cw), for (S1), z₀ = 1 | .512 | .539 | .552 | .557 | .559 |
 | S_n(w)/(L_n(Cw)+L_n(g₂Cw)+S_n(g₂²Cw)), for (B) | .452 | .486 | .490 | .494 | .495 |
 
-  They increase slowly in this range. Each is a maximum over all strings of length n, so no law is involved. This proves nothing about large n.
-- *Constant 1.* By Theorem 4 it would be enough to show that a 1 is never longer than the block 221 on the other side of its cut, or than the block 22. We do not know whether the same bound for the longer block 2211 or 2212, with some constant, implies (CR). A limited search for certificates did not decide it.
-- A failure of (CR) would refute (BR), and so Weakley's conjecture.
-- We do not know whether (CR) implies (BR).
-- *Where the cut comparison is used.* Theorem 3 of [FS] assumes that the space of two-sided sequences all of whose words occur in K has finitely many minimal subsystems, and that the cut comparison holds at all late cuts of K, on both sides. The second assumption follows from (CR). Both are open, so nothing unconditional about K follows.
-- *Dekking's conjecture* that K contains every smooth word [De], and *Keane's question* whether the letter 2 has density 1/2 in K [Ke]: nothing in this note bears on either. All statements are about the worst case over all rays, or conditional on it.
+  They are maxima (no law), increase slowly in this range, and prove nothing about large n.
+- *Longer blocks.* We do not know whether the bound for a 1 against the block 2211 or 2212 on the other side of its cut, with some constant, implies (CR). A limited search for certificates did not decide it.
+- A failure of (CR) would refute (BR), and so Weakley's conjecture. We do not know whether (CR) implies (BR).
+- *Where the cut comparison is used.* Theorem 3 of [FS] assumes the cut comparison at all late cuts of K, on both sides, which follows from (CR), and that the space of two-sided sequences all of whose words occur in K has finitely many minimal subsystems. Both are open.
+- *Dekking's conjecture* that K contains every smooth word [De], and *Keane's question* whether the letter 2 has density 1/2 in K [Ke]: nothing unconditional in this note bears on either. All statements are worst case over all rays, or conditional on open worst-case statements (for the frequency of 2s: Theorem 9 and Corollary 10 in §9).
+- *Cancellation at one cut (§9).* The statements (a), (b), (c) and the weaker rate in Theorem 9, and the hypothesis of Corollary 10, are open. We do not know whether e_m → 0.
 
-## 9. Checks
+## 9. Cancellation at one cut
 
-`check.sh` runs five programs and compares their output with `expected/`. It takes about one minute on two cores and less than 2 GB of memory.
-- `code/words.py` compares (2.1), (2.2) and Lemma 1 with literal words for n ≤ 9, does the same over {1,3} for n ≤ 8, and checks the constants of §7 in exact arithmetic.
+For a string w over {1,2} let ℓ₀ℓ₁ℓ₂… be the row that comes from a letter 2 by |w| expansions with first letters w. Put
+
+  r(w) = Σ_k(−1)^kℓ_k/Σ_kℓ_k and e_m = max_{|w|=m} |r(w)+r(Cw)|.
+
+Call (#2−#1)/length the *bias* of a word. The next row has bias r(w) if its first letter is 2, and −r(w) if it is 1. So e_m is the largest difference between the biases of the two parts when a pair 22 is expanded m+1 times. This is the e_m of [CA, §8], where its consequences under a length-weighted law of first letters are discussed.
+
+> **Theorem 9.** The following are equivalent.
+> - (a) e_m = O(θ^m) for some θ < 1.
+> - (b) max_{|w|=m} |r(w)| = O(θ^m) for some θ < 1.
+> - (c) There are γ < 1 and c such that |#2−#1| ≤ c|u|^γ for every smooth word u (a finite smooth word, as in §7).
+>
+> If they hold, the first N letters of K contain N/2+O(N^γ) letters 2. If (a) holds with θ ∈ [2/3, 1), then (c) holds for every γ > 1+log θ/log(3/2). The weaker rate m·2^{√m}·e_m → 0 already implies that the letter 2 has density ½ in long smooth words, uniformly, and in K.
+>
+> **Neither (a), (b), (c) nor the weaker rate is proved.** (c) is a strong form of the open conjecture that long smooth words are balanced ([CH, Remark 1.37], see [OR, §1.2]). So exponential cancellation at one cut is not an easier target. Nothing unconditional follows for the density of 2s in K or for Dekking's conjecture.
+
+*Laws.* The rates of e_m and (a) to (c) are worst case. The statement on K counts letters in its prefixes; these are smooth words, so the worst-case bound covers them, with no change of law. Nothing leads back from K to e_m.
+
+### 9.1 Two lemmas
+
+For |y| = n ≥ 1 let ψ_n(y) be the bias of the n-fold expansion of a 2 with first letters y, and let y° be y with its last letter changed. Put η_n = max_y |ψ_n(y)−ψ_n(Cy)| and A_n = 5η_n+5η_{n+1}+2η_{n+2}. For |w| = m we have ψ_{m+1}(w2) = r(w) = −ψ_{m+1}(w1). Hence
+
+  ψ_n(y°) = −ψ_n(y) and η_n = e_{n−1}.                (9.1)
+
+> **Lemma 7 (a new first letter, a crossing).** (a) |ψ_n(ju)−ψ_{n−1}(u)| ≤ η_n+2η_{n−1} for n ≥ 2 and j = 1, 2.
+> (b) |ψ_n(gy)−ψ_n(y)| ≤ A_n for n ≥ 1 and g = g₁^{±1}, g₂^{±1}.
+
+*Proof.* Write s ≈[t] s′ for |s−s′| ≤ t. Read backwards, a 2 has first letters Cg₂y, and the same letters in its last row. So ψ_n(Cg₂y) = ψ_n(y), and ψ_n(g₂y) ≈[η_n] ψ_n(y).
+
+(a) A 2 with first letters 2u becomes 22 with first letters u and g₂u. So ψ_n(2u) is a weighted mean of ψ_{n−1}(u) and ψ_{n−1}(g₂u), and ψ_n(2u) ≈[η_{n−1}] ψ_{n−1}(u). Hence ψ_n(1u) ≈[η_n] ψ_n(2Cu) ≈[η_{n−1}] ψ_{n−1}(Cu) ≈[η_{n−1}] ψ_{n−1}(u).
+
+(b) Let |v| = n. By (2.1), g₂(1v) = 2g₁²v and g₁²(1v) = 1g₂g₁v. The first identity gives
+
+  ψ_n(g₁²v) ≈[η_n] ψ_{n+1}(g₂(1v)) ≈[η_{n+1}] ψ_{n+1}(1v) ≈[η_{n+1}+2η_n] ψ_n(v),
+
+so g₁² changes ψ_n by at most 3η_n+2η_{n+1}. With this at n+1, the second gives
+
+  ψ_n(g₁v) ≈[η_n] ψ_n(g₂g₁v) ≈[η_{n+1}+2η_n] ψ_{n+1}(g₁²(1v)) ≈[3η_{n+1}+2η_{n+2}] ψ_{n+1}(1v) ≈[η_{n+1}+2η_n] ψ_n(v).
+
+The sum is A_n. For the inverses replace y by g⁻¹y. ∎
+
+Let D_n be the diameter of the graph on the strings of length n with edges y – g₁y and y – g₂y. It is connected [GS, §3].
+
+> **Lemma 8.** There is a constant B with D_n ≤ B·n·2^{√n} for all n ≥ 1.
+
+*Proof.* Let T_i be the least length of a word in g₁^{±1}, g₂^{±1} whose first change of the ray 111… is at place i, counted from 0. Step 3 of the proof of [GS, Theorem 6.3] shows, with a constant C₁ (its bits 0, 1 are our letters 1, 2),
+
+  T_{i+2+L} ≤ 2T_i+C₁2^{L/2} for i ≥ 0, L ≥ 1.
+
+Use L = 2, 4, 6, … in turn, from i₀ = 0. After k steps the place is i_k = k²+3k, and T_{i_k} ≤ 2T_{i_{k−1}}+C₁2^k. So T_{i_k} ≤ 2^k(1+C₁k). A place i with i_{k−1} < i < i_k is reached by one step with L ≤ 2k from i_{k−1}, or from i_{k−2} if i ≤ i_{k−1}+2. So T_i ≤ 2^k(1+C₁k) again, with a larger C₁ to cover i = 1, 2.
+
+Every string z of length n is reached from 11…1 by a word of length at most Σ_{i<n}T_i: if W(111…) first differs from z at place i, replace W by Wt, where t is a shortest word for T_i. So D_n ≤ 2Σ_{i<n}T_i. There are 2k+2 places in (i_{k−1}, i_k]. If n−1 lies there, the sum is at most a constant times k²2^k. As (k−1)² < n, this is at most a constant times n·2^{√n}. ∎
+
+### 9.2 Proof of Theorem 9
+
+**Step 1: (a) implies (b).** On a path from y to y° each edge changes ψ_n by at most A_n. By (9.1), 2|ψ_n(y)| = |ψ_n(y)−ψ_n(y°)| ≤ D_nA_n, that is
+
+  max_{|w|=m} |r(w)| ≤ ½D_{m+1}(5e_m+5e_{m+1}+2e_{m+2}).                (9.2)
+
+By Lemma 8, (a) with θ gives (b) with every larger θ.
+
+**Step 2: splitting a smooth word.** Let u be a smooth word. It is a factor of a row obtained from one letter [DZO, Lemma 0.3]. Let u contain a 2 (else |u| ≤ 2) and be not the whole row (which is itself a whole expansion). Let j be the largest number such that u contains the whole j-fold expansion of a letter 2 of the row j levels above. That row is not the first one. In the row j+1 levels above, u meets the expansions of consecutive letters. All but the first and the last lie in u, so these are 1s by the choice of j, at most two. The parts of u in the first and the last split into whole expansions of letters, at most two for each number i ≤ j+1 of levels: a letter has at most two children, so on each side every level gives at most one whole expansion and one child that is covered in part. (If the first and the last are the same letter, u contains the whole expansion of one of its two children, and every level gives at most one.) An i-fold expansion of a 1 is a single letter or an i′-fold expansion of a 2 with i′ < i.
+
+**Step 3: (b) implies (c).** Let (b) hold with θ; we may take 2/3 < θ < 1. Put q = 3/2. A row with bias ψ and length l has a next row of length l(3+ψ)/2. As Σ_n max|ψ_n| < ∞, all L_n(y) lie between c₁qⁿ and c₂qⁿ, which is (BR). So |#2−#1| is at most c₃(θq)ⁿ for an n-fold expansion of a 2. As θq > 1, this also holds for a 1. Hence, in Step 2, |#2−#1| for u is at most c₄Σ_{i≤j+1}(θq)^i ≤ c₅(θq)^j, while |u| ≥ c₁q^j. This is (c) with q^γ = θq, that is γ = 1+log θ/log q. With Step 1 this gives the stated range of γ.
+
+**Step 4: the weaker rate.** If m·2^{√m}·e_m → 0, then max|ψ_n| → 0 by (9.2) and Lemma 8; since √(m+1) ≤ √m+1, the shifts of m cost a bounded factor only. By [OR, §1.2] this is equivalent to |#2−#1|/|u| → 0 as |u| → ∞, uniformly over smooth words u.
+
+**Step 5: (c) implies (b), (b) implies (a), and K.** The row with bias r(w) is a smooth word. By (7.1) it has at least c(4/3)^m letters, |w| = m. So (c) gives |r(w)| ≤ c′(4/3)^{−(1−γ)m}. And e_m ≤ 2max|r(w)|. The prefixes of K are smooth words. ∎
+
+### 9.3 A summable e_m
+
+> **Corollary 10.** Let Σe_m < ∞. Then (CR) holds. Every smooth row x, and K, has a frequency of 2s: the share of 2s in windows of N letters converges as N → ∞, uniformly in the window and in x. The limit may depend on x.
+
+The hypothesis is open and worst case; the conclusion counts letters in windows and does not give the value ½.
+
+*Proof.* *(CR).* By the length rule in Step 3, L_{m+2}(w1) = L_{m+1}(w)(3−r(w))/2 and L_{m+2}((Cw)2) = L_{m+1}(Cw)(3+r(Cw))/2. The brackets lie in [2, 4] and differ by at most e_m, so |log| of their quotient is at most e_m/2. The other last letter is similar. So |log(L_n(x)/L_n(Cx))| ≤ ½Σe_m.
+
+*Frequency.* Put T_k = Σ_{j≥k}A_j → 0. Let x_(j) be the j-fold run-length sequence of x. At a cut p of x_(j) let y be the first letters in the j rows below, down to x, and f_j(p) = ψ_j(y). If the letter after p is a 2, this is the bias of its expansion in x.
+
+*All f_j(p) with j ≥ k ≥ 1 lie within 10T_k of each other.* Crossing a letter changes f_j by at most A_j. A cut of x_(j+1) is also a cut of x_(j), where its string loses the first letter. So this step changes f by at most η_{j+1}+2η_j ≤ A_j. Take cuts p of x_(i) and p′ of x_(j), j ≥ i ≥ k. Follow p′ down to level i, at a cost of at most T_i. Now go up with both: at each level l move each cut left to the nearest run boundary, across at most one letter, and pass to x_(l+1). This costs at most 4T_i in total. Cuts δ letters apart become ρ runs apart with ρ+⌊ρ/3⌋ ≤ δ+1. So δ decreases until δ ≤ 5. Then cross these letters, at a cost of at most 5T_i.
+
+So the f_j(p) converge to a number Φ(x), uniformly in p and x.
+
+*Windows.* Let k ≤ n. Except for at most 2·2ⁿ letters, a window of N letters consists of the expansions of M consecutive letters of x_(n). A 2 among them has bias within 10T_k of Φ(x). A 1 with first letters 1^i2… has the same expansion as a 2 of x_(n−i−1) that starts at the same cut. If n−i−1 ≥ k, its bias is within 10T_k of Φ(x). All other 1s have at most 2^k letters. Their share is at most 4·2^k/min L_n for large M. Let N → ∞, then n → ∞, then k → ∞. The bias of the window tends to Φ(x), uniformly. For K put x_(j) = K for all j and take cuts p ≥ 0; the cut 0 stays at 0. ∎
+
+### 9.4 The rate over {1,3}
+
+For a string w over {1,3} let d(w) be the quotient Σ(−1)^kℓ_k/Σℓ_k for the row that comes from a 3.
+
+> **Proposition 11.** |d(w)+d(Cw)| ≤ 20·(0.9735)^m for all m and |w| = m (worst case). But d(3^m) → ω−2 = 0.2055…, with ω as in §5.
+
+So over {1,3} the analogue of (a) holds, and those of (b) and (c) fail. Lemma 8 is what fails there: every crossing is C.
+
+*Proof.* Take (x, y, X, Y) of §5 for w at height m+1, and (x₁, y₁, X₁, Y₁) for w1 at height m+2. Then y₁ = (2−d(w))y and Y₁ = (2+d(Cw))Y, so d(w)+d(Cw) = (yY₁−Yy₁)/(yY). Put p∧q = pq₁−qp₁. A new front letter acts on both vectors by the same matrix of §5. After a new 1 the six minors
+
+  x∧y, x∧X, x∧Y, y∧X, y∧Y, X∧Y
+
+become x∧X, x∧Y, 2(x∧Y)+x∧y, 2(x∧Y)+X∧Y, 4(x∧Y)+2(x∧y)+2(X∧Y)−y∧X, −(y∧Y). For a new 3 exchange x with X and y with Y. Besides (5.1) we have, by induction as in §5,
+
+  y ≤ 5x+3X and Y ≤ 5X+3x.                (9.3)
+
+Put τ = 63/40. *Claim:* in this order, the minors are in size at most (2/5)τ^m times 5(y−x), 5(x+X), 7x+3X+3Y, 7X+3x+3y, 8(y+Y)−x−X, 5(Y−X). For m = 0 the minors are 0, 2, 6, 6, 18, 0 and the forms are 10, 10, 19, 19, 46, 10. The step is six linear inequalities, which follow from x ≤ y, X ≤ Y, 11/40 and 2/5 times (5.1) (third and fifth minor), and 1/8 times (9.3) (sixth). So |y∧Y| ≤ (16/5)τ^m(y+Y).
+
+Let φ = (1+√5)/2, q₁ = x+φy+φ²X and q₃ = X+φY+φ²x. After a new 1, q₁ is φ times the old q₃, and q₃ ≥ q₁. After a new 3 the roles are exchanged. At height 0 both are 2φ². So min(q₁, q₃) grows by a factor of at least φ in each step. As q₁ ≤ φ²(y+Y), we get y+Y ≥ 2φ^{m+1} at height m+1. By Theorem 6, y/Y lies in [1/18, 18], so (y+Y)²/(yY) ≤ 19²/18. Hence |d(w)+d(Cw)| ≤ (16/5)τ^m·(19²/18)/(2φ^{m+1}) < 20(τ/φ)^m, and τ/φ < 0.9735. Finally d(3^m) = L_{m+2}(3^{m+1})/L_{m+1}(3^m)−2 → ω−2 by the recursion for y_n in §5. ∎
+
+### 9.5 Data
+
+From exact lengths of all strings (maxima, no law):
+
+| m | 6 | 10 | 14 | 18 | 21 |
+|---|---|---|---|---|---|
+| e_m | .2968 | .1176 | .0394 | .0167 | .0084 |
+| max \|r(w)\| | .2000 | .0909 | .0323 | .0146 | .0073 |
+
+They are not monotone (e₈ < e₉) and prove nothing about larger m. For m = 10 the two sides of (9.2) are .09 and 6.49, so (9.2) is of use for rates only. We do not know whether e_m → 0, nor whether this alone gives uniform balance.
+
+## 10. Checks
+
+`check.sh` (about one minute on two cores, under 2 GB) runs seven programs and compares their output with `expected/`.
+- `code/words.py` compares (2.1), (2.2) and Lemma 1 with literal words (n ≤ 9; over {1,3} n ≤ 8), and checks the constants of §7 exactly.
 - `code/data.cpp` tests Lemmas 1 to 3, Theorem 2, the identities used in §3.1 and in the reduction of (Q) to (S1), and the inequalities of Theorem 6 on all strings, for n ≤ 22 over {1,2} and n ≤ 20 over {1,3}, and prints the data of §8. No proof uses it.
-- `code/sections.py` recomputes all certificates of Theorem 4.
-- `code/certificates.py` recomputes them in another way, except those for (S1) with z₀ = 1 and for (B).
+- `code/sections.py` and, except for (S1) with z₀ = 1 and for (B), `code/certificates.py` recompute the certificates of Theorem 4.
+- `code/cancellation.cpp` tests (9.1), Lemma 7 (n ≤ 20), the bound for (CR) in Corollary 10 (n ≤ 22) and (9.2) (n ≤ 11), and prints the data of §9.5. No proof uses it.
+- `code/cancellation.py` checks the six inequalities for Proposition 11 exactly. It tests Proposition 11 for m ≤ 14, and e_m and the splitting in §9.2 on literal words.
 - `code/identities.py` tests (6.1), the rules for T, (6.3), (6.4) and the example in Proposition 6.2 on all strings of length at most 11. No proof uses it.
 
-`long.sh` runs `code/certificates.py` for (S1) with z₀ = 1 and for (B). It takes about 20 minutes on two cores.
+`long.sh` runs `code/certificates.py` for (S1) with z₀ = 1 and for (B) (about 20 minutes on two cores).
 
-The certificate behind (7.2) belongs to [DB]. It is not repeated here.
+The certificate behind (7.2) belongs to [DB].
 
 ## References
 
 - [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 84.81 ppm*, this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
 - [BF] J. Paglino, *Regular biased fixed laws of the run-length derivative: a one-type criterion, and a three-edge lemma*, this repository, [measures/biased-fixed-laws](../../measures/biased-fixed-laws/NOTE.md).
+- [CA] J. Paglino, *The two sides of a cut on average*, this repository, [structure/cut-averages](../cut-averages/NOTE.md).
 - [CH] J. Cassaigne and R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733.
 - [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, this repository, [density/density-bound](../../density/density-bound/NOTE.md).
 - [De] F. M. Dekking, *On the structure of self-generating sequences*, Séminaire de Théorie des Nombres de Bordeaux 1980–81, Exposé 31.
@@ -667,4 +790,5 @@ The certificate behind (7.2) belongs to [DB]. It is not repeated here.
 - [Ke] M. S. Keane, *Ergodic theory and subshifts of finite type*, in: Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces, Oxford University Press, 1991, 35–70.
 - [Mac] N. MacAulay, *Group theory of the Kolakoski sequence*, preprint, arXiv:2605.14234.
 - [OF] J. Paglino, *Fine structure of smooth words over two odd letters*, this repository, [relatives/odd-fine-structure](../../relatives/odd-fine-structure/NOTE.md).
+- [OR] J. Paglino, *Balance along one tower of the Kolakoski recursion*, this repository, [measures/one-ray](../../measures/one-ray/NOTE.md).
 - [We] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62.

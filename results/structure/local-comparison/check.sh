@@ -11,8 +11,11 @@ same() { diff "expected/$1.expected" "$W/$1.out"; }
 bad=0
 ( set -e
   g++ -O2 -std=c++17 code/data.cpp -o "$W/data"
+  g++ -O2 -std=c++17 code/cancellation.cpp -o "$W/cancellation"
   python3 -I -B code/words.py > "$W/words.out";                                 same words
   "$W/data" > "$W/data.out";                                                    same data
+  "$W/cancellation" > "$W/cancellation.out";                                    same cancellation
+  python3 -I -B code/cancellation.py > "$W/cancellation-words.out";             same cancellation-words
   python3 -I -B code/identities.py > "$W/identities.out";                       same identities
   python3 -I -B code/certificates.py > "$W/certificates.out";                   same certificates
   python3 -I -B code/certificates.py S1_22 S1_21 > "$W/certificates-new.out";   same certificates-new

@@ -1,0 +1,7 @@
+e_m from literal words, m = 0,...,8: 2.00000 0.00000 0.33333 0.61111 0.43077 0.36111 0.29677 0.22172 0.13787
+splitting of 59958 factors: at most 2 pieces from each level up to j and at most 1 from level j+1
+Proposition 11: the six inequalities hold for all x <= y, X <= Y with (5.1) and (9.3)
+{1,3}: m =  0, largest |d(w)+d(Cw)| = 2.000000, d(3^m) = 1.0000
+{1,3}: m =  7, largest |d(w)+d(Cw)| = 0.066352, d(3^m) = 0.2067
+{1,3}: m = 14, largest |d(w)+d(Cw)| = 0.002122, d(3^m) = 0.2056
+minors, growth and the bound 20*0.9735^m: ok for m <= 14
