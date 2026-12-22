@@ -9,25 +9,26 @@
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
-Version 4 adds a companion to the last item, with no missing key assumed: if X_K has at most two minimal subsystems, then K has a parity lock of finite length, and so is morphic, or K contains every smooth word (Corollary 4.2).
+Version 4 adds a companion to the last item, with no missing key assumed: if X_K has at most two minimal subsystems, then K has a parity lock of finite length, and so is morphic, or K contains every smooth word (Corollary 4.2). Version 5 extends this to at most five minimal subsystems if K is recurrent (Corollary 4.3); it is not known whether X_K has only finitely many minimal subsystems.
 
 Section 7, new in version 3, asks what a missing word would cost in complexity. Let p_K(n) be the number of factors of K of length n and ρ = log 3/log(3/2) = 2.7095…; there are at least c·n^ρ smooth words of length n. If K omits a smooth word, then p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, provided that one of three open statements holds: the frequency of 2 converges uniformly over the factors of K, or the number of smooth words has order n^ρ, or the extreme expansions of a 2 grow at equal rates. Without any hypothesis, either this loss occurs or K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters. The loss is unconditional (computer-assisted) if the missing word has height at most 32; by a computation, every smooth word of height at most 26 occurs in K. Nobody knows whether any smooth word is missing from K.
 
-*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept. Version 4 (22 December 2026) adds Corollary 4.2; nothing else is changed.*
+*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept. Version 4 (22 December 2026) adds Corollary 4.2; nothing else is changed. Version 5 (22 December 2026) adds the end of Section 4, from Corollary 4.3 on; earlier statements and proofs are unchanged.*
 
-**Status.** Every result is proved here, except that Corollary 4.2 quotes Lemma 1 of [PL]. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 4:* Corollary 4.2; it was found by an independent reader of a later study; the proof printed here was written afterwards and checked line by line by that reader. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
+**Status.** Every result is proved here, with these quoted inputs: Lemma 1, Theorem A and the end of §3 of [PL] in Section 4; Theorem 3 of [DCo] for the case of a recurrent K in Corollary 4.3; and the inputs named in §7. The proofs of version 1 were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 5:* Corollary 4.3, Proposition 4.6, and Lemmas 4.4, 4.5 and 4.7. A blind reader checked these additions line by line, rebuilt all proofs from the definitions and ran through the case lists by a separate program; no gap was found. The reader asked for repairs to two sentences of the prior art, to the description of [FM] and to one reference, which are applied. *Added in version 4:* Corollary 4.2; it was found by an independent reader of a later study; the proof printed here was written afterwards and checked line by line by that reader. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
 
-**Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
+**Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun; for the parts added in version 5 see the status above.
 
 **Prior art.**
 - **Measurable versus continuous eigenvalues.** A parity lock is an eigenfunction for the eigenvalue −1. For linearly recurrent and finite-rank Cantor systems, Bressaud, Durand and Maass characterise measurable and continuous eigenvalues by summability conditions on return times, and give systems with measurable eigenvalues that are not continuous [BDM1, Theorem 1 and Proposition 12], [BDM2, Theorem 3 and §5]. Theorem C is of a different kind: a combinatorial hypothesis on K (a missing key) forces, for every ergodic shift-invariant law ξ on X_K, a *finite* marker on supp ξ or on supp Dξ, and the minimal case upgrades it to a continuous lock. K is not known to be linearly recurrent or of finite rank.
 - **Dekking's question.** That K contains every smooth (C^∞) word is part of Dekking's conjecture [De]; Dekking shows that it is equivalent to complement (mirror) invariance of the language of K [De, p. 7 of the 1995 report].
 - **The tile-embedding lemma.** Its proof is the usual induction on height through the finite derivative, as in the proofs that every smooth word occurs in a smooth sequence [CH, Theorem 1.30] or in the two-sided smooth hull [MWW, Lemma 2.3]. We found the tile form (a factor of an expansion of one letter with prescribed colours) stated nowhere.
 - **Lifting both parities.** Lemma 3.2 uses that occurrences of a word at both parities emit complementary expansions; for one-sided smooth sequences this is Henry's Lemma 8.2.2(iii) [He, p. 111].
-- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is used only to read (II) as "K is morphic" in Corollary 4.2.
+- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is used to read (II) as "K is morphic" in Corollaries 4.2 and 4.3 and in Proposition 4.6.
 - **At most two minimal subsystems (Corollary 4.2).** If K is uniformly recurrent, so that X_K is minimal, the conclusion is a theorem of Cassaigne and Henry [CH, Theorem 1.40(ii)].
+- **More minimal subsystems (from Corollary 4.3 on).** Recurrence enters only through Della Corte's theorem that recurrence of K implies closure of its factors under reversal [DCo, Theorem 3]. The parity column is his "history of parity" [DCo, Definition 7]. If K is recurrent and omits a smooth word, then two cuts with equal columns exist by his Theorem 2, for any number of minimal subsystems: otherwise the factors of K would be closed under the exchange of letters, and then K contains every smooth word, by the induction in the proof of Lemma 4.4(a). Proposition 4.6 concerns a K that is not recurrent. The selectors used in Lemma 4.5 are those of [DZ, Lemma 9.4].
 - **Complexity and missing words (Section 7).** Credits are given in §7.1, in particular to Theorem 1 of our note [DC] for the exponential loss of tile mass caused by a missing key.
-- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, Corollary 4.2, and Theorems 7.1 and 7.2.
+- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, Corollaries 4.2 and 4.3, Proposition 4.6, and Theorems 7.1 and 7.2. For the additions of version 5 the search was short: our notes and a few web searches.
 
 ---
 
@@ -171,6 +172,88 @@ The uniqueness hypothesis is not supplied by a lock on one subsystem.
 The proof works in the same way if X_K has finitely many minimal subsystems and every cycle of A ↦ DA on them has length at most 2. A cycle of length 3 with A = CA and two other members is not excluded by this argument.
 
 **Contrapositive.** If, for a single ergodic law ξ on X_K, neither supp ξ nor supp Dξ has a parity marker, then K contains every typed key of every depth (and hence, by Corollary 0.3, every smooth word).
+
+### More than two minimal subsystems
+
+*[New in version 5.]*
+
+**It is not known whether X_K has only finitely many minimal subsystems.** Everything in the rest of this section is conditional on that. For any finite number of minimal subsystems, our note [FM] gives the same conclusion under further open hypotheses: either on frequencies in K, or on the lengths at the two sides of cuts together with the existence of one density. 𝓜 is the set of minimal subsystems of X_K, and R is reversal, (Rx)_i = x_{−i}.
+
+**Corollary 4.3 (at most five minimal subsystems).** *Suppose that X_K has at most five minimal subsystems and that reversal maps this collection to itself. Then K is morphic or contains every smooth word. In particular this holds if K is recurrent and X_K has at most five minimal subsystems.*
+
+*For any finite number of minimal subsystems the same conclusion holds if each of them is invariant under reversal.*
+
+K is *recurrent* if each of its factors occurs in K again. This is not known. If it holds, the set of factors of K is closed under reversal [DCo, Theorem 3]. Then RX_K = X_K, and reversal maps 𝓜 to itself.
+
+*Steps.* Let 𝓜 be finite. Then A ↦ DA is a permutation of 𝓜, as in the proof of Corollary 4.2. For Y ∈ 𝓜 let Y⁺ ∈ 𝓜 be the member with D(Y⁺) = Y, and let Y^{(n)} be the member reached from Y after n such steps. The step Y → Y⁺ is *free* if C(Y⁺) = Y⁺, and *locked* otherwise. For a locked step C(Y⁺) ∉ 𝓜, since D(CY⁺) = D(Y⁺) and D is injective on 𝓜. If w ∈ L(Y), then L(Y⁺) contains the framed expansion of w in at least one colour, and in both colours if the step is free.
+
+**Lemma 4.4 (cycles).** *Let 𝓜 be finite, suppose that K omits a smooth word, and that (II) fails. Then the permutation D of 𝓜 has a cycle with a free step. Let 𝒞 be such a cycle, with p members.*
+- (a) *𝒞 has a locked step.*
+- (b) *For each 0 < d < p there is Y ∈ 𝒞 such that the steps Y → Y⁺ and Y^{(d)} → Y^{(d+1)} are both locked.*
+- (c) *p ≥ 3, and 𝒞 contains a free step followed by two locked steps.*
+
+*Proof.* As in the proof of Corollary 4.2 there is A ∈ 𝓜 with CA = A. The step that ends in A is free.
+
+(a) Suppose that all steps of 𝒞 are free. Every Y ∈ 𝒞 contains the letters 1 and 2, and L(Y⁺) contains with each word v of L(Y) both expansions of v. By induction on h, L(Y^{(h)}) contains all tile words W_h(c; b), for every Y ∈ 𝒞. So L(Y) contains all tile words, and by Lemma 0.2 all smooth words. This contradicts the omission.
+
+(b) Suppose that for every Y ∈ 𝒞 one of the two steps is free. Let w be a common word of Y and Y^{(d)}; for instance the letter 1. One of L(Y⁺), L(Y^{(d+1)}) contains the framed expansion of w in both colours and the other one in some colour. So Y⁺ and Y^{(d+1)} have a common word longer than w. Repeating this gives common words of unbounded length for pairs Z ≠ Z^{(d)} in 𝒞. But different members are disjoint closed sets, and there are finitely many pairs, so the length of their common words is bounded.
+
+(c) If p = 1, the only step is free, against (a). So p ≥ 2, and (b) with d = 1 gives two consecutive locked steps. Go back from them to the last free step before them. It is followed by two locked steps, and p ≥ 3. ∎
+
+**Lemma 4.5 (reflection).** *Let Y₀, Y₁, Y₂, Y₃ be minimal subsystems of X_K with DY_{i+1} = Y_i, such that CY₁ = Y₁, CY₂ ≠ Y₂ and CY₃ ≠ Y₃. Then RY₃ ≠ Y₃.*
+
+*Proof.* For a two-sided y and a letter a let E_a(y) be the sequence with run lengths y_k whose run 0 starts at the origin and has the letter a. Bits are added mod 2.
+
+*Selectors.* Let Y → Z be a locked step: DZ = Y and CZ ≠ Z. Let y ∈ Y. At least one of E₁(y), E₂(y) lies in Z, since y = D(z) for a run start z ∈ Z. Not both do: they are complementary, Z ∩ CZ would be nonempty, and Z = CZ by minimality. So there is a unique bit β(y) with E_{1+β(y)}(y) ∈ Z. The sets {β = 0} and {β = 1} are closed, so β is continuous. Moving the origin to the next run gives S^{y₀}E_a(y) = E_{3−a}(Sy), so β(Sy) = β(y) + 1.
+
+Let β and β₂ be the selectors of Y₁ → Y₂ and Y₂ → Y₃. For y ∈ Y₁ put e(y) = E_{1+β(y)}(y) ∈ Y₂ and c(y) = β₂(e(y)). As e(Sy) = S^{y₀}e(y), we get c(Sy) = c(y) + y₀.
+
+*A constant.* Since CY₁ = Y₁, we can put k(y) = c(Cy) + c(y) + β(y) on Y₁. Then k(Sy) = k(y) + (3 − y₀) + y₀ + 1 = k(y). So k is continuous and invariant on a minimal system, and k = κ is constant.
+
+*Reversal.* The run at the origin of E_a(y) has its last letter at y₀ − 1. So E_a(Ry) = S^{−(y₀−1)}R E_a(y). Hence D(RZ) = R(DZ) for subshifts. Also R commutes with C. So the sets RY_i are minimal and satisfy the same relations as the Y_i. Let β′, β₂′, c′, κ′ be the objects that belong to them. The identity gives β′(Ry) = β(y) and e′(Ry) = S^{−(y₀−1)}R e(y), where e′ is e for the sets RY_i. It gives also β₂′(Rx) = β₂(x) for x ∈ Y₂. So c′(Ry) = c(y) + y₀ − 1. Add this for y and for Cy:
+
+  κ′ = c′(CRy) + c′(Ry) + β′(Ry) = c(Cy) + c(y) + (3 − y₀) + y₀ − 2 + β(y) = κ + 1.
+
+If RY₃ = Y₃, then RY₂ = Y₂ and RY₁ = Y₁ by taking derivatives. The selectors are determined by the sets, so β′ = β, β₂′ = β₂, c′ = c and κ′ = κ. This is a contradiction. ∎
+
+*Proof of Corollary 4.3.* Suppose that K omits a smooth word and is not morphic. By [PL, Theorem A] (II) fails. Let 𝒞 be a cycle as in Lemma 4.4. If every member is invariant under reversal, Lemma 4.4(c) contradicts Lemma 4.5. This proves the last statement.
+
+Now let R𝓜 = 𝓜 and |𝓜| ≤ 5. R commutes with D and C. So R𝒞 is a cycle with p ≥ 3 members, and R maps free steps to free steps. If R𝒞 ≠ 𝒞, the two cycles have 2p ≥ 6 members together, which is impossible. So R𝒞 = 𝒞, and there is d with RY = Y^{(d)} for all Y ∈ 𝒞, where 0 ≤ d < p and p divides 2d. If p = 3 or p = 5, then d = 0. If p = 4 and d = 2, two steps at distance 2 are both free or both locked. This is false for the first and the third step in Lemma 4.4(c). So d = 0 in all cases, every member of 𝒞 is invariant under reversal, and Lemma 4.5 gives the contradiction. ∎
+
+With six members the argument leaves open two cycles of length three that R exchanges, and a cycle of length six that R turns by three steps.
+
+**Without recurrence.** The *column* of a cut s of K is the sequence (s, P(s), P²(s), …) mod 2.
+
+**Proposition 4.6.** *Suppose that X_K has at most four minimal subsystems, that K is not morphic, and that K omits a smooth word. Then infinitely many cuts of K have the same column.*
+
+By Corollary 4.3, K is then not recurrent. Two cuts s < s′ have the same column exactly if the word between them has even length after every number of expansions inside K. Della Corte conjectures that this never happens [DCo, Conjecture 1]. A lock as in (II) also gives equal columns, because then the column of a cut is determined by a fixed number of letters after it [PL, §3]. **So under his conjecture, at most four minimal subsystems already imply that K contains every smooth word.**
+
+We first show that long words of a member stay in the cycle. 𝓜 is finite, and K(s, e] is the word K_{s+1}…K_e. Choose L ≥ 3 and s₀ ≥ 1 as follows.
+- Different members of 𝓜 have no common word of length L.
+- For a locked step Y → Y⁺ we have CY⁺ ∉ 𝓜, so CY⁺ ⊄ X_K, and some u ∈ L(CY⁺) is not in L(X_K). By minimality every word of L(CY⁺) of length at least L contains u, if L is large.
+- Each of these finitely many words u occurs only finitely often in K, since otherwise a centred limit would put it into L(X_K). No u starts at a cut ≥ s₀.
+
+**Lemma 4.7 (stays).** *Let Y ∈ 𝓜, s ≥ s₀, e − s ≥ L and w = K(s, e] ∈ L(Y). Then K(Pⁿ(s), Pⁿ(e)] ∈ L(Y^{(n)}) for all n ≥ 0. If the step Y → Y⁺ is locked, the parity of s is determined by w and Y.*
+
+*Proof.* We have K(P(s), P(e)] = E_a(w) with a = 1 + (s mod 2). One of E₁(w), E₂(w) lies in L(Y⁺), so each of them lies in L(Y⁺) or in L(CY⁺). Let the step be locked. A word of L(CY⁺) of length at least L contains a word u ∉ L(X_K). So no word of this length lies in both L(Y⁺) and L(CY⁺), and exactly one of E₁(w), E₂(w) lies in L(Y⁺). Also E_a(w) starts at P(s) ≥ s ≥ s₀, so it contains no u. So it is the one in L(Y⁺), and this determines a. The new word has length at least L and starts at a cut ≥ s₀. Repeat. ∎
+
+*Every long factor of K contains such words.* There is G such that every factor of K of length G contains a word of length L of some L(Y), Y ∈ 𝓜. Otherwise a limit gives a point of X_K without such words. Its orbit closure contains a minimal subsystem, a contradiction.
+
+*Proof of Proposition 4.6.* *Masks.* We show: if A ≠ B are members, then for every n at least one of the steps A^{(n)} → A^{(n+1)} and B^{(n)} → B^{(n+1)} is locked. By Lemma 4.4 there is a cycle 𝒞 with p ∈ {3, 4} members that contains a free step followed by two locked ones.
+- If p = 3, 𝒞 has one free step. If there is a fourth member Z, then DZ = Z. Its step is locked, since otherwise {Z} would be a cycle without a locked step, against Lemma 4.4(a).
+- If p = 4, the pattern is free, locked, locked, and an unknown fourth step. By Lemma 4.4(b) with d = 2, two steps at distance 2 are locked. So the fourth step is locked.
+
+So 𝓜 has exactly one free step. As A^{(n)} ≠ B^{(n)}, the claim follows.
+
+*A word that repeats.* Mark the cuts s ≥ s₀ at which a word of length L of some member starts, and label them by this member; the label is unique. By the choice of G, consecutive marked cuts have bounded distance. Every label occurs infinitely often, since every word of X_K does. So infinitely often two consecutive labels are different. By the pigeonhole principle there is one word W that occurs at infinitely many cuts ≥ s₀, begins with a word of length L of L(A) and ends with a word of length L of L(B), with fixed A ≠ B.
+
+*One column.* Let W occur at the cuts s, s′ ≥ s₀. We show by induction on n that for 0 ≤ j ≤ |W|
+
+  Pⁿ(s + j) − Pⁿ(s) = Pⁿ(s′ + j) − Pⁿ(s′), K(Pⁿ(s), Pⁿ(s + |W|)] = K(Pⁿ(s′), Pⁿ(s′ + |W|)], (4.1)
+
+and that Pⁿ(s) ≡ Pⁿ(s′) mod 2. For n = 0 (4.1) is clear. Let (4.1) hold for n. By Lemma 4.7 the images of the first and of the last L letters of W are words of L(A^{(n)}) and L(B^{(n)}), of length at least L. One of the two steps is locked. So the parity of the starting cut of that image is determined by the image, and it is the same for s and s′. By (4.1) this image starts equally far from Pⁿ(s) and from Pⁿ(s′). Hence Pⁿ(s) ≡ Pⁿ(s′). So the two equal words are expanded with the same first letter, and (4.1) holds for n + 1. All late occurrences of W therefore have the same column. ∎
+
+`code/reflection.py`, run by `check.sh`, tests the identities in the proof of Lemma 4.5 on random finite rows. This is not used in the proof.
 
 ## 5. A remark for experiments
 
@@ -380,7 +463,8 @@ If λ₋ = λ₊, both are 3/2 [DZ, Theorem 11(b)]. By Lemma 7.5(a) and Lemma 7.
 Our notes (Johnny Paglino, this collection):
 - [BD] *Block discrepancy of the Kolakoski sequence*, [results/density/block-discrepancy](../../density/block-discrepancy/NOTE.md). Lemma 3.
 - [DC] *Does the Kolakoski sequence contain every smooth word? A chain of reductions to opposite-seed counts*, [results/structure/dekking-chain](../dekking-chain/NOTE.md). Theorem 1.
-- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Theorems 11, 29(e).
+- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Lemma 9.4, Theorems 11, 29(e).
+- [FM] *What follows if the Kolakoski sequence has finitely many minimal subsystems*, [results/structure/finitely-many-subsystems](../finitely-many-subsystems/NOTE.md). Theorems 2 and 3.
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md). Theorem 4.
 
 Literature:
@@ -388,8 +472,9 @@ Literature:
 - [BDM2] X. Bressaud, F. Durand, A. Maass, *Eigenvalues of finite rank Bratteli–Vershik dynamical systems*, arXiv:1208.3348 (preprint). Theorem 3, §5.
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorems 1.30, 1.31, 1.40(ii), Conjecture 1.19, Proposition 5.1, §3.
 - [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
+- [DCo] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306. Theorems 2 and 3, Definition 7, Conjecture 1; numbers are those of the arXiv version.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
-- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, this collection, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, this collection, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A, §3.
 - [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Lemma 8.2.2 (p. 111).
 - [Ko] W. Kolakoski, Problem 5304, Amer. Math. Monthly 72 (1965), 674.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). Lemma 2.3.

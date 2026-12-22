@@ -1,0 +1,4 @@
+1. theta = 0.999753 (letter bound of [BD]), 0.563171 (by hand)
+2. Lemma 4.1: ok for all heights n <= 8
+3. K: masses from both sides of a cut, the prefix bound and the count of runs: ok
+4. data: max over x of L_n(x)/L_n(Cx) at n = 14 is 3.818

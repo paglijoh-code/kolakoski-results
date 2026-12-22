@@ -1,3 +1,9 @@
+v5 (2026-12-22): adds the end of Section 4, from Corollary 4.3 on. Earlier statements and proofs are unchanged. The additions assume that the hull of K has few minimal subsystems. It is not known whether there are even only finitely many.
+- Corollary 4.3: at most five minimal subsystems, permuted by reversal (for instance if K is recurrent), give K morphic or every smooth word. The same holds for any finite number if each is invariant under reversal.
+- Proposition 4.6: with at most four, a nonmorphic K that omits a smooth word has infinitely many cuts with one and the same parity column, against a conjecture of Della Corte.
+- A pointer to the new note `structure/finitely-many-subsystems`, which treats any finite number under further open hypotheses.
+- New test `code/reflection.py`. The abstract, the status, the disclosure, the prior art and the references are extended.
+
 v4 (2026-12-22): adds Corollary 4.2: if the hull of K has at most two minimal subsystems, then K is morphic or contains every smooth word. Versions 1 to 3 had this only for one minimal subsystem, with "morphic" as the conclusion if a smooth word is missing. The abstract, the status and the references name it. Nothing else is changed.
 
 v3 (2026-12-22): adds Section 7, on what a missing word would cost in complexity. Everything in v2.1 is kept, with its numbering.

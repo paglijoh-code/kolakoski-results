@@ -1,0 +1,8 @@
+1  image of a block with any word u is J_e(u), e bijective in the pad: 8000 cases
+2  the lift of a split has both letters before it: 5872 cases
+3  histories of length <= 12, four starting words: all 8191 final words different for each
+4  records/columns of depth 1..8 at the cuts 0..3000 of K: 2/2 4/4 8/8 16/16 32/32 64/64 128/128 256/256
+5  invented tree, n =   300: histories by depth mod 3 [6, 14, 6], total/n^(D/3) = 1.01
+5  invented tree, n =  3000: histories by depth mod 3 [30, 46, 30], total/n^(D/3) = 1.11
+5  invented tree, n = 30000: histories by depth mod 3 [126, 126, 126], total/n^(D/3) = 1.06
+6  d_K/max(f/p) between 1.3569 and 2.4094; with (G) between 1.709441 and 1.709582
