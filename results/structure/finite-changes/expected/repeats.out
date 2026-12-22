@@ -1,0 +1,4 @@
+gap at most 24 : seeds 890 , expansions until nothing is left 4 , types (m,p) 159
+longest repeat for each gap [(-2, 5), (-1, 28), (0, 27), (1, 26), (2, 25), (3, 24), (4, 23), (5, 22), (6, 9), (7, 5), (8, 10), (9, 9), (10, 17), (11, 16), (12, 15), (13, 14), (14, 13), (15, 13), (16, 12), (17, 13), (18, 20), (19, 5), (20, 21), (21, 22), (22, 20), (23, 22), (24, 21)]
+longest repeat 28 at periods [27]
+periods of squares [1, 2, 3, 9, 27]

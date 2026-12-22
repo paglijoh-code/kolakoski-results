@@ -1,0 +1,14 @@
+(1) forced letter of each core state
+    11212 21211 2
+    11221 212 2
+    12112 21121 1
+    122 221 1
+    12211 212 2
+    21121 12112 1
+    212 11221 2
+    212 12211 2
+    21211 11212 2
+    221 122 1
+(2) starts 68, most expansions 4, longest region 44 ('12212', ('12112', '21121'), ('11221', '212'))
+(3) longest right region beside a wrong single letter 7
+(4) phi^5(1) = 54  T(1) for single sites = 1018  T(9) = 7872  T(36) = 101268  longest exit 10  exits of single-site records [3]
