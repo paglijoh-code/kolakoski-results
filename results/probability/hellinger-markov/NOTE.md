@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let p_s be the time-s law of a time-homogeneous Markov chain, and suppose all p_s are equivalent to p_0. Let D_s be the squared Hellinger distance between p_s and p_{s+1}. We show that if Σ s·D_s < ∞, then p_s converges in total variation to an invariant probability, absolutely continuous with respect to p_0. In particular no mass escapes, and no invariant law needs to be known in advance. The proof gives a maximal inequality: the probability, under p_n, that some later density ratio p_{n+j}/p_n leaves [e^{−ε}, e^{ε}] is at most C ε^{−2} Σ_{r ≥ n/2} r D_r for 0 < ε ≤ 1/2, simultaneously for all j ≥ 0. The weight s cannot be lowered to s^a with a < 1, nor to s / log s: a shifted product measure gives all p_s equivalent, D_s = O(1/(s² log s)), and no limit. The weight s is the classical Fejér–Hardy Tauberian weight, and convergence is easy when an invariant law dominating p_0 is known (see Prior art). What we did not find in the literature is the existence part (no escape of mass) and the maximal inequality.
+**Abstract.** Let p_s be the time-s law of a time-homogeneous Markov chain, and suppose all p_s are equivalent to p_0. Let D_s be the squared Hellinger distance between p_s and p_{s+1}. We show that if Σ s·D_s < ∞, then p_s converges in total variation to an invariant probability, absolutely continuous with respect to p_0. In particular no mass escapes, and no invariant law needs to be known in advance. The proof gives a maximal inequality: the probability, under p_n, that some later density ratio p_{n+j}/p_n leaves [e^{−ε}, e^{ε}] is at most C ε^{−2} Σ_{r ≥ n/2} r D_r for 0 < ε ≤ 1/2, simultaneously for all j ≥ 0. The weight s cannot be replaced by any weight w(s) = o(s): for each such w there is a shifted product measure with all p_s equivalent, Σ w(s)·D_s < ∞, and no limit. More precisely, for a weight w ≥ 0 the condition Σ w(s)·D_s < ∞ implies convergence for all such chains if and only if liminf_n n^{−2} Σ_{s≤n} w(s) > 0. The weight s is the classical Fejér–Hardy Tauberian weight, and convergence is easy when an invariant law dominating p_0 is known (see Prior art). What we did not find in the literature is the existence part (no escape of mass) and the maximal inequality.
 
-**Status.** Proved. The argument was refereed blind, and the referee's repairs are included. Two programs check the exact identities of the proof on a nonreversible three-state chain, the deterministic sums of the maximal bound on many test sequences, and the Hellinger losses in the counterexample.
+**Status.** Version 2. Proved. The argument was refereed blind, and the referee's repairs are included. Section 3.1 (no weight o(s) suffices) was added in this version and checked by a separate reader. Two programs check the exact identities of the proof on a nonreversible three-state chain, the deterministic sums of the maximal bound on many test sequences, and the Hellinger losses in the counterexample.
 
 **Prior art.**
 - The weight s is the weight of Fejér's Tauberian theorem (as extended by Hardy and Littlewood; Hardy [H, §6.3]): a Cesàro-summable series with Σ n‖a_n‖² < ∞ converges, and this holds in a Hilbert space [MMT]. Applied to √p_n in L²(p_0), with ‖√p_{n+1} − √p_n‖² = D_n, it shows that under our hypothesis √p_n converges if and only if its Cesàro means do.
@@ -121,7 +121,7 @@ Since log(p_{n+j}/p_n)(X_n) = 2 log h_{n,j}, this gives |log(p_{n+j}/p_n)| ≤ �
 
 Let G be the good set in (1). For every j, the common mass of p_n and p_{n+j} is at least e^{−ε} p_n(G) ≥ e^{−ε}(1 − C ε^{−2} E_n). Since E_n → 0, the sequence p_n is Cauchy in total variation. The densities converge in L¹(p_0), so the limit π has a density with respect to p_0. And πP = lim p_{n+1} = π, because P contracts total variation. ∎
 
-**Almost sure convergence.** Under π, (1) and total variation convergence give π{ some j ≥ 0 with |log(p_{n+j}/p_n)| > ε } → 0. Intersecting over ε → 0, log p_n converges to a finite limit π-almost surely.
+**Almost sure convergence.** Draw a point from π. For rational ε ∈ (0, 1/2] let A_n(ε) be the event that |log(p_i/p_j)| > 2ε for some i, j ≥ n. It decreases in n and lies in the event B_n(ε) of (1). By (1) and total variation convergence, π(A_n(ε)) ≤ p_n(B_n(ε)) + ‖p_n − π‖ → 0, where ‖·‖ is the supremum over events. So π(∩_n A_n(ε)) = 0 for every such ε. That is, log p_n is a Cauchy sequence π-almost surely and has a finite limit.
 
 ## 3. The weight cannot be lowered
 
@@ -134,6 +134,27 @@ Consider the deterministic left shift on one-sided binary sequences, started fro
 With c_i = c/√(i+1): Σ c_i² = ∞, D_s = O(s^{−2}), so Σ s^a D_s < ∞ for every a < 1, and there is no limit. With c_i = c/√((i+2) log(i+2)) (an observation of the referee): D_s = O(1/(s² log s)), so Σ (s / log s) D_s < ∞, and again Σ c_i² = ∞ and there is no limit.
 
 In this family Σ s D_s is comparable to Σ i² (c_{i+1} − c_i)², and convergence holds exactly when Σ c_i² < ∞. The theorem is consistent with the discrete Hardy inequality Σ_{i≥1} c_i² ≤ 4 Σ_{i≥1} i² (c_i − c_{i+1})² (for c_i ↓ 0), so the weight s is the Hardy threshold.
+
+### 3.1 No weight o(s) suffices
+
+*[Added in version 2; checked by a separate reader.]* The chain is again the deterministic left shift on one-sided binary sequences, started from independent bits with P(bit i = 1) = 1/2 + c_i, and p_s is the product law with parameters c_{i+s}.
+
+**Theorem 2.** Let w(s) ≥ 0 for s ≥ 1, W(n) = Σ_{1≤s≤n} w(s) (all sums over s in this section start at 1), and suppose liminf_n W(n)/n² = 0. (This holds if w(s) = o(s).) Then there is a chain that satisfies the hypotheses of the Theorem (homogeneous kernel, all p_s equivalent to p_0) with Σ_s w(s) D_s < ∞ for which p_s does not converge in total variation.
+
+*Proof.* Choose 2 ≤ N_1 < N_2 < … with N_{j+1} > 4N_j and W(2N_j) ≤ 2^{−j} N_j². This is possible, since W(n)/n² is small along a sequence and W is nondecreasing. Put c_i − c_{i+1} = a N_j^{−3/2} for N_j ≤ i < 2N_j, and 0 for all other i, and let c_i be the sum of the drops from i on. Then c_0 = a Σ_j N_j^{−1/2} < ∞; choose a > 0 with c_0 ≤ 1/8. So c_i ↓ 0.
+- *No limit.* For N_j/2 ≤ i < N_j we have c_i ≥ N_j · a N_j^{−3/2} = a N_j^{−1/2}. These ranges are disjoint, and each contributes at least a²/3 to Σ c_i². So Σ c_i² = ∞, and by Kakutani's theorem p_0 is singular to the fair product.
+- *Equivalence.* Σ_i (c_i − c_{i+1})² = a² Σ_j N_j^{−2} < ∞, so Σ_i (c_{i+s} − c_i)² ≤ s² a² Σ_j N_j^{−2} < ∞, and p_s is equivalent to p_0 for every s. A limit in total variation would be absolutely continuous with respect to p_0 and would have the finite marginals of the fair product. This is impossible.
+- *Weighted sum.* As above, D_s ≤ C Σ_{i≥s} (c_i − c_{i+1})². All terms are nonnegative, so
+
+    Σ_{s≥1} w(s) D_s ≤ C Σ_i W(i) (c_i − c_{i+1})² ≤ C Σ_j N_j · W(2N_j) · a² N_j^{−3} ≤ C a² Σ_j 2^{−j} < ∞. ∎
+
+**Corollary (which weights suffice).** Let w ≥ 0. The implication "Σ w(s) D_s < ∞ ⟹ p_s converges in total variation" holds for all chains that satisfy the hypotheses of the Theorem if and only if liminf_n n^{−2} Σ_{s≤n} w(s) > 0.
+
+*Proof.* If the liminf is 0, use Theorem 2. If it is positive, there are κ > 0 and s_0 with W(s) ≥ κ s(s+1)/2 for all s ≥ s_0. D_s is nonincreasing (§2.1). Summation by parts gives
+
+    Σ_{s≤S} w(s) D_s = Σ_{s<S} W(s) (D_s − D_{s+1}) + W(S) D_S,
+
+and the same formula with the weight s in place of w(s). Comparing the two, Σ_{s≤S} s D_s ≤ κ^{−1} Σ_{s≤S} w(s) D_s + O(1), where the O(1) comes from the terms with s < s_0. So Σ s D_s < ∞, and the Theorem applies. ∎
 
 ## 4. Motivation
 

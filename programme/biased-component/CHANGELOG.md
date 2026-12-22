@@ -6,3 +6,4 @@
 - v5 (2026-12-19): the smaller run-start section is shown positive and to carry step 7's results (gap closed there); status cells of steps 7 and 10 updated.
 - v6 (2026-12-19): final version; the programme is frozen. New section 5b (unrefereed): partial no-go models for the main line and the morphic case, the rotation mechanism for records, and the cost criterion with certified computations.
 - v6.1 (2026-12-22): the cited count of 128 pairs of smooth words now says "up to a common translation". Nothing else has changed; the programme stays frozen.
+- v6.2 (2026-12-22): step 1 no longer says that one direction of the criterion for biased fixed laws uses an imported proposition; its proof is now in the released note. Nothing else has changed; the programme stays frozen.

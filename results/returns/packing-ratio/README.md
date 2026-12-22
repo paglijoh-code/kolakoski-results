@@ -1,6 +1,6 @@
 # returns/packing-ratio
 
-`NOTE.md`: Theorem 1 (r = R almost surely), Theorem 2 (R > 4.1029), Theorem 3 (r ≥ 3.0144 on every double), Theorem 4 (exponential alternative), Theorem 5 (A > 7/2), Theorem 6 (certified deadlines), plus the table of the ratio on K up to height 71.
+`NOTE.md`: Theorem 1 (r = R almost surely), Theorem 2 (R > 4.1029, and R > 4.1101 in the remark after it), Theorem 3 (r ≥ 3.0144 on every double), Theorem 4 (exponential alternative), Theorem 5 (A > 7/2), Theorem 6 (certified deadlines), plus the table of the ratio on K up to height 71.
 
 **Prior art not yet checked.** No literature check has been done for this result.
 

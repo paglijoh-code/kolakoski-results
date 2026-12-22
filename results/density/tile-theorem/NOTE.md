@@ -11,10 +11,10 @@ conjecture). More precisely, 2ĝ ≤ F_j/(1.5 − ĝ)^j for every j, where ĝ is
 over all invariant measures. This is a **conditional criterion, not a proof of Keane's conjecture**: we do not prove any
 bound on F_j. Computation gives F_j exactly for j ≤ 30 (F_30 = 379), growing like 1.25^j, far below 1.49992^j, but finite data
 cannot prove the o(·) statement. The criterion is a rate-weakening of a sufficient condition (Chvátal's Conjecture 2) for the
-same conclusion, and is incomparable with Chvátal's Conjecture 1. We also report the exact maximal tile length
-C_n = max |u|/1.5^n for n ≤ 33; C_33 = 2.05022.
+same conclusion, and neither implies nor is implied by Chvátal's Conjecture 1 by the estimates used here. We also report the exact maximal tile length
+C_n = max |u|/1.5^n for n ≤ 33; C_33 = 1326821·(2/3)³³ ≈ 2.05022.
 
-**Status.** Proved (Theorem T), with one imported bound (Nilsson/Chvátal, §3); independently refereed (blind); computations rerun.
+**Status.** Version 1.1. Proved (Theorem T), with one imported bound (Nilsson/Chvátal, §3); independently refereed (blind); computations rerun.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
 independent blind AI referee and all computations were rerun.
@@ -80,11 +80,14 @@ with both expectations under the normalised restriction of μ to A_j. Since |δ(
 ## 3. The criterion
 
 **Imported bound (N).** ĝ ≤ 0.00008. Source: Chvátal's walk lemma (V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical
-Report 93-84 (1993), p. 5) says that every d-feasible smooth sequence, hence the generic point of any invariant measure on X, has
-upper density of 1s at most u_d, and, by the complement automorphism, of 2s; and J. Nilsson (*Letter frequencies in the Kolakoski sequence*,
+Report 93-84 (1993), p. 5) says that every d-feasible smooth sequence has upper density of 1s at most u_d, and, by the
+complement automorphism, of 2s. Apply this to a generic point of each ergodic invariant law on X and integrate over the ergodic decomposition; so the
+bound holds for every invariant law on X. J. Nilsson (*Letter frequencies in the Kolakoski sequence*,
 Acta Phys. Polon. A 126 (2014), 549–552, p. 552) computed u_34 = 455920839/911696379 = ½ + 7.969·10⁻⁵. (Nilsson states the bound
 for K; its extension to every invariant measure on X is the walk lemma, and the identification of his u_34 with Chvátal's u_d at d = 34
 rests on the definitions agreeing. The value u_34 is a published computation which we have not reproduced.)
+Alternatively, J. Cassaigne and R. Henry (arXiv:2603.10733, Proposition 5.1) state liminf |u|₂/|u| > 1/2 − 0.00008 over all smooth words u; with
+the complement this gives (N) and needs no identification of the indices of the two graphs.
 
 **Corollary.** If liminf_j F_j / 1.49992^j = 0, then ĝ = 0, so every invariant measure on X gives 2 frequency ½, and the frequency of 2s
 in K exists and equals ½ (Keane's conjecture).
@@ -105,11 +108,11 @@ Equivalently: if ĝ > 0 then F_j grows at least like (1.5 − ĝ)^j for every j.
   Corollary, so the Corollary's hypothesis is strictly weaker than Conjecture 2 in rate (and only needs it along a subsequence).
   Chvátal's Conjecture 1 asks for e_d = O(1.46157^d) for the largest excess e_d over *cycles* of his graph G_d; since e_d ≤ f_d
   it concerns a smaller quantity at the faster rate 1.46157, whereas the Corollary needs the larger quantity F_j at the slower rate
-  1.49992, so the two criteria are **incomparable**. The gain over Conjecture 2 comes from
+  1.49992, so neither condition implies the other by the inequalities used here. The gain over Conjecture 2 comes from
   replacing his lower bound for the weight of cycles by the Kac mean (1.5 − ĝ)^j. The result is a short consequence of Chvátal's
   inequality u_d ≤ ½ + e_d/(2w_d) together with Nilsson's value of u_34; we do not claim it as a new bound on the frequency.
 * **Maximal tile length.** C_n = max_t L_t/1.5^n is non-decreasing in n and satisfies C_{n+1} = max_t [ f_n(t) + |δ(u_t)|/(3·1.5^n) ] with
-  f_n(t) = L_t/1.5^n; and f_n(t) = 1 + (1/3)Σ_{j<n} δ(u_j)/1.5^j along the prefixes u_j of the tile. Exact values: C_n = 2.0347 (13), 2.0459
+  f_n(t) = L_t/1.5^n; and f_n(t) = 1 + (1/3)Σ_{j<n} δ(u_j)/1.5^j along the prefixes u_j of the tile. The lengths are exact integers; the quotients are rounded: C_n = 2.0347 (13), 2.0459
   (20), 2.0483 (23), 2.04970 (29), 2.04996 (31), 2.05008 (32), **2.05022 (33)**; the increments for n = 27…33 are 1–2·10⁻⁴. Whether sup_n C_n < ∞ is
   not known (Σ_j F_j/1.5^j < ∞ would imply it). Theorem T does not use C_n.
 

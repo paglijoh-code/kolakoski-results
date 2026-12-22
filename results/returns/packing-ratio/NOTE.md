@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence. Expanding the run-length structure of K gives a tree of "types", each type (a letter and a binary phase ray) having one or two children. To each type attach the minimum cost u of a cut meeting every descending path, and the maximum cost l of an antichain of doubles, both normalised by powers of 3/2; the *packing ratio* is r = l/u on doubles (types with letter 2). We prove that for almost every phase ray the ratio equals a single extended constant R = C/c, the ratio of the global upper and lower length distortions; that R > 4.1029; that every double has ratio at least 3.0144 (computer-assisted), and in fact at least 3.5 (Section 6); and an *exponential alternative*: below R, bounded packing ratios have exponentially small probability, so to prove R finite it suffices to rescue 2^{n−o(n)} of the 2^n starting phases at one fixed cost bound. None of this decides whether the density of 2s in K is 1/2 (Keane's conjecture); it is a reformulation of a sufficient condition for uniform balance of all smooth words, with unconditional lower bounds on the relevant ratios.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence. Expanding the run-length structure of K gives a tree of "types", each type (a letter and a binary phase ray) having one or two children. To each type attach the minimum cost u of a cut meeting every descending path, and the maximum cost l of an antichain of doubles, both normalised by powers of 3/2; the *packing ratio* is r = l/u on doubles (types with letter 2). We prove that for almost every phase ray the ratio equals a single extended constant R = C/c, the ratio of the global upper and lower length distortions; that R > 4.1101; that every double has ratio at least 3.0144 (computer-assisted), and in fact at least 3.5 (Section 6); and an *exponential alternative*: below R, bounded packing ratios have exponentially small probability, so to prove R finite it suffices to rescue 2^{n−o(n)} of the 2^n starting phases at one fixed cost bound. None of this decides whether the density of 2s in K is 1/2 (Keane's conjecture); it is a reformulation of a sufficient condition for uniform balance of all smooth words, with unconditional lower bounds on the relevant ratios.
 
-**Status:** Proved for Theorems 1 and 4; computer-assisted for Theorems 2, 3, 5 and 6; independently refereed (blind); computations rerun.
+**Status:** Version 1.1. Proved for Theorems 1 and 4; computer-assisted for Theorems 2, 3, 5 and 6; independently refereed (blind); computations rerun. The remark after Theorem 2 (R > 4.1101) was added in this version and checked by a separate reader.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -53,6 +53,10 @@ For an integer t ≥ 1 the bounded f_t = min(l, tu) is superharmonic almost ever
  R ≥ (1326821/λ^{33}) / (8412/λ^{24}) = 169833088/41393349 > 4.1029
 
 (both words start with the letter 2, so they are doubles; by definition C ≥ W₃₃ of the first and c ≤ W₂₄ of the second; no optimality of the witnesses is needed). `code/audit94.py` recomputes both lengths by literal expansion and checks the strict inequality in exact rationals. ∎
+
+*Remark (a better witness).* *[Added in version 1.1; checked by a separate reader.]* The shorter word of `results/returns/contact-set/NOTE.md`, Proposition 6.5, gives c ≤ 41884043/λ^{45}. With C ≥ 1326821/λ^{33} the same argument gives
+
+ R ≥ 1326821·λ^{12}/41884043 = 705127079061/171557040128 > 4.1101.
 
 ## 4. A universal lower bound for all doubles
 
@@ -142,7 +146,7 @@ Here j is a certified deadline, not the first true crossing. The updates round s
 
 ## 7. What would close the argument (context)
 
-If A = R < ∞ then every double has r = R, the sandwich c·l_n ≤ W_n ≤ C·u_n closes uniformly on doubles (the continuous gaps C u_n − c l_n decrease to zero on a compact space), the normalised lengths converge uniformly on all types, and the tile discrepancy 2|τ^{n+1}e| − 3|τ^n e| divided by λ^n tends to zero uniformly; partitioning any prefix of K into complete n-tiles (at least a third of the parent letters are doubles, since K has no 111) and a remainder of length ≤ 2^n then gives uniform balance of all smooth words, in particular the density 1/2 for K. This is an implication only: A = R < ∞ is *sufficient*; whether uniform balance implies R < ∞ or A = R is open. Unconditionally the note gives 7/2 < A ≤ R and R > 4.1029, and Theorem 4 shows that if R is infinite or A < R, bounded ratios have exponentially small mass at every fixed budget below R. If the frequency f of 2 in K exists, then W_n(o)^{1/n} → (1+f)/λ; for f ≠ 1/2 the ratio r_n(o) grows at least exponentially, so subexponential growth of r_n(o) (even along a subsequence) would exclude an existing biased frequency.
+If A = R < ∞ then every double has r = R, the sandwich c·l_n ≤ W_n ≤ C·u_n closes uniformly on doubles (the continuous gaps C u_n − c l_n decrease to zero on a compact space), the normalised lengths converge uniformly on all types, and the tile discrepancy 2|τ^{n+1}e| − 3|τ^n e| divided by λ^n tends to zero uniformly; partitioning any prefix of K into complete n-tiles (at least a third of the parent letters are doubles, since K has no 111) and a remainder of length ≤ 2^n then gives uniform balance of all smooth words, in particular the density 1/2 for K. This is an implication only: A = R < ∞ is *sufficient*; whether uniform balance implies R < ∞ or A = R is open. Unconditionally the note gives 7/2 < A ≤ R and R > 4.1101, and Theorem 4 shows that if R is infinite or A < R, bounded ratios have exponentially small mass at every fixed budget below R. If the frequency f of 2 in K exists, then W_n(o)^{1/n} → (1+f)/λ; for f ≠ 1/2 the ratio r_n(o) grows at least exponentially, so subexponential growth of r_n(o) (even along a subsequence) would exclude an existing biased frequency.
 
 ## References
 

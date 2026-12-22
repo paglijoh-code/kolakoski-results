@@ -14,8 +14,8 @@ lim I(A_n;Ξ)/n = h_back = ∫ h₂((1+μ[2])/3) dσ, which is at least p·h₂(
 upper estimate of I(T_n;Ξ) below these thresholds along a subsequence would therefore prove ν_sym ergodic. Nothing here
 decides whether ν_sym is ergodic, and nothing is claimed about K itself.
 
-**Status:** Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
-are imported from earlier unpublished work and are not reproved here.
+**Status:** Version 1.2. Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
+are imported from earlier unpublished work and are not reproved here. Remark 5.3 (p > 1/2) was added in this version and checked by a separate reader.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
 independent blind AI referee and all computations were rerun.
@@ -26,7 +26,7 @@ Logarithms are to base 2. h₂(t) = −t log t − (1−t) log(1−t); h₂(2/3)
 
 ## 0. Statement of results
 
-Throughout, ν = ν_sym is the measure of Definition 1.3 and Ξ is the ergodic component of a ν-generic point.
+Throughout, ν = ν_sym is the measure of Definition 1.3, x is drawn from ν, and Ξ is the ergodic component of ν that contains x.
 
 > **Theorem A.** Suppose ν is not ergodic. Then
 > 1. the ergodic decomposition of ν has no atoms (so ν is not a finite or countable mixture of ergodic measures);
@@ -44,7 +44,8 @@ Throughout, ν = ν_sym is the measure of Definition 1.3 and Ξ is the ergodic c
 > density of the letter 2 in μ. Moreover p·h₂(4/9) ≤ h_back ≤ p, so h_back ≥ 0.495538029….
 
 Both are conditional statements about a measure whose ergodicity is unknown: an *information gap*. A bound
-liminf I(T_n;Ξ)/n < 0.4591479… along a subsequence would contradict nonergodicity. No such bound is proved here.
+liminf I(T_n;Ξ)/n < h₂(4/9)/2 = 0.4955380… along a subsequence would contradict nonergodicity. No such bound is proved here.
+The inequality p ≥ 1/2 is in fact strict (Remark 5.3).
 
 ---
 
@@ -256,7 +257,22 @@ H(B_i|Ξ_{i+1}=η)=h₂((1+ξ₊[2])/3) on locked η, 0 on free η, and h_back=�
 h_back ≥ p h₂(4/9)=0.9910760598…·p ≥ 0.4955380299 for p ≥ 1/2. Also h₂≤1 gives h_back ≤ p. ∎
 
 **Remark 5.2.** The upper bound I(A_n;Ξ) ≤ p n+1 also holds (a free level has one lift, a locked level two). Better constants than 0.4955 would follow from a uniform bound on the density
-of 2 in invariant measures closer to 1/2; none is proved here.
+of 2 in invariant measures closer to 1/2; none is proved here (Remark 5.3 uses an imported one).
+
+**Remark 5.3 (strict inequality).** *[Added in version 1.2; checked by a separate reader.]* *If ν is not ergodic then p > 1/2, so h_back > h₂(4/9)/2.*
+
+*Proof.* Write Δx = x^(1). Draw x from ν′ = (x₀/(3/2))·ν, which is Δ-invariant and equivalent to ν, and let Ξ_i be the ergodic component of
+Δ^i x. By Lemmas 3.2 and 3.3 the sequence (Ξ_i)_{i≥0} is stationary, Ξ_{i+1} = D_*Ξ_i, each Ξ_i has law σ, and P(Ξ_i locked) = p. Let L_i be
+the event that Ξ_i is locked and F_i its complement. The components are ergodic and ν is not, so Ξ_i ≠ ν for all i. By Theorem 2.5(d) almost every chain has a locked level, and by Corollary 2.4 it
+has no two consecutive free levels after it. So 1[F_i ∩ F_{i+1}] → 0 almost surely, and by stationarity and bounded convergence
+P(F_i ∩ F_{i+1}) = 0 for every i. Hence 1 − p = P(F_i) = P(F_i ∩ L_{i+1}) ≤ p. Suppose p = 1/2. Then
+P(L_i ∩ L_{i+1}) = p − P(F_i ∩ L_{i+1}) = 0, so locked and free levels alternate almost surely. So the set E of Lemma 3.3 satisfies
+E = Δ⁻²E mod ν′, and ν′(E) = 1/2. Then E = Δ⁻²ⁿE mod ν′ for all n. Since x^(2n) is a function of (Z_{2n}, Z_{2n+1}, …), E is mod ν′ a
+function of these variables, for every n ≥ 1. The Z_j are independent under ν′, so ν′(E) ∈ {0, 1} by Kolmogorov's zero–one law, a contradiction. ∎
+
+The argument gives no positive lower bound for p − 1/2. If one imports the computer-assisted bound |μ[2] − 1/2| ≤ 0.00008 for all invariant
+measures on X (`results/density/tile-theorem/NOTE.md`, §3), then (1+μ[2])/3 is within 0.00008/3 of 1/2, and
+h_back ≥ p·h₂(1/2 − 0.00008/3) > h₂(1/2 − 0.00008/3)/2 > 0.49999999.
 
 **Remark 5.3.** A proof of ergodicity along these lines would need an upper bound on I(T_n;Ξ)/n below the thresholds along a subsequence; this note does not provide one.
 

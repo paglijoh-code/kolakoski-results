@@ -1,3 +1,7 @@
 # Changelog
 
 v1 (draft): first release. The proofs come from several write-ups, each refereed blind once. A second blind referee read an assembled draft and checked Lemma 1, Lemma A.3, the general form of condition (2.2) and the bookkeeping in the proof of Theorem 2, and the replacement of unpublished inputs by published statements. The referees' repairs are applied: unique ergodicity of the hull is kept apart from "every smooth word is a factor of K" (Theorem 8 and Corollary 9 concern the former); proofs of the monotonicity of T (Lemma A.1) and of the reversal identity (Lemma A.2), both supplied by the second referee, are added; the pointers to the published inputs (I3) and (I4) are exact. Four passages are marked "Not in the refereed version": the implications in §1.3 other than (UE) ⟹ (Dek), the summary of sampling laws (§1.5), the construction of the function Ω in §2.2, and the last statement of Lemma A.2.
+
+v1.1 (2026-12-22): the title of the omission-markers note is updated in the references, after an outside review. No statement or proof has changed.
+
+v1.2 (2026-12-22), after an outside review. Corrected: a remark after Theorem 6 applied the theorem to the set {ν}, which makes no sense when ν is not ergodic, because ν is then not one of its own components. The remark now has a short direct proof of the same conclusion. Wording: reflection does not commute with the induced shift, it conjugates it to its inverse. No theorem has changed, and nothing else used the remark.
