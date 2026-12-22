@@ -1,0 +1,30 @@
+A, B. every alphabet
+{1,2}: levels 0..11: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 1302
+    largest ratio left/right in the three comparisons (fp): 0.69, 0.69, 0.66
+{1,3}: levels 0..8: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 836
+    largest ratio left/right in the three comparisons (fp): 0.66, 0.78, 0.57
+{1,4}: levels 0..7: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 630
+    largest ratio left/right in the three comparisons (fp): 0.64, 0.83, 0.52
+{2,3}: levels 0..8: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 250
+    largest ratio left/right in the three comparisons (fp): 0.62, 0.65, 0.62
+{2,4}: levels 0..7: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 280
+    largest ratio left/right in the three comparisons (fp): 0.60, 0.69, 0.49
+{2,5}: levels 0..7: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 294
+    largest ratio left/right in the three comparisons (fp): 0.59, 0.71, 0.42
+{3,5}: levels 0..6: size bounds, mean c*m^k, 2^k words; stopping identities for n <= 60; (1) for n <= 40, p(40) = 200
+    largest ratio left/right in the three comparisons (fp): 0.57, 0.63, 0.57
+C. odd letters, the positive recursion
+{1,3}: recursion on 512 words of level 9; r = 1.0000, eta = 1.0000, C = 2.0000, H_1 = 0.000; V/B_wA <= 1.31 for 12 signs (fp)
+{1,5}: recursion on 128 words of level 7; r = 2.0000, eta = 1.0000, C = 2.0000, H_1 = 0.000; V/B_wA <= 1.14 for 12 signs (fp)
+{1,7}: recursion on 64 words of level 6; r = 3.0000, eta = 1.0000, C = 2.0000, H_1 = 0.000; V/B_wA <= 1.09 for 12 signs (fp)
+{3,5}: recursion on 32 words of level 5; r = 3.9354, eta = 0.0646, C = 0.0000, H_1 = 30.975; V/B_wA <= 1.00 for 12 signs (fp)
+D. odd letters, numerical values (fp)
+{1,3}: D = 1.0000, d ~ 1.0292 (17 signs), G(n)/n^d in [0.61, 0.78] for 64 <= n <= 35418, J_4, J_8, J_12 = 0.248, 0.248, 0.248
+    beta_17(-1.11) = 0.870 < 1, so d < 1.11 and p(n) = O(n^2.11)
+{1,5}: D = 0.6309, d ~ 0.6452 (17 signs), G(n)/n^d in [1.20, 1.71] for 64 <= n <= 1398098, J_4, J_8, J_12 = 0.363, 0.362, 0.362
+    beta_17(-0.69) = 0.815 < 1, so d < 0.69 and p(n) = O(n^1.69)
+{1,7}: D = 0.5000, d ~ 0.5069 (17 signs), G(n)/n^d in [1.59, 2.31] for 64 <= n <= 17237378, J_4, J_8, J_12 = 0.420, 0.420, 0.420
+    beta_17(-0.55) = 0.697 < 1, so d < 0.55 and p(n) = O(n^1.55)
+{3,5}: D = 0.5000, d ~ 0.5001 (17 signs), G(n)/n^d in [0.63, 1.36] for 64 <= n <= 417230750774, J_4, J_8, J_12 = 0.586, 0.586, 0.586
+    beta_17(-0.53) = 0.652 < 1, so d < 0.53 and p(n) = O(n^1.53)
+all checks passed

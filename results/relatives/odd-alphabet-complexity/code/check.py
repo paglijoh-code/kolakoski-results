@@ -4,8 +4,8 @@
 2. A direct count of smooth words from the definition in section 1, compared with
      - the lower bound (1) taken from Cassaigne and Henry, Proposition 3.12,
      - their exact formula (5) with five trees,
-     - the bound of the Theorem.
-3. The table: exact p(n) over {1,3} from formula (5).
+     - the bound of Theorem 1.
+3. The first table of section 8: exact p(n) over {1,3} from formula (5).
 4. The numerical constants of the proof.
 """
 from math import log, sqrt
@@ -159,10 +159,10 @@ E = 20
 low, p = formulas(1, 3, 2 ** E)
 assert all(p[n] >= low[n] for n in range(2 ** E + 1))
 assert all(130 * p[n] >= n ** 2.0025 for n in range(1, 2 ** E + 1))
-print("table {1,3}: n, p(n), p(n)/n^2, lower bound (1), exponent over the last factor 4")
+print("table {1,3}: n, p(n), p(n)/n^2, 1+n+Pi(n), p(n)/n^2.0292, exponent over the last factor 4")
 for e in range(4, E + 1, 2):
     n = 2 ** e
-    print(f"2^{e} {n} {p[n]} {p[n] / n ** 2:.3f} {low[n]} {log(p[n] / p[n // 4]) / log(4):.4f}")
+    print(f"2^{e} {n} {p[n]} {p[n] / n ** 2:.3f} {low[n]} {p[n] / n ** 2.0292:.3f} {log(p[n] / p[n // 4]) / log(4):.4f}")
 for a, b in ((1, 3), (1, 5), (3, 5), (1, 7)):
     theta, t, D, C = constants(a, b)
     assert 1 < theta < (a + b) / 2 and t > D
