@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = K₁K₂K₃… = 1221121221… be the Kolakoski sequence. A finite word over {1,2} is *smooth* if its run lengths, the run lengths of those, and so on, are again words over {1,2}; every factor of K is smooth. We ask how many of the letters after site t are needed to know the letter K_t, if all that is used is that the whole word is smooth. **From site 3 on, every letter of K is forced by the letters after it, and fewer than 7t of them are enough for site t.** Site 2 is never forced. The order t is attained. For most sites much less is needed: if t is drawn uniformly from {3,…,N}, the mean number of letters needed is O(log N), and the probability that more than m are needed is at most (Γκ log m + C)/m with constants Γ and C, where κ = 0.58 by hand and κ < 0.00065 with a published computer-assisted bound on letter frequencies. The factors of K of length n have pairwise different sets of continuations of length m in K, once m is large enough. For the set of all smooth words, m ≥ C·n^θ is large enough, with θ = 1.26 by hand. These two statements answer questions that version 1 left open. We also prove that K₃K₄K₅… is recurrent if and only if K contains every smooth word or has a factor, starting at site 3, that is ∞-regular in the sense of Della Corte. The results of version 1 are kept: every smooth word of length at least C·n^θ has at most three predecessors of length n, three is best possible for smooth words, and this determines the cost of deciding by one message whether two words concatenate. Nothing follows for the density of 2s in K, or for whether every smooth word occurs in K.
+**Abstract.** Let K = K₁K₂K₃… = 1221121221… be the Kolakoski sequence. A finite word over {1,2} is *smooth* if its run lengths, the run lengths of those, and so on, are again words over {1,2}; every factor of K is smooth. We ask how many of the letters after site t are needed to know the letter K_t, if all that is used is that the whole word is smooth. **From site 3 on, every letter of K is forced by the letters after it, and fewer than 7t of them are enough for site t.** Site 2 is never forced. The order t is attained. For most sites much less is needed: if t is drawn uniformly from {3,…,N}, the mean number of letters needed has the exact order log N. The probability that more than m are needed is at least 1/(7m) for all m ≥ 1 and N ≥ 60m, and at most (3360κ log m + C)/m, where κ = 0.58 by hand and κ < 0.00065 with a published computer-assisted bound on letter frequencies. Whether C/m is an upper bound is open. We also give an exact formula for the number of sites whose forcing letters reach a given site. The factors of K of length n have pairwise different sets of continuations of length m in K, once m is large enough. For the set of all smooth words, m ≥ C·n^θ is large enough, with θ = 1.26 by hand. These two statements answer questions that version 1 left open. We prove that K₃K₄K₅… is recurrent if and only if K contains every smooth word or has a factor, starting at site 3, that is ∞-regular in the sense of Della Corte. The results of version 1 are kept: every smooth word of length at least C·n^θ has at most three predecessors of length n, three is best possible for smooth words, and this determines the cost of deciding by one message whether two words concatenate. Nothing follows for the density of 2s in K, or for whether every smooth word occurs in K.
 
-**Status.** Proved. The results of version 1 (Theorem 1, Corollaries 2 and 3, Theorem 4) were checked by two independent referees. *Added in version 2:* Theorems A to F with their corollaries, Proposition C2, and the parts of Theorem 4.1 that use them. Their proofs were checked step by step by an independent reader, and another independent referee then read the whole text of version 2 and checked every proof. The repairs asked for are applied. The exponent and the constants that rest on a cited computer-assisted bound are named in §1.1. `check.sh` tests the statements on finite ranges; no proof uses it, except for one explicit constant in the remark after Theorem E.
+**Status.** Proved. The results of version 1 (Theorem 1, Corollaries 2 and 3, Theorem 4) were checked by two independent referees. *Added in version 2:* Theorems A to F with their corollaries, Proposition C2, and the parts of Theorem 4.1 that use them. Their proofs were checked step by step by an independent reader, and another independent referee then read the whole text of version 2 and checked every proof. The repairs asked for are applied. *New in version 3:* the lower bounds in Theorem B(a) and B(c), the constant 3360 in Theorem B(b), Proposition B1, Corollary B2 and Lemma 11. A first independent reader checked the lower bound with the constant 1/64 and the count of Proposition B1 with a bounded error, found both correct, and then proved the sharper forms that are stated here, and the constant 3360. For this note the proofs were rewritten in its notation, and some steps were written out; among these are the bounds for L(s) in the proof of Corollary B2. A second independent reader, who had no part in these proofs, then read the text of version 3, checked every new proof from the definitions, and tested the new statements with a separate program. The repairs asked for are applied. The exponent and the constants that rest on a cited computer-assisted bound are named in §1.1. `check.sh` tests the statements on finite ranges; no proof uses it, except for one explicit constant in the remark after Theorem E.
 
-**Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
+**Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs of versions 1 and 2 were checked by independent AI referees. The new parts of version 3 were checked by two independent AI readers; the first of them also proved the sharper forms, as described under *Status*.
 
 ---
 
@@ -32,11 +32,11 @@ Exponents on P, λ, ρ denote iteration.
 | 1.4303, 1.5697 | 0.577 | by hand, [DZ, Lemma 9.2] |
 | 1.49992, 1.50008 | 0.00065 | (B) of §8, computer-assisted, from [CH]; c₀ is not effective |
 
-**Which statements use a computer.** Only those that use the third band: the value κ < 0.00065 in Theorem B, two of the numbers after Theorem A, and the exponent θ = 1.00027 in Corollary 2(b) and Theorem E, and so in part 1 of Theorem 4. One explicit constant in the remark after Theorem E uses a small enumeration of our own. The observed values for finite ranges (after Theorem A, at the end of §4 and at the end of §6.3) come from `check.sh` and are not used in proofs. Everything else is proved by hand.
+**Which statements use a computer.** Only those that use the third band: the value κ < 0.00065 in Theorem B(b), two of the numbers after Theorem A, two of the numbers after Corollary B2, and the exponent θ = 1.00027 in Corollary 2(b) and Theorem E, and so in part 1 of Theorem 4. One explicit constant in the remark after Theorem E uses a small enumeration of our own. The observed values for finite ranges (after Theorem A, at the end of §4 and at the end of §6.3) come from `check.sh` and are not used in proofs. Everything else is proved by hand.
 
-**Laws.** Averages over sites occur in Theorems B and F only. There *t is uniform on the sites {3,…,N} of K*, and the statements are counts, true for every N. Here N and m are integers. The one change of law, in a condition of Theorem F, is flagged there. In Theorem 4 the only randomness is in the coins of the two players, and the error bound holds for every input. The proof of Corollary 3(b) uses densities of sites in one sequence. All other statements are deterministic.
+**Laws.** Averages over sites occur in Theorem B, Corollary B2 and Theorem F only. There *t is uniform on the sites {3,…,N} of K*, and the statements are counts, true for every N. Here N and m are integers. Changes of law occur in two places and are flagged there: in the remark after Corollary B2, and in a condition of Theorem F. Proposition B1 holds for every site and uses no law. In Theorem 4 the only randomness is in the coins of the two players, and the error bound holds for every input. The proof of Corollary 3(b) uses densities of sites in one sequence. All other statements are deterministic.
 
-### 1.2 Reading K backwards (added in version 2)
+### 1.2 Reading K backwards (added in version 2, extended in version 3)
 
 For t ≥ 1 let **R(t)** be the least m such that only one letter a has aK_{t+1}K_{t+2}…K_{t+m} ∈ S, and R(t) = ∞ if there is no such m. Then a = K_t. The competitor is any smooth word, not only a factor of K, so R(t) is an upper bound for the number of letters needed inside K.
 
@@ -50,12 +50,38 @@ By hand the two numbers in (c) are 5.08 and 1.92; with the computer-assisted ban
 **Corollary A1.** *(a) Let s ≥ 3. The 7(s+n) letters after the block K_s…K_{s+n−1} are a forcing continuation of this block in S, and so in L(K).*
 *(b) If 3 ≤ t < t′ and K_t ≠ K_{t′}, then the longest common prefix of K_{t+1}K_{t+2}… and K_{t′+1}K_{t′+2}… is shorter than 7t.*
 
-**Theorem B (mean and tail).** *Law: t is uniform on {3,…,N}. For each band there are constants C, c > 0, and there is an absolute constant Γ, such that*
-- *(a) the mean of R(t) is at most C log N, for all N ≥ 3;*
-- *(b) Pr(R(t) > m) ≤ (Γκ log m + C)/m, for all N ≥ 3 and m ≥ 1;*
-- *(c) Pr(R(t) > m) ≥ c/(m(1 + κ log m)), if m ≥ 2 and m(1 + κ log m) ≤ cN.*
+**Theorem B (mean and tail).** *Law: t is uniform on {3,…,N}.*
+- *(a) There are absolute constants 0 < c < C such that the mean of R(t) lies between c log N and C log N, for all N ≥ 3.*
+- *(b) For each band there is a constant C such that Pr(R(t) > m) ≤ (3360κ log m + C)/m, for all N ≥ 3 and m ≥ 1.*
+- *(c) For all N ≥ 3 and m ≥ 1*
 
-With the computer-assisted band the constant C is not effective. If bands with α and β arbitrarily close to each other are allowed, which is open, then (b) gives Pr(R(t) > m) ≤ C(1 + o(log m))/m, uniformly in N. We do not know whether Pr(R(t) > m) ≤ C/m for all N and m. Theorem F in §5 gives an equivalent form of this and two sufficient conditions.
+  *Pr(R(t) > m) ≥ (1/(4(m+2)))·(1 − (1.22m + 8.5)/(N−2)).*
+
+  *In particular Pr(R(t) > m) ≥ 1/(7m) for all m ≥ 1 and N ≥ 60m. Moreover, for every ε > 0 there is M such that Pr(R(t) > m) ≥ (1/4 − ε)/m for all m ≥ M and N ≥ Mm.*
+
+Part (c) uses no band and no computer. It replaces the lower bound of version 2, which had an unspecified constant and an extra factor 1/(1+κ log m). In (b) version 2 had 11760 in place of 3360. With the computer-assisted band the constant C in (b) is not effective. If bands with α and β arbitrarily close to each other are allowed, which is open, then (b) gives Pr(R(t) > m) ≤ C(1 + o(log m))/m, uniformly in N.
+
+**The matching upper bound is open:** we do not know whether Pr(R(t) > m) ≤ C/m for all N and m, with one constant C. Theorem F in §5 gives an equivalent form of this and two sufficient conditions, all of them open.
+
+**An exact count.** Let e(t) = t + R(t) − 1 for t ≥ 3. The letter K_t is forced by the letters at the sites t+1, …, e(t)+1, and not by those at the sites t+1, …, e(t). How many of the *windows* (t, e(t)] contain a given site s? For s ≥ 3 put b₀ = s and
+
+b_{j+1} = min{z ≥ 1 : P(z) ≥ b_j − 1}, j ≥ 0.
+
+Let L = L(s) be the least j with b_j ≤ 6. Let c_j = 1 if b_j = P(b_{j+1}) + 1, and c_j = 0 otherwise. A bracket [·] is 1 if the condition in it holds, and 0 if not.
+
+**Proposition B1 (exact count).** *For every s ≥ 3*
+
+*#{t ≥ 3 : t < s ≤ e(t)} = L + Σ_{j<L} c_j + [s ≥ 4] + [b_L = 6].*
+
+*So the difference from L + Σ_{j<L} c_j is 0, 1 or 2. Moreover, let 0 ≤ a < b, and let V be the number of pairs (r, j) with r a root, a ≤ j < b and λ^j(r) < s ≤ ρ^j(r+1). Then V ≤ 2(b−a) + 7. If b ≤ L, then V differs from b − a + Σ_{a≤j<b} c_j by at most 7.*
+
+**Corollary B2.** *Law: t is uniform on {3,…,N}, and the sums are counts. For each band there is a constant C such that for all N ≥ 3*
+
+*log N/log β − C ≤ (1/N) Σ_{t=3}^{N} min(R(t)−1, N−t) ≤ 2 log N/log α + C.*
+
+By hand the factors of log N are 2.21 and 5.59; with the computer-assisted band they are 2.46 and 4.94, and C is not effective. The lower bound also holds for the mean of R(t). The upper bound is about the truncated sum only; it does not give the constant C in Theorem B(a).
+
+*Change of law.* The proof of Corollary B2 adds the identity of Proposition B1 over s = 3, …, N, each site once. The site b_j is an ancestor of s. For s uniform on {3,…,N} it is not uniform on an initial interval: a site z has the weight #{s ≤ N : b_j(s) = z}, the number of its descendants. Nor is there a reason to treat the c_j as fair bits. No such replacement is made here.
 
 **Follower sets.** For u ∈ 𝓛_n let F_m(u) = {v ∈ 𝓛_m : uv ∈ 𝓛}. It is not empty (Lemma 1). Version 1 asked whether the sets F_m(u), u ∈ L(K)_n, are pairwise different for large m.
 
@@ -131,7 +157,7 @@ For a finite word w let Dw be the list of its run lengths, where a run of length
 
 ## 3. Proof of Theorem A and Corollary A1
 
-Lemmas 1 to 4 keep the numbers they had in version 1; Lemmas 2 to 4 are in §7. The new lemmas are 5 to 10.
+Lemmas 1 to 4 keep the numbers they had in version 1; Lemmas 2 to 4 are in §7. Lemmas 5 to 10 were new in version 2. Lemma 11, new in version 3, is in §4.
 
 Put A(t) = R(t) − 1. As S consists of the factors of points of X, A(t) is the largest m for which some y ∈ X has y_t ≠ K_t and y_i = K_i for t < i ≤ t+m. Put e(t) = t + A(t), the last site of this agreement. Two-letter words are smooth, so A(t) ≥ 1.
 
@@ -185,7 +211,7 @@ R(t) < 7t and e(t) < 8t. ∎ (5)
 
 ## 4. Proof of Theorem B
 
-*Law: t is uniform on {3,…,N}.* Fix a band (α, β, c₀). C and c denote positive constants that depend only on the band and may change from line to line; "absolute" means that they do not depend on the band either. Put G_N(m) = #{3 ≤ t ≤ N : A(t) ≥ m}. As R = A+1, Pr(R(t) > m) = G_N(m)/(N−2).
+*Law: t is uniform on {3,…,N}.* Fix a band (α, β, c₀). C and c denote positive constants that depend only on the band and may change from line to line; "absolute" means that they do not depend on the band either. Parts (a) and (c) and Proposition B1 do not depend on the choice of the band; for (a) take the first band of §1.1. Put G_N(m) = #{3 ≤ t ≤ N : A(t) ≥ m}. As R = A+1, Pr(R(t) > m) = G_N(m)/(N−2).
 
 **Windows.** For x ≥ 3 and j ≥ 0 let W_j(x) = (λ^j(x), ρ^j(x+1)], a set of sites. If x = r is a root, then by Theorem A(b) W_j(r) is the window (t, e(t)] of the site t = λ^j(r), and it has A_j(r) := A(λ^j(r)) sites.
 
@@ -193,13 +219,43 @@ R(t) < 7t and e(t) < 8t. ∎ (5)
 
 *Proof.* (i) True for j = 0. If it holds for j, then by (2) λ^{j+1}(x+6) ≥ P(ρ^j(x)+6) − 1 ≥ P(ρ^j(x)) + 7 = ρ^{j+1}(x) + 6. (ii) If x′ ≥ x+7, then λ^j(x′) ≥ ρ^j(x+1) + 6 by (i), so W_j(x) and W_j(x′) are disjoint. (iii) λ⁶(3) = 16 = 3+13, so λ⁶(x) ≥ x+13 for x ≥ 3. By (i), P^j(x+7) ≤ ρ^j(x+7) < λ^j(x+13) ≤ λ^{j+6}(x) ≤ (5/3)⁶N < 22N. ∎
 
-Let φ_j(y) = P^j(y) − P^j(y−1). This is the number of sites that descend from site y in j steps, where the children of site y are the sites of run y. For m ≥ 1 and a root r let τ_m(r) be the least j with A_j(r) ≥ m.
+For m ≥ 1 and a root r let τ_m(r) be the least j with A_j(r) ≥ m.
 
-**Lemma 7.** *(i) cα^j ≤ A_j(r) ≤ Cβ^j for all roots r, A_j(r) increases with j, and m ≤ A_{τ_m(r)}(r) ≤ 2m. (ii) φ_j(y) ≤ Cβ^j. (iii) Let Y_j = Y_j(N) = max{x ≥ 3 : λ^j(x) ≤ N}, defined when λ^j(3) ≤ N. Then Y_j ≤ 5 + (3/4)^j N, and Y_j ≤ CNα^{−j}. For N ≥ 3 the number of such j is at most C log N.*
+**Lemma 7.** *(i) cα^j ≤ A_j(r) ≤ Cβ^j for all roots r, A_j(r) increases with j, and m ≤ A_{τ_m(r)}(r) ≤ 2m. (ii) Let Y_j = Y_j(N) = max{x ≥ 3 : λ^j(x) ≤ N}, defined when λ^j(3) ≤ N. Then Y_j ≤ 5 + (3/4)^j N, and Y_j ≤ CNα^{−j}. For N ≥ 3 the number of such j is at most C log N.*
 
-*Proof.* (i) By Lemma 5, A_{j+1}(r) is 2 plus the sum of a block of A_j(r) letters. So A_{j+1} ≤ βA_j + c₀ + 2, A_{j+1} ≥ αA_j − c₀, and A_{j+1} ≥ A_j + 2. The last inequality brings A_j above 2c₀/(α−1) after a bounded number of steps; then the second gives growth like α^j. If τ = τ_m(r) ≥ 1, then A_{τ−1} ≤ m−1 and A_τ ≤ 2+2(m−1) = 2m. If τ = 0, then m = 1 = A₀. (ii) φ_{j+1}(y) is the sum of a block of φ_j(y) letters, and φ₀ = 1. (iii) P(n) ≥ n+⌊n/3⌋ ≥ (4n−2)/3, so λ(n) − 5 ≥ (4/3)(n−5), which gives the first bound. Also λ(n) ≥ αn − c₀ − 1. With x* = (c₀+1)/(α−1) we get λ^j(x) − x* ≥ α^j(x−x*) ≥ α^j x/2 if x ≥ 2x*. The finitely many smaller x ≥ 3 pass 2x* after a bounded number of steps, since λ(n) > n for n ≥ 3. So λ^j(x) ≥ cα^j x for all x ≥ 3, which gives the second bound. With x = 3 it bounds the number of j. ∎
+*Proof.* (i) By Lemma 5, A_{j+1}(r) is 2 plus the sum of a block of A_j(r) letters. So A_{j+1} ≤ βA_j + c₀ + 2, A_{j+1} ≥ αA_j − c₀, and A_{j+1} ≥ A_j + 2. The last inequality brings A_j above 2c₀/(α−1) after a bounded number of steps; then the second gives growth like α^j. If τ = τ_m(r) ≥ 1, then A_{τ−1} ≤ m−1 and A_τ ≤ 2+2(m−1) = 2m. If τ = 0, then m = 1 = A₀. (ii) P(n) ≥ n+⌊n/3⌋ ≥ (4n−2)/3, so λ(n) − 5 ≥ (4/3)(n−5), which gives the first bound. Also λ(n) ≥ αn − c₀ − 1. With x* = (c₀+1)/(α−1) we get λ^j(x) − x* ≥ α^j(x−x*) ≥ α^j x/2 if x ≥ 2x*. The finitely many smaller x ≥ 3 pass 2x* after a bounded number of steps, since λ(n) > n for n ≥ 3. So λ^j(x) ≥ cα^j x for all x ≥ 3, which gives the second bound. With x = 3 it bounds the number of j. ∎
 
-*Proof of Theorem B(a).* By Theorem A(b) the sets {t ∈ [3,N] : t = λ^j(r), r a root}, j ≥ 0, partition [3,N]. For fixed j the windows (t, e(t)] of its sites are among the W_j(x), and lie in (0, 8N) by (5). So by Lemma 6(ii) the sum of A(t) over these t is at most 56N. At most C log N of the sets are not empty, and R ≤ 2A. So the sum of R(t) over [3,N] is at most CN log N, and N−2 ≥ N/3. ∎
+*Proof of Theorem B(a), upper bound.* By Theorem A(b) the sets {t ∈ [3,N] : t = λ^j(r), r a root}, j ≥ 0, partition [3,N]. For fixed j the windows (t, e(t)] of its sites are among the W_j(x), and lie in (0, 8N) by (5). So by Lemma 6(ii) the sum of A(t) over these t is at most 56N. At most C log N of the sets are not empty, and R ≤ 2A. So the sum of R(t) over [3,N] is at most CN log N, and N−2 ≥ N/3. ∎
+
+*Proof of Proposition B1.* No law is used. Fix s ≥ 3. The definition of b_{j+1} makes sense for all j ≥ 0, also for j ≥ L.
+
+*The numbers b_j.* For all j ≥ 0 and z ≥ 1,
+
+s ≤ ρ^j(z) ⟺ z ≥ b_j. (∗)
+
+For j = 0 this is clear. If it holds for j, then s ≤ ρ^{j+1}(z) = ρ^j(ρ(z)) ⟺ P(z)+1 ≥ b_j ⟺ z ≥ b_{j+1}, since P is increasing. Also P(z) ≥ z for all z ≥ 0. So b_{j+1} ≤ b_j − 1 if b_j ≥ 2, and b_{j+1} = 1 if b_j = 1. So L is finite, b_j ≥ 7 for j < L, and b_j ≤ 5 for j > L.
+
+*Roots and other sites.* For j ≥ 0 let H_j be the number of x ≥ 3 with s ∈ W_j(x), that is, λ^j(x) < s ≤ ρ^j(x+1). Then 0 ≤ H_j ≤ 7 by Lemma 6(ii), H₀ = #{x ≥ 3 : x < s ≤ x+1} = [s ≥ 4], and H_j = 0 for large j, because λ^j(3) → ∞. Let V_j be the number of roots among these x.
+By the proof of Theorem A(b), the x ≥ 3 that are not roots are exactly the sites x = λ(y), y ≥ 3, and y is unique. For such x we have λ^j(x) = λ^{j+1}(y) and ρ^j(x+1) = ρ^j(P(y)). So
+
+H_j − V_j = #{y ≥ 3 : λ^{j+1}(y) < s ≤ ρ^j(P(y))}, while H_{j+1} = #{y ≥ 3 : λ^{j+1}(y) < s ≤ ρ^j(P(y+1)+1)}.
+
+As P(y) < P(y+1)+1 and ρ^j is increasing, the first set is contained in the second. Their difference consists of the y ≥ 3 with λ^{j+1}(y) < s and ρ^j(P(y)) < s ≤ ρ^j(P(y+1)+1). Here the condition λ^{j+1}(y) < s can be left out, since λ^{j+1}(y) = λ^j(P(y)−1) ≤ ρ^j(P(y)). By (∗) the other two say P(y) < b_j ≤ P(y+1)+1. So
+
+V_j = H_j − H_{j+1} + D_j, where D_j = #{y ≥ 3 : P(y) < b_j ≤ P(y+1)+1}. (∗∗)
+
+*The value of D_j.* Let j < L, so b_j ≥ 7. Then P(b_{j+1}) ≥ 6, so b_{j+1} ≥ 4, as P(3) = 5. The inequality b_j ≤ P(y+1)+1 says y ≥ b_{j+1}−1. For y = b_{j+1}−1 ≥ 3 the minimality of b_{j+1} gives P(y) < b_j − 1, so this y is counted. The site y = b_{j+1} is counted if and only if P(b_{j+1}) < b_j, that is, P(b_{j+1}) = b_j − 1, that is, c_j = 1. For y > b_{j+1}, P(y) ≥ P(b_{j+1})+1 ≥ b_j, so y is not counted. Hence D_j = 1 + c_j for j < L.
+If b_j ≤ 5, then D_j = 0, since P(y) ≥ P(3) = 5 for y ≥ 3. If b_j = 6, then D_j = 1: only y = 3 has P(y) < 6, since P(4) = 6, and 6 ≤ P(4)+1. For j ≥ L the value b_j = 6 is possible only at j = L. So Σ_{j≥L} D_j = [b_L = 6].
+
+*Conclusion.* By Theorem A(b) the number of t ≥ 3 with t < s ≤ e(t) is Σ_{j≥0} V_j. By (∗∗) it is H₀ + Σ_{j≥0} D_j = [s ≥ 4] + Σ_{j<L}(1+c_j) + [b_L = 6]. For the second part, V = Σ_{a≤j<b} V_j = H_a − H_b + Σ_{a≤j<b} D_j, where |H_a − H_b| ≤ 7 and D_j ≤ 2 for all j. If b ≤ L, then D_j = 1 + c_j for all j in the sum. ∎
+
+*Proof of Corollary B2.* For fixed t the number of s ≤ N with t < s ≤ e(t) is min(e(t), N) − t = min(R(t)−1, N−t). So the sum in the corollary is Σ_{s=3}^{N} #{t ≥ 3 : t < s ≤ e(t)}. By Proposition B1 each term lies between L(s) and 2L(s)+2. It remains to show
+
+log s/log β − C ≤ L(s) ≤ log s/log α + C,
+
+because N log N − N − 1 ≤ Σ_{s=3}^{N} log s ≤ N log N. *Lower bound.* By the band, b_j − 1 ≤ P(b_{j+1}) ≤ βb_{j+1} + c₀. So s ≤ β^j(b_j + C) for all j, and j = L gives s ≤ Cβ^L. *Upper bound.* Let j < L. By minimality b_j − 1 > P(b_{j+1}−1) ≥ α(b_{j+1}−1) − c₀, so b_{j+1} ≤ b_j/α + C. So b_j ≤ sα^{−j} + C for j ≤ L. If L > log s/log α, then at the first j ≥ log s/log α we have b_j ≤ C+1, and since b_j decreases by at least 1 at each step, L ≤ j + C + 1.
+
+*The numbers after the corollary.* 1/log 1.5697 = 2.217…, 2/log 1.4303 = 5.588…, 1/log 1.50008 = 2.4659…, 2/log 1.49992 = 4.9332…. The mean of R(t) is at least the sum divided by N. ∎
 
 **Reduction to stopped windows.** Let q_N(m) = #{roots r : λ^{τ_m(r)}(r) ≤ N}. Since A_j(r) increases with j, the site t = λ^j(r) has A(t) ≥ m if and only if j ≥ τ_m(r). Writing j = τ_m(r)+k,
 
@@ -209,7 +265,7 @@ where the sum is over all k ≥ 0 with λ^k(3) ≤ N. Also q_n(m) = 0 if n < m/7
 
 **Lemma 8.** *If B ≥ 1 and q_n(m) ≤ Bn/m for a given m and all n ≥ 3, then G_N(m) ≤ 70BN/m for all N ≥ 3.*
 
-*Proof.* If m < 70, then G_N(m) ≤ N ≤ 70N/m. If m ≥ 70, only k with Y_k ≥ m/7 ≥ 10 matter in (6). For them 5 ≤ Y_k/2, so Y_k ≤ 2(3/4)^k N by Lemma 7(iii), and Σ_k BY_k/m ≤ 8BN/m. ∎
+*Proof.* If m < 70, then G_N(m) ≤ N ≤ 70N/m. If m ≥ 70, only k with Y_k ≥ m/7 ≥ 10 matter in (6). For them 5 ≤ Y_k/2, so Y_k ≤ 2(3/4)^k N by Lemma 7(ii), and Σ_k BY_k/m ≤ 8BN/m. ∎
 
 For a site s let
 
@@ -219,21 +275,53 @@ By Lemma 7(i) each stopped window W_{τ_m(r)}(r) has between m and 2m sites. Tho
 
 m·q_N(m) ≤ Σ_{s<8N} ω_m(s). (7)
 
-*Pointwise bound.* Roots with the same value τ_m = j give windows of the family W_j. By Lemma 6(ii) at most 7 of them contain s. By Lemma 7(i), m ≤ Cβ^τ and 2m ≥ cα^τ for τ = τ_m(r), so log m/log β − C ≤ τ_m(r) ≤ log m/log α + C. So τ_m takes at most κ log m + C values, and
+*Pointwise bound.* By Lemma 7(i), m ≤ Cβ^τ and 2m ≥ cα^τ for τ = τ_m(r), so log m/log β − C ≤ τ_m(r) ≤ log m/log α + C for all roots r. So there are integers 0 ≤ a < b, depending only on m and the band, with b − a ≤ κ log m + C and a ≤ τ_m(r) < b for all roots r. Let s ≥ 3. Each root r counted in ω_m(s) gives a pair (r, j), j = τ_m(r), with a ≤ j < b and λ^j(r) < s ≤ ρ^j(r+1). By Proposition B1 there are at most 2(b−a) + 7 such pairs. For s < 3, ω_m(s) = 0. So
 
-ω_m(s) ≤ 7(κ log m + C). (8)
+ω_m(s) ≤ 2κ log m + C. (8)
 
-*Proof of Theorem B(b).* By (7) and (8), q_n(m) ≤ 56(κ log m + C)n/m for all n ≥ 3, where we may take C ≥ 1. By Lemma 8, G_N(m) ≤ 70·56·(κ log m + C)N/m, and N/(N−2) ≤ 3. So Γ = 3·70·56 is allowed; it does not depend on the band. For every ε > 0 a band with Γκ < ε, if there is one, gives Pr(R(t) > m) ≤ (ε log m + C_ε)/m. This proves the statement after Theorem B. ∎
+*Proof of Theorem B(b).* By (7) and (8), q_n(m) ≤ 8(2κ log m + C)n/m = (16κ log m + 8C)n/m for all n ≥ 3, where we may take C ≥ 1. By Lemma 8, G_N(m) ≤ 70(16κ log m + 8C)N/m, and N/(N−2) ≤ 3. As 3·70·16 = 3360, this is (b) with 1680C in place of C. The number 3360 does not depend on the band. For every ε > 0 a band with 3360κ < ε, if there is one, gives Pr(R(t) > m) ≤ (ε log m + C_ε)/m. This proves the statement after Theorem B. ∎
 
-*Proof of Theorem B(c).* A *cell* of level j is a set (P^j(y−1), P^j(y)], y ≥ 1; it has φ_j(y) sites. The cells of level j partition the sites, and a cell of level j+1 consists of one or two cells of level j. Let f_j(s) be the number of sites of the cell of level j that contains s. So f₀ = 1 and f_j(s) does not decrease in j. Let Z_j be the number of cells of level j that meet [1,N]. If y ≥ 4 belongs to the last of them, then λ^j(y−1) ≤ P^j(y−1) < N, so y ≤ Y_j+1. So Z_j ≤ CNα^{−j} + C by Lemma 7(iii).
+*Proof of Theorem B(c).* The idea is to charge every site s ≤ N to a site t < s with R(t) > m, at a level that depends on s, in such a way that no t is charged more than 4(m+2) times over all levels together.
 
-Let j* be the least j with Z_j ≤ N/(2m). It exists if N/m is large enough, and j* ≥ 1 because Z₀ = N. By minimality N/(2m) < CNα^{−(j*−1)} + C, so j* ≤ log m/log α + C if N/m is large enough. The cells of level j* with fewer than m sites cover fewer than N/2 sites. So at least N/2 of the sites s ≤ N have f_{j*}(s) ≥ m. For these let j(s) ≤ j* be the least j with f_j(s) ≥ m. Then j(s) ≥ 1, as m ≥ 2, and j(s) ≥ log m/log β − C by Lemma 7(ii). So j(s) takes at most C(1+κ log m) values, and one value j is taken by at least cN/(1+κ log m) of the sites.
+**Lemma 11 (gaps between windows).** *Let r ≥ 3 be a root. There is a next root r′ > r, r′ ≤ r+4, and λ^j(r′) ≤ ρ^j(r+1) + 3 for all j ≥ 0.*
 
-These sites lie in cells of level j with φ_j(y) ≥ m. Such a cell consists of at most two cells of level j−1, and the sites s in question lie in those with fewer than m sites. So each y accounts for fewer than 2m of the sites s. The number of these y is therefore at least cN/(2m(1+κ log m)). For each y ≥ 4 among them put t = λ^j(y−1) ≥ 3. These t are distinct, and t ≤ P^j(y−1) < N. By (1), e(t) = ρ^j(e(y−1)) ≥ ρ^j(y) ≥ P^j(y). So A(t) ≥ P^j(y) − P^j(y−1) = φ_j(y) ≥ m. Hence G_N(m) ≥ cN/(2m(1+κ log m)) − 3, and this is at least half of its first term if m(1+κ log m) is at most a small constant times N. ∎
+*Proof.* A site r ≥ 3 is a root if and only if a run of length 2 starts at r+1. As 111 does not occur in K, at most two runs of length 1 lie between this run and the next run of length 2. So the latter starts at most at r+3+2, and r′ ≤ r+4. For j = 0 the claim is r′ ≤ r+4. Let it hold for j, and put x = λ^j(r′), y = ρ^j(r+1), so x − y ≤ 3. Then P(x) − P(y) ≤ 5: this is clear if x ≤ y, and otherwise at most three letters are added, not all of them 2. So λ(x) − ρ(y) = P(x) − P(y) − 2 ≤ 3. ∎
 
-*Numbers.* In `check.sh`, for N up to 200,000, the mean of R(t) divided by log N is between 3.8 and 4.0, and m·Pr(R(t) > m) is at most 4.3 at m = 1, 4, 16, …; over all real m ≥ 1 its supremum is between 4.4 and 4.7 for the three values of N tested. This is consistent with a bound C/m, and proves nothing about it.
+*Blocks.* Site 3 is a root, and the next root is 7. For consecutive roots r < r′ and j ≥ 0 let B_{j,r} = (λ^j(r), λ^j(r′)], the *block* of level j at r. For fixed j the blocks partition the sites s > λ^j(3), because λ is strictly increasing on {3,4,…}. Suppose that B_{j,r} has at least m+3 sites, and put t = λ^j(r). By Theorem A(b) and Lemma 11,
+
+e(t) = ρ^j(r+1) ≥ λ^j(r′) − 3 ≥ λ^j(r) + m = t + m.
+
+So R(t) = e(t) − t + 1 > m.
+
+*The level of a site.* Let 3 ≤ s ≤ N. Let j = j(s) be the least j ≥ 0 such that s ≤ λ^j(3), or s lies in a block of level j with at least m+3 sites. It exists, since λ^j(3) → ∞. By minimality, if j ≥ 1, then s > λ^{j−1}(3), and s lies in a block of level j−1 with at most m+2 sites.
+
+*First case: s > λ^j(3).* Then s lies in a block B_{j,r} with at least m+3 sites. Charge s to t = λ^j(r). Then 3 ≤ t < s ≤ N and R(t) > m. By Theorem A(b), t determines j and r. So it is enough to bound the number of sites of one block B_{j,r} that are charged to its t.
+- If j = 0, the block has at most 4 sites, by Lemma 11.
+- If j ≥ 1, the sites charged to t lie in blocks of level j−1 with at most m+2 sites each. We count the blocks of level j−1 that meet B_{j,r} = (λ^{j−1}(λ(r)), λ^{j−1}(λ(r′))]. One of them contains the first site of B_{j,r}. Each other one is a block B_{j−1,q} whose root q satisfies λ(r) < q < λ(r′). Such a root is q = P(y−1), where run y is the run of length 2 that starts at q+1; so K_y = 2. From P(r)−1 < P(y−1) we get P(y−1) ≥ P(r), so y ≥ r+1. From P(y−1) < P(r′)−1 we get y−1 < r′, so y ≤ r′. So the number of these q is at most the number of letters 2 among K_{r+1}, …, K_{r′}. These letters form a run of length 2 followed by at most two runs of length 1. So at most three of them are 2s: either both letters of the first run and the second single letter, or only the first single letter. Hence B_{j,r} meets at most four blocks of level j−1, and at most 4(m+2) sites are charged to t.
+
+So at most 4(m+2)·G_N(m) sites belong to the first case.
+
+*Second case: s ≤ λ^j(3).* If j = 0, then s = 3. If j ≥ 1, put x = λ^{j−1}(3); then x < s ≤ λ(x). As λ(3) = 4 ≤ 7, s lies in the first block (x, λ^{j−1}(7)] of level j−1, which has at most m+2 sites. As λ³(3) = 6 < 7, λ³(x) = λ^{j−1}(6) < λ^{j−1}(7), so λ³(x) − x ≤ m+2. By the inequality λ(n) − 5 ≥ (4/3)(n−5) from the proof of Lemma 7, λ³(x) − 5 ≥ (64/27)(x−5). So (37/27)(x−5) ≤ m+2. As P(n) ≤ (5n+2)/3, λ(x) ≤ (5x−1)/3. Together
+
+s ≤ (5x−1)/3 ≤ (5/3)(5 + (27/37)(m+2)) − 1/3 = 8 + (45/37)(m+2) < 1.22m + 10.5.
+
+This bound does not depend on j, and it holds for s = 3 too. So at most 1.22m + 8.5 sites s ≥ 3 belong to the second case, for all levels together.
+
+*The bound.* Adding the two cases, N − 2 ≤ 4(m+2)·G_N(m) + 1.22m + 8.5. As Pr(R(t) > m) = G_N(m)/(N−2), this is the first claim of (c).
+
+*The constant 1/7.* Let N ≥ 60m. If m = 1, R(t) ≥ 2 for all t ≥ 3, and the probability is 1. Let m = 2 or 3. If t is not a root, then t = λ(r) with r ≥ 3, and by Lemma 5(ii) A(t) ≥ 2 + K_{r+1} ≥ 3, so R(t) ≥ 4 > m. Two roots are never adjacent, since K has no triple. So at most (N−1)/2 of the N−2 sites are roots, and Pr(R(t) > m) ≥ 1/2 − 1/(2(N−2)) > 1/14 ≥ 1/(7m). Let m ≥ 4. Then (1.22m+8.5)/(N−2) ≤ (1.22m+8.5)/(60m−2) ≤ 13.38/238 < 0.06, since the middle term decreases in m. And 4(m+2) ≤ 6m. So Pr(R(t) > m) ≥ 0.94/(6m) > 1/(7m).
+
+*The constant 1/4.* If m ≥ M and N ≥ Mm, then m/(m+2) ≥ 1 − 2/M, and (1.22m+8.5)/(N−2) tends to 0 as M → ∞, uniformly in these m and N. ∎
+
+*Proof of Theorem B(a), lower bound.* As R(t) ≥ 2, the mean is at least 2, which is enough for N < 3600. If N ≥ 3600, then by (c) the mean is at least Σ_{1≤m≤N/60} Pr(R(t) > m) ≥ (1/7) log(N/60) ≥ (1/14) log N. ∎
+
+*Numbers.* In `check.sh`, for N = 2000, 20,000 and 200,000, the mean of R(t) divided by log N is 3.98, 3.81 and 3.95 (rounded), and m·Pr(R(t) > m) is at most 4.3 at m = 1, 4, 16, …; over all real m ≥ 1 its supremum is between 4.4 and 4.7 for these N. Between these values of N the first quotient varies more: for 2000 ≤ N ≤ 200,000 it lies between 3.7 and 4.21. For 50 ≤ m ≤ N/60 the least value of m·Pr(R(t) > m) is 3.56 (rounded) at N = 200,000, far above the constant 1/4 that is proved. The average of c_j over the pairs (s, j) with 3 ≤ s ≤ 200,000 and j < L(s) is 0.67 (rounded), and not 1/2. These are values for finite ranges. They prove nothing about larger N, and nothing about a bound C/m.
 
 ## 5. What is missing for the bound C/m
+
+The results that are new in version 3 do not settle this question. Theorem B(c) is the opposite inequality. Proposition B1 counts the windows over a site without regard to their lengths, while (Ω) below asks for a bound, on average over s, for the number of stopped windows over s, whose lengths are between m and 2m. The term κ log m in Theorem B(b) is still there; only its coefficient is smaller.
+
+*Cells.* For j ≥ 0 and y ≥ 1 the *cell* of level j with index y is the set (P^j(y−1), P^j(y)], and φ_j(y) = P^j(y) − P^j(y−1) is the number of its sites. These are the sites that descend from site y in j steps, where the children of site y are the sites of run y. For fixed j the cells partition the sites. By the definition, φ₀ = 1, and φ_{j+1}(y) is the sum of a block of φ_j(y) letters.
 
 **Theorem F.** *Law: t uniform on {3,…,N}. The bound*
 
@@ -416,14 +504,14 @@ Let N(v) = {u ∈ 𝓛_n : uv ∈ 𝓛}, so |N(v)| ≤ 3. If N(v) = ∅, Bob rej
 
 - **Nothing about density.** The results say nothing on the density of 2s in K, or on whether it exists. Bounds on letter frequencies go in, through the bands, and none comes out.
 - **Nothing about Dekking's conjecture or recurrence.** Theorem A compares K with all smooth words, so it holds whether or not they occur in K. Theorems C and D describe what recurrence of K₃K₄K₅… would mean. They do not decide whether this sequence or K is recurrent, or whether every smooth word occurs in K.
-- **What is special to K.** Theorems A to D use that K reads itself with aligned indices. Theorems 1, 4 and E and their corollaries use of K only that L(K) ⊂ S, that K is not eventually periodic, and the lists of its factors of length 2 and 3; Theorem 4.1 for L(K) also uses Theorem C.
+- **What is special to K.** Theorems A to D and Proposition B1 use that K reads itself with aligned indices. Theorems 1, 4 and E and their corollaries use of K only that L(K) ⊂ S, that K is not eventually periodic, and the lists of its factors of length 2 and 3; Theorem 4.1 for L(K) also uses Theorem C.
 - **All derivatives are needed.** Let X_d be the set of x for which only Δ^j x, j ≤ d, must be words over {1,2}. It is given by forbidden words of length at most W = 5·2^{d−1}−2: a triple in Δ^j x, j < d, is seen in a window of that length, because r letters of a derivative are read from at most 2r+2 letters one level below. So for |u|, |v| ≥ W, whether uv is allowed depends only on the last W letters of u and the first W of v. So D ≤ W for all n and m, and since the number of words grows with n, the lists of predecessors are not bounded (compare part 1 of §10).
 - **Answered since version 1.** For S all follower sets differ already when m is of order n^θ (Theorem E). For L(K) they differ when m is large (Theorem C).
-- **Open.** Whether (9) holds, that is, Pr(R(t) > m) ≤ C/m for t uniform on {3,…,N}; whether θ can be lowered to 1 in Theorem 1 or in Theorem E; a bound for m_K(n) that depends only on n and is explicit; which case of Theorem C(b) holds; whether every n has a list of exactly three in L(K).
+- **Open.** Whether (9) holds, that is, Pr(R(t) > m) ≤ C/m for t uniform on {3,…,N} (the lower bound of this order is Theorem B(c)); the best constant in Theorem B(c); whether θ can be lowered to 1 in Theorem 1 or in Theorem E; a bound for m_K(n) that depends only on n and is explicit; which case of Theorem C(b) holds; whether every n has a list of exactly three in L(K).
 
 ## 12. Credits
 
-**Forced letters.** In the literature on smooth words a word w is called left simply extendable if only one of 1w, 2w is smooth, and left doubly extendable otherwise. So R(t) is the least m for which K_{t+1}…K_{t+m} is left simply extendable. Weakley [W] characterised the doubly extendable words; as reported in [FF1, Theorem 3.2], w is left doubly extendable if and only if w and all its derivatives longer than one letter begin with two different letters. We did not find a bound for R(t), its mean or its tail along K.
+**Forced letters.** In the literature on smooth words a word w is called left simply extendable if only one of 1w, 2w is smooth, and left doubly extendable otherwise. So R(t) is the least m for which K_{t+1}…K_{t+m} is left simply extendable. Weakley [W] characterised the doubly extendable words; as reported in [FF1, Theorem 3.2], w is left doubly extendable if and only if w and all its derivatives longer than one letter begin with two different letters. We did not find a bound for R(t), its mean or its tail along K, or a count as in Proposition B1.
 
 **Repetitions with a gap.** Carpi and D'Alonzo [CD] study the repetitivity index of smooth words. As reported by Fédou and Fici [FF1, p. 20], this is the least gap |z| of a repetition uzu with |u| = n, and it is at least a constant times n for large n. This bounds the length of a repeated word by the distance between its two places. Corollary A1(b) bounds it by the position of the first place, whatever the distance, when the letters before the two places differ. Neither statement contains the other. We know the result of [CD] only through [FF1].
 

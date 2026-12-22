@@ -1,5 +1,17 @@
 # Changelog
 
+## v3 (2026-12-22)
+Sharper bounds for the number R(t) of later letters needed at site t; everything else is kept.
+- **Theorem B(c)** is replaced. For t uniform on {3,…,N}: Pr(R(t) > m) ≥ 1/(7m) for all m ≥ 1 and N ≥ 60m, and with any constant below 1/4 in place of 1/7 when m and N/m are large enough. Version 2 had an unspecified constant and an extra factor 1/(1+κ log m). The proof is new and shorter, uses Lemma 11 (new), and no band.
+- **Theorem B(a)** now has a lower bound of the same order: the mean of R(t) has the exact order log N.
+- **Proposition B1** (new): an exact formula for the number of windows (t, t+R(t)−1] that contain a given site. **Corollary B2** (new): bounds with explicit factors for a truncated mean.
+- **Theorem B(b)**: the absolute constant is 3360 in place of 11760, by Proposition B1.
+- The matching upper bound Pr(R(t) > m) ≤ C/m is still open. Theorem F is unchanged.
+- Part (ii) of the old Lemma 7 was used only for the old Theorem B(c) and is removed; the old part (iii) is now (ii). The definition of cells has moved to §5. All other numbers of statements, formulas and sections are unchanged.
+- `code/backward.py` has two new parts, for Theorem B(c), Lemma 11 and Proposition B1.
+- An independent reader checked the lower bound with the constant 1/64 and the count with a bounded error, and then proved the sharper forms stated here and the constant 3360. A second independent reader then read the text of version 3 and checked all new proofs. The repairs asked for are applied.
+- Correction to a remark on data at the end of §4: version 2 said that the mean of R(t) divided by log N is between 3.8 and 4.0 for N up to 200,000. This holds for the three values of N that were tested, not for all N in that range.
+
 ## v2 (2026-12-22)
 New results; everything that version 1 proves is kept.
 - **Theorem A.** From site 3 on, every letter of K is forced by the letters after it, and fewer than 7t of them are enough for site t. There is an exact formula, and the order t is attained. By hand.

@@ -10,6 +10,7 @@
      2000  3.98   1.00 2.22 3.16 3.72 4.23 3.59   sup over all real m: 4.65
     20000  3.81   1.00 2.22 3.16 3.75 4.26 3.89 3.89 3.28   sup over all real m: 4.43
    200000  3.95   1.00 2.22 3.16 3.74 4.25 4.03 4.08 4.01 3.60   sup over all real m: 4.47
+   mean of R / log N over all N from 2000 to 200000: between 3.705 and 4.202
 4. the rows with centres 212, 11221, 12211 are smooth on flanks of 1500 letters; the expansion
    fixes the first and exchanges the other two
 5. copies of prefixes of H: 29894 even steps
@@ -19,4 +20,11 @@
    [(1, 2, 2), (2, 4, 2), (3, 6, 2), (4, 10, 4), (5, 14, 4), (6, 18, 4), (7, 26, 4), (8, 34, 6)]
 7. least m such that every u in S_n has a forcing continuation of length m, n = 1..12:
    [2, 7, 7, 12, 17, 19, 27, 29, 30, 30, 45, 45]
+8. consecutive roots differ by at most 4; largest lam^j(r') - rho^j(r+1) = 3 (bound 3)
+   sites charged to one t, divided by m+2: at most 2.19 (bound 4), N = 20000
+   Pr(R>m) >= the bound of Theorem B(c), and >= 1/(7m) if N >= 60m: all N <= 6000 and 37 larger N up to 200000
+   least m*Pr(R>m) for 50 <= m <= N/60, N = 200000: 3.56
+9. windows over s = L + sum of c_j + [s>=4] + [b_L=6] for s = 3..200000; differences 0, 1, 2 occur [1, 126000, 73997] times
+   average of c_j: 0.6701;  (1/N) sum min(R-1, N-t) / log N = 3.26
+   levels a..b-1, s <= 20000: at most 2(b-a)+2 windows of roots; differs from b-a + sum of c_j by at most 6 (bounds 7, 7)
 all checks passed
