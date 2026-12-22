@@ -1,0 +1,25 @@
+recursion on words, k=9: 512 histories, failures 0
+N(n) = 4 + 4*#{sign words w: Z < n+2} for 3<=n<=40: True
+N(1..12) = [2, 2, 4, 4, 4, 4, 8, 8, 8, 8, 8, 8]
+float: next ratio in [1.5556, 2.4444], square [1.5, 2.4444]
+float: contraction factor on grid 0.7682 <= 43/54 = 0.7963: True
+float: d = 1.02919040, gamma = 0.661535, value of the formula for kappa = 0.685984
+  n=    128  N/n^d = 0.70520
+  n=    365  N/n^d = 0.67343
+  n=   1044  N/n^d = 0.65372
+  n=   2982  N/n^d = 0.67544
+  n=   8517  N/n^d = 0.70609
+  n=  24326  N/n^d = 0.70213
+  n=  69478  N/n^d = 0.68115
+  n= 198437  N/n^d = 0.67755
+  n= 566757  N/n^d = 0.68268
+  n= 335359  N/n^d = 0.67754
+  n= 435967  N/n^d = 0.68040
+  n= 566757  N/n^d = 0.68268
+  n in [128,803]: range 0.6490 .. 0.7472
+  n in [1044,6551]: range 0.6537 .. 0.6913
+  n in [8517,53444]: range 0.6909 .. 0.7061
+  n in [69478,435967]: range 0.6775 .. 0.6824
+  n in [566757,566757]: range 0.6827 .. 0.6827
+{2,4}: every |W| on level k is 2*3^k-2 (k<=5): True
+{2,4}: N/n^D at n=L_20, L_20+1: 0.6458, 1.2915
