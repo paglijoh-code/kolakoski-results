@@ -1,0 +1,17 @@
+1 Lemma 1, (4), (5): ok for m <= 13
+2 Lemma 2: ok for n <= 8, all three roots
+3 Lemma 6: block law and (12) ok
+4 Lemma 3, level 1: |G_2| = 4, signs centred, correlated only inside quartets
+4 Lemma 3, level 2: |G_3| = 8, signs centred, correlated only inside quartets
+4 Lemma 3, level 3: |G_4| = 32, signs centred, correlated only inside quartets
+4 Lemma 3, level 4: |G_5| = 256, signs centred, correlated only inside quartets
+4 Lemma 3, level 5: |G_6| = 16384, signs centred, correlated only inside quartets
+5 lambda_a, a=() b=(): E R_6 = 1, sd 0.0014, range [0.9984, 1.0022]
+5 lambda_a, a=() b=(2,): E R_6 = 1, sd 0.0002, range [0.9996, 1.0005]
+5 lambda_a, a=(1,) b=(2,): E R_6 = 1, sd 0.0002, range [0.9997, 1.0004]
+5 section 5: R_k = 1 for every g, E R_6 = 1, bound of Lemma 4 holds
+6 n=12, s=t=0.5: (1/n) log(sum/mean) in [-0.0000, 0.0001]
+6 n=12, s=t=1.0: (1/n) log(sum/mean) in [-0.0002, 0.0005]
+6 n=12, s=t=2.0: (1/n) log(sum/mean) in [-0.0007, 0.0017]
+6 n=12, s=t=3.2: (1/n) log(sum/mean) in [-0.0017, 0.0043]
+7 log2/(2 log(10/9)) = 3.2894; with 1.50008: 6498; log(1.50008/1.5) = 5.33e-05; 2*3.48e-10/log 2 = 1.004e-09; control -0.7061, -0.6931
