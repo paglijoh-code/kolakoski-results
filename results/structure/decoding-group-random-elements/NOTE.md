@@ -2,9 +2,11 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** For a random automorphism of a rooted tree whose subtrees act independently, the fixed vertices form a critical Galton–Watson process, and its survival probability, size and genealogy are classical. We prove the same limit laws, with rates, for a natural group in which the two subtrees below a fixed vertex are dependent: the finite group G_n by which iterated run-length decoding over {1,2} permutes the 2ⁿ binary strings of length n (the leaves). We study uniform random elements of G_n. (1) For even n ≥ 2, take the elements that act trivially on strings of length n. Such an element swaps or keeps the two extensions of each string of length n, in the same way for the four strings with a common prefix of length n − 2. The patterns on these blocks of four are exactly the cuts of a diamond graph. So for a uniform such element the number of swapped blocks is the number of cut edges for independent fair spins, and its exponential moments are the partition functions of an exactly solvable Ising model. (2) For g uniform in G_n let F be the number of fixed leaves. Then Pr(F > 0) = 1/(2n + 2 log n + O(1)), and given F > 0, F/n converges to the exponential law of mean 2 with error of exact order (log n)/n in the Laplace transform. (3) If g is weighted by F(F−1) and two different fixed leaves are chosen uniformly, the depth at which they split has an explicit law for every n, nearly uniform on {0, …, n−1}, and size and split have a joint limit with error O(1/n). (4) For two fixed leaves of a uniform element with F > 0 the split has another limit law, given in closed form. The limit laws in (2)–(4) are those of critical branching processes with offspring variance 4. Here the two subtrees below a fixed vertex are dependent, and the point is that the laws persist. Nothing here bears on the density of the Kolakoski sequence K or on Dekking's conjecture that every smooth word occurs in K: no law below is a law of positions, factors or cuts of K.
+**Version:** 2. New in this version: §8 (the path of a survivor), §9 (the split depths of k marked fixed leaves), and the lines about them in the abstract and in §§1, 10–12. The theorems and proofs of version 1 (§§1–7) are unchanged.
 
-**Status.** Proved. Three independent blind referees checked the parts (flips; fixed leaves; split) and found no gap in the proofs; the repairs they asked for are applied. A further reader checked the proofs that two of the referees had added (the constant 2 log n, and the limit in (4)). A last independent referee read the complete note, including the details and remarks added after the first reports. `check.sh` tests the statements for small n; no proof depends on it.
+**Abstract.** For a random automorphism of a rooted tree whose subtrees act independently, the fixed vertices form a critical Galton–Watson process, and its survival probability, size and genealogy are classical. We prove the same limit laws, with rates, for a natural group in which the two subtrees below a fixed vertex are dependent: the finite group G_n by which iterated run-length decoding over {1,2} permutes the 2ⁿ binary strings of length n (the leaves). We study uniform random elements of G_n. (1) For even n ≥ 2, take the elements that act trivially on strings of length n. Such an element swaps or keeps the two extensions of each string of length n, in the same way for the four strings with a common prefix of length n − 2. The patterns on these blocks of four are exactly the cuts of a diamond graph. So for a uniform such element the number of swapped blocks is the number of cut edges for independent fair spins, and its exponential moments are the partition functions of an exactly solvable Ising model. (2) For g uniform in G_n let F be the number of fixed leaves. Then Pr(F > 0) = 1/(2n + 2 log n + O(1)), and given F > 0, F/n converges to the exponential law of mean 2 with error of exact order (log n)/n in the Laplace transform. (3) If g is weighted by F(F−1) and two different fixed leaves are chosen uniformly, the depth at which they split has an explicit law for every n, nearly uniform on {0, …, n−1}, and size and split have a joint limit with error O(1/n). (4) For two fixed leaves of a uniform element with F > 0 the split has another limit law, given in closed form. (5) New in version 2: for a uniform element conditioned on F > 0, the numbers of fixed vertices at depths 0, …, n, divided by n, converge as a path to the Feller diffusion with generator 2x∂²ₓ, started from 0 and conditioned to be positive at time 1. (6) New in version 2: for a uniform g and any fixed k, take the k-tuples x₁ < … < x_k of fixed leaves in lexicographic order. The mean number of those with prescribed split depths of neighbours is exactly 2^{k−1}, for all depths ≤ n − 4 that a binary tree allows, unless at some split both sides split again at the very next depth. So if g is weighted by the number of k-sets of fixed leaves and one such k-set is chosen uniformly, the k − 1 split depths divided by n tend to independent uniform variables, with total variation error O(1/n). Without the weight they have another limit law, given by an explicit integral. The limit laws in (2)–(6) are those of critical branching processes with offspring variance 4. Here the two subtrees below a fixed vertex are dependent, and the point is that the laws persist. Nothing here bears on the density of the Kolakoski sequence K or on Dekking's conjecture that every smooth word occurs in K: no law below is a law of positions, factors or cuts of K.
+
+**Status.** Proved. *Version 1 (§§1–7).* Three independent blind referees checked the parts (flips; fixed leaves; split) and found no gap in the proofs; the repairs they asked for are applied. A further reader checked the proofs that two of the referees had added (the constant 2 log n, and the limit in (4)). A last independent referee read the complete note, including the details and remarks added after the first reports. *Version 2 (§§8, 9).* The proofs of each of the two new sections were checked by an independent reader, who found no gap. A further independent blind referee then read the complete text of version 2, including Theorems N and O for general k and the remark at the end of §9.2, and found no gap. The repairs asked for are applied. `check.sh` tests the statements for small n; no proof depends on it.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
 
@@ -18,12 +20,16 @@
 
 | name | definition | used in |
 |---|---|---|
-| *uniform law* | g uniform in G_n (Haar measure on P); Pr and E without comment refer to it | §§2, 4–7 |
+| *uniform law* | g uniform in G_n (Haar measure on P); Pr and E without comment refer to it | §§2, 4–9 |
 | *kernel law* | g uniform in the finite group S_{2m+2}/S_{2m+3} (Haar measure conditioned on S_{2m+2}) | §3 |
 | *flip-tilted law* | the kernel law with density proportional to e^{τY_m} | §3 |
 | *pair-tilted law* | the uniform law with density F(F−1)/(4n−5), then a uniform ordered pair of different fixed leaves | §§4, 5 |
-| *survivor law* | the uniform law conditioned on F_n > 0 | §6 |
+| *survivor law* | the uniform law conditioned on F_n > 0 (in §8 for the whole path F₀, …, F_n; Pr*_n, E*_n) | §§6, 8 |
 | *survivor pair law* | the survivor law, then a uniform ordered pair of different fixed leaves | §6 |
+| *k-tilted law* | the uniform law with density C(F_n, k)/E C(F_n, k) (binomial coefficients), then a uniform k-set of fixed leaves | §9 |
+| *survivor k-set law* | the uniform law conditioned on F_n ≥ k, then a uniform k-set of fixed leaves | §9 |
+
+Two further laws belong to limits and not to G_n: the law 𝐏_x of a Feller diffusion started at x, and its conditioned limit 𝐐 (§8).
 
 ## 2. One dihedral coordinate
 
@@ -240,29 +246,290 @@ Here y0, y1 are the children of y, and ρ is defined on determined nodes by: ρ 
 
 The signs of the ρ depend on the choice of c, the products ρ_{y0}ρ_{y1} do not. When all quartets are fixed, the two rules for ρ are the parallel and series rules for the graph D_m of §3; (6) is the same computation on the part of the graph that the fixed set selects. With independent fair signs the product over Con would be absent, and Z_j would be a Galton–Watson process with 0 or 2 children. It is not: F₅ takes only the values 0, 8, 16, 32, while that process, started from the law of Z₂, would give F₅ = 24 with probability 1/128.
 
-## 8. Checks and controls
+## 8. The path of a survivor (added in version 2)
 
-`check.sh` (Python 3 with NumPy, a few seconds) does the following. It builds the group on 9 levels from the letter maps alone and compares V_{2m+2} with the cuts of D_m for m ≤ 3, and (3) with a full list of the kernels for m ≤ 2. It enumerates G_n for n ≤ 6 and confirms Theorem C and the law of F_n. With a recursion on (χ, d), in floating point, it computes E[C_{n,k}e^{−εF_n}] up to n = 18 and Pr(F_n > 0) up to n = 14, and tests Lemmas 4 and 5 and Theorems D and F. It tests (6) for all elements of G₂, …, G₅ with a fixed leaf, from a full list of G_{j+1}.
+Theorem G describes the number of fixed leaves at the last level, for an element that has some. We now follow the whole path F₀, F₁, …, F_n of the same element. For j ≤ n let g_j be the image of g ∈ G_n in G_j; then F_j is a function of g_j. A fixed vertex has fixed ancestors. So F_n > 0 forces F_j > 0 for all j ≤ n, and by (II), F₀ = 1, F₁ = 2, F₂ = 4 for n ≥ 2. As in §7 put Z_j = F_j/4 for j ≥ 2, an integer.
 
-For small n the split law of Theorem H is still far from its limit: at n = 6, Pr(D/n ≥ ½) = 0.595 against 0.773.
+**Laws and changes of law.** Pr and E refer to the uniform law on G_n. Pr*_n = Pr(· | F_n > 0) is the survivor law, and E*_n its mean. The condition is on the last level n, for the whole path. Passing from the uniform law to the survivor law costs a factor 1/Pr(F_n > 0), which is of order n; each proof says where this factor is paid. The limit process has a law of its own, 𝐐.
+
+**The limit.** For x ≥ 0 let 𝐏_x be the law on C[0, 1] of the Feller diffusion dX = 2√X dB, X₀ = x, which has generator 2x∂²ₓ and is absorbed at 0. For τ > 0 put
+
+v_τ(a) = a/(1 + 2τa) for 0 ≤ a < ∞, v_τ(∞) = 1/(2τ).  (7)
+
+Since ∂_τv = −2v² and v₀(a) = a, we have 𝐄_x e^{−aX_τ} = e^{−xv_τ(a)} and 𝐏_x(X_τ > 0) = 1 − e^{−x/(2τ)}; this is standard. Also v_σ∘v_τ = v_{σ+τ}.
+
+**Proposition 1 (the limit law).** As x ↓ 0 the laws 𝐏_x(· | X₁ > 0) converge weakly on C[0, 1] to a law 𝐐 with X₀ = 0. Under 𝐐, X_t has for 0 < t < 1 the density
+
+q_t(x) = (e^{−x/(2t)} − e^{−x/(2t(1−t))})/(2t²), x > 0,
+
+and X₁ is exponential of mean 2. On (0, 1), 𝐐 is Markov with transition kernels p_{t−s}(x, dy)H_t(y)/H_s(x), where p is the transition kernel of the unconditioned diffusion and H_t(y) = 1 − e^{−y/(2(1−t))}.
+
+**Theorem J (the path; survivor law).** Let X^n_t = F_{⌊nt⌋}/n for 0 ≤ t ≤ 1.
+- (a) Fix 0 < t₁ < … < t_m < 1 and a₁, …, a_m, r ∈ [0, ∞). For b ∈ [0, ∞] let b_m = a_m + v_{1−t_m}(b), b_{i−1} = a_{i−1} + v_{t_i−t_{i−1}}(b_i) for i = m, …, 2, and V(b) = v_{t₁}(b₁). Then
+
+  E*_n[exp(−Σ_ia_iX^n_{t_i} − rX^n_1)] = 2(V(∞) − V(r)) + O((log n)/n).
+
+  This holds for n ≥ 2. The constant in O is uniform for a_i, r in bounded sets; it depends on the times t_i.
+- (b) Under the survivor laws Pr*_n, X^n converges in law to 𝐐 in D[0, 1], the time t = 0 included. The linear interpolation Y^n of the points (j/n, F_j/n), 0 ≤ j ≤ n, converges in law to 𝐐 in C[0, 1], and sup_t|X^n_t − Y^n_t| → 0 in Pr*_n-probability.
+
+**Proposition 2 (moments).** Let 2 ≤ j < j + k ≤ n and Δ = Z_{j+k} − Z_j.
+- (a) Under the uniform law, E[Δ | g_j] = 0, E[Δ² | g_j] = kZ_j, E[Δ³ | g_j] = (3/2)k(k−1)Z_j and E[Δ⁴ | g_j] ≤ 3k²Z_j² + 4k³Z_j.
+- (b) Pr(F_n > 0) ≥ 1/(4(n − 1)) for n ≥ 2.
+- (c) Under the survivor law, for n ≥ 2 and 0 ≤ i ≤ i′ ≤ n, E*_n|F_{i′}/n − F_i/n|⁴ ≤ 2¹⁴((i′ − i)/n)².
+
+The plan is short. Theorem I holds conditionally on g_j, so it gives a one-step estimate that can be iterated from any level; this yields (a). For tightness, the fourth moment under the uniform law is small enough to pay for the change of law.
+
+### 8.1 One step and its iteration (uniform law, conditioned on g_j)
+
+Put ϑ₀ = artanh(1/3) = ½ log 2.
+
+**Lemma 6.** Let 0 < μ ≤ ϑ₀ and 2 ≤ j ≤ j + k ≤ n. There is a number ν, depending on g_j, with E[e^{−μZ_{j+k}} | g_j] = e^{−νZ_j} and
+
+1/μ + k/2 ≤ 1/ν ≤ 1/μ + k/2 + μ + 2 log(1 + kμ/2).  (8)
+
+*Proof.* *Size of the factors in (6).* Let ϑ ≤ ϑ₀ and t = tanh ϑ ≤ 1/3. A determined node of height 1 has |ρ| = t². By induction every determined node of odd height has |ρ| ≤ t²: if this holds up to some odd height, a determined node of the next even height has |ρ| ≤ 2t²/(1 − t⁴) ≤ 2.03t², and a determined node of the odd height after that has |ρ| ≤ (2.03t²)² ≤ 4.13t⁴ ≤ 0.46t². So each factor in (6) is 1 + ε_y with |ε_y| ≤ t⁴ ≤ 1/81.
+
+*Number of factors.* A determined node of odd height 2i − 1 has at least 2^i fixed quartets below it: both children are determined, and for i ≥ 2 each of them has a determined child of height 2i − 3. So a node of Con of height 2i has at least 2^{i+1}. Nodes of one height have disjoint subtrees, hence |Con| ≤ Σ_{i≥1}Z_j/2^{i+1} = Z_j/2. Since |log(1 + ε)| ≤ |ε|/(1 − 1/81) for |ε| ≤ 1/81, the logarithm of the product in (6) is at most 0.51t⁴Z_j in absolute value.
+
+*One step.* Σ_Qs_Q = Z_{j+1} − Z_j. So (6) with ϑ = μ gives, with φ_±(μ) = μ − log cosh μ ± 0.51 tanh⁴μ,
+
+e^{−φ₊(μ)Z_j} ≤ E[e^{−μZ_{j+1}} | g_j] ≤ e^{−φ₋(μ)Z_j}.  (9)
+
+From μ²/2 − μ⁴/12 ≤ log cosh μ ≤ μ²/2 and tanh μ ≤ μ we get φ_±(μ) = μ − μ²/2 + κμ⁴ with −0.51 ≤ κ ≤ 0.6. Then
+
+1/φ_± − 1/μ − 1/2 = μ³(1/4 − κμ(1 + μ/2))/(μφ_±).
+
+For μ ≤ ϑ₀ we have μ(1 + μ/2) ≤ 0.4067. So the bracket lies in [0.005, 0.46], and φ_± ≥ μ(1 − μ/2 − 0.51μ³) ≥ 0.8μ. Hence 1/μ + 1/2 ≤ 1/φ_±(μ) ≤ 1/μ + 1/2 + μ. In particular φ₊ and φ₋ map (0, ϑ₀] into itself.
+
+*Iteration.* g_i determines g_{i−1}. Apply (9) at the levels j + k − 1, …, j, each time with the new argument in (0, ϑ₀], and use the tower property: E[e^{−μZ_{j+k}} | g_j] lies between exp(−φ₊^{∘k}(μ)Z_j) and exp(−φ₋^{∘k}(μ)Z_j). Let μ_i be the i-th iterate of either map. Then 1/μ_i ≥ 1/μ + i/2, and 1/μ_k ≤ 1/μ + k/2 + Σ_{i<k}μ_i ≤ 1/μ + k/2 + μ + ∫₀^k dx/(1/μ + x/2). So both iterates satisfy (8). If Z_j > 0, the ν defined by the equality lies between them, and (8) is an interval condition. If Z_j = 0, all later Z vanish, and we take ν = φ₊^{∘k}(μ). ∎
+
+**Lemma 7.** Let ω_k(μ) = μ/(1 + kμ/2).
+- (a) For every A there is C_A such that for n ≥ A/ϑ₀, 0 ≤ μ ≤ A/n and 2 ≤ j ≤ j + k ≤ n, |E[e^{−μZ_{j+k}} | g_j] − e^{−ω_k(μ)Z_j}| ≤ C_AZ_j/n².
+- (b) There is an absolute constant C with |Pr(Z_{j+k} = 0 | g_j) − e^{−2Z_j/k}| ≤ C(1 + log k)k^{−2}Z_j for 2 ≤ j < j + k ≤ n.
+
+*Proof.* We use |e^{−aZ} − e^{−bZ}| ≤ |a − b|Z for a, b, Z ≥ 0.
+(a) For μ = 0 both sides are 1. For μ > 0, (8) gives 0 ≤ ω_k(μ) − ν = ω_k(μ)ν(1/ν − 1/ω_k(μ)) ≤ ω_k(μ)²(μ + 2 log(1 + kμ/2)) ≤ (A/n)²(A + 2 log(1 + A/2)).
+(b) Let M = ϑ₀/2 and let ν(M), ν(2M) be the numbers of Lemma 6. By (8), 1/ν ≥ k/2 and 1/ν = k/2 + O(1 + log k) for both, so |ν − 2/k| = O((1 + log k)/k²). Now Pr(Z_{j+k} = 0 | g_j) = E[e^{−MZ_{j+k}} | g_j] − E[e^{−MZ_{j+k}}; Z_{j+k} ≥ 1 | g_j]. For Z ≥ 1, e^{−MZ} ≤ (e^{−MZ} − e^{−2MZ})/(1 − e^{−M}). So the last term is at most (e^{−ν(M)Z_j} − e^{−ν(2M)Z_j})/(1 − e^{−M}) = O((1 + log k)k^{−2})Z_j. The first term is e^{−ν(M)Z_j}. ∎
+
+### 8.2 Proof of Theorem J(a)
+
+Finitely many n can be absorbed in the constant. So let j_i = ⌊nt_i⌋ and take n so large that 2 ≤ j₁ < … < j_m < n and that Lemma 7(a) applies below. Constants depend on the t_i and on a bound for the a_i and r. Put W(b) = Π_ie^{−a_iX^n_{t_i}}·e^{−bX^n_1} for b < ∞ and W(∞) = Π_ie^{−a_iX^n_{t_i}}·1{F_n = 0}. We claim, for b = r and for b = ∞,
+
+E W(b) = 1 − V(b)/n + O((log n)/n²) (uniform law).  (10)
+
+*Proof of (10).* Condition on g_{j_m}. For b < ∞ the last factor is e^{−(4b/n)Z_n}. By Lemma 7(a) its conditional mean is e^{−ηZ_{j_m}} + O(Z_{j_m}/n²) with η = ω_{n−j_m}(4b/n). For b = ∞ use Lemma 7(b): η = 2/(n − j_m), with error O((log n)/n²)Z_{j_m}, because n − j_m ≥ (1 − t_m)n. All other factors lie in [0, 1] and are functions of g_{j_m}, and E Z_j = 1/4 by Theorem C. So the replacement costs O((log n)/n²) in E W(b). The factor at level j_m is now e^{−μ_mZ_{j_m}} with μ_m = 4a_m/n + η = O(1/n). Condition on g_{j_{m−1}}, use Lemma 7(a), and so on down to level 2. With μ_{i−1} = 4a_{i−1}/n + ω_{j_i−j_{i−1}}(μ_i) for i = m, …, 2 and μ₀ = ω_{j₁−2}(μ₁), and since Z₂ is 1 with probability 1/4 and 0 otherwise,
+
+E W(b) = E e^{−μ₀Z₂} + O((log n)/n²) = 1 − (1 − e^{−μ₀})/4 + O((log n)/n²) = 1 − μ₀/4 + O((log n)/n²).
+
+There are m + 1 replacements, and μ_i = O(1/n) throughout. In the variable β = nμ/4 the map ω_k is β ↦ v_{k/n}(β), and 2/(n − j_m) corresponds to v_{(n−j_m)/n}(∞). The times (j_i − j_{i−1})/n, (j₁ − 2)/n and (n − j_m)/n differ from t_i − t_{i−1}, t₁ and 1 − t_m by O(1/n). The map v_τ(β) has Lipschitz constant 1 in β and at most 2β² in τ (for β = ∞ use τ ≥ (1 − t_m)/2). So nμ₀/4 = V(b) + O(1/n), which is (10).
+
+*Change of law.* On {F_n = 0} we have X^n_1 = 0. So Π_ie^{−a_iX^n_{t_i}}·e^{−rX^n_1}·1{F_n > 0} = W(r) − W(∞), with mean (V(∞) − V(r))/n + O((log n)/n²) under the uniform law. For a_i = r = 0 we have V(0) = 0 and V(∞) = v₁(∞) = 1/2, so Pr(F_n > 0) = 1/(2n) + O((log n)/n²), in agreement with Theorem F. Divide. The factor 2n turns the error into O((log n)/n). ∎
+
+### 8.3 Proof of Proposition 2
+
+(a) *One step.* Let ξ = Σ_Qs_Q = Z_{j+1} − Z_j. Both sides of (6) are analytic in ϑ, so Taylor coefficients at 0 can be compared. Every ρ at height ≥ 1 is O(ϑ²): this holds at height 1 and is preserved by the rules. At odd height ≥ 3, ρ is a product of two values at even height ≥ 2, so it is O(ϑ⁴). For y ∈ Con of height 2 both children have height 1, so ρ_{y0}ρ_{y1} = ±tanh⁴ϑ. For y ∈ Con of height ≥ 4 this product is O(ϑ⁸). Let c_± be the number of nodes of Con of height 2 with sign ±. Each has four fixed quartets below it, so c₊ + c₋ ≤ Z_j/4. With cosh(ϑ)^Z = 1 + Zϑ²/2 + (3Z² − 2Z)ϑ⁴/24 + O(ϑ⁶) we read off, given g_j,
+
+E ξ = 0, E ξ² = Z_j, E ξ³ = 0, E ξ⁴ = 3Z_j² − 2Z_j + 24(c₊ − c₋) ≤ 3Z_j² + 4Z_j.  (11)
+
+*k steps.* Fix j, write Z = Z_j and Δ_i = Z_{j+i} − Z_j, and let all means be conditional on g_j. Write Δ_{i+1} = Δ_i + ξ with ξ the increment from level j + i, condition on g_{j+i} and use (11).
+- E Δ_i = 0, so E Z_{j+i} = Z, and E Δ_{i+1}² = E Δ_i² + E Z_{j+i}. So E Δ_i² = iZ.
+- E Δ_{i+1}³ = E Δ_i³ + 3E[Δ_iZ_{j+i}] = E Δ_i³ + 3E Δ_i² = E Δ_i³ + 3iZ. So E Δ_i³ = (3/2)i(i − 1)Z.
+- E Δ_{i+1}⁴ ≤ E Δ_i⁴ + 6E[Δ_i²Z_{j+i}] + 3E Z_{j+i}² + 4E Z_{j+i}, where E[Δ_i²Z_{j+i}] = iZ² + (3/2)i(i − 1)Z and E Z_{j+i}² = Z² + iZ.
+
+Summing over i < k, E Δ_k⁴ ≤ 3k²Z² + (3k³ − 7.5k² + 8.5k)Z, and the last bracket is at most 4k³ because k² + 7.5k − 8.5 ≥ 0 for k ≥ 1.
+
+(b) By Theorem C, E F_n = 1 and E F_n² = 4n − 4. By the Cauchy–Schwarz inequality Pr(F_n > 0) ≥ (E F_n)²/E F_n².
+
+(c) Let 2 ≤ i < i′ = i + k ≤ n. Under the uniform law E Z_i = 1/4 and E Z_i² = (i − 1)/4, so by (a) E|Z_{i′} − Z_i|⁴ ≤ (3/4)k²(i − 1) + k³ ≤ k²(i + k) ≤ nk². *Change of law:* for any W ≥ 0, E*_nW ≤ E W/Pr(F_n > 0) ≤ 4n·E W by (b). So E*_n|F_{i′}/n − F_i/n|⁴ ≤ 4n·256·nk²/n⁴ = 1024(k/n)². If i < i′ ≤ 2, then F_{i′} − F_i ≤ 3 on survival, and 81/n⁴ ≤ 81(k/n)². If i < 2 < i′, use |a + b|⁴ ≤ 8a⁴ + 8b⁴ at level 2; the bound is 8·81/n⁴ + 8·1024((i′ − 2)/n)² ≤ (162 + 8192)(k/n)² for n ≥ 2. All these are at most 2¹⁴(k/n)². ∎
+
+### 8.4 Proof of Proposition 1
+
+For x > 0 the Markov property and (7) give, in the notation of Theorem J(a), 𝐄_x[exp(−Σa_iX_{t_i} − rX₁)] = e^{−xV(r)}, and the same with 1{X₁ = 0} in place of e^{−rX₁} is e^{−xV(∞)}. Hence
+
+𝐄_x[exp(−Σa_iX_{t_i} − rX₁) | X₁ > 0] = (e^{−xV(r)} − e^{−xV(∞)})/(1 − e^{−x/2}) → 2(V(∞) − V(r)) as x ↓ 0.  (12)
+
+*Tightness.* From −log 𝐄_ye^{−aX_τ} = y(a − 2τa² + 4τ²a³ − 8τ³a⁴ + …) the cumulants of orders 2 and 4 are 4τy and 192τ³y, so 𝐄_y(X_τ − y)⁴ = 48τ²y² + 192τ³y. Also 𝐄_xX_s = x and 𝐄_xX_s² = x² + 4sx. For 0 < x ≤ 1 and 0 ≤ s ≤ s + τ ≤ 1 this gives 𝐄_x|X_{s+τ} − X_s|⁴ ≤ 48τ²·5x + 192τ²x = 432τ²x. As 𝐏_x(X₁ > 0) = 1 − e^{−x/2} ≥ 3x/8, the conditioned fourth moment is at most 1152τ². So by Kolmogorov's criterion the laws 𝐏_x(· | X₁ > 0), 0 < x ≤ 1, are tight on C[0, 1]. Every limit point as x ↓ 0 has X₀ = 0 and, by (12), the same transforms at every finite set of times in (0, 1]. These determine the law, so the limit 𝐐 exists.
+
+*Description.* Take m = 1, t₁ = t and r = 0 in (12): 𝐄_𝐐e^{−aX_t} = 2(v_t(a + 1/(2(1−t))) − v_t(a)). Now v_t(a) = 1/(2t) − (1/(4t²))/(a + 1/(2t)), 1/(a + c) = ∫₀^∞e^{−(a+c)x}dx and 1/(2t) + 1/(2(1−t)) = 1/(2t(1−t)). So this is ∫e^{−ax}q_t(x)dx. With a₁ = 0 and general r, (12) is 1 − 2v₁(r) = 1/(1 + 2r), the transform of the exponential law of mean 2. For x > 0, 𝐏_x(· | X₁ > 0) is Markov on (0, 1) with the stated kernels, since H_t(y) = 𝐏_y(X_{1−t} > 0). For continuous f₀, f₁ with compact support in (0, ∞), x ↦ ∫p_{t−s}(x, dy)H_t(y)f₁(y)/H_s(x) is continuous on (0, ∞). So the two-time identity passes to the limit x ↓ 0, and in the same way the identity for finitely many times. As q_s gives no mass to 0, such test functions are enough. ∎
+
+*Remark.* 𝐏_x is the law of the squared Bessel process of dimension 0, and its transform by h(x) = x is that of dimension 4. So 𝐐 is the law of the squared Bessel process R of dimension 4 started at 0, reweighted by 2/R₁. This is standard and is not used.
+
+### 8.5 Proof of Theorem J(b)
+
+*Interpolation.* Let 0 ≤ s < t ≤ 1. If s and t lie in one cell [j/n, (j+1)/n], then E*_n|Y^n_t − Y^n_s|⁴ ≤ (n(t − s))⁴·2¹⁴/n² ≤ 2¹⁴(t − s)², as n(t − s) ≤ 1. Otherwise split at the first and the last lattice point in [s, t] and use |a + b + c|⁴ ≤ 27(a⁴ + b⁴ + c⁴) and Proposition 2(c): E*_n|Y^n_t − Y^n_s|⁴ ≤ 81·2¹⁴(t − s)². Moreover Y^n_0 = 1/n. So by Kolmogorov's criterion the laws of Y^n under Pr*_n are tight on C[0, 1].
+
+*Distance.* X^n_t = Y^n_{⌊nt⌋/n}, so sup_t|X^n_t − Y^n_t| ≤ max_{j<n}|F_{j+1} − F_j|/n. By Proposition 2(c), E*_n[max_j|F_{j+1} − F_j|⁴/n⁴] ≤ Σ_{j<n}2¹⁴/n² = 2¹⁴/n → 0.
+
+*Identification.* Let 𝐐′ be a limit point of the laws of Y^n under Pr*_n. It is a law on C[0, 1] with X₀ = 0. By the distance estimate and (a), its transforms at any finite set of times in (0, 1] are 2(V(∞) − V(r)), and by (12) these are those of 𝐐. So 𝐐′ = 𝐐, and Y^n → 𝐐 in law on C[0, 1]. The Skorokhod distance is at most the uniform distance, so X^n → 𝐐 in law on D[0, 1]. ∎
+
+**What was used.** The path theorem needs from (6) that the signs have conditional mean 0 and total variance Z_j, and that the dependence between quartets enters only at fourth order, through at most Z_j/2 nodes. It says nothing about which fixed leaves share ancestors; that is the subject of §9. A rate on path space is not proved.
+
+## 9. The split depths of k marked fixed leaves (added in version 2)
+
+Theorems C, E and H concern two fixed leaves. We now take any fixed number k of them. (There is no Theorem K, since K is the Kolakoski sequence.)
+
+**Depth vectors.** Order the leaves lexicographically. For k ≥ 1 and 𝐞 = (e₁, …, e_{k−1}) let N_{n,𝐞}(g) be the number of k-tuples x₁ < … < x_k of leaves fixed by g such that the common prefix of x_i and x_{i+1} has length exactly e_i, for every i. For k = 1, 𝐞 is empty and N_{n,𝐞} = F_n. For k = 2, N_{n,(e)} = C_{n,e}/2, since C_{n,e} counts ordered pairs.
+
+At its first split a k-tuple is cut into its part with next bit 0 and its part with next bit 1. So the minimum of 𝐞 occurs exactly once. Call 𝐞 *admissible* if it is empty, or if its minimum is attained at exactly one index i and both (e₁, …, e_{i−1}) and (e_{i+1}, …, e_{k−1}) are admissible. If 𝐞 is not admissible, no k-tuple of leaves has this vector. For k = 4 admissible means e₁ ≠ e₂, e₂ ≠ e₃, and e₂ < e₁ if e₁ = e₃. In an admissible vector each index names one split of the tree spanned by the k leaves. Call an admissible 𝐞 *doubled* if some split, at depth e say, has a further split on both sides and both of these next splits have depth e + 1. For k = 4 doubled means e₁ = e₃ = e₂ + 1.
+
+**Laws and changes of law.** Three laws occur.
+- The uniform law on G_n: Pr and E.
+- The *k-tilted law*: the uniform law with density C(F_n, k)/E C(F_n, k), where C(·, ·) is a binomial coefficient, then a uniform k-set of leaves fixed by g. It gives every pair (g, k-set of fixed leaves) the same mass. For k = 2 it is the pair-tilted law with the order of the pair forgotten.
+- The *survivor k-set law*: the uniform law conditioned on F_n ≥ k, without a tilt, then a uniform k-set of leaves fixed by g. Under this law and k ≤ 8, n ≥ 3 the condition is just F_n > 0, by §9.3.
+
+In the last two laws list the k-set as x₁ < … < x_k and let D = (D₁, …, D_{k−1}) be its depth vector.
+
+**Theorem L (exact means; uniform law).** Let k ≥ 1 and n ≥ 3, and let 𝐞 be admissible with all e_i ≤ n − 4.
+- (a) If 𝐞 is not doubled, E N_{n,𝐞} = 2^{k−1}.
+- (b) In all cases E N_{n,𝐞} ≤ 2^{4k−3}.
+- (c) If k = 4 and e₁ = e₃ = e₂ + 1, then E N_{n,𝐞} = 16.
+
+So for four marks the mean is 8 for every triple of depths ≤ n − 4 that a binary tree allows, except on the line e₁ = e₃ = e₂ + 1, where it is 16.
+
+**Corollary (uniform law).** With r = n − 3 ≥ 1, E[F_n(F_n−1)(F_n−2)(F_n−3)] = 192r³ + 528r² + 732r + 18. For n = 3 the value is 210. For every fixed k, E C(F_n, k) = (2n)^{k−1}(1 + O_k(1/n)).
+
+**Theorem M (uniform limit; k-tilted law).** Fix k ≥ 2. The total variation distance between the law of D and the uniform law on {0, …, n−1}^{k−1} is O_k(1/n). So D/n converges in law to k − 1 independent uniform variables on [0, 1]. With probability 1 − O_k(1/n) the D_i are distinct, and then each of their (k−1)! orders has probability 1/(k−1)! + O_k(1/n). In particular, for k = 4 the first split of the four leaves is two against two (D₂ smallest) with probability 1/3 + O(1/n), and one against three with probability 2/3 + O(1/n).
+
+**Theorem N (joint with the size; k-tilted law).** Fix k ≥ 2. Then (F_n/n, D/n) converges in law to (X₀ + Σ_{i<k}(1 − T_i)X_i, T₁, …, T_{k−1}), where the T_i are uniform on [0, 1], X₀, …, X_{k−1} are Gamma variables of shape 2 and scale 2, and all of them are independent. The limit of F_n/n is the Gamma law of shape k + 1 and scale 2.
+
+**Theorem O (survivor k-set law).** Fix k ≥ 2. Then D/n converges in law to the law on [0, 1]^{k−1} with density
+
+k·2^k∫₀^∞u^{k−1}(1 + 2u)^{−2}Π_{i=1}^{k−1}(1 + 2(1 − t_i)u)^{−2}du.
+
+This is a symmetric mixture of product laws, and not a law of independent uniforms. For k = 4 the factor in front is 64. In the limit all (k−1)! orders of the D_i are still equally likely.
+
+For k = 2, Theorems N and O give the limits in Theorems E and H.
+
+The limit laws in Theorems M, N and O are the known ones for critical branching [HJR, HPP]; see §12. What is added is that they hold for G_n, where the two subtrees below a fixed vertex are dependent, together with Theorem L and the rate in Theorem M.
+
+### 9.1 Lift and join
+
+Put Ω = 2ℤ₂ × 2ℤ₂ with its Haar probability measure. By (II), Pr(𝓔) = 1/4 and F_j(g) > 0 implies g ∈ 𝓔 for j ≥ 2.
+
+*Given 𝓔, (χ, d) is uniform on Ω.* The closed image of (π, χ): P → Δ × ℤ₂ contains (ρ, 1) and (σ, 0), hence their commutator, which is (ρ^{±2}, 0), hence every (ρ^t, s) with t ≡ s mod 2. As d ≡ χ mod 2, these are all its elements with α = 0. Its Haar measure restricted to the open subgroup of elements with t and s even is Haar measure on Ω.
+
+For a function R ≥ 0 on G_j, j ≥ 2, that vanishes when F_j = 0, let [R](b, t) be the conditional mean of R given g ∈ 𝓔, χ(g) = b, d(g) = t. It is a function on Ω. Integrals below are for the Haar probability measures on Ω and on 2ℤ₂. Put
+
+R^χ(b) = ∫[R](b, t)dt, R^d(t) = ∫[R](b, t)db, so that ∫R^χ = ∫R^d = 4E R.
+
+From functions on level j we form functions on level j + 1; (u, v) are the sections of w:
+- the *lift* (LR)(w) = 1{α(w) = 0}(R(u) + R(v)), which is the lift of §4 for ε = 0, now without the assumption of symmetry;
+- the *join* (R₁ ∗ R₂)(w) = 1{α(w) = 0}R₁(u)R₂(v).
+
+They vanish when F_{j+1} = 0. Let Ω′ = {(c, δ) ∈ Ω : c ≡ δ mod 4}, a subgroup of mass ½.
+
+**Lemma 8.** Let j ≥ 2. [R₁ ∗ R₂] and [LR] vanish off Ω′. For (c, δ) ∈ Ω′ put b = (3c − δ)/2 and b′ = (3c + δ)/2. Then
+
+[R₁ ∗ R₂](c, δ) = ∫[R₁](b, t)[R₂](b′, −t)dt, [LR](c, δ) = R^χ(b) + R^χ(b′).
+
+Moreover E LR = E R and E(R₁ ∗ R₂) = ⅛∫R₁^d(t)R₂^d(−t)dt.
+
+*Proof.* Let w be Haar on S₁. If one of u, v is in 𝓔, so is the other, since α(u) = α(v) and, if α(u) = 0, d(v) = −d(u) by Lemma 1. So both functions vanish unless u ∈ 𝓔, an event of probability ¼ by (I). On this event (χ(u), d(u)) is uniform on Ω. By (III), given all of u, χ(v) is uniform on 2ℤ₂. So (χ(u), d(u), χ(v)) is uniform on (2ℤ₂)³. Given u and χ(v), v has Haar measure conditioned on its values of π and χ, so R₂(v) has conditional mean [R₂](χ(v), −d(u)). Taking then the mean over u given (χ(u), d(u)),
+
+E[R₁(u)R₂(v) | χ(u) = b, d(u) = t, χ(v) = b′] = [R₁](b, t)[R₂](b′, −t).
+
+In the same way R(u) has conditional mean [R](b, t) and R(v) has conditional mean [R](b′, −t). By (1), χ(w) = (b + b′)/3 and d(w) = b′ − b. The map (b, b′) ↦ ((b + b′)/3, b′ − b) is an injective continuous homomorphism on (2ℤ₂)², with image Ω′: if c = (b + b′)/3 and δ = b′ − b, then 3c − δ = 2b ∈ 4ℤ₂, so c ≡ δ mod 4; conversely, for (c, δ) ∈ Ω′ the numbers (3c ∓ δ)/2 lie in 2ℤ₂. So given u ∈ 𝓔, (χ(w), d(w)) is uniform on Ω′, and t = d(u) is uniform and independent of it. If w ∈ 𝓔 and (χ(w), d(w)) ∈ Ω′, then χ(u) = (3χ(w) − d(w))/2 is even, so d(u) is even, and α(u) = χ(w) mod 2 = 0; so u ∈ 𝓔. Hence {w ∈ S₁, u ∈ 𝓔} = {w ∈ 𝓔, (χ(w), d(w)) ∈ Ω′}. This gives the two formulas. For the means multiply by Pr(S₁) = ½: E LR = ½·2·E R, and E(R₁ ∗ R₂) = ½·¼·∭[R₁](b, t)[R₂](b′, −t) db db′ dt. ∎
+
+**Lemma 9 (one lift smooths).** Let R′ = LR, on level j + 1, and m = E R. Then R′^χ and R′^d are the constant 4m on 2ℤ₂. Hence [L²R] = 8m·1_{Ω′}. In the sup norm, ‖[L^iR]‖ ≤ 2‖[R]‖ for all i ≥ 0.
+
+*Proof.* Fix b ∈ 2ℤ₂ and let t run over the class b + 4ℤ₂, of mass ½. Since 3b ∓ b ∈ 4ℤ₂, 3b ∓ t runs uniformly over 4ℤ₂, so (3b ∓ t)/2 is uniform on 2ℤ₂ for each sign. By Lemma 8, R′^χ(b) = ½·2·∫R^χ = 4m. Now fix t and let b run over t + 4ℤ₂. Again 3b ∓ t is uniform on 4ℤ₂, so R′^d(t) = 4m. Lemma 8 applied to R′ gives [L²R] = 8m on Ω′ and 0 off Ω′. The bound is trivial for i = 0 and clear from Lemma 8 for i = 1. For i ≥ 2, L^{i−2}R has mean m, so [L^iR] = 8m·1_{Ω′}, and 8m = 2∫[R] ≤ 2‖[R]‖. ∎
+
+**Lemma 10.** For j ≥ 3, F_j = LF_{j−1}, E F_j = 1, [F_j] = 8·1_{Ω′} and F_j^χ = F_j^d = 4.
+
+*Proof.* F_j = LF_{j−1} holds because a fixed leaf lies below a fixed first bit. By (II), [F₂] = 4 on Ω, so E F₂ = 1 and F₂^χ = 4. Lemma 8 gives [F₃] = 8·1_{Ω′}. Lemma 9 with m = 1 gives the rest. ∎
+
+### 9.2 Proof of Theorem L
+
+*Recursion.* Sort a k-tuple counted by N_{n,𝐞} by its first bits. Write 𝐞 − 1 for the vector with all entries lowered by 1. A nonempty tuple of fixed leaves forces α = 0. So
+
+N_{n,𝐞} = L N_{n−1,𝐞−1} if min 𝐞 ≥ 1; N_{n,𝐞} = N_{n−1,𝐞′−1} ∗ N_{n−1,𝐞″−1} if min 𝐞 = 0 is attained at the index i,  (13)
+
+with 𝐞′ = (e₁, …, e_{i−1}) and 𝐞″ = (e_{i+1}, …, e_{k−1}); an empty vector stands for one mark, F_{n−1}. If all e_i ≤ n − 4, then at a split of depth e the two subtrees have height n − e − 1 ≥ 3. So Lemma 10 applies to every single mark that occurs.
+
+(b) We show ‖[N_{n,𝐞}]‖ ≤ 2^{4k−1} by induction on k. For k = 1 it is 8. For k ≥ 2, N_{n,𝐞} = L^e(R₁ ∗ R₂) with e = min 𝐞 and R₁, R₂ counts for i and k − i marks. By Lemma 8, ‖[R₁ ∗ R₂]‖ ≤ ‖[R₁]‖·‖[R₂]‖, and by Lemma 9 all the lifts together cost one factor 2. So the bound is 2·2^{4i−1}·2^{4(k−i)−1} = 2^{4k−1}. Then E N_{n,𝐞} ≤ ¼·2^{4k−1}.
+
+(a) Lifts keep means, so E N_{n,𝐞} = E(R₁ ∗ R₂). If 𝐞 is not doubled, at least one of R₁, R₂ is a single mark or a lift; otherwise both are joins, and both next splits have depth e + 1. Say it is R₂; the other case is the same. By Lemmas 9 and 10, R₂^d is the constant 4E R₂. By Lemma 8, E(R₁ ∗ R₂) = ⅛·4E R₂·∫R₁^d = 2·E R₁·E R₂. The vectors belonging to R₁ and R₂ are admissible and not doubled. So induction from E F = 1 gives 2·2^{i−1}·2^{k−i−1} = 2^{k−1}.
+
+(c) Here N_{n,𝐞} = L^{e₂}(R ∗ R) with R = F_m ∗ F_m and m = n − e₂ − 2 ≥ 3. By Lemmas 8 and 10, on Ω′ [R] = 64∫1{b ≡ t}1{b′ ≡ −t}dt with congruences mod 4. As −t ≡ t mod 4 for even t, this is 32·1{b ≡ b′ mod 4} = 32·1{δ ∈ 4ℤ₂}. For (c, δ) ∈ Ω′ with δ ∈ 4ℤ₂ also c ∈ 4ℤ₂. So R^d(t) = 16·1{t ∈ 4ℤ₂}, and E(R ∗ R) = ⅛·256·½ = 16. ∎
+
+*What the shared coordinate does.* R^d is the conditional mean of the pair count with split depth 0, given the dihedral coordinate. Its mean over 𝓔 is 8, but it is carried by half of 𝓔. So ∫R^d(t)R^d(−t)dt is twice the product of the means. One lift on either side removes this completely.
+
+*Remark (one level deeper).* Part (a) holds for all e_i ≤ n − 3, and for k = 4 the doubled triple (n−3, n−4, n−3) (n ≥ 4) has mean 8, not 16. Now single marks F₂ also occur. By (II), [F₂] = 4 on Ω, so F₂^d = 4 = 4E F₂, and the proof of (a) is unchanged; the lifts in it start at level ≥ 2. For the triple, R = F₂ ∗ F₂ has [R] = 16·1_{Ω′} and R^d = 8, so E(R ∗ R) = ⅛·64 = 8. (This remark is due to the reader who checked this section.)
+
+### 9.3 Proof of the corollary
+
+**Octets.** For n ≥ 3 the leaves fixed by g form full blocks of 8 leaves with a common prefix of length n − 3. Indeed, let a leaf be fixed and let w be the section of g at its prefix of length n − 3. Then F₃(w) > 0. But F₃ = LF₂ = 1{α = 0}·4(1_𝓔(u) + 1_𝓔(v)) takes only the values 0 and 8, since u ∈ 𝓔 iff v ∈ 𝓔 (proof of Lemma 8).
+
+Let q_l be the mean number of l-sets of fixed octets. Choosing one leaf in each octet, 8^lq_l = Σ_𝐞E N_{n,𝐞} over the vectors 𝐞 of length l − 1 with all entries ≤ n − 4, of which there are r values for each entry. By Theorem L:
+- 8q₁ = 1 and 64q₂ = 2r;
+- 512q₃ = 4r(r − 1), as the admissible pairs are those with e₁ ≠ e₂ and none is doubled;
+- 4096q₄ = 8r(r−1)(r−2) + 8·r(r−1)/2 + 8(r−1): triples of distinct depths, triples e₁ = e₃ > e₂, and the extra 8 for each of the r − 1 doubled triples.
+
+A set of four fixed leaves meets 4, 3, 2 or 1 octets. So E C(F_n, 4) = 4096q₄ + 3·28·64·q₃ + (2·56·8 + 28²)q₂ + 70q₁ = 4096q₄ + 42r(r − 1) + 52.5r + 8.75 = 8r³ + 22r² + 30.5r + 0.75. Multiply by 24. For n = 3, F₃ = 8 with probability 1/8, and 24·70/8 = 210.
+
+*General k.* The number of vectors in {0, …, n−4}^{k−1} with two equal entries or two entries that differ by 1 is O_k(n^{k−2}). All other vectors are admissible and not doubled. By Theorem L(a), (b), 8^kq_k = (2n)^{k−1} + O_k(n^{k−2}). A k-set of fixed leaves that meets only l < k octets is determined by these octets up to at most 2^{8l} choices. So the mean number of such sets is O_k(Σ_{l<k}q_l) = O_k(n^{k−2}). These are exactly the k-sets with some depth ≥ n − 3. Together
+
+E C(F_n, k) = (2n)^{k−1} + O_k(n^{k−2}).  (14) ∎
+
+### 9.4 Proof of Theorem M
+
+Under the k-tilted law all pairs (g, k-set) have the same mass, so the probability of D = 𝐞 is E N_{n,𝐞}/E C(F_n, k). Let 𝒟 be the set of 𝐞 ∈ {0, …, n−4}^{k−1} whose entries differ pairwise by at least 2. On 𝒟 this probability is 2^{k−1}/E C(F_n, k) = n^{−(k−1)}(1 + O_k(1/n)), by Theorem L(a) and (14). The complement of 𝒟 in {0, …, n−1}^{k−1} has O_k(n^{k−2}) elements, so its uniform mass is O_k(1/n). Hence 𝒟 has tilted mass 1 − O_k(1/n), and its complement has tilted mass O_k(1/n). So the total variation distance is O_k(1/n). The order of the entries is a function of D, and under the uniform law on the grid each strict order has probability 1/(k−1)! + O_k(1/n). For k = 4, D₂ is the smallest in 2 of the 6 orders. ∎
+
+### 9.5 Proof of Theorem N
+
+Write E_k for the mean under the k-tilted law. Let m ≥ 0 and let h be continuous on [0, 1]^{k−1}. For k marked fixed leaves, C(F_n − k, m) counts the sets of m further fixed leaves. Let m₀, …, m_k be the numbers of further leaves before, between and after the marked ones, so Σm_i = m. The common prefix length of two leaves is the minimum of the adjacent ones between them. So if 𝐞 is the depth vector of all k + m leaves, then D_i is the minimum of the m_i + 1 entries of 𝐞 between the i-th and the (i+1)-st marked leaf. Hence
+
+E_k[C(F_n − k, m)h(D/n)] = (E C(F_n, k))^{−1}Σ_{m₀+…+m_k=m}Σ_𝐞E N_{n,𝐞}·h(block minima/n),
+
+where 𝐞 runs over the vectors of length k + m − 1. By (14) and Theorem M for k + m marks, the inner sum is (2n)^{k+m−1}(𝐄h(block minima of independent uniforms) + o(1)). The minimum of m_i + 1 independent uniforms has density (m_i + 1)(1 − t)^{m_i}, and the blocks are disjoint. So
+
+E_k[(m!)^{−1}(F_n/n)^mh(D/n)] → 2^mΣ_{m₀+…+m_k=m}∫h(t)Π_{i=1}^{k−1}(m_i + 1)(1 − t_i)^{m_i}dt.  (15)
+
+Here m!·C(F_n − k, m) was replaced by F_n^m. The difference is a polynomial in F_n of degree < m, and after division by n^m its mean tends to 0, by induction on m.
+
+Multiply the right side of (15) by (−s)^m and sum over m, for |s| < ½. The end blocks m₀ and m_k give a factor (1 + 2s)^{−1} each, and the result is ∫h(t)(1 + 2s)^{−2}Π_{i<k}(1 + 2(1 − t_i)s)^{−2}dt. This is 𝐄[e^{−sX}h(T)] for the limit (X, T) in the theorem. So (15) says that all mixed moments converge to those of (X, T). For h = 1 the transform is (1 + 2s)^{−2}(∫₀¹(1 + 2ts)^{−2}dt)^{k−1} = (1 + 2s)^{−(k+1)}, the Gamma law of shape k + 1 and scale 2, which has exponential moments. So the sequence is tight, and by uniform integrability from the next moments any weak limit has the same mixed moments. For h ≥ 0 the measure 𝐄[1{X ∈ ·}h(T)] is determined by its moments, as it is at most sup h times the Gamma law. So the weak limit is unique. ∎
+
+### 9.6 Proof of Theorem O
+
+By Theorem F, Pr(F_n > 0) ~ 1/(2n). By Theorem G, F_n/n given F_n > 0 converges in law to the exponential law of mean 2, which has no atom at 0. So Pr(F_n ≥ k | F_n > 0) → 1, and both statements hold as well under the condition F_n ≥ k. *Change of law:* on pairs (g, k-set), the survivor k-set law has density E C(F_n, k)/(Pr(F_n ≥ k)·C(F_n, k)) with respect to the k-tilted law. With X_n = F_n/n and (14) this is
+
+(2n)^{k−1}·2n·k!/(n^kX_n^k)·(1 + o(1)) = 2^kk!·X_n^{−k}(1 + o(1)), uniformly on {X_n ≥ ε} for every ε > 0.
+
+By Theorem N, for continuous h the survivor means of h(D/n)1{X_n ≥ ε} converge to 𝐄[2^kk!X^{−k}h(T)1{X ≥ ε}]. The survivor mass of {X_n < ε} tends to 1 − e^{−ε/2}. First n → ∞, then ε → 0. No mass is lost: X has density x^ke^{−x/2}/(k!2^{k+1}), so 𝐄[2^kk!X^{−k}] = ∫₀^∞½e^{−x/2}dx = 1. Now insert X^{−k} = ∫₀^∞(u^{k−1}/(k−1)!)e^{−uX}du and the transform from §9.5. This gives the density. It is symmetric in t₁, …, t_{k−1} and ties have limiting mass 0, so all orders are equally likely in the limit. ∎
+
+The two laws differ clearly. For k = 4 each D_i/n is uniform in the limit under the 4-tilted law; under the survivor law its limit density is 1/5 at t = 0 and unbounded as t → 1.
+
+## 10. Checks and controls
+
+`check.sh` (Python 3 with NumPy, about ten seconds) does the following. It builds the group on 9 levels from the letter maps alone and compares V_{2m+2} with the cuts of D_m for m ≤ 3, and (3) with a full list of the kernels for m ≤ 2. It enumerates G_n for n ≤ 6 and confirms Theorem C and the law of F_n. With a recursion on (χ, d), in floating point, it computes E[C_{n,k}e^{−εF_n}] up to n = 18 and Pr(F_n > 0) up to n = 14, and tests Lemmas 4 and 5 and Theorems D and F. It tests (6) for all elements of G₂, …, G₅ with a fixed leaf, from a full list of G_{j+1}.
+
+For version 2 two scripts are added. For §8, `path.py` confirms Proposition 2(a) for every g_j with 2 ≤ j < j + k ≤ 6 and Proposition 2(b), (c) for n ≤ 6, exactly, and compares the transform in Theorem J(a) at the times 1/3, 2/3, 1 with its limit for n ≤ 18, in floating point; the error times n/log n stays below 0.72 in six cases. For §9, `marks.py` confirms Theorem L for k ≤ 5 and n ≤ 6 from full lists of G_n, and for k ≤ 4 and n = 7 from G₆ and Lemma 1; it also confirms the corollary, the remark in §9.2, and Lemma 10 by classes mod 4. From the exact means, n times the total variation distance in Theorem M for k = 4 lies between 6.1 and 11.4 at n = 320.
+
+For small n the split law of Theorem H is still far from its limit: at n = 6, Pr(D/n ≥ ½) = 0.595 against 0.773. The same is true for four marks: under the 4-tilted law the first split is two against two with probability 1627/3947 = 0.412 at n = 7, against 1/3.
 
 **Controls.** *All tree automorphisms.* There V_j is the full space, u and v are independent, F_n is a Galton–Watson process with 0 or 2 children, and the same proofs run with E replaced by the whole space: E C_{n,k} = 1 for every k, so E F(F − 1) = n; in Theorem D the front factor 4 becomes 1, and in Theorems D and E 2λ becomes λ/2. *The binary odometer.* Its level group is cyclic of order 2ⁿ and acts freely, so F_n ∈ {0, 2ⁿ}, and under the pair-tilted law D stays bounded in probability. There (III) fails: u determines v.
 
-## 9. What is not proved
+**Controls for §§8 and 9.** *All tree automorphisms.* The swap bits are independent and the units are single vertices, so the proof of Theorem J runs from level 0 with Con = ∅. F_{j+1} − F_j has conditional variance F_j, the limit has generator ½x∂²ₓ, and the survival probability is ~ 2/n. In §9 the sections are independent and Haar, so E N_{n,𝐞} = 2^{−(k−1)} for every admissible 𝐞 with all e_i ≤ n − 1, doubled or not, and the limit of D/n is the same. So the limit law of the depths does not see the dependence in G_n. For k = 4 the dependence is visible only at finite level (the factor 2 on doubled vectors, and smaller means when a depth is n − 2 or n − 1; for n = 5, 6, 7 these are at most 4) and in the constants (8 against 1/8, and Gamma scale 2 against ½). *The binary odometer.* An element with a fixed leaf is the identity, so on survival F_j = 2^j for all j ≤ n, and F_n/n → ∞. The formula (6) fails, since given g_j all swap bits on the fixed set are equal. The k-tilted law gives all its mass to the identity. Two uniform different leaves have a common prefix of length ≥ l with probability at most 2^{−l}, so D/n → 0 in probability. Lemma 9 fails, because R(u) + R(v) = 2R(u) keeps all information about u.
 
-- The split of three or more fixed leaves; a rate in Theorem H; the best constants.
+## 11. What is not proved
+
+- A rate in Theorems H, N and O, or a rate on path space in Theorem J(b); uniformity of Theorem J(a) as the times approach 0, 1 or each other; the best constants.
+- A closed formula for the means of all doubled depth vectors with k ≥ 5. The recursion of Lemma 8 computes each of them.
+- The joint law of the path (F_j) and the split depths. Theorem N gives the depths jointly with the endpoint only.
 - Theorem G is stated for λ in compact sets.
 - Theorem B is a statement about one level kernel at a time. We say nothing about several levels jointly.
 - No sampling rule, bias bound or recurrence statement for K follows from anything here. K is one sequence, and products of letter maps read along K are not known to resemble uniform elements of G_n.
 
-## 10. Credits
+## 12. Credits
 
 - **The coordinate.** The fibre product over dihedral groups is in [MC] and [GS]. The recursion of Lemma 2 and Pr(F_n > 0) ~ 1/(2n) come from the author's earlier unpublished work.
 - **Theorem A.** We did not find the identification of level kernels with cut spaces of diamond graphs in the literature. For the spin model see the end of §3.
 - **Fixed points of tree automorphisms.** For a random element of an iterated wreath product of a transitive group H, Abért and Virág [AV, Corollary 2.6] show that the fixed vertices form a Galton–Watson tree with offspring variance r − 1, r the permutation rank of H, and that n·Pr(a vertex of level n is fixed) → 2/(r − 1). The closure of G is not of this kind, but has the same asymptotics with 4 in place of r − 1. For fixed-point proportions of self-similar groups see [FR]. We did not find a conditional limit law, or a sharp asymptotic for the survival probability, for the fixed points of a self-similar group whose fixed-point process is not Galton–Watson. An upper bound of wreath-product type is known for one non-martingale example [HZ, Theorem 1.3].
 - **Size.** For critical Galton–Watson processes with a third moment, the exponential limit holds with error O((log n)/n) in the Wasserstein distance [PR, Theorem 3.3].
-- **The pair-tilted law.** For a critical Galton–Watson process Z with offspring variance σ², Ren, Song and Sun [RSS, Theorem 1.2] realise the Z_n(Z_n − 1)-transform by a tree with two marked lines that separate at a generation uniform on {0, …, n − 1}. The size then decomposes, for Laplace transforms, into two independent contributions [RSS, Proposition 2.1]; in the limit this is X + UY with X, Y size-biased exponential of mean σ² each and U uniform, all independent [RSS, Lemma 1.3]. Theorem E is this law with σ² = 4 and U = 1 − T. The joint law of size and split generation is not stated there, but follows from the same construction by conditioning on the split generation. Sampling k particles by k marked lines is due to Harris, Johnston and Roberts [HJR]. New here, as far as we know: the law holds although the two subtrees below a fixed vertex are dependent; the exact law of D for finite n; the mixed moment; and the uniform rate at each split depth.
-- **The survivor pair law.** The limit in Theorem H is the known law of the split time of two uniform particles in a critical Galton–Watson tree with finite offspring variance: Johnston [Jo, formula (2.6) and Theorem 3.6 with k = 2] (continuous time, conditioned on at least two particles at the final time). According to that paper, Zubkov (1976) proved convergence, Durrett (1978) and Athreya (2012) gave other forms of the law, and O'Connell (1995) and Harris, Johnston and Roberts gave the formula as written. We did not open the first four of these papers, and read only the abstract of [HJR]. What is added here is that the group G, with dependent subtrees, has the same limit.
+- **The pair-tilted law.** For a critical Galton–Watson process Z with offspring variance σ², Ren, Song and Sun [RSS, Theorem 1.2] realise the Z_n(Z_n − 1)-transform by a tree with two marked lines that separate at a generation uniform on {0, …, n − 1}. The size then decomposes, for Laplace transforms, into two independent contributions [RSS, Proposition 2.1]; in the limit this is X + UY with X, Y size-biased exponential of mean σ² each and U uniform, all independent [RSS, Lemma 1.3]. Theorem E is this law with σ² = 4 and U = 1 − T. The joint law of size and split generation is not stated there, but follows from the same construction by conditioning on the split generation. Sampling k particles by k marked lines is due to Harris, Johnston and Roberts [HJR]; see below. New here, as far as we know: the law holds although the two subtrees below a fixed vertex are dependent; the exact law of D for finite n; the mixed moment; and the uniform rate at each split depth.
+- **The survivor pair law.** The limit in Theorem H is the known law of the split time of two uniform particles in a critical Galton–Watson tree with finite offspring variance: Johnston [Jo, formula (2.6) and Theorem 3.6 with k = 2] (continuous time, conditioned on at least two particles at the final time). According to that paper, Zubkov (1976) proved convergence, Durrett (1978) and Athreya (2012) gave other forms of the law, and O'Connell (1995) and Harris, Johnston and Roberts gave the formula as written. We did not open the first four of these papers. What is added here is that the group G, with dependent subtrees, has the same limit.
+- **The path of a survivor (version 2).** The limit in Theorem J is not new. For critical Galton–Watson processes conditioned on survival, Lamperti and Ney [LN] are reported to have proved convergence of the finite-dimensional laws to a diffusion, and Durrett [Du] treats conditioned functional limit theorems for Markov processes; we did not open these two papers. What is added is that the fixed vertices in G_n, which do not reproduce independently, have the same path limit. We did not find a path limit conditioned on survival for the fixed vertices of a group whose fixed-point process is not Galton–Watson.
+- **k marked leaves (version 2).** The limit laws in Theorems M, N and O are the known ones for critical branching. Harris, Johnston and Roberts [HJR] sample k uniform particles of a critical continuous-time Galton–Watson tree with offspring variance σ². Under their k-fold size bias the k − 1 scaled split times tend to independent uniform variables. Their heuristic §2.4 gives the size as Γ₀ + ΣV_iΓ_i, with V_i uniform on [0, 1] and Γ_i Gamma of shape 2 and scale σ²/2, all independent; the total is Gamma of shape k + 1. Theorem N is this law with σ² = 4 and V_i = 1 − T_i. Conditioned on at least k particles, their Theorem 4 takes k independent variables of density (1 + x)^{−2}, removes the largest, M, and sets T_i = 1 − X_i/M for the others. The density of the T_i is k∫₀^∞m^{k−1}(1 + m)^{−2}Π_{i<k}(1 + m(1 − t_i))^{−2}dm, and with m = 2u this is Theorem O. In discrete time, and also for varying environments, the same law is due to Harris, Palau and Pardo [HPP, Theorem 1.1]. Popovic [Po] describes the genealogy of a whole population by coalescence depths in planar order, as we do for the marks. For critical processes the tree of all ancestors of a surviving population (the reduced tree) was studied by Fleischmann and Siegmund-Schultze [FS], who are reported to have proved a functional limit theorem for it; not opened. New here, as far as we know: these laws hold for G_n; the exact means of Theorem L, with their exceptional line for k = 4; and the total variation rate in Theorem M.
 
 The literature searches were short.
 
@@ -271,12 +538,17 @@ The literature searches were short.
 - [AV] M. Abért, B. Virág, *Dimension and randomness in groups acting on rooted trees*, arXiv:math/0212191.
 - [BL] P. Bleher, M. Lyubich, *Julia sets and complex singularities in hierarchical Ising models*, Comm. Math. Phys. 141 (1991); arXiv:math/9201275.
 - [DIL] B. Derrida, C. Itzykson, J. M. Luck, *Oscillatory critical amplitudes in hierarchical models*, Comm. Math. Phys. 94 (1984), 115–132; hal-03285925.
+- [Du] R. Durrett, *Conditioned limit theorems for some null recurrent Markov processes*, Ann. Probab. 6 (1978), 798–828 (not opened).
+- [FS] K. Fleischmann, R. Siegmund-Schultze, *The structure of reduced critical Galton–Watson processes*, Math. Nachr. 79 (1977), 233–241 (not opened).
 - [FR] J. Fariña-Asategui, S. Radi, *On the fixed-point proportion of self-similar groups*, arXiv:2503.00185 (preprint; read in part).
 - [GS] J. Paglino, *The Kolakoski run-length decoding group*, kolakoski-results, `results/structure/group-structure`, version 3.1.
-- [HJR] S. Harris, S. Johnston, M. Roberts, *The coalescent structure of continuous-time Galton–Watson trees*, arXiv:1703.00299 (abstract read).
+- [HJR] S. Harris, S. Johnston, M. Roberts, *The coalescent structure of continuous-time Galton–Watson trees*, Ann. Appl. Probab. 30 (2020); arXiv:1703.00299 (§§1, 2 and 3.1 read).
+- [HPP] S. Harris, S. Palau, J. C. Pardo, *The coalescent structure of Galton–Watson trees in varying environments*, arXiv:2207.10923 (preprint; introduction read).
 - [HZ] J. He, Z. Zhu, *Non-martingale fixed-point processes for iterated monodromy groups*, arXiv:2403.12165 (preprint; read in part).
 - [Jo] S. Johnston, *The genealogy of Galton–Watson trees*, arXiv:1709.08500.
+- [LN] J. Lamperti, P. Ney, *Conditioned branching processes and their limiting diffusions*, Theory Probab. Appl. 13 (1968), 128–139 (not opened).
 - [Mac] N. MacAulay, *Group Theory of the Kolakoski Sequence*, arXiv:2605.14234 (preprint).
 - [MC] J. Paglino, *MacAulay's conjecture on the groups of iterated run-length decoding*, kolakoski-results, `results/structure/macaulay-conjecture`.
 - [PR] E. Peköz, A. Röllin, *New rates for exponential approximation and the theorems of Rényi and Yaglom*, Ann. Probab. 39 (2011), 587–608; arXiv:0907.2009.
+- [Po] L. Popovic, *Asymptotic genealogy of a critical branching process*, Ann. Appl. Probab. 14 (2004), 2120–2148; arXiv:math/0503577 (introduction read).
 - [RSS] Y.-X. Ren, R. Song, Z. Sun, *A 2-spine decomposition of the critical Galton–Watson tree and a probabilistic proof of Yaglom's theorem*, arXiv:1706.07125.

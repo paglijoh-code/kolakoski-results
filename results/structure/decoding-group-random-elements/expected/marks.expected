@@ -1,0 +1,30 @@
+PART 1
+n=3: depths <= -1, k <= 5: 1 vectors not doubled with mean 2^(k-1), exceptions 0 ok; doubled (k, mean): {}; E C(F,4) = 35/4 ok
+     4-tilted law: Pr(first split two against two) = 19/35 = 0.5429 (limit 1/3)
+n=4: depths <= 0, k <= 5: 2 vectors not doubled with mean 2^(k-1), exceptions 0 ok; doubled (k, mean): {}; E C(F,4) = 245/4 ok
+     4-tilted law: Pr(first split two against two) = 117/245 = 0.4776 (limit 1/3)
+     Lemma 10 by classes of (chi, d) mod 4: ok
+n=5: depths <= 1, k <= 5: 5 vectors not doubled with mean 2^(k-1), exceptions 0 ok; doubled (k, mean): {(4, '16'): 1}; E C(F,4) = 855/4 ok
+     largest depth n-3: means ['8'], triple (n-3,n-4,n-3): 8 ok; some depth n-2 or n-1: largest mean 4
+     4-tilted law: Pr(first split two against two) = 391/855 = 0.4573 (limit 1/3)
+     Lemma 10 by classes of (chi, d) mod 4: ok
+n=6: depths <= 2, k <= 5: 21 vectors not doubled with mean 2^(k-1), exceptions 0 ok; doubled (k, mean): {(4, '16'): 2, (5, '32'): 6}; E C(F,4) = 2025/4 ok
+     largest depth n-3: means ['8'], triple (n-3,n-4,n-3): 8 ok; some depth n-2 or n-1: largest mean 4
+     4-tilted law: Pr(first split two against two) = 97/225 = 0.4311 (limit 1/3)
+     Lemma 10 by classes of (chi, d) mod 4: ok
+PART 2
+dihedral quotient of G_6 of order 16
+n=7: depths <= 3, k <= 4: 44 vectors not doubled with mean 2^(k-1), exceptions 0 ok; doubled (k, mean): {(4, '16'): 3}; E C(F,4) = 3947/4 ok
+     largest depth n-3: means ['8'], triple (n-3,n-4,n-3): 8 ok; some depth n-2 or n-1: largest mean 4
+     4-tilted law: Pr(first split two against two) = 1627/3947 = 0.4122 (limit 1/3)
+PART 3
+all tree automorphisms, n=3: means of admissible triples ['1/8'] ok
+all tree automorphisms, n=4: means of admissible triples ['1/8'] ok
+n=20: n * total variation distance (k=4) lies between 4.12 and 9.46
+n=80: n * total variation distance (k=4) lies between 5.68 and 10.96
+n=320: n * total variation distance (k=4) lies between 6.11 and 11.36
+Theorem O, k=2: total mass 1.000000 ok, density of one depth at t=0: 0.333333
+Theorem O, k=3: total mass 1.000000 ok, density of one depth at t=0: 0.250000
+Theorem O, k=4: total mass 1.000000 ok, density of one depth at t=0: 0.200000
+Theorem O, k=6: total mass 1.000000 ok, density of one depth at t=0: 0.142857
+ALL CHECKS PASSED
