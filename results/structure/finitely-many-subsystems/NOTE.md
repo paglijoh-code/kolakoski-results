@@ -2,15 +2,21 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1221121221221… be the Kolakoski sequence and X_K its two-sided hull. Dekking's conjecture says that K contains every smooth word. It is not known whether X_K has only finitely many minimal subsystems. This note asks what would follow. We first show, without any hypothesis, that the space X of all two-sided smooth sequences is minimal or has infinitely many minimal subsystems. So if K contains every smooth word, "finitely many" means that X is minimal, which is also a conjecture of Dekking. If X_K has finitely many minimal subsystems, three cases remain: K is morphic, or X_K = X is minimal, or taking run lengths permutes some minimal subsystems in a cycle of a special kind, of which no example is known. In this finite case we prove three results.
+**Abstract.** Let K = 1221121221221… be the Kolakoski sequence and X_K its two-sided hull. Dekking's conjecture says that K contains every smooth word. It is not known whether X_K has only finitely many minimal subsystems. This note asks when this is so, and what would follow.
 
-1. *Frequencies.* If every word has a frequency in K, and the number of 2s among the first M letters is φM + O(M^{0.9997}) for some φ (computer-assisted; O(M^{0.563}) by hand), then there is only one minimal subsystem, and K is morphic or contains every smooth word.
-2. *Comparison at cuts.* Suppose that a letter 2 expands to comparable lengths on the two sides of each late cut of K. Then every shift-invariant probability on X_K lives on the minimal subsystems, and a single density decides whether there is more than one of them.
-3. *Complexity.* If K is not morphic, one fixed minimal subsystem has at least c·n^{1+d_K} factors of length n for every n, where 1 + d_K > 1 is the complexity exponent of K. The number of factors of K has the same order as the number of those with positive upper Banach density.
+1. *A uniform frequency.* Suppose that the letter 2 has a uniform frequency φ in the factors of K. Then K is morphic exactly when φ ≠ 1/2. If φ = 1/2, then X_K has one minimal subsystem and K contains every smooth word, or X_K has infinitely many minimal subsystems. So if K omits a smooth word, there are finitely many if and only if φ ≠ 1/2.
+2. *A criterion.* X_K has finitely many minimal subsystems if and only if each of them whose complement also lies in X_K returns to itself after taking run lengths a finite number of times.
+3. *What "finitely many" means.* The space X of all two-sided smooth sequences is minimal or has infinitely many minimal subsystems. If X_K has finitely many, then K is morphic, or X_K = X is minimal, or taking run lengths permutes some of them in a cycle of a special kind, of which no example is known.
 
-**Finiteness, the rate, the frequencies and the comparison are all open.** So nothing is decided about Dekking's conjecture, and nothing follows for the density of 2s.
+In the finite case we also prove:
 
-**Status.** Every result is proved here from the inputs listed in §§1.2 and 5.2. Two things are computer-assisted: the exponent 0.9997 in Theorem 2, through [BD, Lemma 3], and the remark on the size of d_K at the end of §5.4. *Proposition 1, Theorem 4 and Corollary 5* have had two blind readers. The first checked an earlier write-up and supplied the statement of Theorem 4 and most of Proposition 1, with a part of the proofs. The second checked the text line by line when it was still a draft section of another note, rebuilt the proofs of these three results, found no gap in them, and asked for repairs to one citation, to the statement of what is known, to the list of inputs and to some wording, which are applied. Afterwards the text was moved here, with new numbers and cross-references and with new wording at six places: the proof of Lemma 2.1(b); the citation of [OM, Lemma 4.4] in Lemma 2.2; the case of a morphic K in the proof of Proposition 1(b); the list of facts in §5.2; the choice of the word w in step 6 of §5.3; and the claim in §5.4. A third blind reader then read the whole note line by line, with these six places, and rebuilt all proofs. *Theorems 2 and 3:* these, with Lemmas 1.1, 4.1 and 4.2, have been read line by line by this third reader only. The reader found no gap and asked for repairs to one sentence of the abstract, to the credits, to two citations and to the wording, which are applied.
+4. *Frequencies.* If every word has a frequency in K, and the number of 2s among the first M letters is φM + O(M^{0.9997}) for some φ (computer-assisted; O(M^{0.563}) by hand), then there is only one minimal subsystem, and K is morphic or contains every smooth word.
+5. *Comparison at cuts.* If a letter 2 expands to comparable lengths on the two sides of each late cut of K, then every shift-invariant probability on X_K lives on the minimal subsystems, and a single density decides whether there is more than one of them.
+6. *Complexity.* If K is not morphic, one fixed minimal subsystem has at least c·n^{1+d_K} factors of length n for every n, where 1 + d_K > 1 is the complexity exponent of K.
+
+**Finiteness, a uniform frequency, the rates, the frequencies of words and the comparison are not known for K.** So nothing unconditional follows for Dekking's conjecture or for the density of 2s.
+
+**Status.** Every result is proved here from the inputs listed in §§1.2 and 5.2. Computer-assisted are the exponent 0.9997 in Theorem 2, through [BD, Lemma 3]; the computation quoted in Remark 6.1; and the remark on the size of d_K at the end of §5.4. *Version 1.* Proposition 1, Theorem 4 and Corollary 5 have had three blind readers. The first checked an earlier write-up and supplied the statement of Theorem 4, most of Proposition 1 and a part of the proofs. The second read a draft of these parts line by line. The third read the whole of version 1 line by line and rebuilt all proofs; Theorems 2 and 3, with Lemmas 1.1, 4.1 and 4.2, had this reader only. The second and the third found no gap, and their repairs are applied. *New in version 2* are §§2.3 and 3.3, the second statement of Theorem 2, the counting in §3.2, the last paragraph of §4.4, and Remark 6.1. One blind reader read all new and changed text of version 2 line by line, rebuilt its proofs, and repeated the computation of Remark 6.1 with a separate program. This reader found no gap and asked for repairs to citations, to one credit, to the scope of the computation and to the wording, which are applied.
 
 **Disclosure.** Developed with the assistance of AI research tools, directed by the author. For the checking of the proofs see the status above.
 
@@ -34,12 +40,13 @@
 
 ### 1.2 Inputs
 
-- **(In1)** [OM, Lemma 3.1(b)], [PL, Lemma 1]: DY ∈ 𝓜 for Y ∈ 𝓜, and Y ↦ DY maps 𝓜 onto 𝓜. X_K has no periodic point.
+- **(In1)** [OM, Lemma 3.1(a), (b)], [PL, Lemma 1]: DY ∈ 𝓜 for Y ∈ 𝓜, and Y ↦ DY maps 𝓜 onto 𝓜. If x ∈ X_K and x₋₁ ≠ x₀, then Dx ∈ X_K. X_K has no periodic point.
 - **(In2)** [OM, Corollary 4.2]: if X_K has at most two minimal subsystems, then K is morphic or contains every smooth word. Here only the case of one minimal subsystem is used.
 - **(In3)** [BD, Lemma 3], computer-assisted: every factor of K of length n contains n/2 letters 2, up to 0.000075n + O(1). It is used only for the exponent 0.9997 in Theorem 2.
-- **(In4)** [PL, Lemmas 2, 3 and 5, Theorem A]. A *branching past* of a subshift is a left-infinite word that is followed by both letters in it. K is not morphic if and only if X_K has infinitely many branching pasts. If K is not morphic, there is A ∈ 𝓜 with CA ⊂ X_K, and CA = A if 𝓜 is finite. If K is morphic, 𝓜 is finite. If A ∈ 𝓜 and Y = DA, each branching past of Y gives at least one of A, and two if CA = A; those from different ones are different. Used in §§2 and 5.
+- **(In4)** [PL, Lemmas 2, 3 and 5, Theorem A]. A *branching past* of a subshift is a left-infinite word that is followed by both letters in it. K is not morphic if and only if X_K has infinitely many branching pasts. If K is not morphic, there is A ∈ 𝓜 with CA ⊂ X_K, and CA = A if 𝓜 is finite. If K is morphic, 𝓜 is finite. If A ∈ 𝓜 and Y = DA, each branching past of Y gives at least one of A, and two if CA = A; those from different ones are different. Used in §§2, 3.3 and 5.
 - **(In5)** [OM, Lemma 0.2, Corollary 0.3, Lemma 3.1(b), Theorem C(c), Lemma 4.4]. Every smooth word is a factor of a word obtained from a single letter by successive expansions with suitable first letters. If K omits a smooth word, then for every A ∈ 𝓜 there is a continuous function φ with values ±1 and φ∘S = −φ on A or on DA. For A ∈ 𝓜 the map that moves to the next run start is minimal on {x ∈ A : x₋₁ ≠ x₀}. Lemma 4.4 is quoted in §2.2, where all this is used.
 - **(In6)** [DZ, Lemma 0.1 and §9.0]: if x, y ∈ X and x₋₁ ≠ x₀, then Dx ∈ X and E_a(y) ∈ X. If A is a minimal subsystem of X, so is DA. Used in §2.
+- **(In7)** [DZ, Proposition 9.2]. Let Y₀, …, Y_{p−1} be a cycle (§1.3) of minimal subsystems of X, different from {X}, with f free steps. Then f < p, and there are shift-invariant probabilities on Y₀, …, Y_{p−1}, with mean letters b₀, …, b_{p−1}, such that 2^f·∏b_i is an eigenvalue of an integer matrix, hence an algebraic integer. Used in §3.3.
 - The facts that §5 takes from our note [CE] are listed in §5.2.
 
 **What is known without the conditions of this note.** Besides (In2): if K is recurrent and X_K has at most five minimal subsystems, then K is morphic or contains every smooth word [OM, Corollary 4.3].
@@ -80,7 +87,6 @@ Part (a) has no hypothesis. It shows what finiteness means: if K contains every 
 
 **No cycle with a free step is known.** By Lemma 2.1(a) below such a cycle is either mixed, or it consists of X alone, and then X is minimal. No mixed cycle is known, and none is excluded. So case (iii) may be empty.
 
-In Theorems 2 and 3 below the conclusion is that X_K has one minimal subsystem and that K is morphic or contains every smooth word. In the second case X_K = X, and X is minimal by (a).
 
 ### 2.2 Proof
 
@@ -106,6 +112,66 @@ Now let CY_i = Y_i and CY_{i+1} = Y_{i+1}. By what we just showed, neither Y_i =
 
 *K not morphic.* By (In4) there is A ∈ 𝓜 with CA = A. So the cycle of A has a free step. If X_K = X, then X is minimal by (a), and this is (ii). If X_K ≠ X, Lemma 2.2 gives p ≥ 3 and f < p/2 for each cycle with a free step. These cycles are mixed, and this is (iii). Clearly (ii) and (iii) exclude each other. ∎
 
+### 2.3 When are there finitely many?
+
+In this subsection 𝓜 may be infinite. A member Y ∈ 𝓜 is *periodic under D* if DᵖY = Y for some p ≥ 1. A set W ⊂ X_K is *D-closed* if it is nonempty, closed and shift invariant, and Dx ∈ W for all x ∈ W with x₋₁ ≠ x₀. It is *D-minimal* if it is D-closed and contains no smaller D-closed set. By compactness and Zorn's lemma every D-closed set contains a D-minimal one. For a D-closed W let 𝓜(W) be the set of the members of 𝓜 that lie in W. If A ∈ 𝓜(W), then DA ∈ 𝓜(W).
+
+**Proposition 6 (criterion for finiteness).** *The following are equivalent.*
+- (a) *𝓜 is finite.*
+- (b) *Every member of 𝓜 is periodic under D. (No bound on the periods is asked.)*
+- (c) *Every A ∈ 𝓜 with CA ⊂ X_K is periodic under D.*
+- (d) *No A ∈ 𝓜 with CA ⊂ X_K and CA ≠ A is periodic under D, and every D-minimal subset of X_K has only finitely many minimal subsystems.*
+- (e) *There is m ≥ 3 such that no Y ∈ 𝓜 with CY ≠ Y contains a word v with |v| > m and Cv ∈ L(X_K).*
+- (f) *Every A ∈ 𝓜 with CA ⊂ X_K has a word that lies in no Y ∈ 𝓜 with CY ≠ Y.*
+
+*If (e) holds, 𝓜 has at most p_K(m) members, where p_K(m) is the number of factors of K of length m.*
+
+It is not known whether (a)–(f) hold for K. By (d) there are two ways in which 𝓜 can be infinite. Either there is a periodic A ∈ 𝓜 with CA ⊂ X_K and CA ≠ A, or there is a D-minimal set with infinitely many minimal subsystems. In the second case none of these is periodic under D: the union of the members DⁱA of a periodic A would be the whole D-minimal set.
+
+**Corollary 7.** *(a) Let A ∈ 𝓜 with CA ⊂ X_K, and let A and CA be periodic under D. Then CA = A, K is not morphic, and d_K > 0. Moreover K contains every smooth word, or A lies on a mixed cycle with p ≥ 3 and f < p/2.*
+
+*(b) Let K be not morphic and d_K = 0. Then 𝓜 is infinite, and no A ∈ 𝓜 with CA = A is periodic under D.*
+
+Here 1 + d_K is the complexity exponent of K, see §5.1.
+
+**Lemma 2.3 (lifting).** *Let W be D-closed, A, B ∈ 𝓜(W), m ≥ 3 and n ≥ 0. Suppose that each Z among A, DA, …, D^{n−1}A satisfies*
+
+  CZ = Z, *or no v ∈ L(Z) with* |v| > m *has* Cv ∈ L(W).  (2.1)
+
+*If DⁿA and DⁿB have a common word of length at least m, then A and B have a common word of length at least m + n.*
+
+*Proof.* It is enough to treat one step. Let w be a common word of DA and DB with |w| ≥ m. Then E_a(w) ∈ L(B) for some a. Its length is at least |w| + ⌊|w|/3⌋ > |w|, since 111 does not occur. One of E_a(w) and v = C(E_a(w)) is in L(A). If CA = A, both are. If CA ≠ A, then v ∉ L(A) by (2.1), since |v| > m and Cv ∈ L(B) ⊂ L(W). So E_a(w) ∈ L(A). ∎
+
+*When (2.1) holds.* If CZ ⊄ W, then Z satisfies (2.1) for all large m. For if not, there are v ∈ L(Z) of unbounded length with Cv ∈ L(W). A centred limit of the words Cv is a point of CZ ∩ W, and CZ ⊂ W by minimality, a contradiction.
+
+**Lemma 2.4.** *Let W be D-closed. If all members of 𝓜(W) satisfy (2.1) with the same m ≥ 3, then 𝓜(W) has at most as many members as L(W) has words of length m. If 𝓜(W) is infinite, there is A ∈ 𝓜(W) with CA ⊂ W such that every word of A lies in some Y ∈ 𝓜(W) with CY ≠ Y.*
+
+*Proof.* Take more members than there are words of length m. For each n two of them, A and B, are such that DⁿA and DⁿB have a common word of length m. One pair A, B occurs for infinitely many n. By Lemma 2.3 A and B have arbitrarily long common words. By compactness they meet, and A = B, a contradiction.
+
+Now let 𝓜(W) be infinite. Then no m serves for all members. So there are Y_n ∈ 𝓜(W) with CY_n ≠ Y_n and v_n ∈ L(Y_n) with |v_n| → ∞ and Cv_n ∈ L(W). Pass to a subsequence such that the centred words v_n converge to a point x. Then x and Cx are in W. Let A be a minimal subsystem in the orbit closure of x. Then A ⊂ W and CA ⊂ W, and every word of A occurs in x, so it lies in Y_n for all large n of the subsequence. ∎
+
+*Proof of Proposition 6.* We use one remark. *If A and CA are in 𝓜 and both are periodic under D, then CA = A.* Indeed D(CA) = DA, and with a common period N we get CA = D^{N−1}(D(CA)) = D^{N−1}(DA) = A.
+
+*(a) ⇒ (b), (e), (f).* By (In1) D is a permutation of 𝓜, which gives (b). By the remark CY ⊄ X_K for each Y ∈ 𝓜 with CY ≠ Y. So (2.1) holds with W = X_K and one m for the finitely many members. This is (e). If CA ⊂ X_K, then CA = A. Different members are disjoint, so a long word of A lies in no other member. This is (f).
+
+*(e) ⇒ (a), with the bound, and (f) ⇒ (a)* are Lemma 2.4 for W = X_K. *(b) ⇒ (c)* is clear.
+
+*(c) ⇒ (d).* Let A ∈ 𝓜 be periodic with CA ⊂ X_K. Then C(CA) ⊂ X_K, so CA is periodic by (c), and CA = A by the remark. Let H be D-minimal, and suppose that 𝓜(H) is infinite. Lemma 2.4 gives A ∈ 𝓜(H) with CA ⊂ H. By (c) A is periodic. The union of the members DⁱA is a D-closed subset of H, so it is H. But this finite union contains only finitely many minimal subsystems, a contradiction.
+
+*(d) ⇒ (a).* Let 𝒞 = {A, DA, …, D^{p−1}A} ⊂ 𝓜 with DᵖA = A. By (d) each Z ∈ 𝒞 has CZ = Z or CZ ⊄ X_K. So there is m = m(𝒞) ≥ 3 such that (2.1) holds with W = X_K for all Z ∈ 𝒞.
+
+*Cycles repel.* Let B ∈ 𝓜, and for infinitely many n let DⁿB have a common word of length m(𝒞) with a member of 𝒞. We claim that B ∈ 𝒞. This member is DⁿA_n for some A_n ∈ 𝒞. By Lemma 2.3 A_n and B have a common word of length at least m + n. One A ∈ 𝒞 is A_n for infinitely many n. So A and B meet, and B = A.
+
+*Every B ∈ 𝓜 is periodic.* Let Λ be the set of all limits of points x_k ∈ D^{n_k}B with n_k → ∞. It is nonempty, closed and shift invariant. It is D-closed: if x_k → x and x₋₁ ≠ x₀, then x_k has a run start at 0 for large k, and Dx_k → Dx. Each word of L(Λ) lies in L(DⁿB) for infinitely many n. Let H ⊂ Λ be D-minimal. By (d) 𝓜(H) is finite, and D maps it into itself. So it contains a set 𝒞 as above. A word of length m(𝒞) of a member of 𝒞 lies in DⁿB for infinitely many n. Hence B ∈ 𝒞.
+
+*𝓜 is finite.* Otherwise there are different A₁, A₂, … in 𝓜 and points x_k ∈ A_k that converge to a point x. The orbit closure of x contains some A ∈ 𝓜. It is periodic. Let 𝒞 be the set of its images. A word of A of length m(𝒞) occurs in x, so it lies in A_k for all large k. As A_k is periodic, DⁿA_k = A_k for infinitely many n. So A_k ∈ 𝒞 for all large k, a contradiction. ∎
+
+*Proof of Corollary 7.* (a) CA = A by the remark in the last proof. So A lies on a cycle with a free step. Theorem 4, whose proof does not use this subsection, gives d_K > 0, and by the first sentence of Corollary 5 K is not morphic. Let K omit a smooth word. Then X_K ≠ X. The proof of Lemma 2.2, and that of [OM, Lemma 4.4] which it quotes, use from there on only this one cycle, not that 𝓜 is finite. So p ≥ 3 and f < p/2, and the cycle is mixed.
+
+(b) If 𝓜 were finite, Corollary 5 would give d_K > 0. The rest is (a). ∎
+
+*Remark.* Let W ⊂ X be nonempty, closed and shift invariant, with Dx ∈ W for all x ∈ W with x₋₁ ≠ x₀. By (In6) the proofs of (b) ⇒ (c) ⇒ (d) ⇒ (a), (e) ⇒ (a) and (f) ⇒ (a) hold for W in place of X_K. Only (a) ⇒ (b), (e), (f) uses that D maps 𝓜 onto 𝓜. For W = X this is Lemma 2.1(b). So X is minimal if and only if every minimal subsystem of X is periodic under D, by Proposition 1(a).
+
 ## 3. Frequencies
 
 ### 3.1 Statement
@@ -117,7 +183,7 @@ The *frequency* of a word w is the limit of #{i < M : w occurs at cut i of K}/M 
 - (ii) *there is a number φ with #{i ≤ M : K_i = 2} = φM + O(M^{0.9997});*
 - (iii) *every word has a frequency (no rate is asked).*
 
-*Then X_K has exactly one minimal subsystem, and K is morphic or contains every smooth word. (Computer-assisted, through [BD, Lemma 3]. With O(M^{0.563}) in (ii) no computation is needed.)*
+*Then X_K has exactly one minimal subsystem, and K is morphic or contains every smooth word. More precisely, suppose only (i) and (ii). If X_K has more than one minimal subsystem, then no word that lies in the language of one of them and not in the language of another has a frequency in K. (Computer-assisted, through [BD, Lemma 3]. With O(M^{0.563}) in (ii) no computation is needed.)*
 
 None of (i)–(iii) is known. Even the existence of the frequency of 2 is open. The law is counting cuts in prefixes of K.
 
@@ -131,13 +197,45 @@ Put θ = log 1.499925/log 1.500075 = 0.99975…, θ′ = 0.9997 and b = 1 + φ. 
 
 *A positive share.* By (ii), x_{k+1} = b·x_k + O(y_k^{θ′}) and y_{k+1} = b·y_k + O(y_k^{θ′}). The relative errors are O(y_k^{θ′−θ}). They are summable, because θ′ < θ and y_k grows exponentially. So the ratio x_k/y_k is multiplied in each step by a positive factor 1 + O(y_k^{θ′−θ}), and it stays above some c″ > 0.
 
-*Counting.* Let N be such that different members have no common word of length N. Let F(M) be the number of cuts i < M at which a word of length N of L(A) starts. By (iii), F(M) = φ_A·M + o(M) for some φ_A. Let k be a multiple of the length of the cycle of A. By Lemma 1.1, K(P^k(s), P^k(e)] ∈ L(A). So
+*Counting.* Let A ≠ B be members, let v ∈ L(A) and v ∉ L(B), and suppose that v has a frequency ψ. Let F(M) be the number of cuts i < M at which v occurs. So F(M) = ψM + o(M). Let k be a multiple of the length of the cycle of A. By Lemma 1.1, K(P^k(s), P^k(e)] ∈ L(A). By minimality v occurs in every word of L(A) of some length g. So
 
-  x_k − N ≤ F(y_k) − F(y_k − x_k) = φ_A·x_k + o(y_k).
+  x_k/g − O(1) ≤ F(y_k) − F(y_k − x_k) = ψ·x_k + o(y_k).
 
-As x_k ≥ c″y_k, φ_A = 1. If B ≠ A were another member, then φ_B = 1 in the same way. But no word of length N lies in L(A) and in L(B), so φ_A + φ_B ≤ 1. So A is the only member, and [OM, Corollary 4.2] applies.
+As x_k ≥ c″y_k and x_k → ∞, ψ ≥ 1/g > 0. Now take a stay in L(B) instead, and multiples k of the length of the cycle of B. Then v does not occur in the k-th image. So ψ·x_k + o(y_k) = O(1), and ψ = 0, a contradiction. This proves the second statement.
+
+*Under (iii).* If A ≠ B are members, then L(A) ⊄ L(B), since otherwise A ⊂ B and A = B. So there is a word v as above, and it has no frequency. Hence there is only one member, and [OM, Corollary 4.2] applies.
 
 *Without computation.* A factor of K of length n contains neither 111 nor 222, so its sum lies between (4/3)n − 1 and (5/3)n + 1. The same proof works with θ = log(4/3)/log(5/3) = 0.5631… and θ′ = 0.563. ∎
+
+### 3.3 A uniform frequency
+
+**Theorem 8.** *Suppose that the letter 2 has a uniform frequency φ in K: the largest value of ||w|₂/n − φ| over the factors w of K of length n tends to 0, where |w|₂ is the number of 2s in w.*
+- (a) *If φ ≠ 1/2, then K is morphic, X_K has finitely many minimal subsystems, and 1 + φ is an irrational algebraic integer.*
+- (b) *If φ = 1/2, then K is not morphic, and no minimal subsystem of X_K other than X is periodic under D. So one of two things holds:*
+  - *X_K = X is minimal, and it is the only minimal subsystem;*
+  - *X_K has infinitely many minimal subsystems. Then there is a D-minimal set H ⊂ X_K with infinitely many minimal subsystems, none of them periodic under D, and with some A ∈ 𝓜(H) also CA ∈ 𝓜(H).*
+
+*In particular, let K omit a smooth word. Then X_K has finitely many minimal subsystems if and only if φ ≠ 1/2.*
+
+So if X_K has finitely many minimal subsystems and 2 has a uniform frequency, then K is morphic or contains every smooth word: for this conclusion a uniform frequency can replace (ii) and (iii) of Theorem 2. It is not known whether 2 has a uniform frequency in K. No computation is used. The hypothesis is worst case over the factors of K. We use it only for shift-invariant probabilities on minimal subsystems of X_K.
+
+*Proof.* *Invariant probabilities.* **[Change of law:** from the worst factor of K to a uniform site under an invariant probability.**]** Let μ be a shift-invariant probability on X_K. The mean of |x[0, n)|₂/n is μ[2], and it tends to φ. So μ[2] = φ, and all shift-invariant probabilities on X_K have the mean letter b = 1 + φ.
+
+*Periodic members.* Let A ∈ 𝓜 be periodic under D with A ≠ X, let p be the length of its cycle and f the number of free steps. By (In7) f < p, and
+
+  2^f·b^p is an algebraic integer.  (3.1)
+
+If b = 3/2, this number is 3^p/2^{p−f}, which is rational and not an integer. So for φ = 1/2 no such A exists.
+
+*K morphic.* By (In4) 𝓜 is finite. So D permutes it, and each member is periodic. No cycle has a free step (proof of Proposition 1(b)), so no member is X, and f = 0 in (3.1). By the last paragraph φ ≠ 1/2. By (3.1) b^p, and hence b, is an algebraic integer. If b were rational, it would be an integer. But 4/3 ≤ b ≤ 5/3, since K has no factor 111 or 222.
+
+*K not morphic.* By (In4) there is A ∈ 𝓜 with CA ⊂ X_K. If μ is a shift-invariant probability on A, its image under C is one on CA, and it gives the letter 2 the mass 1 − μ[2]. So φ = 1 − φ and φ = 1/2. This proves (a), and in (b) that K is not morphic.
+
+*Number.* Let φ = 1/2. If 𝓜 is finite, each member is periodic, so it is X, and X_K = X is minimal. If 𝓜 is infinite, (d) of Proposition 6 fails. If its first condition failed, there would be a periodic A ∈ 𝓜 with CA ≠ A. Then A ≠ X, which is impossible. So there is a D-minimal H ⊂ X_K with infinitely many minimal subsystems. None of them is periodic under D (see after Proposition 6). Lemma 2.4 gives A and CA in 𝓜(H).
+
+*Last sentence.* If K omits a smooth word, then X_K ≠ X. So 𝓜 is infinite if φ = 1/2, and finite if φ ≠ 1/2 by (a). ∎
+
+The proof uses that 3/2 is not an integer. Over the alphabet {1, 3} the mean letter of a complementary pair is 2, and (3.1) says nothing.
 
 ## 4. A comparison at cuts
 
@@ -210,7 +308,7 @@ with C independent of k.
 
 *Contradiction.* Take Y = A and let k run through the multiples of its cycle length. By Lemma 1.1 the k-th image of the stay lies in L(A), so x_k − N ≤ F(y_k) − F(y_k − x_k) = φ·x_k + o(x_k) and φ = 1. Take Y = B and let k run through the multiples of the cycle length of B. The k-th image lies in L(B), so none of its factors of length N is in L(A). Hence φ·x_k + o(x_k) = F(y_k) − F(y_k − x_k) ≤ N and φ = 0. ∎
 
-(CR_K) is used in this part only to get a positive share of the prefix for one stay in A and one in B.
+(CR_K) is used in this part only to get a positive share of the prefix for one stay in A and one in B. This share is also all that the counting in §3.2 needs. So the second statement of Theorem 2 holds with (CR_K) in place of (ii): *if X_K has finitely many, but at least two, minimal subsystems and (CR_K) holds, then no word that lies in the language of one of them and not in that of another has a frequency in K.*
 
 ## 5. Complexity
 
@@ -237,7 +335,7 @@ No such cycle is known (§2.1). If X_K = X is minimal, the bound is that of [CE,
 
 "The same order" means that the quotients lie between two positive constants for all n ≥ 1. The *parity column* of depth k at the cut i ≥ 0 of K is the string (i mod 2, P(i) mod 2, …, P^{k−1}(i) mod 2). No computation is used.
 
-*What it says.* In the finite case the bound without the logarithm, p₊(n) ≥ c·n^{1+d_K}, always holds, and K is morphic if and only if d_K = 0. So if K is not morphic and d_K = 0, then X_K has infinitely many minimal subsystems. In case (ii) of Proposition 1, p_K(n) is the number of all smooth words, and the lower bound in (a) is [CE, Theorem 4]. All that is new for a K that is not morphic concerns case (iii). There (5.1) and f/p < 1/2 give d_K < log 2/(2·log(4/3)) < 1.205, while the smooth words have an exponent of at least 1 + log 2/log(3/2) = 2.7095…. So a K of this kind has fewer factors of length n than there are smooth words, by a power of n.
+*What it says.* In the finite case the bound without the logarithm, p₊(n) ≥ c·n^{1+d_K}, always holds, and K is morphic if and only if d_K = 0. If K is not morphic and d_K = 0, see Corollary 7(b). In case (ii) of Proposition 1 the lower bound in (a) is [CE, Theorem 4], so for a K that is not morphic only case (iii) is new. There (5.1) and f/p < 1/2 give d_K < log 2/(2·log(4/3)) < 1.205, while the smooth words have an exponent of at least 1 + log 2/log(3/2) = 2.7095…. So a K of this kind has fewer factors of length n than there are smooth words, by a power of n.
 
 ### 5.2 Facts from the note on the exponent
 
@@ -372,21 +470,32 @@ With (5.10) this proves (c). ∎
 
  1.70944·max f/p ≤ d_K ≤ 1.70959·max f/p.
 
-So d_K < 0.8548 in case (iii) of Proposition 1. By [CE, Theorem 6(b)] the bound for p₊ without the logarithm was known in the finite case, with this computation, unless f/p < 1/20513 for every cycle. Corollary 5 needs no computation. If two cycles have nearly the same f/p, the larger one need not be the one that gives d_K; we do not claim it.
+So d_K < 0.8548 in case (iii) of Proposition 1. Corollary 5 needs no computation. If two cycles have nearly the same f/p, the larger one need not give d_K.
 
 ## 6. What is open
 
-- **Finiteness.** It is not known whether X_K has only finitely many minimal subsystems. Theorems 2 and 3 and the second part of Corollary 5 assume it.
-- **Mixed cycles.** It is not known whether a mixed cycle exists. If none exists, the finite case is "K is morphic, or X_K = X is minimal". There is no mixed cycle if every invariant probability on X gives the letter 2 the mass 1/2 [DZ, Proposition 9.2]; this is not known. The smallest cycle that Lemma 2.2 leaves open has p = 3 and f = 1.
+- **Finiteness.** It is not known whether X_K has only finitely many minimal subsystems. Theorems 2 and 3 and the second part of Corollary 5 assume it. Proposition 6 gives equivalent forms and lists the two ways in which it can fail.
+- **A uniform frequency.** It is not known whether 2 has a uniform frequency in K. If it has the uniform frequency 1/2 and K omits a smooth word, the D-minimal set H of Theorem 8 exists. We cannot exclude it.
+- **Mixed cycles.** It is not known whether a mixed cycle exists. If none exists, the finite case is "K is morphic, or X_K = X is minimal". There is no mixed cycle if every invariant probability on X gives the letter 2 the mass 1/2 [DZ, Proposition 9.2]; this is not known. The smallest cycle that Lemma 2.2 leaves open has p = 3 and f = 1, see Remark 6.1.
 - **The rate and the frequencies in Theorem 2.** It is not known whether the frequency of 2 in K exists, with or without a rate, nor whether longer words have frequencies.
-- **The cut comparison.** (CR) and (CR_K) are open. We have neither a proof nor a counterexample. Equivalent forms, and a class of proofs that cannot work, are in [LC].
-- **The density in Theorem 3(b).** Under the other hypotheses it is equivalent to the conclusion that there is one minimal subsystem.
+- **The cut comparison.** (CR) and (CR_K) are open. Equivalent forms, and a class of proofs that cannot work, are in [LC].
 - **Infinitely many minimal subsystems.** In this case we do not know whether p_K(n) and p₊(n) have the same order, nor whether d_K is the supremum of the numbers a of Theorem 4, nor whether there is a cycle with a free step at all.
+- **Shares and invariant probabilities.** How much of K can lie in one minimal subsystem, for any number of them, and how many invariant probabilities a member of a cycle can have, is studied in our note [LL].
 - We know no implication between the hypotheses of Theorem 2 and those of Theorem 3. If X_K has one minimal subsystem, it remains open which of the two alternatives, morphic or every smooth word, holds.
 
-**Laws.** Lemmas 1.1 and 4.2 are statements about every late cut or site of K; no law occurs. §§3.2 and 4.4 count cuts in prefixes of K. §4.3 counts in the worst word of L(X_K). This bound holds for every word, so it passes to every invariant probability, and in §4.4 to the counts along prefixes of K. The first letters of expansions are nowhere assumed to be random, and no law on ancestors is used. §2 has no law. §5 counts words, records and columns, each once. The auxiliary law on the records of one depth in (F5) is used only to count. An invariant probability is used in §5 only to see that the words of a minimal subsystem have positive upper Banach density; for different words different windows of K may be used. Everything else in §5 holds for every occurrence.
+**Remark 6.1 (three minimal subsystems).** *Suppose that K is not morphic, omits a smooth word, and X_K has exactly three minimal subsystems. Then there are arbitrarily long words u such that P(s) and P²(s) are constant mod 2 at all late starts s of u in K, while the pair (s, P³(s)) takes all four values mod 2. Each value is taken at a cut s such that infinitely many cuts s′ have Pʲ(s′) ≡ Pʲ(s) mod 2 for all j ≥ 0.* We do not know whether this can happen. In a computation no factor of K of length at most 400 has P(s) constant mod 2 at its starts s with 100 ≤ s < 8.8·10⁷ (`code/parity.cpp`; factors without a start there are not tested). This does not exclude the words u: they may be longer, or P(s) may become constant only later.
 
-**Tests.** `check.sh` runs two programs. `code/stays.py` tests Lemma 4.1, the two formulas for f_n(s) and the counts of §§4.3–4.4 on small cases, and prints the two values of θ. It also prints the largest ratio L_n(x)/L_n(Cx) for n = 14, which is 3.818. In [LC, §8] it is 3.862 for n = 22. These numbers say nothing about large n. `code/cycle.py` tests (F2), steps 2 and 4 of §5.3, the claim in §5.4 and Lemma 5.1 on small cases, and the constants of §5. No mixed cycle is known, so none can be tested. No test is used in a proof.
+*Proof.* *The cycle.* By Proposition 1(b) and Lemma 2.2 the members form one cycle with p = 3 and f = 1. Let Y₀ → Y₁ be the free step. Bits are added mod 2. Let β and β₂ be the bits with E_{1+β(y)}(y) ∈ Y₂ for y ∈ Y₁ and E_{1+β₂(x)}(x) ∈ Y₀ for x ∈ Y₂ (step 1 of §5.3), and put c(y) = β₂(E_{1+β(y)}(y)). By the proof of [OM, Lemma 4.5], c(Cy) + c(y) + β(y) is a constant κ on Y₁. Replace y by Cy and add: β(Cy) = β(y).
+
+*Two constant bits.* For z ∈ Y₀ put a(z) = β(E₁(z)). As E₁(z), shifted by z₀, is E₂(Sz) = C(E₁(Sz)), and as β changes under each shift by one place, a(Sz) = a(z) + z₀. So a takes both values, since z contains a 1. Choose z with a(z) = κ, and let u be a long word that z reads from place 0 on. Let u start at a cut s ≥ s₀. By Lemma 1.1 the first images of this stay lie in L(Y₁), L(Y₂) and L(Y₀). The first image reads y = E₁(z) or Cy, by the parity of s. So P(s) ≡ β(y) = β(Cy) = κ. And P²(s) is c(y) or c(Cy); these are equal, since β(y) = κ.
+
+*Four values.* Given bits e and b, let z₁ = E_{1+e}(z) ∈ Y₁, let z₂ ∈ Y₂ and z₃ ∈ Y₀ be the next two expansions, and z₄ = E_{1+b}(z₃) ∈ Y₁. A long central block of z₄ occurs in K at arbitrarily late places. Read the lengths of its complete runs, four times. This gives a late cut s at which u starts, such that place 0 of z₄ is at the cut P⁴(s), with s ≡ e and P³(s) ≡ b.
+
+*Repetition.* By the proof of [OM, Proposition 4.6] there are a word W, which begins with a word of length L of a member A, and infinitely many cuts t ≥ s₀ at which W starts, such that for every n the parity of Pⁿ(t) and the word K(Pⁿ(t), Pⁿ(t + |W|)] do not depend on t. For large n with A^{(n)} = Y₁ this word contains, by minimality, the blocks of z₄ for all four pairs (e, b). Going back four steps from such a block we get a cut s = P^{n−4}(t) + d, where d does not depend on t. Then Pʲ(s) − P^{n−4+j}(t) is the length of the j-fold image of d fixed letters, and it does not depend on t either. So all these cuts s, one for each t, have the same parities of Pʲ(s) for all j. ∎
+
+**Laws.** Lemmas 1.1 and 4.2 hold at every late cut or site of K. §§3.2 and 4.4 count cuts in prefixes of K. §3.3 assumes a worst-case bound over all factors of K, and so has it for all invariant probabilities on X_K. §4.3 counts in the worst word of L(X_K); this passes to every invariant probability, and in §4.4 to prefixes of K. §2 and Remark 6.1 have no law; the computation there counts starts in one prefix of K. §5 counts words, records and columns, each once. The auxiliary law in (F5) is used only to count, and an invariant probability only to see that the words of a minimal subsystem have positive upper Banach density. No first letters of expansions are assumed to be random, and no law on ancestors is used.
+
+**Tests.** No proof uses a test. `check.sh` runs four programs on small cases. `code/parity.cpp` makes the computation of Remark 6.1. `code/criterion.py` tests one step of Lemma 2.3 and the numbers in §3.3. `code/stays.py` tests Lemma 4.1, the formulas for f_n(s) and the counts of §§4.3–4.4, and prints θ. It also prints the largest ratio L_n(x)/L_n(Cx) for n = 14, which is 3.818; in [LC, §8] it is 3.862 for n = 22. This says nothing about large n. `code/cycle.py` tests (F2), steps 2 and 4 of §5.3, the claim in §5.4, Lemma 5.1 and the constants of §5. No mixed cycle is known, so none can be tested.
 
 ## 7. Credits
 
@@ -395,23 +504,29 @@ So d_K < 0.8548 in case (iii) of Proposition 1. By [CE, Theorem 6(b)] the bound 
 - *Invariant probabilities on minimal parts.* For non-primitive tiling substitutions, all ergodic invariant probabilities are supported on minimal components [CS, Theorem A]. Theorem 3(a) is an analogue for K, with an open hypothesis in place of the substitution.
 - *Locked steps* are the case of [DZ, Lemma 9.4] in which the letter of an expansion is a continuous function of the point. Step 1 of §5.3 repeats its proof.
 - *Frequencies.* That the frequency of 2 exists and is 1/2 is asked by Keane [Ke]. Dekking studied a measure that should describe the frequencies of all words of K [De].
-- *Complexity of cycles.* That a branching past has two lifts at a free step is [PL, Lemma 3], and [PL, §2(b)] has the lower bound c·n^{1/p} for p_K(n+1) − p_K(n) in the finite case. [CE, Corollary 7] has d_K ≥ 1/p in the finite case, and the text after it says that then K is morphic if and only if d_K = 0, with a computation for one direction. Corollary 5 needs none. For a proper minimal subsystem Y of X on a cycle, [DZ, Proposition 9.3] has p_Y(n) ≥ c·n^{1+(f/p)·log 2/log(79/50)}. For such Y this constant, log 2/log(79/50) = 1.515…, is better than the constant log 2/log(5/3) = 1.356… in (5.1). New in Theorem 4 are the existence of the exponent, that it is the same for all members, and the lower bound with the exact exponent. Lemma 2.1(a) is contained in [DZ, Proposition 9.2], which says f < p for a proper minimal subsystem on a cycle. Lemma 2.2 combines [OM, Lemma 4.4] and [OM, Theorem C(c)] with the argument of [OM, Corollary 4.1]. Proposition 1(a) is a topological counterpart of [SH, Theorem 3.5]: X has one ergodic invariant probability or infinitely many. Neither statement contains the other. The tree of padded words comes from Weakley and from Cassaigne and Henry (see [CE, §9]).
+- *A uniform frequency.* If K is morphic and the letter 2 has a density φ, uniform or not, then 1 + φ is an irrational algebraic integer, so φ ≠ 1/2: this is [PL, Appendix A(iii)] with its proof. New in Theorem 8 are the converse, that K is morphic if φ ≠ 1/2, and the statements on the minimal subsystems. That no proper minimal subsystem of X is periodic under D if all invariant probabilities on X give 2 the mass 1/2 is [DZ, Proposition 9.2]; the proof of (3.1) is there. A uniform frequency is also a hypothesis of [OM, Theorem 7.1(b)], with another conclusion.
+- *Finiteness.* That a compact metric space with a one-to-one positively expansive map is finite is due to Schwartzman; a short proof is in [CK]. Lemma 2.4 is similar for families without a pair A, CA. That a subshift with only finite orbits is finite is also known, see [MS].
+- *Three members.* The constant κ and the word W are those of [OM, Lemma 4.5 and Proposition 4.6].
+- *Complexity of cycles.* That a branching past has two lifts at a free step is [PL, Lemma 3], and [PL, §2(b)] has the lower bound c·n^{1/p} for p_K(n+1) − p_K(n) in the finite case. [CE, Corollary 7] has d_K ≥ 1/p in the finite case if K is not morphic; the text after it quotes the present note. For a proper minimal subsystem Y of X on a cycle, [DZ, Proposition 9.3] has p_Y(n) ≥ c·n^{1+(f/p)·log 2/log(79/50)}. For such Y this constant, log 2/log(79/50) = 1.515…, is better than the constant log 2/log(5/3) = 1.356… in (5.1). New in Theorem 4 are the existence of the exponent, that it is the same for all members, and the lower bound with the exact exponent. Lemma 2.1(a) is contained in [DZ, Proposition 9.2], which says f < p for a proper minimal subsystem on a cycle. Lemma 2.2 combines [OM, Lemma 4.4] and [OM, Theorem C(c)] with the argument of [OM, Corollary 4.1]. Proposition 1(a) is a topological counterpart of [SH, Theorem 3.5]: X has one ergodic invariant probability or infinitely many. Neither statement contains the other. The tree of padded words comes from Weakley and from Cassaigne and Henry (see [CE, §9]).
 - *Comparison at cuts.* (CR), Lemma 4.1 and the passage from (CR) to a comparison of neighbouring letters are in [LC]. New here is the use for minimal subsystems, Theorem 3.
-- *New, to our knowledge:* Proposition 1, Theorems 2, 3 and 4 and Corollary 5; in §5 the splits, which stay splits under every legal lift, and the exact exponent of every member of a cycle with a lower bound without loss. The searches were short: our notes and a few web searches.
+- *New, to our knowledge:* Propositions 1 and 6, Theorems 2, 3, 4 and 8, Corollaries 5 and 7, and Remark 6.1; in §5 the splits, which stay splits under every legal lift, and the exact exponent of every member of a cycle with a lower bound without loss. The searches were short: our notes and a few web searches.
 
 ## References
 
 Our notes (Johnny Paglino, this collection):
 - [BD] *Block discrepancy of the Kolakoski sequence*, [results/density/block-discrepancy](../../density/block-discrepancy/NOTE.md). Lemma 3.
 - [CE] *The complexity exponent of the Kolakoski sequence exists*, [results/structure/complexity-exponent](../complexity-exponent/NOTE.md). Theorems 1, 4, 6(b), Proposition 2, Lemmas 2.1, 2.2, 4.1, 4.2, Proposition 3.1(a), §§4.1, 7, 9.
-- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Prior-art section, §§0, 9.0, Lemmas 0.1, 9.3(a), 9.4, Propositions 9.2, 9.3, Remark 10.2. Lemma 0.1 and §9.0 are used in the proof of Lemma 2.1(b); the rest is for credits and remarks.
+- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Prior-art section, §§0, 9.0, Lemmas 0.1, 9.3(a), 9.4, Propositions 9.2, 9.3, Remark 10.2. Lemma 0.1 and §9.0 are used in the proof of Lemma 2.1(b) and in the remark at the end of §2.3, and Proposition 9.2 in §3.3; the rest is for credits and remarks.
 - [LC] *Comparing the two sides of a cut in iterated run-length expansions*, [results/structure/local-comparison](../local-comparison/NOTE.md). §§1.2, 1.3, 4.2, 4.6, 8, Lemmas 3 and 6, Theorem 5.
-- [OM] *If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker*, [results/structure/omission-markers](../omission-markers/NOTE.md), version 5. Lemmas 0.2, 3.1, 4.4, 4.7, Corollaries 0.3, 4.2, 4.3, Theorem C(c).
-- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemmas 1, 2, 3, 5, Theorem A, §2(b).
+- [LL] *Limit laws of the Kolakoski sequence and its minimal subsystems*, [results/structure/limit-laws](../limit-laws/NOTE.md). Not used in a proof.
+- [OM] *If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker*, [results/structure/omission-markers](../omission-markers/NOTE.md), version 5. Lemmas 0.2, 3.1, 4.4, 4.5, 4.7, Corollaries 0.3, 4.2, 4.3, Proposition 4.6, Theorems C(c), 7.1(b).
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemmas 1, 2, 3, 5, Theorem A, §2(b), Appendix A(iii).
 - [SH] *The smooth Kolakoski hull: a discrepancy–irreversibility involution, an exact discrepancy transfer, and the invariant measures*, [results/structure/smooth-hull](../smooth-hull/NOTE.md). Theorem 3.5.
 
 Literature:
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorem 1.40(ii).
+- [CK] E. M. Coven, M. Keane, *Every compact metric space that supports a positively expansive homeomorphism is finite*, IMS Lecture Notes–Monograph Series 48 (2006), 304–305; arXiv:math/0608257. (Introduction and statement of the theorem read.)
 - [CS] M. I. Cortez, B. Solomyak, *Invariant measures for non-primitive tiling substitutions*, arXiv:1007.1686. Theorem A.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
 - [Ke] M. S. Keane, *Ergodic theory and subshifts of finite type*, in *Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces* (T. Bedford, M. Keane, C. Series, eds.), Oxford University Press, 1991, 35–70.
+- [MS] T. Meyerovitch, V. Salo, *On pointwise periodicity in tilings, cellular automata and subshifts*, arXiv:1703.10013. (Abstract read only.)
