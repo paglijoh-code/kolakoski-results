@@ -1,0 +1,13 @@
+orders of G_1, ..., G_6: [2, 4, 8, 32, 256, 16384]
+PART 1
+Lemma 11 for a random R, and the exact means of families: 15 pairs of levels, exceptions 0 ok
+n=6, exact mean number of splits under the survivor law, l=1..5 levels below the families: ['7169/1023', '3073/1023', '1025/1023', '171/341', '193/1023']
+PART 2
+counting identity behind (19), for every g with at most 16 fixed leaves: 30 compositions, exceptions 0 ok
+PART 3
+matching for all survivors in G_6, k=4,8: every family has a mark in 7696 of 12276 cases, exceptions 0 ok
+PART 4
+odometer, n=10: splits of height >= 0.3: 255 in all, 12 with abscissa <= 5
+odometer, n=20: splits of height >= 0.3: 32767 in all, 3 with abscissa <= 5
+odometer, n=40: splits of height >= 0.3: 536870911 in all, 0 with abscissa <= 5
+ALL CHECKS PASSED
