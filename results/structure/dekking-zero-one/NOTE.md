@@ -40,6 +40,12 @@ Version 5 adds §12, *Addendum: the residue, version 5*, and Theorem 7′ in §9
 22. **Periodic points of the residue (Theorems 31–32).** W_N has no point of least Δ-period 1 or 2, its towers have no long alternating strings of first-child colours, and a reflection filter restricts the possible periodic histories. For any Δ-periodic point of X, a step between consecutive orbit closures has a continuous colour selector exactly when it has no fork, exactly when its input carries a continuous eigenvalue −1; in a cycle of the residue at most p − 2 of the p members carry one.
 23. **Slow guessing (Theorems 33–35).** If a Palm-fixed law on W_N predicts colours slowly, its error survives revealing the exact ancestor key, the position in its tile and the answers on the best c·log₂k phase strings at most heights k (sampling: the Palm experiment). The cause is a finite obstruction: the graphs of the phases along one tile are pairwise non-isomorphic. It also forces at least (1/27 − o(1))·k log₂k legal phase strings at a 2 at height k (a count, no measure).
 
+Version 6 adds §13, *Addendum: the central point and transitivity of residues* (see the status paragraph of version 6 in §13):
+
+24. **The central point (Theorem 36, Corollary 13.1).** The orbit closure A_K of the centred Kolakoski point z_K is the whole hull X if and only if Dekking's conjecture holds; equivalently, for every d some image of the ray 1^∞ under the two ray maps begins with 1^d 2. So condition (c) of Theorem 27 at z_K is equivalent to Dekking's conjecture, which closes the caveat left after Theorem 27; no closure of L(K) under reversal is assumed.
+25. **N as reachability (Theorem 37).** N holds if and only if every letter 2, with any infinite phase string, has among its descendants a letter 2 whose phase begins with any prescribed finite string; under N the number of generations needed is bounded uniformly.
+26. **Transitivity of residues (Theorems 38–40).** A residue (a proper subshift Y = ΔY, minimal among closed shift- and Δ-invariant sets) is spatially transitive if and only if Y and its derivative share arbitrarily long words, if and only if they share markers of phases of unbounded depth; if not, Y is a disjoint union of clopen transitive pieces permuted in one cycle by the derivative, for every lag at which long words are shared. Every residue is spatially transitive if and only if, for each n, every long enough expansion of a 2 has two adjacent stages sharing a word of length n (a worst-case test on single towers).
+
 None of these settles Dekking's conjecture, and we do not know whether Γ is 0 or 1.
 
 **Status.** Every theorem is proved here. Theorems 1–3, Corollary 1.1 and Proposition 6.1 were refereed blind by one independent referee, and Propositions 2.1–2.2 by two; the minimising-history lemma (§3) and Theorem 4 were refereed blind twice (once in an earlier form, once in the form used here); no step was found wrong and no gap was found. All referee repairs are applied, in particular: the passage from positive mass to full mass by ergodicity (§4.1, §4.4); the scope of the uniform forcing statement (§3, (v)); the up-front statement that alternative I is stronger than Dekking's conjecture (abstract and Corollary 1.1); Dekking's exact convention for finite derivatives (§0.1); the trimming loss and margins in §7. The tile-embedding lemma (Lemma 0.3), which earlier versions of this argument used as an unproved input, is proved here; the proof was written and checked by the second referee of Theorem 4. The two descriptions of the minimising history (for X in Theorem 1, for K's hull in Theorem 4) come from two refereed write-ups of one argument; joining text is marked. Text added for readability that no referee saw is marked *[Not in the refereed version]*. `check.sh` reruns the computations.
@@ -1375,7 +1381,7 @@ The search was rerun by the referee at S = 20, 22 and 24 with identical results,
 (b) ⟹ (a): Let Y ≠ X be a subshift with ΔY ⊆ Y; replacing Y by ∩_nΔⁿY we may assume ΔY = Y. Δ̂ maps spatially invariant probabilities on Y to spatially invariant probabilities on ΔY = Y (§10.0), and it is weak*-continuous, since ‖Λμ‖ = μ(𝒮) ≥ 1/2 (runs have length at most 2). The set of spatially invariant probabilities on Y is nonempty, compact and convex in a locally convex space, so the Schauder–Tychonoff theorem gives a Palm-fixed law on Y, whose support is not X.
 (a) ⟺ (c): For x ∈ X, Z_x = closure of ∪_nO(Δⁿx) is closed and shift-invariant, and ΔZ_x ⊆ Z_x because Δ(cl A) ⊆ cl Δ(A) and ΔO(z) = O(Δz); and L(Z_x) = ∪_nL(Δⁿx). So N gives Z_x = X. Conversely, a proper Y with ΔY ⊆ Y contains a spatially minimal M, and every x ∈ M is uniformly recurrent with ∪_nL(Δⁿx) ⊆ L(Y) ≠ L(X).
 (a) ⟺ (d): Z_u is closed (each condition "u ∉ L(Δⁿx)" is closed), shift-invariant and forward invariant, so N forces Z_u = ∅; conversely a proper Y with ΔY ⊆ Y omits some u and Y ⊆ Z_u.
-Finally, z_K[0, ∞) = K (Lemma 10.3(a)), so Dekking's conjecture gives L(X) = L(K) ⊆ L(z_K). If x ∈ X_K, then Δⁿx ∈ X_K and L(Δⁿx) ⊆ L(X_K) ⊆ L(K) (§0.1), so (c) at x gives L(X) ⊆ L(K). (The equivalence of (c) at z_K with Dekking's conjecture would need L(z_K) ⊆ L(K), which includes closure of L(K) under reversal; we do not know this.) ∎
+Finally, z_K[0, ∞) = K (Lemma 10.3(a)), so Dekking's conjecture gives L(X) = L(K) ⊆ L(z_K). If x ∈ X_K, then Δⁿx ∈ X_K and L(Δⁿx) ⊆ L(X_K) ⊆ L(K) (§0.1), so (c) at x gives L(X) ⊆ L(K). (The equivalence of (c) at z_K with Dekking's conjecture would need L(z_K) ⊆ L(K), which includes closure of L(K) under reversal; we do not know this.) *[Version 6: the equivalence holds, and its proof does not assume closure of L(K) under reversal; see Theorem 36 and Corollary 13.1 in §13.]* ∎
 
 *Proof of Lemma 11.3.* *[Added in version 4 and refereed separately: the source write-up obtained (vii) of Theorem 28 from a closing argument of another write-up, which is not included here; this lemma replaces it.]* At a step with a continuous selector, β_i∘S = 1 − β_i holds automatically: if E_e z ∈ Y_{i+1}, then S^{z₀}E_e z = E_{1−e}(Sz) ∈ Y_{i+1}, so β_i(Sz) = 1 − e. The lifting laws, the window matrices and the Brouwer argument of §9.8, and the proof of Theorem 11(c) from them, use only this property of β_i (with its finite radius), the inclusion E_e z ∈ Y_{i+1} for the allowed bits, ΔE_e z = z, the fact that every point has an allowed lift and both lifts are allowed at a free step (ΔY_{i+1} = Y_i, Lemma 0.1), that the lifting weights sum to 1, and the fact that the Y_i are subshifts; spatial minimality is used in §9.8 only through Lemma 9.4, which supplied the selectors. So they apply verbatim and give laws μ_i on Y_i with 2^f∏b_i an eigenvalue of a product of p nonnegative integer matrices, and λ₋^p ≤ ∏b_i ≤ λ₊^p. If every step were free, Y₀ would contain every lift of each of its points, hence every tile W_h(2; t) with p | h (every phase string occurs at a 2, §0.3), and Y₀ = X (Corollary 0.4(b)); so f < p. If λ₋ = λ₊, then λ± = 3/2 by Theorem 11(b), so ∏b_i = (3/2)^p by the inequalities just proved, and 2^f∏b_i = 3^p/2^{p−f} is a rational non-integer, which is not an algebraic integer. ∎
 
@@ -1623,6 +1629,140 @@ with n − k between 3 and s. Put D_H = max_{i≤H}max{|log(m_i/q^i)|, |log(M_i/
 ### 12.4 Where 1 and 2 enter (version 5)
 
 No 111 gives the growing margins behind the uniqueness of histories, the padded markers and their margins, the blocks 2, 21 and 211 of (12.13), and the bound 3m + 3 in Lemma 12.3(a). Runs of length at most 2 give at most two children per site, which bounds K₀ in Proposition 12.2. The odd sum 1 + 2 = 3, through the non-integer mean 3/2, gives the integrality contradiction in Lemma 12.3(b); through Lemma 11.3 it also gives the free and the singular steps of a periodic cycle used in Theorems 31 and 32(b). Reflection commutes with Δ over any alphabet, but the free/non-free split that Theorem 31 contradicts exists only because of that integrality step. The prefix-tree count of Lemma 9.9 uses only that the crossings are automorphisms of the binary tree. Over {1, 3}: the mean 2 is an integer, so Lemma 12.3(b) has nothing to contradict; every crossing is a power of C (Lemma 11.1), so all phase bits flip together; and Henry's cycle (Remark 9.1) has an empty fork set, so it has no disputed key and no free member.
+
+---
+
+## 13. Addendum: the central point and transitivity of residues, version 6
+
+*[Added in version 6 and refereed separately.]* This section adds two groups of results. §13.1 proves that the orbit closure A_K of the centred Kolakoski point is the whole hull if and only if Dekking's conjecture holds (Theorem 36). This closes the caveat at the end of the proof of Theorem 27: condition (c) of that theorem at z_K is equivalent to Dekking's conjecture (Corollary 13.1), and no closure of L(K) under reversal is assumed. A one-ray form (Theorem 36(b)) and an exact reachability form of N (Theorem 37) are also given. §13.2 treats residues, the proper subshifts Y with ΔY = Y that are minimal among closed shift- and Δ-invariant sets. Such a Y is spatially transitive if and only if Y and ΔY share arbitrarily long words, if and only if their common marker depth is infinite (Theorems 38 and 40). Whether every residue is spatially transitive reduces to a worst-case test on single towers of expansions of a 2 (Theorem 39). None of these results proves N, Dekking's conjecture, or the spatial transitivity of a residue.
+
+**Status of version 6 (§13).** *[Added in version 6.]* Theorem 36, Corollary 13.1 and Theorem 37 come from a review of the program, refereed blind once (the review's deductions; the referee wrote out the proofs, which we follow). Theorems 38 and 39 come from one write-up on the residue, and Theorem 40 from a second, each refereed blind once in the parts used here. No step of a stated result was found wrong, and no gap was found in them. Repairs applied: in Theorem 37, the credit (N ⟹ (Reach) is the marker step of Lemma 10.4 and of the proof of Theorem 9(iii); the new content is (Reach) ⟹ N and the joint statement); in Theorem 39, the wording (the statement includes the vacuous case in which N holds and no residue exists, and equal rates are needed only to identify a residue with W_N of Theorem 28). Notation was renamed to avoid clashes with earlier sections (m_Y, H(Y), Q(p), (Reach)). Omitted: the review's other deductions (on bounded distortion and uniform balance under N, on the decoder and entropy bounds of its later sections, and on rays with bounded ranks), which use inputs not proved in this note; and from the write-ups on the residue, everything except the statements below, in particular a gap theorem for a finite graph of loops, a formulation by circular words, and the results conditional on equal rates. Small additions of ours, each one line, are marked "not in the refereed version". The sampling law is stated where one appears. All statements of §13 are topological or worst-case, and none uses a probability.
+
+**Prior art for §13.** z_K is the classical two-sided fixed point built from K (§10.3, prior art). We found no treatment of residues, or of their spatial transitivity, in the literature notes we keep; for version 6 no systematic external search was run.
+
+### 13.0 Notation
+
+- z_K, A_K = O(z_K), R(d), rays, transitions, 𝒪_t(r), "t hits d for r", roots and markers are as in §§10.0–10.3. X_K is as in §0.1, and T, O(·) and the topology on subshifts as in §0.4.
+- A **double type** is a letter 2 with an infinite phase string b = b₁b₂… (§0.3); its descendants in generation j ≥ 0 are the letters of the tile word W_j(2; b₁…b_j), and the letter at position p of this word has the phase g_{W_j(2; b₁…b_j)[0,p)}(b_{j+1}b_{j+2}…) (§0.3, phases along lifts). A **double cylinder** of depth k is the set of double types whose phase begins with a fixed w ∈ {0, 1}^k; it is reached at generation j if some descendant in generation j is a letter 2 whose phase begins with w. Generation 0 (the type itself) is allowed.
+- A **residue** is a nonempty subshift Y ⊊ X with ΔY = Y that is (S, Δ)-minimal (§11.3): no nonempty closed shift-invariant Y′ ⊊ Y has ΔY′ ⊆ Y′. If N fails, a residue exists (proof of Theorem 28, existence and (i)); under N there is none. Under λ₋ = λ₊ a residue has the properties W_N of Theorem 28.
+- A subshift is **spatially transitive** if it has a dense S-orbit. For a residue Y and h ≥ 1 put
+
+  m_Y(h) = sup{|w| : x ∈ Y, w ∈ L(x) ∩ L(Δ^h x)}. (13.1)
+
+  The two occurrences of w may be at arbitrary positions, with no alignment, and the point and both positions may change with the length.
+
+### 13.1 The central point
+
+**Theorem 36 (the central point).** *[Added in version 6 and refereed separately.]*
+- (a) A_K = X if and only if Dekking's conjecture holds.
+- (b) *One-ray form.* Dekking's conjecture holds if and only if, for every d, there is t such that some member of 𝒪_t(1^∞) begins with 1^d 2 (that is, t hits d for 1^∞).
+
+*Remark.* *[Not in the refereed version; one line.]* In (b) "for every d" and "for unbounded d" are the same: if a member of 𝒪_t(r) begins with 1^d 2, its image under σ lies in 𝒪_{t+1}(r) and begins with 1^{d−1}2.
+
+**Corollary 13.1 (closing the caveat after Theorem 27).** *[Added in version 6 and refereed separately.]* Condition (c) of Theorem 27 at z_K, that is ∪_{n≥0} L(Δⁿz_K) = L(X), holds if and only if Dekking's conjecture holds.
+
+*Proof.* Δz_K = z_K (Lemma 10.3(a)), so ∪_n L(Δⁿz_K) = L(z_K), and L(z_K) = L(X) if and only if A_K = X. Apply Theorem 36(a). ∎
+
+So the parenthetical remark at the end of the proof of Theorem 27 is answered: the equivalence holds, and its proof does not need L(z_K) ⊆ L(K) in advance (under Dekking's conjecture this inclusion follows, since then X_K = X by the proof below).
+
+*Proof of Theorem 36(a).* The forward direction is immediate from z_K[0, ∞) = K (Lemma 10.3(a)): Dekking's conjecture gives L(X) = L(K) ⊆ L(z_K), so A_K = X.
+
+Conversely, assume A_K = X.
+
+*Shifts approaching C z_K.* Then C z_K ∈ A_K, so there are integers n_i with S^{n_i} z_K → C z_K. If the n_i had a bounded subsequence, then S^n z_K = C z_K for one n. If n = 0, this says z_K = C z_K, which is impossible. If n ≠ 0, then S^{2n} z_K = S^n C z_K = C S^n z_K = z_K, and X has no periodic point (Lemma 9.3(a)). So |n_i| → ∞, and a subsequence keeps one sign.
+
+*Reflection.* z_K[−j] = z_K[j] for all j (Lemma 10.3(a)), so C z_K is symmetric too. Hence z_K agrees with C z_K around −n on [−R, R] if and only if it does around n. We may therefore take n_i → +∞. For n_i > R the window [n_i − R, n_i + R] lies in [0, ∞), where z_K agrees with K. So every window of C z_K occurs in K, that is, C z_K ∈ X_K.
+
+*Conclusion.* Δ(C z_K) = Δ z_K = z_K (letter exchange does not change run lengths) and ΔX_K ⊆ X_K (§0.1) give z_K ∈ X_K. X_K is closed and shift-invariant, so A_K ⊆ X_K. If A_K = X, then X_K = X and L(X) = L(X_K) ⊆ L(K) (§0.1): Dekking's conjecture holds. No closure of L(K) under reversal is assumed. ∎
+
+The argument would fail if the approach to C z_K needed windows crossing the centre; it does not, since n_i > R eventually. It gives no estimate for the shift needed to approach C z_K.
+
+*Proof of Theorem 36(b).* The cut of z_K before position 0 is a transition (letters 2, 1; the block 2212 sits on [−2, 1], Lemma 10.3(a)). Since Δz_K = z_K and E₀ z_K = z_K, the constant sequence x_t = z_K is a chain of lifts, and in it the ray of this cut is 1^∞.
+
+*Sufficiency.* If t hits d for 1^∞, then in the constant chain x_t = z_K some transition of row t has a ray beginning with 1^d 2 (§10.1: every member of 𝒪_t(r) is the ray of a transition in row t of any chain of lifts realising r at a transition of row 0). By Lemma 10.3(b), d rows later, that is in z_K itself, the row contains the block of C z_K of radius R(d). If this holds for unbounded d, then C z_K ∈ A_K, and Lemma 10.3(c) gives A_K = X. Theorem 36(a) gives Dekking's conjecture.
+
+*Necessity.* The run left of the centre is z_K[−2, −1] = 22, of length z_K[−1] = 2 and colour 2. In the constant chain this 22 is emitted by the double of the central transition, whose ray 1^∞ has r₀ = r₁, so its right-hand 2 is the root of Lemma 10.2(b), and the root's descendants in row s (again z_K) fill an interval [−N_s, 0) with N_s → ∞ (Lemma 9.2). Fix d and let U_d be the marker for the prefix 1^d 2, enlarged as in §10.2 and in the proof of Theorem 9. The reversal of a smooth word is smooth, so under Dekking's conjecture the reversed marker occurs in K. Since z_K[−j] = z_K[j], the marker then occurs at a fixed place in z_K(−∞, 0). *[Not in the refereed version; one line: to place the occurrence strictly left of 0, apply Dekking's conjecture to a smooth word a·rev(U_d), a ∈ {1, 2}, so that rev(U_d) occurs in K = z_K[0, ∞) starting at a position ≥ 1.]* For s large this fixed occurrence lies inside the root's interval of row s, and, as in the proof of Theorem 9, it certifies a transition of row s − d whose ray begins with 1^d 2 and lies in 𝒪_{s−d}(1^∞) (Lemma 10.2(b)): s − d hits d for 1^∞. ∎
+
+**Theorem 37 (N as reachability).** *[Added in version 6 and refereed separately.]* N holds if and only if
+
+  (Reach) every double type reaches every double cylinder of finite depth at some generation j ≥ 0.
+
+Moreover, under N, for each double cylinder there is H₀ such that every double type reaches it at a generation j ≤ H₀; the bound is uniform over all double types, including phase strings that never occur in K.
+
+*Proof.* *N ⟹ (Reach), with the uniform bound.* Assume N, and fix a double cylinder of depth k, given by w ∈ {0, 1}^k. Realise the key (2; w) at a cut of a chain of lifts in X, and let U be a factor of the row k levels later that contains the complete descendant interval W_k(2; w) of that letter 2, with a collar long enough to decode the k derivatives below it, as for the markers of §10.2 and §9.7; such a padded marker certifies a source 2 with phase beginning w, and its entire descendant interval is contained in U. Enlarge U so that it is longer than every tile W_j(2; ·) with j < k. By Lemma 10.4 there is H₀ such that U is a factor of W_j(2; b) for some j ≤ H₀, for every b; by the choice of length, j ≥ k. Decoding k derivatives inside W_j(2; b) lands in W_{j−k}(2; b), whose positions are the descendants of the root in generation j − k. So the certified 2 is a descendant, of generation j − k ≤ H₀, with phase beginning w. The bound is uniform over all double types. (This is the marker step of Lemma 10.4 and of the proof of Theorem 9(iii).)
+
+*(Reach) ⟹ N.* Suppose Y ≠ X is a nonempty subshift with ΔY ⊆ Y. Then Y* = ∩_n ΔⁿY is nonempty and proper, and ΔY* = Y* by compactness (as in the proof of Theorem 9(iii)). Take a letter 2 in a point of Y* and lift it for ever inside Y* (ΔY* = Y*, Lemma 0.1); this gives a double type b with W_j(2; b₁…b_j) ∈ L(Y*) for every j. By (Reach), for every key (2; w) of depth k some descendant of this double type in some generation j is a 2 with phase beginning w, so W_k(2; w) is a factor of W_{j+k}(2; b₁…b_{j+k}) and lies in L(Y*). So every tile W_h(2; w) lies in L(Y*), and Corollary 0.4(b) gives Y* = X, a contradiction. ∎
+
+### 13.2 Transitivity of residues
+
+**Theorem 38 (an exact test on two rows).** *[Added in version 6 and refereed separately.]* Let Y be a residue and h ≥ 1. The following are equivalent.
+- (i) m_Y(h) = ∞.
+- (ii) Some spatially transitive Z ⊆ Y has T^h Z = Z.
+- (iii) Y is a disjoint union of p relatively clopen spatially transitive subshifts, permuted in one cycle by T, with p | h.
+
+In particular,
+
+  Y is spatially transitive ⟺ m_Y(1) = ∞. (13.2)
+
+Such a cycle, when it exists, is unique, and the lags h ≥ 1 with m_Y(h) = ∞ are exactly the multiples of p, or there are none. The test is unchanged if matches of w ∈ L(x) with words of C·Δ^h x are allowed as well.
+
+*Proof.* In Y × Y consider the closed relation
+
+  R_h = closure of {(a, b) : O(b) = T^h O(a)}.
+
+*R_h has a diagonal point if m_Y(h) = ∞.* R_h is preserved by applying Δ to both coordinates, because O(Δb) = T^{h+1}O(a) = T^h O(Δa), and by arbitrary separate shifts of the two coordinates, since O is shift-invariant. Take x_n ∈ Y and words w_n with |w_n| → ∞ occurring in x_n and in Δ^h x_n. Recentre x_n at the first occurrence and Δ^h x_n at the second; the pair lies in R_h, and its two coordinates agree on windows of growing radius around 0. A limit point gives a diagonal point (z, z) ∈ R_h. Therefore the set of z with (z, z) ∈ R_h is nonempty, closed, shift-invariant and forward Δ-invariant, so it is all of Y by (S, Δ)-minimality.
+
+*(i) ⟹ (ii).* The map O has a dense G_δ set of continuity points. For every finite word w the set U_w = {y ∈ Y : w occurs in y} is open. Remove the boundaries of all these countably many sets; each is closed and nowhere dense, so what remains is a dense G_δ (Baire). At a remaining z every finite list of membership bits "w ∈ L(y)" is locally constant, so O is continuous at z (§0.4: the topology on subshifts is that of agreement of finite languages). At such a z take pairs (a_n, b_n) with O(b_n) = T^h O(a_n) tending to (z, z). Continuity of O at z and continuity of T give T^h O(z) = O(z). So Z = O(z) satisfies (ii). (The closure in R_h matters: O is not continuous everywhere in general.)
+
+*(ii) ⟹ (iii).* Let Z = O(z) and let p be the least period of Z under T. *[Not in the refereed version; one line: p | h, since if h = ap + c with 0 ≤ c < p, then T^c Z = T^c T^{ap} Z = T^h Z = Z, so c = 0.]* The distinct images Z_i = T^i Z, 0 ≤ i < p, are spatially transitive by the orbit identity T^i O(z) = O(Δ^i z). Their union is closed, shift-invariant and mapped onto itself by T, so it is Y by (S, Δ)-minimality. They are incomparable, since iterating an inclusion around a finite cycle forces equality (T preserves inclusion). The union of their pairwise intersections is closed and shift-invariant, and it is forward invariant because T(A ∩ B) ⊆ TA ∩ TB and T permutes the cycle. If it were nonempty it would be Y; but it misses each dense generator Δ^i z of Z_i, since a dense generator of Z_i in Z_j would give Z_i ⊆ Z_j. So it is empty, the Z_i are pairwise disjoint, and, being finitely many closed sets covering Y, they are relatively clopen.
+
+*(iii) ⟹ (i).* A dense generator g of a member Z_i has the same language as its h-th derivative, since Δ^h g generates T^h Z_i = Z_i (p | h). So m_Y(h) = ∞.
+
+*(13.2).* For h = 1, (iii) forces p = 1, so Y = Z₀ is spatially transitive. Conversely, if Y is spatially transitive, Z = Y satisfies (ii) with h = 1, since TY = Y.
+
+*Uniqueness.* A dense generator of a member of one cycle belongs to some member of the other, giving containment in both directions and then equality by incomparability. So the positive lags with unbounded matches are exactly the multiples of p, or there are none. *Complemented matches.* Taking one finite derivative of a complemented match drops the complement (letter exchange does not change run lengths) and retains unbounded length, so allowing matches with C·Δ^h x does not change whether the supremum is infinite. ∎
+
+**Theorem 39 (a worst-case test on single towers).** *[Added in version 6 and refereed separately.]* Every residue is spatially transitive if and only if, for each n, there is H such that every H-fold expansion of one letter 2 has two adjacent stages W_j, W_{j+1} (0 ≤ j < H) that share at least one word of length n. The shared word may depend on the tower.
+
+The statement includes the vacuous case: if N holds, there is no residue and the left side holds. A failure of the test produces a residue that is not spatially transitive. Under λ₋ = λ₊ such a residue is a W_N (Theorem 28); equal rates are needed only for this identification. The test is a worst-case statement over towers; no search or numerical assertion is involved.
+
+*Proof.* *The test implies transitivity.* We show that a residue that is not spatially transitive makes the test fail. If some residue Y is not spatially transitive, then m_Y(1) < ∞ by (13.2), and for n > m_Y(1) it supplies avoiding towers of every height: lift a row of Y through a letter 2 inside Y (ΔY = Y, Lemma 0.1). The stages W_j, W_{j+1} of the expansion are factors of rows y_j and y_{j+1} = a lift of y_j, so a word of length n shared by them would lie in L(y_{j+1}) ∩ L(Δy_{j+1}), contrary to n > m_Y(1). So the test fails at n.
+
+*Transitivity implies the test.* Conversely, suppose the test fails at some n; we produce a residue that is not spatially transitive. For every H there is an H-fold expansion of a 2 with no two adjacent stages sharing an n-word, and this property of a phase string depends only on a finite prefix; König's lemma gives an infinite phase string b with no two adjacent stages W_j(2; b₁…b_j), W_{j+1}(2; b₁…b_{j+1}) sharing an n-word. Realise it in X by lifting any row through a 2 with first-child colours b (Lemma 0.1). At a sufficiently late stage choose an interior site of the tile with at least three letters on either side, and follow its first child for ever. Both margins grow to infinity, since every three letters include a 2 (no 111). A limit y of the late rows, pointed at the followed site, has the property that no word of length n occurs in both Δ^i y and Δ^{i+1} y, for every i ≥ 0: a violation at fixed positions and ages would persist in the approximating tiles, by finite parsing and the growing margins. The set of such y is closed (each condition "w occurs in both" is open), shift-invariant and forward Δ-invariant. It is proper, because the Δ-fixed point z_K (Lemma 10.3(a)) has matches of all lengths. Take an (S, Δ)-minimal subsystem M of it (Zorn's lemma, as in the proof of Theorem 28); ΔM = M by minimality. M is a residue with m_M(1) < n, so it is not spatially transitive by (13.2). Under equal rates Theorem 28 applies to it. ∎
+
+**Markers of phases.** Follow a cut upwards in expansion order: it goes to the cut between the images of its left and right letters, hence to a transition, and its next bit is the colour of the run to the right of that transition, encoded by 0 for 1 and 1 for 2. Repeating this k times gives the k-bit **phase** p of the source cut, ordered from source to terminal; it is the phase at the cut of §0.3. There is an exact marker Q(p) for this phase in the terminal row. Start with the empty word placed at the cut. At each lift, expand the word already retained and adjoin one letter on each side, the immediate neighbours from the two exterior runs. For the first lift this gives the two distinct letters at the transition. The indicated cut stays marked in the interior. If there are a letters of the current marker before that cut, the colour of its first run is the next bit flipped a times. So the construction uses only p. For u nonempty the operation on the retained word is
+
+  P_e(u) = [letter opposite to the first run] · E(u) · [letter opposite to the last run],  |P_e(u)| = 2 + Σ_{a in u} a, (13.3)
+
+where e specifies the colour of the first run of the expansion E(u) of u; for the empty seed the length is 2. Conversely, the two outer singleton runs of an occurrence of Q(p) can be discarded at each differentiation, and the complete inner runs read the preceding word, ending with a transition that specifies the original cut. This recovers p at every occurrence, even when one of the two outer singleton pads is part of a double outside the marker (all runs of E(u) are complete in the ambient row, because both pads are opposite). No collar beyond the displayed marker is needed. Let l(j) and L(j) be the least and the largest length of Q(p) over all j-bit phases p.
+
+For two rows u, v let h(u, v) be the largest k for which some Q(p) with |p| = k occurs in both (∞ allowed). Every smaller height also works, by taking the last bits at the transported cut. For subshifts Z, W define h(Z, W) in the same way on their languages. For a residue Y put
+
+  H(Y) = sup_{x ∈ Y} h(x, Δx). (13.4)
+
+**Theorem 40 (common marker depth).** *[Added in version 6 and refereed separately.]* Let Y be a residue.
+- (a) H(Y) < ∞ if and only if m_Y(1) < ∞, and then
+
+  l(H(Y)) ≤ m_Y(1) ≤ L(H(Y) + 1). (13.5)
+
+  Consequently Y is spatially transitive if and only if H(Y) = ∞.
+- (b) If TZ′ = Z and TW′ = W, then
+
+  h(Z′, W′) ≤ 1 + h(Z, W), (13.6)
+
+  with equality if CZ′ = Z′ or CW′ = W′. If W′ ⊆ Y is spatially transitive and TW′ = Z′, then h(Z′, W′) ≤ H(Y).
+
+*Proof.* (a) *Lower bound.* If H(Y) is finite it is a supremum of integers, so it is attained: some x ∈ Y and some Q(p) with |p| = H(Y) occur in both x and Δx. So m_Y(1) ≥ |Q(p)| ≥ l(H(Y)).
+
+*Upper bound.* Take an actual common word w of x and Δx. Read w as a list of runs. Retain all complete interior runs and any exterior run of length two, and drop exterior singleton runs; if w is a single run, drop it if it is single and retain it if it is double. This is Dekking's finite derivative D(w) (§0.1), and it gives a common word of the two parents, Δx and Δ²x. Iteration terminates, since a word all of whose runs are singletons loses its ends. The last nonempty word, the seed, has D(seed) = ε, so the seed is one of 1, 2, 12, 21: one letter or a transition. Reversing the reduction, at each step the common word is contained in the padded expansion of its nonempty derivative, with the actual orientation agreed in the two rows (the decomposition w = α·E_γ(D(w))·β is a property of the word, so the offset is the same in both rows), and the retained first letter has the same colour in both copies even when an outer singleton was dropped. If the reduction takes r reverse steps from the seed, the cut before the first retained letter of the seed has r common phase bits, since its descendant offset in every subsequent word is fixed by the deletions; so r ≤ H(Y). A one-letter seed embeds in a transition, and padding the successive images preserves the embedding by choosing the appropriate colour at the new start; an endpoint that becomes interior still has the required opposite neighbour. The resulting padded word is a marker of generation r + 1 ≤ H(Y) + 1 containing w. The largest marker length increases with the generation, so |w| ≤ L(H(Y) + 1). This proves (13.5).
+
+*H(Y) = ∞ ⟹ m_Y(1) = ∞.* Padding adds at least two letters per lift (13.3), so l(j) → ∞ and unbounded H gives unbounded matches. With (13.5) this proves that H(Y) < ∞ if and only if m_Y(1) < ∞, and the last sentence of (a) follows from (13.2).
+
+(b) Differentiating a common marker Q(p) drops its last bit, which gives (13.6). If CZ′ = Z′ or CW′ = W′, lift a maximising common marker, choosing the colour of the free side to agree with the colour on the other side; the expanded and padded copy is a marker one level higher (this also works at height zero), which gives equality. If W′ is spatially transitive and TW′ = Z′, any marker shared by Z′ and W′ occurs in a single dense generator of W′, and Δ of that generator generates Z′, so it occurs in the generator and in its derivative; hence h(Z′, W′) ≤ H(Y) whenever W′ ⊆ Y. ∎
+
+### 13.3 Where 1 and 2 enter (version 6)
+
+No 111 gives the growing margins in the proof of Theorem 39 and, through Lemma 9.2, the growing root interval in Theorem 36(b). Runs of length at most 2 make Dekking's finite derivative the reduction used in Theorem 40, with seeds 1, 2, 12 and 21, and give the padding length 2 + Σu in (13.3). The central block 2212 of z_K (Lemma 10.3) supplies the transition with ray 1^∞ in Theorem 36(b).
 
 ---
 
