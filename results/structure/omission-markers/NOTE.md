@@ -9,9 +9,11 @@
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
-*Version 2.1 (22 December 2026): title, one sentence of the prior-art section, one remark and one credit corrected.*
+Section 7, new in version 3, asks what a missing word would cost in complexity. Let p_K(n) be the number of factors of K of length n and ρ = log 3/log(3/2) = 2.7095…; there are at least c·n^ρ smooth words of length n. If K omits a smooth word, then p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, provided that one of three open statements holds: the frequency of 2 converges uniformly over the factors of K, or the number of smooth words has order n^ρ, or the extreme expansions of a 2 grow at equal rates. Without any hypothesis, either this loss occurs or K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters. The loss is unconditional (computer-assisted) if the missing word has height at most 32; by a computation, every smooth word of height at most 26 occurs in K. Nobody knows whether any smooth word is missing from K.
 
-**Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step.
+*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept.*
+
+**Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
@@ -21,7 +23,8 @@
 - **The tile-embedding lemma.** Its proof is the usual induction on height through the finite derivative, as in the proofs that every smooth word occurs in a smooth sequence [CH, Theorem 1.30] or in the two-sided smooth hull [MWW, Lemma 2.3]. We found the tile form (a factor of an expansion of one letter with prescribed colours) stated nowhere.
 - **Lifting both parities.** Lemma 3.2 uses that occurrences of a word at both parities emit complementary expansions; for one-sided smooth sequences this is Henry's Lemma 8.2.2(iii) [He, p. 111].
 - **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is not used here.
-- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), and Theorem C.
+- **Complexity and missing words (Section 7).** Credits are given in §7.1, in particular to Theorem 1 of our note [DC] for the exponential loss of tile mass caused by a missing key.
+- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, and Theorems 7.1 and 7.2.
 
 ---
 
@@ -173,13 +176,203 @@ A parity marker produces truly monochromatic stretches: all its occurrences in a
 | 40 | 10,858,479 | 2, 6, 22, 159, 1,448, 1,685,896 |
 | 45 | 82,456,319 | 2, 6, 22, 159, 1,448, 1,298,909 |
 
-On row 15 the program also checks its minimal-word shortcut against an exhaustive scan over all pairs. So K has factors of rank at least 5. [Not in the refereed version: by Lemma 2.1, a missing key of depth h would need 5 ≤ 2^h − 2, so every typed key of depth at most 2 occurs in K. The rank of K's factors keeps growing on the rows computed, so finite prefixes do not suggest a missing key; they also cannot exclude one.]
+On row 15 the program also checks its minimal-word shortcut against an exhaustive scan over all pairs. So K has factors of rank at least 5. [Not in the refereed version: by Lemma 2.1, a missing key of depth h would need 5 ≤ 2^h − 2, so every typed key of depth at most 2 occurs in K. The rank of K's factors keeps growing on the rows computed, so finite prefixes do not suggest a missing key; they also cannot exclude one. Version 3: §7.5 quotes a larger computation, which finds every typed key (2; b) of depth 26.]
+
+## 7. What a missing word would cost in complexity
+
+*[New in version 3; not in the refereed versions 1 and 2. Refereed separately: the proofs by independent readers, the text by a blind referee.]*
+
+Nobody knows whether any smooth word is missing from K. This section describes what a missing word would do to the number of factors of K. The answer is conditional in general, and unconditional only for missing words of small height. Logarithms are natural.
+
+### 7.1 Statements
+
+Let p_K(n) be the number of factors of K of length n, and p(n) the number of all smooth words of length n. Put
+
+  ρ = log 3/log(3/2) = 2.70951…, σ = ρ − 1 = log 2/log(3/2) = 1.70951…, so (3/2)^{−σ} = ½.
+
+Cassaigne and Henry prove p(n) ≥ c·n^ρ with c > 0 [CH, Theorem 1.31] and conjecture, following Dekking, that p(n) = Θ(n^ρ) [CH, Conjecture 1.19]. If every smooth word occurs in K, then p_K = p.
+
+*Height.* By Lemma 0.2 and Lemma 0.1 every smooth word u is a factor of a tile word W_h(2; b). The *height* h(u) is the least h ≥ 1 for which this happens for some b ∈ {0,1}^h, and b(u) is such a string b for h = h(u).
+
+We say that K *loses a power* if there is an ε > 0 with
+
+  p_K(n) ≤ n^{ρ−ε} for all large n. (L)
+
+Then the share of the smooth words of length n that occur in K (each word counted once) is at most C·n^{−ε}, so it tends to 0. Let ℓ₋(n) and ℓ₊(n) be the least and the largest length of W_n(2; b), b ∈ {0,1}ⁿ, and let λ₋, λ₊ be the limits of ℓ₋(n)^{1/n} and ℓ₊(n)^{1/n} [DZ, Theorem 11(a)].
+
+**Theorem 7.1.** Suppose K omits a smooth word u. In each of the following cases K loses a power.
+
+- (a) h(u) ≤ 32. *(Computer-assisted, see §7.5.)*
+- (b) The frequency of the letter 2 converges uniformly over the factors of K: for some number f, the largest value of ||w|₂/n − f| over the factors w of K of length n tends to 0. (|w|₂ is the number of 2s in w.)
+- (c) p(n) = O(n^ρ), that is, the conjecture on the number of smooth words holds.
+- (d) λ₋ = λ₊: the shortest and the longest n-fold expansions of a 2 grow at the same exponential rate.
+
+The number ε depends on u. None of (b), (c), (d) is known to hold. Case (a) is not known to be empty, but it is narrow: by a computation every smooth word of height at most 26 occurs in K (§7.5), so (a) concerns heights 27 to 32 only.
+
+**Theorem 7.2 (what a missing word without this cost needs).** Suppose K omits a smooth word u of height h and does not lose a power. Then there are arbitrarily long words w such that w and its complement w̄ are both factors of K and
+
+  | |w|₂/|w| − ½ | > (3/8)·2^{−h/2}.
+
+So a word can be missing without a loss of a power only if K keeps, at arbitrarily large lengths, a fixed imbalance between the two letters. By Theorem 7.1 it also needs p(n)/n^ρ to be unbounded and λ₋ < λ₊.
+
+**Corollary 7.3.** Suppose limsup log p_K(n)/log n ≥ ρ. Then K contains every smooth word of height at most 32 (computer-assisted). If moreover (b), (c) or (d) holds, K contains every smooth word. Conversely, if K contains every smooth word, then limsup log p_K(n)/log n ≥ ρ.
+
+*Proof.* The hypothesis says that (L) fails for every ε > 0. The converse is p_K = p ≥ c·n^ρ. ∎
+
+*What this does not say.* No lower bound of the kind needed in Corollary 7.3 is known, so nothing is decided about Dekking's conjecture. In (b) uniform convergence is a hypothesis, so nothing follows about the density of 2s in K.
+
+**Credits.**
+- *Loss of mass from a missing key.* That a missing key costs an exponential factor is Theorem 1 of [DC]: if K misses a key of depth h, then the keys of depth n that occur in any one row of K have total tile length at most 2·3ⁿ(1−q)^{⌊n/(h+1)⌋}, with q > 0 the same for all rows. (The proof there gives the same bound for all rows together.) There lengths are added, and no bound on their distortion is needed. Lemma 7.5(a) below uses the same idea, that every tile contains a forbidden continuation. Under equal rates this idea gives (d), by counting strings instead of adding lengths. For the minimal residue of the hull, an exponent below ρ under (d) is [DZ, Theorem 29(e)]. The new point in (a), (b) and Theorem 7.2 is that tiles may differ in length: the loss survives as long as the imbalance is small compared with 2^{−h/2}.
+- *Omission under uniform recurrence.* If K is uniformly recurrent and omits a smooth word, it is linearly recurrent and morphic [CH, Theorem 1.40(ii)]. No recurrence is assumed here.
+- *Descent.* The descent to a binary tree is that of Weakley and of Cassaigne and Henry for bispecial words [CH, §3]; we use it for right-special words, inside the language of K.
+- *Quadratic effect.* That averaging over complementary pairs leaves only the square of the imbalance was used by Correia [Co] (preprint, not peer reviewed) for an upper bound on p(n).
+- We did not find Theorems 7.1 and 7.2 in the literature.
+
+**Laws.** All statements are about counting words or about worst cases. The proof of Proposition 7.6 uses an auxiliary random walk on a tree; inequality (7.3) turns it back into a bound for a sum over words. The sums in §7.6 run over all 2^m colour strings with equal weight (fair colours), and are used as sums. No law on the cuts, sites or ancestors of K occurs.
+
+### 7.2 From factors of K to a binary tree
+
+For q ∈ {1, 2} and a nonempty word w let J_q(w) = c₀·E_a(w)·q, where a is chosen so that the last run of E_a(w) has the letter 3 − q, and c₀ = 3 − a. Put J_q(ε) = (3−q)q. A *record* is a word p = p₁…p_k over {1, 2}, k ≥ 0; put
+
+  M(p) = J_{p₁}(J_{p₂}(… J_{p_k}(ε))), M(ε) = ε, N(p) = ΣM(p) + 6,
+
+where Σ is the sum of letters. New letters are added on the left, and 1p, 2p are the *children* of p. In J_q(w) every run of E_a(w) is bounded by the opposite letter on both sides, so these runs are complete, and D(M(qp)) = M(p).
+
+*J_q takes suffixes to suffixes:* if w is a suffix of w′, then E(w) is a suffix of E(w′), since both end with a run of 3−q, and the letter of J_q(w′) before it is the opposite of the first letter of E(w), whether it is a pad or belongs to an earlier run. For w = ε note that J_q(w′) ends with (3−q)q. Hence M(p₁…p_j) is a suffix of M(p₁…p_k) for j ≤ k.
+
+Let 𝓡 be the set of records p for which M(p) is a factor of K, and 𝓡_k its records of length k.
+
+**Lemma 7.4.** (a) 𝓡 is closed under deleting first letters and under deleting last letters.
+(b) p_K(n+1) − p_K(n) ≤ 4·#{p ∈ 𝓡 : |M(p)| < n} for n ≥ 1.
+(c) If Σ_{p∈𝓡} N(p)^{−s} < ∞ for some s > 0, then p_K(n) ≤ C·n^{1+s} for all n ≥ 1.
+
+*Proof.* (a) Let qp ∈ 𝓡 with p ≠ ε. The letters of M(p) are the lengths of consecutive complete runs of K (the first run of K has length K₁ and is complete too). The run-length sequence of K is K, so M(p) is a factor of K. For last letters use the suffix property.
+
+(b) Every factor of K can be extended to the right inside K, so the left side is the number of *right-special* words v of length n: v1 and v2 are factors of K. Let v be right special, not constant, with last letter q. Runs of K have length at most 2, and vq is a factor, so the last visible run of v is the single letter q. In vq̄, q̄ = 3−q, it is a complete run of length 1, in vq a complete run of length 2. Let v′ be the word of the lengths of the other visible runs of v, without the first one if its visible length is 1. These runs are complete, so v′1 and v′2 are factors of K. Moreover |v′| < |v|, and
+
+  v = J_q(v′) if the first run was left out, and v is J_q(v′) without its first letter otherwise. (7.1)
+
+If v′ ≠ ε it is right special again. Repeat until a word t is constant or t′ = ε. A constant right-special word is 1 or 2, since 111 and 222 are not factors, and t′ = ε means t ∈ {12, 21}. So t is one of 1, 2, 12, 21. Let p = p₁…p_k be the letters q removed, the first one first.
+
+*M(p) is a proper suffix of v.* This holds for t, with ε. Let w be a proper suffix of v′ and x the letter of v′ before it. The run of v described by x ends with the opposite of the first letter of E(w), or with q̄ if w = ε. So J_q(w) is a suffix of v. It is proper: if x is the first letter of v′ and the first run of v was kept, that run shows two letters; in the other cases an earlier run of v is visible.
+
+So M(p) is a factor of K, p ∈ 𝓡 and |M(p)| < n. By (7.1) and the suffix property, v is a suffix of J_{p₁}(…J_{p_k}(t)), so v is determined by p, t and n. There are four choices of t.
+
+(c) If |M(p)| < n, then N(p) ≤ 2|M(p)| + 6 < 2n + 6. So the number in (b) is at most (2n+6)^s·Σ_𝓡N^{−s}. Sum over n. ∎
+
+**Lemma 7.5.** (a) Let u be a smooth word that K omits, h = h(u). For every p ∈ 𝓡, p ≠ ε, there is b ∈ {1,2}^h with bp ∉ 𝓡.
+(b) For every record p, N(1p) + N(2p) = 3N(p) and 4/3 ≤ N(cp)/N(p) ≤ 5/3 for c = 1, 2. So the two values are (3/2)N(p)(1 ∓ η(p)) with |η(p)| ≤ 1/9. If M(cp) contains (½+δ)|M(cp)| letters 2, then |η(p)| ≤ (2/3)|δ|.
+
+*Proof.* (a) M(p) contains a letter 2; fix one. When a letter c is added to p, this 2 expands to a run whose letter is a bijective function of c, because runs alternate, and whose place is then known. When a further letter is added, this block expands to E_a(block), where a is again a bijective function of the new letter, given the earlier ones. After h steps the block is W_h(2; b′), and the map from the added letters to b′ is triangular and bijective. Choose the letters so that b′ = b(u). Then M(bp) contains u.
+
+(b) M(1p) and M(2p) are complementary words of the same length m = ΣM(p) + 2. So the sum of all their letters is 3m; adding 12 gives 3N(p), as N(p) = m + 4. Let s be the number of 2s in M(cp). Then N(cp) = m + s + 6. Since M(cp) does not contain 111, s ≥ (m−2)/3, so N(cp) ≥ (4/3)(m+4). The upper bound follows from the sum. Finally |η(p)| = |N(2p) − N(1p)|/(3N(p)) = |2s − m|/(3(m+4)) ≤ (2/3)|δ|. ∎
+
+### 7.3 The criterion
+
+For 0 ≤ x < 1 put G(x) = ½[(1+x)^{−σ} + (1−x)^{−σ}]. This is an increasing function with G(0) = 1 and G(x) − 1 = (σ(σ+1)/2)x² + O(x⁴), σ(σ+1)/2 = 2.316….
+
+**Proposition 7.6.** Let 𝓣 be a set of records closed under deleting first letters, h ≥ 1, 0 ≤ J ≤ h, 0 ≤ η₀ < 1 and 0 ≤ η₁ ≤ 1/9, with η₀ = η₁ if J > 0. Suppose that for all p ∈ 𝓣 with |p| ≥ k₀:
+
+- (i) for each a ∈ {1,2}^J there is a string b_a of h letters, of which the J letters added first are a, such that b_a p ∉ 𝓣;
+- (ii) |η(p)| ≤ η₀ if both children of p are in 𝓣, and |η(p)| ≤ η₁ if exactly one is.
+
+Put e = 1 − ½(1−η₁)^{−σ}, π = ½(1+η₀)^{−σ}/G(η₀) and
+
+  T = (2 + J·2^{J−h})/(2^J·e·π^{h−1}). (7.2)
+
+If (G(η₀) − 1)·T < 1, then there are C and ϑ < 1 with Σ_{p∈𝓣, |p|=k} N(p)^{−σ} ≤ Cϑ^k for all k ≥ k₀, and Σ_{p∈𝓣} N(p)^{−s} < ∞ for some s < σ.
+
+For J = 0, (i) asks for one string, and T = 2/(e·π^{h−1}).
+
+*Proof.* Note 0 < e ≤ ½ and π ≤ ½. For a child cp of p put w_c = (N(cp)/N(p))^{−σ} = ½(1 ∓ η(p))^{−σ}. So w₁ + w₂ = G(η(p)) ≥ 1.
+
+*The walk.* Start at p⁰ ∈ 𝓣 with |p⁰| ≥ k₀. At a vertex p with both children in 𝓣 (a *fork*), go to cp with probability w_c/G(η(p)). At a vertex with exactly one child cp in 𝓣, go to it with probability w_c ≤ 1 − e, and otherwise *exit* along the other letter. At a vertex with no child in 𝓣, exit along a fair letter. After the exit use independent fair letters for ever. Let τ ≥ 1 be the step of the exit. Multiplying the step weights gives, for k ≥ 0,
+
+  Σ N(p)^{−σ} ≤ N(p⁰)^{−σ}·G(η₀)^k·Pr(τ > k), (7.3)
+
+where the sum is over the descendants p ∈ 𝓣 of p⁰, k generations below it. Indeed each such p is reached inside 𝓣, a weight at a fork is the probability times G(η(p)) ≤ G(η₀), and at the other vertices weight and probability agree.
+
+*The exit is fast: E τ ≤ T from every starting vertex.* Let p^j be the vertex after j steps. On {τ > j} we define an event A_j about the letters of steps j+1, …, j+h.
+
+Case J > 0. A_j is the event that these letters spell b_a for some a, where b_a belongs to p^j. Follow one b_a. Since b_a p^j ∉ 𝓣 and 𝓣 is closed under deleting first letters, the path leaves 𝓣 at some step. Before it every step has probability at least π: at a fork by the definition of π, and at a vertex with one child in 𝓣 because w_c ≥ ½(1+η₀)^{−σ} ≥ π (here η₁ = η₀ is used). The exit step has probability at least e, and the later letters are fair, with ½ ≥ π. The strings b_a are different, so the events are disjoint and Pr(A_j | first j steps) ≥ 2^J·e·π^{h−1} on {τ > j}.
+
+Case J = 0. Follow b up to the first vertex that has a child outside 𝓣; it is reached after i ≤ h−1 steps. Let b* agree with b on these i steps, then take a letter that leads outside 𝓣, then h−1−i letters 1. A_j is the event that the letters spell b*. All vertices before the exit are forks, so again Pr(A_j | first j steps) ≥ e·π^{h−1} on {τ > j}.
+
+If A_j holds and τ > j, then j < τ ≤ j+h. Let τ = j + n, 1 ≤ n ≤ h. Given the path up to its step τ, the strings that are still possible agree with n known letters, and strings for different a differ in the first J letters. So at most max(1, 2^{J−n}) of them are left, and each prescribes h−n later letters, which are fair. The conditional probability is at most max(1, 2^{J−n})·2^{−(h−n)}. This is 2^{J−h} for n ≤ J, and the terms with n > J add up to at most 2. Hence
+
+  2^J·e·π^{h−1}·Σ_{j≥0} Pr(τ > j) ≤ Σ_{j≥0} Pr(τ > j, A_j) ≤ 2 + J·2^{J−h}, (7.4)
+
+that is, E τ ≤ T.
+
+*Exponential moment.* For m ≥ 1, C(τ, m) = Σ_{0≤j<τ} C(τ−j−1, m−1) (binomial coefficients), and on {τ > j} the number τ − j is the exit time of the walk started at p^j. By induction on m, E C(τ, m) ≤ T^m from every starting vertex. So E(1+θ)^τ = Σ_m θ^m E C(τ, m) ≤ 1/(1−θT) if 0 < θT < 1. Choose θ > G(η₀) − 1 with θT < 1. By (7.3) and Markov's inequality the sum over the descendants of p⁰ is at most N(p⁰)^{−σ}·(G(η₀)/(1+θ))^k/(1−θT). There are finitely many p⁰ of length k₀. This is the first claim, with ϑ = G(η₀)/(1+θ).
+
+As N(p) ≤ 6(5/3)^{|p|}, for s < σ the sum of N(p)^{−s} over |p| = k is at most C′ϑ^k(5/3)^{(σ−s)k}. For s close to σ this is summable over k. ∎
+
+**Lemma 7.7.** For J = 0, η₁ = 1/9 and η₀ = 2^{−h/2}/4 the condition (G(η₀) − 1)·T < 1 holds for every h ≥ 1.
+
+*Proof.* e = 1 − ½(9/8)^σ > 0.388. As η₀ < 0.177, the series of G gives G(η₀) − 1 ≤ 2.5η₀² = (2.5/16)·2^{−h}. Next, π^{−(h−1)} = 2^{h−1}((1+η₀)^σG(η₀))^{h−1} ≤ 2^{h−1}·exp((h−1)(1.71η₀ + 2.5η₀²)). Since (h−1)2^{−h/2} ≤ 3/4 and (h−1)2^{−h} ≤ 1/4 for all integers h ≥ 1, the exponential is at most e^{0.37} < 1.45. So the product is at most (2.5/16)·½·(2/0.388)·1.45 < 0.6. ∎
+
+### 7.4 Proof of Theorem 7.2 and of Theorem 7.1(b)
+
+*Theorem 7.2.* If K does not lose a power, then Σ_{p∈𝓡}N(p)^{−s} = ∞ for every s < σ, by Lemma 7.4(c). Let k₀ ≥ 1. The set 𝓡 satisfies (i) with J = 0, by Lemma 7.5(a), and |η(p)| ≤ 1/9 always. So by Proposition 7.6 and Lemma 7.7 there must be a fork p ∈ 𝓡 with |p| ≥ k₀ and |η(p)| > 2^{−h/2}/4. The words M(1p) and M(2p) are complementary factors of K, of length N(p) − 4 ≥ 6(4/3)^{k₀} − 4, and by Lemma 7.5(b) their imbalance satisfies |δ| ≥ (3/2)|η(p)| > (3/8)·2^{−h/2}. ∎
+
+*Theorem 7.1(b).* Suppose K does not lose a power, and take the words w of Theorem 7.2. The frequencies of 2 in w and in w̄ are x and 1 − x. Both tend to f as |w| → ∞, so x → ½. This contradicts Theorem 7.2. ∎
+
+### 7.5 Proof of Theorem 7.1(a)
+
+**Three computer-assisted inputs.**
+
+- **(K26)** *Every typed key (2; b) of depth 26 occurs in K.* So every tile word W₂₆(2; b) is a factor of K, and the same holds at every smaller depth. A smooth word that K omits therefore has height at least 27. The program `code/keys.c` finds all 2²⁶ keys; the last new one appears at cut 2,329,670,373. Two other programs of ours, not included here, agree. One finds the same keys and the same last cut. The other finds all 2²⁷ phase strings of depth 27 at cuts M ≤ 4·10⁹. This is the same statement, because if M has the phases b₁…b₂₇, then the cut P(M) has the typed key (1+b₁; b₂…b₂₇).
+- **(Block)** *For every factor w of K, | |w|₂ − ½|w| | ≤ 0.000075·|w| + O(1).* This is [BD, Lemma 3], which rests on the certificate of our density bound. The similar bound of [CH, Proposition 5.1] for all long smooth words, which quotes computations of Rao and Nilsson, would do as well.
+- **(Cover)** *Let J = 6. There is a length L such that every smooth word of length at least L, read from any entering phase in {0,1}^J (the J phases at its left end; they change from letter to letter by the crossing rule of §1), contains a letter 2 with typed key (2; s), for every s ∈ {0,1}^J.* The search in `code/cover.c` ends, with L = 25,084. A plain letter-by-letter search by another program, not included here, also ends for J = 6. It asks for all keys (1; s) as well, and its longest exception has 2,371 letters. So the case J = 6 rests on two programs. The input is stated for all smooth words, not only for factors of K.
+
+*Proof of (a).* Let K omit u, h = h(u) ≤ 32. By (K26), h ≥ 27. We apply Proposition 7.6 to 𝓣 = 𝓡 with J = 6.
+
+*Hypothesis (i).* Let p ∈ 𝓡 be so long that |M(p)| ≥ L. When J letters a are added to p, the colours with which M(p) is expanded, at its left end, are a bijective function of a (as in the proof of Lemma 7.5(a)): as a runs over {1,2}^J, the entering phase of M(p) runs over {0,1}^J. By (Cover), for each a some letter 2 of M(p) has as its J phases the first J letters of b(u). Its block after J steps is W_J(2; ·) with these colours. Choose the other h − J letters so that the block continues to W_h(2; b(u)), as in Lemma 7.5(a). This gives the string b_a, and M(b_a p) contains u.
+
+*Hypothesis (ii).* If p has a child in 𝓡, one of the complementary words M(1p), M(2p) is a factor of K. By (Block) and Lemma 7.5(b), |η(p)| ≤ (2/3)·0.00008 =: η₀ = η₁ if |p| is large.
+
+*The number.* G(η₀) − 1 < 6.6·10⁻⁹, e and π are close to ½, and T is about 2^{h−J+1}. For J = 6 the product (G(η₀) − 1)·T is less than 0.89 at h = 32 and smaller for 27 ≤ h < 32 (`code/check.py`, with 60 digits). Proposition 7.6 and Lemma 7.4(c) give (L). ∎
+
+*Remark (where the limit 32 comes from).* With J = 0, that is with one forbidden string below each vertex, the criterion holds only for h ≤ 26, where (K26) leaves nothing to prove. Each further unit of J gains one unit of height. With J = 7 the same search also ends (`long.sh`; this case rests on one program), and heights up to 33 are covered. In general the criterion holds with J = h − 26 for every h from 27 to 1000 (`code/check.py`). So for a missing word of such a height h, K loses a power if every long smooth word meets every typed key (2; s) of depth h − 26 from every entering phase. We do not know whether this is true for all depths.
+
+### 7.6 Proof of Theorem 7.1(c)
+
+Let S_m = Σ_{b∈{0,1}^m} |W_m(2; b)|^{−σ}. By [OA, Theorem 4], for the alphabet {1, 2}, p(n) = Θ(n^ρ) holds if and only if S_m ≤ S for all m ≥ 1 and some S. As p(n) ≥ c·n^ρ always, (c) gives this. For a record p put T_m(p) = Σ_{|b|=m} N(bp)^{−σ}.
+
+*Upper bound.* Let p ≠ ε and let s be the number of 2s in M(p), ℓ = |M(p)|. Then s ≥ N(p)/16: for ℓ ≤ 5 use s ≥ 1 and N(p) ≤ 2ℓ + 6 ≤ 16; for ℓ ≥ 5 use s ≥ (ℓ−2)/3 and that (ℓ−2)/(3(2ℓ+6)) increases with ℓ and equals 1/16 at ℓ = 5. By the bijection in the proof of Lemma 7.5(a), as b runs over {1,2}^m the block of each of these 2s in M(bp) runs once over all W_m(2; ·). Let L_i(b) be the lengths of the s blocks. Then N(bp) ≥ Σ_iL_i(b), and by convexity of x^{−σ}
+
+  T_m(p) ≤ s^{−σ−1}Σ_iΣ_b L_i(b)^{−σ} = s^{−σ}S_m ≤ 16^σ·S·N(p)^{−σ}. (7.5)
+
+*Lower bound.* Since w₁ + w₂ = G ≥ 1 at every vertex, T_m(p) ≥ N(p)^{−σ} for all p and m.
+
+*Conclusion.* Let K omit u, h = h(u), and for p ∈ 𝓡, p ≠ ε, let b(p) be the string of Lemma 7.5(a). As N(b(p)p) ≤ 2^hN(p), the two bounds give T_m(b(p)p) ≥ 2^{−hσ}N(p)^{−σ} ≥ κ·T_{m+h}(p) with κ = 2^{−hσ}16^{−σ}/S > 0. Fix n and let A_k = Σ_{p∈𝓡_k}T_{n−k}(p), 1 ≤ k ≤ n. Since T_{n−k}(p) = Σ_{|b|=h}T_{n−k−h}(bp) and b(p)p ∉ 𝓡, we get A_{k+h} ≤ (1−κ)A_k, and in the same way A_{k+1} ≤ A_k. So
+
+  Σ_{p∈𝓡_n}N(p)^{−σ} = A_n ≤ (1−κ)^{⌊(n−1)/h⌋}A₁,
+
+and A₁ is bounded in n by (7.5). This is exponential decay in n. As at the end of the proof of Proposition 7.6, Σ_𝓡N^{−s} < ∞ for some s < σ. Lemma 7.4(c) gives (L). ∎
+
+### 7.7 Proof of Theorem 7.1(d)
+
+If λ₋ = λ₊, both are 3/2 [DZ, Theorem 11(b)]. By Lemma 7.5(a) and Lemma 7.4(a), |𝓡_{k+h}| ≤ (2^h − 1)|𝓡_k| for k ≥ 1. So |𝓡_k| ≤ Cγ^k with γ = (2^h − 1)^{1/h} < 2. For |p| = k ≥ 1, M(p) contains the (k−1)-fold expansion of the letter 2 of M(p_k), so N(p) ≥ ℓ₋(k−1). For every a < 3/2 this is at least c_a·a^k with c_a > 0. As (3/2)^σ = 2 > γ, we can choose a < 3/2 and s < σ with a^s > γ. Then Σ_𝓡N^{−s} ≤ C_a·Σ_k(γ/a^s)^k < ∞, and Lemma 7.4(c) gives (L). ∎
+
+### 7.8 Computations for this section
+
+`check.sh` runs `code/cover.c` for J = 4 (letter by letter), J = 5 and J = 6, and `code/check.py`. The latter evaluates the criterion and tests Lemmas 7.4 and 7.5, hypothesis (i) and the bound E τ ≤ T on small cases; these tests are not used in proofs. `long.sh` runs the case J = 7 and `code/keys.c`.
 
 ## References
 
+Our notes (Johnny Paglino, this collection):
+- [BD] *Block discrepancy of the Kolakoski sequence*, [results/density/block-discrepancy](../../density/block-discrepancy/NOTE.md). Lemma 3.
+- [DC] *Does the Kolakoski sequence contain every smooth word? A chain of reductions to opposite-seed counts*, [results/structure/dekking-chain](../dekking-chain/NOTE.md). Theorem 1.
+- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Theorems 11, 29(e).
+- [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md). Theorem 4.
+
+Literature:
 - [BDM1] X. Bressaud, F. Durand, A. Maass, *Necessary and sufficient conditions to be an eigenvalue for linearly recurrent dynamical Cantor systems*, J. London Math. Soc. 72 (2005), 799–816; arXiv:0801.4619. Theorem 1, Proposition 12.
 - [BDM2] X. Bressaud, F. Durand, A. Maass, *Eigenvalues of finite rank Bratteli–Vershik dynamical systems*, arXiv:1208.3348 (preprint). Theorem 3, §5.
-- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorem 1.30.
+- [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorems 1.30, 1.31, 1.40(ii), Conjecture 1.19, Proposition 5.1, §3.
+- [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
 - [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Lemma 8.2.2 (p. 111).
 - [Ko] W. Kolakoski, Problem 5304, Amer. Math. Monthly 72 (1965), 674.

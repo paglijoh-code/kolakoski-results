@@ -1,0 +1,10 @@
+1. sigma = 1.709511, rho = 2.709511
+   J=0: the criterion holds for h <= 26 (value 0.8863) and fails at 27 (value 1.7727)
+   J=5: the criterion holds for h <= 31 (value 0.8867) and fails at 32 (value 1.7735)
+   J=6: the criterion holds for h <= 32 (value 0.8868) and fails at 33 (value 1.7737)
+   J=7: the criterion holds for h <= 33 (value 0.8868) and fails at 34 (value 1.7738)
+   J=h-26: the criterion holds for every h from 27 to 1000
+2. Lemma 7.5(b) and the bound s >= N/16: ok for all records of length <= 11
+3. Lemma 7.4(a),(b): ok for n <= 24 on the first 400000 letters of K (35 records)
+4. exclusion with a prescribed beginning: ok for 2016 triples (p, u, a)
+5. largest (expected exit time)/T in 120 random models: 0.939 (must be at most 1)

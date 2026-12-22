@@ -1,3 +1,10 @@
+v3 (2026-12-22): adds Section 7, on what a missing word would cost in complexity. Everything in v2.1 is kept, with its numbering.
+- Theorem 7.1: if K omits a smooth word, then K has at most n^{ρ−ε} factors of length n for large n, ρ = log 3/log(3/2), under any one of three open hypotheses, and without a hypothesis (computer-assisted) if the missing word has height at most 32. By a computation every smooth word of height at most 26 occurs in K.
+- Theorem 7.2: without this loss, K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters.
+- The exponential loss of tile mass from a missing key is credited to Theorem 1 of `structure/dekking-chain`.
+- New programs `code/cover.c`, `code/check.py`, `code/keys.c`; `long.sh` for the longer runs. The abstract, the status and the references are extended, and one sentence in §6 points to the larger computation.
+- The proofs of Section 7 were checked by independent readers, and the text was read blind by another referee; the repairs are applied.
+
 v1 (2026-12-20): first release. Refereed blind (the rank bound once, the theorem twice); the referees' repairs are applied.
 
 v2 (draft): adds a proof of the tile-embedding lemma (§0, Lemmas 0.1–0.2, Corollary 0.3), which v1 used as an unproved input, so "K omits a smooth word ⇒ K misses a typed key" is now proved; the conditional wording in the abstract, §0, Theorem C and the contrapositive is removed. §0 now states Dekking's exact convention for the finite derivative. The proof was written and checked (also by computer on all smooth words of length at most 40) by the blind referee of another note that uses the lemma; it is marked as not in the refereed version of this note. Prior art: credits for the induction on height (Cassaigne–Henry, Mitchell–Walton–Whittaker) and for the both-parity lifting in Lemma 3.2 (Henry's thesis). No other change.

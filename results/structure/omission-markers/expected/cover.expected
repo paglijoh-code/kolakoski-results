@@ -1,0 +1,6 @@
+J=4 k=0: search ends for all 16 keys; longest v missing a key: 245 letters; words visited 4583344, (word, phase) pairs 6516288
+  so every smooth word of length >= 246 meets every key (2;s) from every entering phase
+J=5 k=6: search ends for all 32 keys; longest v missing a key: 75 letters; words visited 577936, (word, phase) pairs 9130176
+  so every smooth word of length >= 5116 meets every key (2;s) from every entering phase
+J=6 k=8: search ends for all 64 keys; longest v missing a key: 93 letters; words visited 2082816, (word, phase) pairs 128234016
+  so every smooth word of length >= 25084 meets every key (2;s) from every entering phase
