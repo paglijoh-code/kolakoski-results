@@ -1,0 +1,7 @@
+# kappa_1 = 2 (V_1 is the sign character) and kappa_2 = 1 (T = 0 on V_1).  For n >= 3, two sectors tau = +, -.
+# Certified: kappa_n >= the printed bound (rounded down in the 6th decimal).  Exact self-test for h <= 256.
+#  n      h   theta*2^20 (+,-)       certified kappa_n >=   self-test
+ 15   4096    13717522  13717522   0.095772               -
+ 16   8192    13723144  13723144   0.095586               -
+ 17  16384    13744682  13744682   0.094877               -
+ALL PASS

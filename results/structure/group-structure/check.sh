@@ -9,6 +9,7 @@ gap -q comparison.g < /dev/null | diff ../expected/comparison.expected -
 python3 -I sections.py | diff ../expected/sections.expected -
 python3 -I isotypic.py | diff ../expected/isotypic.expected -
 python3 -I signclass.py | diff ../expected/signclass.expected -
+python3 -I gap_certificate.py 3 14 2>/dev/null | diff ../expected/gap_certificate.expected -
 python3 -I amenable.py | diff ../expected/amenable.expected -
 python3 -I relator34.py | diff ../expected/relator34.expected -
 python3 -I verify_L9.py | diff <(echo "OK: index 16, 128 surjections, rank 15, 128 distinct kernels") -

@@ -9,6 +9,8 @@
 
 No rate of finite-window prediction is assumed anywhere. Both (L4) and (W4) are open for K.
 
+*Version 1.1 (22 December 2026): one credit corrected.*
+
 **Status.** Every result is proved here. The proofs were refereed blind by an independent referee, who found no gap; the referee's repairs (the precise form "(L4) ⟺ G", the factor 2 in Step 1, the definition and continuity of the derivative map D, the uniform constant in (W4), and the marking of one paragraph as a remark) are applied. §4 reports a finite computation as numerical context only; it plays no role in the proofs.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
@@ -18,7 +20,7 @@ No rate of finite-window prediction is assumed anywhere. Both (L4) and (W4) are 
 - **Lemma 1.5** (a law whose every derivative is complement-symmetric equals ν) is a measure-level form of Dekking's Proposition [De, Proposition p. 10], which says that if all frequencies of K exist and are complement-symmetric, they are the ν-masses. Our version applies to ergodic components of row limits and assumes no frequencies.
 - **Condition G at the level of keys** is essentially Shen's generalised uniformness conjecture [Sh, Conjecture 2.1]: the types (letter, k-level phase vector) have density 2^{−k−1} among run indices. G is this for every k, counted at sites rather than at source cuts (the two differ by the length weight L_n), together with ergodicity of ν.
 - **Nearest Keane-sufficient conditions in print:** Della Corte [DC, Theorem 5] shows that existence of the letter frequency, arbitrarily long normal prefixes and a "relaxed uniformity" of blocks imply density 1/2; his "history of parity of integrals" [DC, Definition 7, Conjecture 2] is the phase column used here. These do not overlap the statements below.
-- **The lock dictionary** (Lemma 1.3) is a standard skew-product computation. **The no-LFF lemma** (Lemma 1.4) is from the author's earlier unpublished work; a complete proof is given here.
+- **The lock dictionary** (Lemma 1.3) is a standard skew-product computation. It and **the no-LFF lemma** (Lemma 1.4) are also Lemmas 2.1–2.3 of our note [information gap](../../entropy/information-gap/NOTE.md). Complete proofs are given here.
 - **New, to our knowledge:** a prediction (list-decoding) characterisation of genericity of K, the zero-or-one-half dichotomy through a fixed positive-mass selector, and the weighted test (W4).
 
 ---

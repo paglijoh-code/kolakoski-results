@@ -5,7 +5,7 @@
 - §2: the exact discrepancy transfer T_{n+1}(η) = T_n(Dη);
 - §3: the invariant measures of the smooth hull:
   - singularity of every ergodic measure other than Dekking's;
-  - no type-0 mass in its decomposition;
+  - no mass of type-0 laws other than Dekking's measure itself in its decomposition;
   - the contrast theorem: 1 or infinitely many ergodic measures;
 - §4: lift types and the A1 → P dichotomy;
 - Appendix A: the Dictionary.

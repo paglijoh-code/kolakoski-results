@@ -1,4 +1,4 @@
-# If the Kolakoski sequence misses a phase type, every ergodic law has a parity marker
+# If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker
 
 **Author:** Johnny Paglino
 
@@ -9,16 +9,18 @@
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
+*Version 2.1 (22 December 2026): title, one sentence of the prior-art section, one remark and one credit corrected.*
+
 **Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
 **Prior art.**
-- **Measurable versus continuous eigenvalues.** A parity lock is an eigenfunction for the eigenvalue −1. For linearly recurrent and finite-rank Cantor systems, Bressaud, Durand and Maass characterise measurable and continuous eigenvalues by summability conditions on return times, and give systems with measurable eigenvalues that are not continuous [BDM1, Theorem 1 and Proposition 12], [BDM2, Theorem 3 and §5]. Theorem C is of a different kind: a combinatorial hypothesis on K (a missing key) forces a *finite* marker on every ergodic support, and the minimal case upgrades it to a continuous lock. K is not known to be linearly recurrent or of finite rank.
+- **Measurable versus continuous eigenvalues.** A parity lock is an eigenfunction for the eigenvalue −1. For linearly recurrent and finite-rank Cantor systems, Bressaud, Durand and Maass characterise measurable and continuous eigenvalues by summability conditions on return times, and give systems with measurable eigenvalues that are not continuous [BDM1, Theorem 1 and Proposition 12], [BDM2, Theorem 3 and §5]. Theorem C is of a different kind: a combinatorial hypothesis on K (a missing key) forces, for every ergodic shift-invariant law ξ on X_K, a *finite* marker on supp ξ or on supp Dξ, and the minimal case upgrades it to a continuous lock. K is not known to be linearly recurrent or of finite rank.
 - **Dekking's question.** That K contains every smooth (C^∞) word is part of Dekking's conjecture [De]; Dekking shows that it is equivalent to complement (mirror) invariance of the language of K [De, p. 7 of the 1995 report].
 - **The tile-embedding lemma.** Its proof is the usual induction on height through the finite derivative, as in the proofs that every smooth word occurs in a smooth sequence [CH, Theorem 1.30] or in the two-sided smooth hull [MWW, Lemma 2.3]. We found the tile form (a factor of an expansion of one letter with prescribed colours) stated nowhere.
 - **Lifting both parities.** Lemma 3.2 uses that occurrences of a word at both parities emit complementary expansions; for one-sided smooth sequences this is Henry's Lemma 8.2.2(iii) [He, p. 111].
-- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic; this is from the author's earlier unpublished work, and is not used here.
+- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is not used here.
 - **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), and Theorem C.
 
 ---
@@ -138,7 +140,7 @@ So there is a nonzero linear functional λ on F₂² killing every return of v: 
 - If λ = length, any two occurrences of v in one point of Z are at even displacement, so v is a parity marker of Z.
 - Otherwise λ = #₁ or λ = #₂. Since v ∈ L(Z) and Z = D(Y ∩ B), some y ∈ Y has a run start at which the run-length word begins with v; let c be the letter of that run and c′ the letter of the run expanding the last letter of v. Let w = c̄ · E_c(v) · c̄′, where E_c(v) is the run expansion of v starting with letter c and c̄ = 3 − c. Then w occurs in Y. The frame letters force run boundaries before and after E_c(v), so the occurrences of w in a point y′ ∈ Y correspond exactly to the run starts of y′ with letter c at which D(y′) (an element of Z by Lemma 3.1(c)) begins with v.
   Take two occurrences of w in one point of Y. The number of runs between them is the length of the corresponding return of v, and it is even because both start with the same letter c; so the return has #₁ + #₂ ≡ 0. The physical displacement is #₁ + 2#₂ ≡ #₁ (mod 2). If λ = #₁ the displacement is even directly, without the colour argument. If λ = #₂, the colour argument gives #₁ ≡ #₂ ≡ 0, so the displacement is even. Either way w is a parity marker of Y.
-This proves (a). The disjunction cannot be collapsed: when λ = length, the lift gives even run counts but leaves #₁ free.
+This proves (a). This argument does not remove the "or": when λ = length, the lift gives even run counts but leaves #₁ free. For general laws on {1,2}^ℤ the "or" is needed: the orbit law of (122)^∞ has no parity marker, since its period 3 is odd, while its derivative, the orbit law of (12)^∞, has one. We do not know whether it is needed on X_K. *[The last two sentences are not in the refereed version.]*
 
 **Step 3 (measurable locks).** Each D^jξ is an ergodic law on X_K (Lemma 3.1(c), iterated), so (a) applies to it: supp D^jξ or supp D^{j+1}ξ has a marker w. Its cylinder has positive measure, so by ergodicity almost every orbit contains w. Put f(x) = (−1)^k where k is the position of any occurrence of w in x. This is well defined because the marker property holds at every point of the support, and f∘S = −f. This proves (b).
 
