@@ -1,0 +1,15 @@
+1(a): C_1122 = F_1 o J, C_2211 = F_0 o J : True True
+1(b): F_1+F_0-(P-j-J/2) takes the values [-0.5, 0.0, 0.5]
+1(c): F_1-F_0 at run ends = signed sum on the derivative: True
+1(d): the remainder of the formula at a = 1/18 lies in [-1/2, 1/6]
+2. pairs with odd starts : least gap 6, least letter sum between 9, largest gap 26
+2. pairs with even starts: least gap 6, least letter sum between 9, largest gap 26
+2. pairs with both       : least gap 3, least letter sum between 5, largest gap 9
+2. Step 3 identity [W(0)W(1)=22] = W(1)-1-[W(1)!=W(2)]/2+v(sW)-v(W): True
+2. T_kappa maps [1,2] into itself, |b| <= 5/8, for kappa in [0,1/5]: True ; kappa (grid 0.001) with fixed point in [1.499,1.501]: [0.111]
+3. graph sizes for words avoiding 1122 : [4, 4, 5, 6, 4, 0]
+3. graph sizes for words avoiding 2211 : [4, 4, 5, 6, 4, 0]
+4. sampled fitted cost at N=2^10 L=2^8:  1122 0.98  2211 0.96  sum 0.97
+4. sampled fitted cost at N=2^14 L=2^12:  1122 1.42  2211 1.33  sum 1.20
+4. sampled fitted cost at N=2^20 L=2^18:  1122 2.62  2211 2.48  sum 2.27
+4. control: run list (2211)^inf gives period 112212 ; 1122 per period: 1.0 ; 2211: 0

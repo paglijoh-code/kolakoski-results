@@ -1,0 +1,29 @@
+A. constants (exact integers / fractions)
+  A=1: log2 log2 L_0(A) <= 6150 A: True
+  A=2: log2 log2 L_0(A) <= 6150 A: True
+  A=3: log2 log2 L_0(A) <= 6150 A: True
+  A=8: log2 log2 L_0(A) <= 6150 A: True
+  A=12: log2 log2 L_0(A) <= 6150 A: True
+  A=20: log2 log2 L_0(A) <= 6150 A: True
+  Lemma 8.2(ii) counts: ok
+  Section 8.3 inequalities for 64<=w<400 (monotone beyond): True
+  path count vs growth, 64<=w<400: True
+  final height (checked at e = 10; monotone in e), M<=200: True
+  no root of the listed Pisot polynomials in [1.499,1.501]: ok
+B. facts on K, first 10^6 letters
+  factors p(l) <= 64 l^5: [(1, 2), (2, 4), (3, 6), (5, 14), (10, 50), (20, 250), (40, 1302)]
+  images and the sum 3l: ok
+C. control {1,3}: Steps 1-5 run and return a Pisot number
+  rho=2.205569, all interval errors <= 5.466, window m=27
+  closed alphabet: 56 windows after 4 steps, conflicting images: 0
+  h=6, |U|=58, sum |e_n| (n<24) = 0.737 <= 2hA = 65.595
+  minimal polynomial of d: x**3 - 2*x**2 - 1 | roots of modulus >= 1: ['2.2055694']
+D. start 0 on K (N = 1): least l at which it is bad for every real b
+  M=1: start 0 good up to l=92 for b in [3/2, 3/2]; so B(1) >= 93
+  M=2: start 0 good up to l=788 for b in [707/471, 1183/788]; so B(2) >= 789
+  M=3: start 0 good up to l=1496 for b in [829/553, 1048/699]; so B(3) >= 1497
+E. range N >= B only: does every real b have at least N/B starts i < N that are not good for (b, M, B)?
+  M=1, B=8, every N with B <= N <= 10^5: fails, first at N=25
+  M=1, B=9, every N with B <= N <= 10^5: holds
+  M=2, B=58, every N with B <= N <= 10^5: fails, first at N=59
+  M=2, B=59, every N with B <= N <= 10^5: holds
