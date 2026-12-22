@@ -1,0 +1,15 @@
+mode G, index <= 2^5, levels <= 9
+k=1  cyclic [ [ 1, 1 ], [ 2, 2 ] ]  noncyclic [  ]
+k=2  cyclic [ [ 4, 2 ] ]  noncyclic [ [ 2, 1 ] ]
+k=3  cyclic [ [ 6, 2 ] ]  noncyclic [ [ 3, 1 ], [ 4, 2 ] ]
+k=4  cyclic [ [ 8, 2 ] ]  noncyclic [ [ 4, 1 ], [ 5, 2 ], [ 6, 4 ] ]
+k=5  cyclic [ [ "deeper", 2 ] ]  noncyclic [ [ 4, 1 ], [ 5, 2 ], [ 6, 4 ], 
+  [ 7, 2 ], [ 8, 4 ] ]
+mode H, index <= 2^4, levels <= 9
+k=1  cyclic [ [ 2, 1 ], [ 3, 2 ] ]  noncyclic [  ]
+k=2  cyclic [ [ 4, 2 ], [ 5, 4 ] ]  noncyclic [ [ 3, 1 ] ]
+k=3  cyclic [ [ 6, 4 ], [ 7, 8 ] ]  noncyclic [ [ 4, 3 ], [ 5, 4 ] ]
+k=4  cyclic [ [ 8, 8 ], [ 9, 16 ] ]  noncyclic 
+[ [ 4, 1 ], [ 5, 6 ], [ 6, 12 ], [ 7, 12 ] ]
+C2*Z, k=1..7: [normal subgroups of index 2^k, those containing the relators]
+[ [ 3, 3 ], [ 3, 3 ], [ 5, 5 ], [ 9, 9 ], [ 15, 15 ], [ 31, 31 ], [ 71, 63 ] ]

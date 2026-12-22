@@ -1,0 +1,36 @@
+PART 1: enumeration. joint[k][f] = #{(g, ordered fixed pair) : split depth k, F(g)=f}
+n=1 |G_n|=2 law of F: {0: 1, 2: 1}
+   E #pairs by split depth k=0..n-1: ['1'] sum 1 4n-5 = -1
+   mixed: E[F * #pairs_k] = ['2']
+n=2 |G_n|=4 law of F: {0: 3, 4: 1}
+   E #pairs by split depth k=0..n-1: ['2', '1'] sum 3 4n-5 = 3
+   survivor pair law, Pr(D=k): ['2/3', '1/3']  Pr(D/n >= 1/2) = 0.3333
+   mixed: E[F * #pairs_k] = ['8', '4']
+n=3 |G_n|=8 law of F: {0: 7, 8: 1}
+   E #pairs by split depth k=0..n-1: ['4', '2', '1'] sum 7 4n-5 = 7
+   survivor pair law, Pr(D=k): ['4/7', '2/7', '1/7']  Pr(D/n >= 1/2) = 0.1429
+   mixed: E[F * #pairs_k] = ['32', '16', '8']
+n=4 |G_n|=32 law of F: {0: 29, 8: 2, 16: 1}
+   E #pairs by split depth k=0..n-1: ['4', '4', '2', '1'] sum 11 4n-5 = 11
+   survivor pair law, Pr(D=k): ['8/45', '148/315', '74/315', '37/315']  Pr(D/n >= 1/2) = 0.3524
+   mixed: E[F * #pairs_k] = ['64', '48', '24', '12']
+n=5 |G_n|=256 law of F: {0: 237, 8: 8, 16: 10, 32: 1}
+   E #pairs by split depth k=0..n-1: ['4', '4', '4', '2', '1'] sum 15 4n-5 = 15
+   survivor pair law, Pr(D=k): ['1232/8835', '536/2945', '4796/12369', '2398/12369', '1199/12369']  Pr(D/n >= 1/2) = 0.2908
+   mixed: E[F * #pairs_k] = ['96', '80', '64', '32', '16']
+n=6 |G_n|=16384 law of F: {0: 15361, 8: 320, 16: 524, 24: 64, 32: 102, 48: 12, 64: 1}
+   E #pairs by split depth k=0..n-1: ['4', '4', '4', '4', '2', '1'] sum 19 4n-5 = 19
+   survivor pair law, Pr(D=k): ['92708192/981704745', '420752/3029103', '370201736/2159750439', '3673127156/10798752195', '1836563578/10798752195', '918281789/10798752195']  Pr(D/n >= 1/2) = 0.5953
+   mixed: E[F * #pairs_k] = ['128', '112', '96', '80', '40', '20']
+PART 2: recursion on (chi,d)
+s=0.03: recursion vs enumeration n=2..6, max difference < 1e-12: True; sup ratio in domination <= 1: True
+s=0.2: recursion vs enumeration n=2..6, max difference < 1e-12: True; sup ratio in domination <= 1: True
+s=1.0: recursion vs enumeration n=2..6, max difference < 1e-12: True; sup ratio in domination <= 1: True
+limit check: n * max_{k<=n-3} | q_{n,k}(s/n) - 4(1+2s)^-2 (1+2(1-k/n)s)^-2 |
+s=0.25: n=6,8,...,18: 4.374 4.624 4.800 4.930 5.028 5.106 5.168 (table size at n=18: 32)
+s=1.0: n=6,8,...,18: 1.240 1.612 1.931 2.195 2.416 2.602 2.760 (table size at n=18: 32)
+s=4.0: n=6,8,...,18: 0.007 0.030 0.065 0.107 0.154 0.204 0.254 (table size at n=18: 32)
+survival (eps = infinity): Lemma 4(a), Lemma 5, Theorem F
+Pr(F_7=0) = 31730273/2^25: True
+1/Pr(F_n>0) - 2n - 2 log n, n=6,8,...,14: 0.4321 0.5353 0.5608 0.5663 0.5647
+ALL CHECKS PASSED

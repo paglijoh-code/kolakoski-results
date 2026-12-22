@@ -1,0 +1,11 @@
+dim V_t, t=0..8: [1, 1, 1, 2, 3, 6, 11, 22, 43]
+m=0: |E|=1 |V|=2 dim flip space=1 dim cut space=1 equal=True
+     flips -> elements: {0: 1, 1: 1}
+m=1: |E|=4 |V|=4 dim flip space=3 dim cut space=3 equal=True
+     flips -> elements: {0: 1, 2: 6, 4: 1}
+m=2: |E|=16 |V|=12 dim flip space=11 dim cut space=11 equal=True
+     control, wrong addresses: equal = False
+     flips -> elements: {0: 1, 2: 8, 4: 124, 6: 440, 8: 902, 10: 440, 12: 124, 14: 8, 16: 1}
+m=3: |E|=64 |V|=44 dim flip space=43 dim cut space=43 equal=True
+     control, wrong addresses: equal = False
+ALL CHECKS PASSED

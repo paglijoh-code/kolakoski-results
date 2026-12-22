@@ -1,0 +1,5 @@
+j=2: elements of G_j with a fixed vertex: 1, nodes in Con (total): 0, relative error of (6) < 1e-12: True
+j=3: elements of G_j with a fixed vertex: 1, nodes in Con (total): 0, relative error of (6) < 1e-12: True
+j=4: elements of G_j with a fixed vertex: 3, nodes in Con (total): 1, relative error of (6) < 1e-12: True
+j=5: elements of G_j with a fixed vertex: 19, nodes in Con (total): 8, relative error of (6) < 1e-12: True
+ALL CHECKS PASSED
