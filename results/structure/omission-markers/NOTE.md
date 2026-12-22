@@ -9,11 +9,13 @@
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
+Version 4 adds a companion to the last item, with no missing key assumed: if X_K has at most two minimal subsystems, then K has a parity lock of finite length, and so is morphic, or K contains every smooth word (Corollary 4.2).
+
 Section 7, new in version 3, asks what a missing word would cost in complexity. Let p_K(n) be the number of factors of K of length n and ρ = log 3/log(3/2) = 2.7095…; there are at least c·n^ρ smooth words of length n. If K omits a smooth word, then p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, provided that one of three open statements holds: the frequency of 2 converges uniformly over the factors of K, or the number of smooth words has order n^ρ, or the extreme expansions of a 2 grow at equal rates. Without any hypothesis, either this loss occurs or K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters. The loss is unconditional (computer-assisted) if the missing word has height at most 32; by a computation, every smooth word of height at most 26 occurs in K. Nobody knows whether any smooth word is missing from K.
 
-*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept.*
+*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept. Version 4 (22 December 2026) adds Corollary 4.2; nothing else is changed.*
 
-**Status.** Every result is proved here. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
+**Status.** Every result is proved here, except that Corollary 4.2 quotes Lemma 1 of [PL]. The proofs were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 4:* Corollary 4.2; it was found by an independent reader of a later study; the proof printed here was written afterwards and checked line by line by that reader. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
 
 **Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun.
 
@@ -22,9 +24,10 @@ Section 7, new in version 3, asks what a missing word would cost in complexity. 
 - **Dekking's question.** That K contains every smooth (C^∞) word is part of Dekking's conjecture [De]; Dekking shows that it is equivalent to complement (mirror) invariance of the language of K [De, p. 7 of the 1995 report].
 - **The tile-embedding lemma.** Its proof is the usual induction on height through the finite derivative, as in the proofs that every smooth word occurs in a smooth sequence [CH, Theorem 1.30] or in the two-sided smooth hull [MWW, Lemma 2.3]. We found the tile form (a factor of an expansion of one letter with prescribed colours) stated nowhere.
 - **Lifting both parities.** Lemma 3.2 uses that occurrences of a word at both parities emit complementary expansions; for one-sided smooth sequences this is Henry's Lemma 8.2.2(iii) [He, p. 111].
-- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is not used here.
+- **Condition (II)** (a finite-length parity lock of K) is equivalent to K being morphic, by Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md); it is used only to read (II) as "K is morphic" in Corollary 4.2.
+- **At most two minimal subsystems (Corollary 4.2).** If K is uniformly recurrent, so that X_K is minimal, the conclusion is a theorem of Cassaigne and Henry [CH, Theorem 1.40(ii)].
 - **Complexity and missing words (Section 7).** Credits are given in §7.1, in particular to Theorem 1 of our note [DC] for the exponential loss of tile mass caused by a missing key.
-- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, and Theorems 7.1 and 7.2.
+- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, Corollary 4.2, and Theorems 7.1 and 7.2.
 
 ---
 
@@ -154,6 +157,18 @@ This proves (a). This argument does not remove the "or": when λ = length, the l
 *Proof.* By Lemma 3.1(b), DA is minimal, so DA = A, and Theorem C(c) gives a continuous lock f on A. Suppose (I) held. Then A = CA by Lemma 3.2. Encode a run start x ∈ A ∩ B by (y, q) = (D(x), x₀); this is injective with continuous inverse (expansion), and its image Z_A is minimal for T(y, q) = (Sy, q̄) by Lemma 3.1(b). Since A = CA, both values of q occur over every y ∈ DA = A. Let s(1) = 1, s(2) = −1. The set {(y, q) ∈ Z_A : f(y) = s(q)} is clopen and T-invariant (f(Sy) = −f(y) and s(q̄) = −s(q)); it is nonempty and proper, since exactly one of the two values of q over each y satisfies it. This contradicts minimality of Z_A. So (I) fails, that is, (II) holds. ∎
 
 The uniqueness hypothesis is not supplied by a lock on one subsystem.
+
+**Corollary 4.2 (at most two minimal subsystems; new in version 4).** *If X_K has at most two minimal subsystems, then (II) holds, or K contains every smooth word.* By Theorem A of our note [parity lock and morphicity](../parity-lock-morphicity/NOTE.md), (II) means that K is morphic.
+
+*Proof.* The proof does not use Theorem C. Suppose that (II) fails, that is, (I) holds. Let 𝓜 be the set of minimal subsystems of X_K, with one or two members. The map A ↦ DA sends 𝓜 to 𝓜 by Lemma 3.1(b). It is onto [PL, Lemma 1], so it is a permutation of 𝓜. By Lemma 3.2 there is an A ∈ 𝓜 with CA ∈ 𝓜. As D(Cx) = D(x) for run starts x, D(CA) = DA, so CA = A.
+
+*Expansions.* Let Y ∈ 𝓜 and v ∈ L(DY). Then v is read in D(x) for some run start x ∈ Y. The runs of x whose lengths are the letters of v, together with one letter before them and one after them, form a word of L(Y). We call it the framed expansion of v; its colours are fixed by the colour of its first run. It is longer than v. If CY = Y, then L(Y) contains the framed expansions of v in both colours.
+
+*Case DA = A.* Here L(A) contains, with each of its words, both framed expansions. It contains the letters 1 and 2. By induction on h it contains all tile words W_h(c; b), and by Lemma 0.2 every smooth word. As L(A) ⊆ L(K), K contains every smooth word.
+
+*Case DA = B ≠ A.* Then DB = A. A and B are disjoint and closed, so the length of their common words is bounded. Let w be a longest word in L(A) ∩ L(B); it is not empty, since both languages contain the letter 1. From w ∈ L(A) = L(DB) we see that L(B) contains the framed expansion of w in one of the colours. From w ∈ L(B) = L(DA) and CA = A we see that L(A) contains the framed expansions of w in both colours. So A and B have a common word that is longer than w, a contradiction. ∎
+
+The proof works in the same way if X_K has finitely many minimal subsystems and every cycle of A ↦ DA on them has length at most 2. A cycle of length 3 with A = CA and two other members is not excluded by this argument.
 
 **Contrapositive.** If, for a single ergodic law ξ on X_K, neither supp ξ nor supp Dξ has a parity marker, then K contains every typed key of every depth (and hence, by Corollary 0.3, every smooth word).
 
@@ -374,6 +389,7 @@ Literature:
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Theorems 1.30, 1.31, 1.40(ii), Conjecture 1.19, Proposition 5.1, §3.
 - [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, this collection, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A.
 - [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Lemma 8.2.2 (p. 111).
 - [Ko] W. Kolakoski, Problem 5304, Amer. Math. Monthly 72 (1965), 674.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). Lemma 2.3.

@@ -1,3 +1,5 @@
+v4 (2026-12-22): adds Corollary 4.2: if the hull of K has at most two minimal subsystems, then K is morphic or contains every smooth word. Versions 1 to 3 had this only for one minimal subsystem, with "morphic" as the conclusion if a smooth word is missing. The abstract, the status and the references name it. Nothing else is changed.
+
 v3 (2026-12-22): adds Section 7, on what a missing word would cost in complexity. Everything in v2.1 is kept, with its numbering.
 - Theorem 7.1: if K omits a smooth word, then K has at most n^{ρ−ε} factors of length n for large n, ρ = log 3/log(3/2), under any one of three open hypotheses, and without a hypothesis (computer-assisted) if the missing word has height at most 32. By a computation every smooth word of height at most 26 occurs in K.
 - Theorem 7.2: without this loss, K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters.

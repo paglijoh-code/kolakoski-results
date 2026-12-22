@@ -4,7 +4,7 @@
 
 **Abstract.** Let K = 1221121221… be the Kolakoski sequence and p_K(n) the number of its factors of length n. We prove that p_K(n) has a growth exponent: log p_K(n)/log n converges, to a number 1 + d_K with d_K ≥ 0. The same exponent is already reached by the factors whose starting sites have positive upper Banach density. For their number p₊(n) we prove p₊(n) ≥ c·n^{1+d_K}/log(2n). The logarithm can be removed if all shift-invariant probabilities on the hull of K give the letter 2 the same mass, or if d_K > 0.7757, and by a computer-assisted frequency bound it can be removed unless 0 < d_K < 1/12000. These factors are exactly the words that some shift-invariant probability on the hull of K charges, so K has the same complexity exponent as the measure centre of its hull. For the number p(n) of all smooth words of length n over {1,2}, with exponent 1 + d, we prove p(n) ≥ c·n^{1+d}. Finally suppose that K omits a smooth word. Put D = log 2/log(3/2) and ρ = 1 + D = 2.7095…. Then either p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, or an explicit moment of order −D grows at least linearly in the number of generations, and p(n) ≥ c·n^ρ·log n. **The theorem says that the exponent exists. It does not give its value, and d_K = 0 is not excluded.** Whether K contains every smooth word is still open. Nothing follows for the density of 2s in K.
 
-**Status.** Proved, with the inputs named in §1.4; Theorem 6(b) and (c) are computer-assisted (for the level of review of the search see Remark 1 at the end of §4.6). An independent reader checked the proofs of version 1 on an earlier write-up, wrote the proof of Proposition 2 and found the constant 6 in §4.4; a blind reader then checked the whole text of version 1 line by line. Theorem 6 is new in version 2. A further blind reader checked all new text of version 2 line by line, rebuilt the proof of Theorem 6, found no gap in it, and asked for repairs to one remark, to the list of inputs and to some wording, which are applied. `check.sh` tests identities and inequalities on small cases; no proof depends on it.
+**Status.** Proved, with the inputs named in §1.4; Theorem 6(b) and (c) are computer-assisted (for the level of review of the search see Remark 1 at the end of §4.6). An independent reader checked the proofs of version 1 on an earlier write-up, wrote the proof of Proposition 2 and found the constant 6 in §4.4; a blind reader then checked the whole text of version 1 line by line. Theorem 6 is new in version 2. A further blind reader checked all new text of version 2 line by line, rebuilt the proof of Theorem 6, found no gap in it, and asked for repairs to one remark, to the list of inputs and to some wording, which are applied. Corollary 7, new in version 3, is a short consequence of Theorem 1 and [PL]; it was read line by line by one further reader. `check.sh` tests identities and inequalities on small cases; no proof depends on it.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
 
@@ -109,6 +109,14 @@ then there is c > 0 with p₊(n) ≥ c·n^{1+d_K} for all n ≥ 1.
 
 It is not known whether all invariant probabilities on X_K give the letter 2 the same mass, nor whether d_K lies in the exceptional interval.
 
+**When is d_K > 0?** Taking run lengths maps the minimal subsystems of X_K onto minimal subsystems of X_K [PL, Lemma 1]. If there are finitely many, this map is a permutation of them.
+
+**Corollary 7 (finitely many minimal subsystems).** Suppose that X_K has finitely many minimal subsystems. Then K is morphic, or d_K ≥ 1/p > 0, where p is the length of some cycle of this permutation, namely of one that contains a complement-invariant minimal subsystem.
+
+*Proof.* If K is not morphic, [PL, Theorem A and §2(b)] gives p_K(n+1) − p_K(n) ≥ c·n^{1/p} for all large n, with some c > 0, and with p the length of the cycle used there. So p_K(n) ≥ c′·n^{1+1/p}, and Theorem 1 gives 1 + d_K ≥ 1 + 1/p. ∎
+
+So if K is not morphic and d_K = 0, then X_K has infinitely many minimal subsystems. If K is morphic, then d_K = 0 (Remark 2 in §4.5, computer-assisted). If X_K has at most two minimal subsystems, more is known: K is morphic or contains every smooth word [OM, Corollary 4.2].
+
 ### 1.3 What is random, and what is counted
 
 - *Counting.* p_K, p₊, p and all sums over records count words, each once. "Fair" records of depth k are the uniform law on 2^k records; it is used one depth at a time.
@@ -123,9 +131,10 @@ It is not known whether all invariant probabilities on X_K give the letter 2 the
 - **(In2)** [OM, Lemmas 0.1 and 0.2]: every smooth word is a factor of a word obtained from the single letter 2 by h successive expansions with suitable starting letters, for some h ≥ 1. (An expansion of w is a word with run lengths w₁, w₂, ….)
 - **(In3)** [OA, Theorem 2]: log p(n)/log n converges. We use only the name d; the zero defined in §4.1 is the same number, and §4 proves the convergence again.
 - **(In4)** [CO, §2, (2.1)]: there is a shift-invariant probability on the two-sided sequences over {1,2} (Dekking's law) under which exactly the smooth words have positive mass. It is used only in Remark 1 of §4.5.
-- **(In5)** [PL, Lemma 1]: X_K has no periodic point. It is used only for the bound p₊(n) ≥ n + 1 in §4.6.
+- **(In5)** [PL, Lemma 1]: X_K has no periodic point. This part is used only for the bound p₊(n) ≥ n + 1 in §4.6.
 - **(In6)** [BI, §2, (10)] (computer-assisted): the bound (4.8) for the sum of 15 consecutive rows. It is used only in Theorem 6(b).
-- **(In7)** [PL, Appendix A(ii)] (computer-assisted): if K is morphic, then p_K(n) = O(n log n). It is used only for "K is not morphic" in Theorem 6(c) and in Remark 2 of §4.5.
+- **(In7)** [PL, Appendix A(ii)] (computer-assisted): if K is morphic, then p_K(n) = O(n log n). It is used only for "K is not morphic" in Theorem 6(c), in Remark 2 of §4.5 and in the text after Corollary 7.
+- **(In8)** [PL, Lemma 1, Theorem A and §2(b)]: the derivative maps the minimal subsystems of X_K onto minimal subsystems of X_K; and if there are finitely many and K is not morphic, then p_K(n+1) − p_K(n) ≥ c·n^{1/p} for the length p of some cycle. It is used only for Corollary 7. No computation is used.
 
 Everything else is proved here, except the remarks that quote a source. All results of §1.2 except Theorem 6(b) and (c) are proved without a computation. (The bound d < D + 0.00023 and the remark at the end of §6 are only comments.)
 
@@ -505,8 +514,8 @@ Our notes (Johnny Paglino, this collection):
 - [CO] *Smooth words over {1,2}: when the count and the entropy have exactly the critical order*, [results/entropy/critical-order](../../entropy/critical-order/NOTE.md). §2, (2.1); the value after Theorem 6.
 - [DB] *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, [results/density/density-bound](../../density/density-bound/NOTE.md). Status paragraph.
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md). §2, Theorems 2, 3, 4.
-- [OM] *If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker*, [results/structure/omission-markers](../omission-markers/NOTE.md), version 3. Lemmas 0.1, 0.2, 7.4, 7.5; Theorems 7.1, 7.2; §7.5.
-- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1; Theorem B and Appendix A(ii), both computer-assisted.
+- [OM] *If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker*, [results/structure/omission-markers](../omission-markers/NOTE.md), version 4. Corollary 4.2; Lemmas 0.1, 0.2, 7.4, 7.5; Theorems 7.1, 7.2; §7.5.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A, §2(b); Theorem B and Appendix A(ii), both computer-assisted.
 
 Literature:
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733v6. Theorems 1.31, 1.40, Corollary 1.38, Conjecture 1.19, §3.
