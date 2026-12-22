@@ -1,0 +1,30 @@
+A. constants
+ok  sum r^(-j/2) < 5.4495
+ok  irregular indices < K*/1000
+ok  256*5455/2048 < 700
+ok  step 0 coefficient < 5.24
+ok  window drift < 0.433
+ok  words: 6+10u <= 0.18*64u for u >= 5
+ok  vectors: 1/4 + log2(17/15) < 0.431
+ok  exact count of code vectors, u=5
+ok  exact count of code vectors, u=6
+ok  exact count of code vectors, u=7
+ok  mean over horizons: 2048*1.001/0.999 < 2053
+ok  horizon count: 1/log2(5/3) > 1.3569
+ok  1.3569 - 3.714/1000 > 1.353
+ok  quotient >= s/4203
+ok  0.9807/(7*4203) >= 1/30000
+ok  0.9807/(7*2053) >= 1/14700
+ok  0.0193x >= 16 + log2(x)/2 at x = 3000
+ok  4/17 > 3450/14700
+ok  16*17^(1/500) < 17
+ok  small N: H_17 > 3.4 and 1/4*(1-1.65/3.4) > 0.1
+B. a prefix of K
+ok  (F2) 2*sigma(n) = 3n + h(n)
+ok  (F3) (4n-2)/3 <= sigma(n) <= (5n+2)/3
+ok  (F5) Y*V_Y nondecreasing
+ok  (F6) V_Y >= (Y-1)/(4Y)
+ok  (F7) H^3 - H <= 12*Y*V_Y
+weighted average of V_Y up to N = 1000: 0.83
+weighted average of V_Y up to N = 100000: 19.40
+weighted average of V_Y up to N = 1000000: 109.75
