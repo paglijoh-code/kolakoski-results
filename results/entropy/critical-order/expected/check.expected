@@ -1,0 +1,45 @@
+Lemma 2.1 and I(v) = gamma_a/3^k: all smooth words v of length <= 16
+Lemma 2.4: E Y_k = m_a (3/2)^k exactly, k <= 15 (root empty), k <= 11 (roots 1, 2)
+(3.1) agrees with the entropy of the word masses for n <= 24
+
+Table 1.  n, H(n), rho log n - H(n), defect term of (1.2), r(n)
+    6  2.890372  1.964421  0.001138  -3.061895
+   10  3.886296  2.352585  0.002826  -3.060638
+   20  5.424744  2.692226  0.003445  -3.067468
+   30  6.401932  2.813651  0.003693  -3.068202
+   60  8.165379  2.928294  0.003968  -3.056523
+  120  9.973086  2.998677  0.004053  -3.061529
+  250  11.920644  3.039817  0.004097  -3.068040
+
+Lemma 2.2: descendants of single letters and pairs, 6 steps, have the fair law
+Lemma 2.5: padded words inside the tile 121122122, 7 steps, all phases
+
+Table 2.  k, E phi(Lambda_k) for the letters 2 and 1, E phi(X_k) for root empty
+    2  0.056633  0.056633  0.000000
+    4  0.058695  0.132144  0.000844
+    6  0.063032  0.144324  0.001030
+    8  0.063937  0.147993  0.001123
+   10  0.064136  0.148874  0.001150
+   12  0.064196  0.149088  0.001158
+   14  0.064212  0.149146  0.001161
+
+(6.1) = count of smooth words for n <= 24; (1.5) holds for 1 <= n <= 1532
+rho = 2.70951129  C0 = 0.05135233  M0 = 1.03158475
+p(n)/(n+3)^rho for 766 <= n <= 1532: min 0.048556 (n = 1145), max 0.051352 (n = 1385)
+
+Table 3.  k, min X_k, max X_k, E X_k^-D (padded), E Lambda_k^-D (tile; Remark 2.6 only)
+    3  0.962963  1.037037  1.0031833  1.305764
+    6  0.899863  1.075446  1.0048791  1.392638
+    9  0.884418  1.086013  1.0053932  1.406575
+   12  0.876711  1.098297  1.0054763  1.408078
+   14  0.875212  1.101294  1.0054901  1.408281
+   15  0.874070  1.102436  1.0054933  -
+longest word of generation k <= shortest of generation k+1 for k < 15
+
+Table 4.  n, p(n)/(n+3)^rho, profile with X_15
+  300  0.050326  0.050326
+  500  0.048580  0.048584
+ 1000  0.050667  0.050667
+ 1200  0.048962  0.048962
+ 1500  0.050683  0.050683
+mean of the profile and Remark 6.2: checked by quadrature
