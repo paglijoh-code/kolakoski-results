@@ -1,2 +1,3 @@
 # Changelog
 - v1 (2026-12-18): first release.
+- v1.1 (2026-12-22): Prior art corrected after an outside review. The note said that no known result covers closure of the factor set under w ↦ CRw. In fact this closure implies closure under complementation, by a short argument now printed, so for full closure the conclusion also follows from known results. The new paragraph was written after the referee reports on this note and was proved again by two readers. The abstract, the Status paragraph and the remark after the Corollary are adjusted. The Theorem, the Corollary, their proofs and the computation are unchanged; the theorem still needs only one pair at each of infinitely many lengths.

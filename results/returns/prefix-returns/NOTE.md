@@ -2,13 +2,13 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and equals its own run-length sequence) and let R(n) be the least positive offset at which the length-n prefix of K occurs again. We give an exact formula for R(n) in terms of iterates of the partial-sum map P(m) = K₁+…+K_m and the parities of P^i(m) (the "staircase theorem"). A scan of the first 7·10⁸ letters then shows R(n) > 1.25·10⁸·n for every n > 99,667. The prefix-return statement "R(n)/n stays bounded along a subsequence" is shown to be equivalent to the existence of an *infinitely regular prefix* in the sense of Della Corte, so our bounds are quantitative evidence for his conjecture that none exists. We also compute the initial critical exponent ice(K) = sup_L L/p(L) = 16/9 (p(L) the least period of the length-L prefix), and prove by exhaustive search an *isolation theorem* for the endpoints of depth-seven diamonds in the tree of phase types.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and equals its own run-length sequence) and let R(n) be the least positive offset at which the length-n prefix of K occurs again. We give an exact formula for R(n) in terms of iterates of the partial-sum map P(m) = K₁+…+K_m and the parities of P^i(m) (the "staircase theorem"). A scan of the first 7·10⁸ cuts, together with the separate computer-assisted bound P(t) ≥ (7499/5000)t − 184 (Lemma 4.2), then shows R(n) > 1.25·10⁸·n for every n > 99,667. The prefix-return statement "R(n)/n stays bounded along a subsequence" is shown to be equivalent to the existence of an *infinitely regular prefix* in the sense of Della Corte, so our bounds are quantitative evidence for his conjecture that none exists. We also compute the initial critical exponent ice(K) = sup_L L/p(L) = 16/9 (p(L) the least period of the length-L prefix), and prove by exhaustive search an *isolation theorem* for the endpoints of depth-seven diamonds in the tree of phase types.
 
 **Status:** Computer-assisted; independently refereed (blind) for Sections 1–3, the inference of Section 4 from the scan values, and the logic of Section 6; scans and searches rerun. The effective constant 1.25·10⁸ and its corollary (Section 4.2) and the value ice(K) = 16/9 (Section 5) come from a short follow-up whose proofs were checked and whose computations were rerun but which was not separately refereed.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
-**Prior art.** The values R(n)+1 are tabulated to n = 10,000 in OEIS A022294, without a formula. A. Della Corte (arXiv:2002.08306) defines k-regular and ∞-regular prefixes (Definition 3) and shows that an ∞-regular prefix gives recurrence with a prefix return of bounded ratio (Theorem 1, Lemma 8); the first-return formula, the converse and the quantitative bounds below do not appear there. The value 16/9 for ice(K) does not appear in the literature we know. Known repetition results for K (Lepistö; Carpi) give only squares of bounded period, hence ice(K) ≤ 2.
+**Prior art.** The values R(n)+1 are tabulated to n = 10,000 in OEIS A022294, without a formula. A. Della Corte (arXiv:2002.08306) defines k-regular and ∞-regular prefixes (Definition 3) and shows that K is recurrent iff it has a k-regular prefix for every k (Lemma 8), and that an ∞-regular prefix w gives the prefixes w^{−nk}w^{−(n−1)k}⋯w^{−k}w for a fixed k and every n (Theorem 1). A bounded return ratio along a subsequence follows at once, since |w^{−nk}| ≤ 2^k·|w^{−(n−1)k}|; the first-return formula, the converse and the quantitative bounds below do not appear there. The value 16/9 for ice(K) does not appear in the literature we know. Known repetition results for K (Lepistö; Carpi) give only squares of bounded period, hence ice(K) ≤ 2.
 
 ---
 
@@ -19,8 +19,8 @@ K = K₁K₂K₃… = 1221121221221121…, indexed from 1. P(m) = Σ_{i≤m} K_i
 **Main results.**
 
 * **Theorem 1 (exact return lemma).** For n ≥ 5, S(n) = P(S(G(n)) ∩ 2ℕ).
-* **Theorem 2 (staircase theorem).** On each band H_j < n ≤ H_{j+1} (j ≥ 0, and the base band 3 ≤ n ≤ 4), S(n) = {P^{j+1}(m) − 1 : m ∈ A_j} and R(n) = P^{j+1}(a_j) − 1, where A_j = {m > 1 : K_{m+1} = 2 and the first j+1 bits of C(m) are all 1} and a_j = min A_j.
-* **Theorem 3 (dichotomy).** Either some a_j is bounded (equivalently K has an infinitely regular prefix) and R(n)/n is bounded along n, or a_j → ∞ and R(n)/n → ∞. Intermediate behaviour does not occur.
+* **Theorem 2 (staircase theorem).** On each band H_j < n ≤ H_{j+1}, j ≥ 0 (band 0 is 3 ≤ n ≤ 4), S(n) = {P^{j+1}(m) − 1 : m ∈ A_j} and R(n) = P^{j+1}(a_j) − 1, where A_j = {m > 1 : K_{m+1} = 2 and the first j+1 bits of C(m) are all 1} and a_j = min A_j. Here min ∅ = ∞ and P(∞) = ∞.
+* **Theorem 3 (dichotomy).** Either the sequence (a_j) is bounded (equivalently, K has an infinitely regular nonempty prefix) and R(n)/n is bounded, or a_j → ∞ and R(n)/n → ∞ (values ∞ allowed). Intermediate behaviour does not occur.
 * **Theorem 4 (computer-assisted).** a₂₅ = 675,612,269 > P^{48}(2) = 556,582,010, hence R(n) + 1 ≥ P^{46}(n) for every n > 99,667, and R(n) > 125,179,746·n for every n > 99,667. Consequently L/p(L) < 1.000000008 for every L ≥ 12,476,289,844,249.
 * **Theorem 5.** ice(K) = sup_{L≥1} L/p(L) = 16/9, attained only at L = 16 (prefix 1221121221221121 with least period 9).
 * **Theorem 6 (isolation; computer-assisted).** The common endpoint of a depth-seven diamond (defined in Section 6) is not p-periodic for any 1 ≤ p ≤ 23, even up to agreement in d_p + 1 typed bits, with d_p listed in Section 6.
@@ -35,7 +35,7 @@ K = K₁K₂K₃… = 1221121221221121…, indexed from 1. P(m) = Σ_{i≤m} K_i
 
 ## 2. The staircase theorem
 
-**Proof of Theorem 2.** *Base band, n = 3,4.* A copy of 122 must be followed by 1, so S(3) = S(4). A copy of 122 at a positive offset starts at the last letter of a 1-run of odd index m immediately before a 2-run of length two (K_{m+1} = 2); its offset is P(m) − 1, and m = 1 is the original occurrence. This gives the case j = −1 of the formula (with column condition empty).
+**Proof of Theorem 2.** *Base band, n = 3,4.* A copy of 122 must be followed by 1, so S(3) = S(4). A copy of 122 at a positive offset starts at the last letter of a 1-run of odd index m immediately before a 2-run of length two (K_{m+1} = 2); its offset is P(m) − 1, and m = 1 is the original occurrence. Bit 0 of C(m) is m mod 2, so this is the case j = 0 of the formula: A₀ is the set of odd m > 1 with K_{m+1} = 2, and the offset is P(m) − 1.
 
 *Induction.* The increasing map G takes band j+1 into band j: F is strictly increasing and F(H_j) = H_{j+1}. By Theorem 1, S(n) = P(S(G(n)) ∩ 2ℕ). If S(G(n)) = {P^{j+1}(m) − 1 : m ∈ A_j}, then P^{j+1}(m) − 1 is even exactly when bit j+1 of C(m) is 1 (the next odd bit). Also K_{P^{j+1}(m)} = 1, being the last letter of the run P^j(m) of odd index... (the run index P^j(m) is odd), so P(P^{j+1}(m) − 1) = P^{j+2}(m) − 1. This is the formula for band j+1. ∎
 
@@ -69,7 +69,7 @@ holds (the second starts at 4+3 = 7 and propagates since any three consecutive l
 
 `code/anchor.cpp` generates K bit-packed and, for each cut m ≤ 7·10⁸, computes the column bits to depth 26. It reports (see `expected/anchor.log`) the first m with 26 zero column bits (262,641,228), and the first m > 1 with next letter 2 and 26 one column bits: **a₂₅ = 675,612,269** (the entries `firstseed=0 number=0` mean that no further cut with the stated property occurs in the scanned range). The second program `code/cross91.cpp` is an independent scan (checks six literal iterates of P, then uses a 20-bit transport on the cuts and inspects about 8·10⁹ lower letters) and gives the same first values (`expected/cross91.log`); it is not rerun by `check.sh` (long-running; see README). With P^{48}(2) = 556,582,010 < a₂₅:
 
-**Proof of the first part of Theorem 4.** For j ≥ 25, A_j ⊂ A_{25} ⊂ (a₂₅, ∞) ∩ ℕ, so a_j ≥ a₂₅ > P^{48}(2) and R(n)+1 = P^{j+1}(a_j) ≥ P^{j+1}(a₂₅) ≥ P^{j+49}(2) = P^{46}(P^{j+3}(2)) ≥ P^{46}(n), using n ≤ H_{j+1} ≤ P^{j+3}(2) − 3 from (3.1). Band 25 starts at H₂₅ + 1 = 99,668. ∎
+**Proof of the first part of Theorem 4.** For j ≥ 25, A_j ⊆ A_{25} ⊆ [a₂₅, ∞), so a_j ≥ a₂₅ > P^{48}(2) and R(n)+1 = P^{j+1}(a_j) ≥ P^{j+1}(a₂₅) ≥ P^{j+49}(2) = P^{46}(P^{j+3}(2)) ≥ P^{46}(n), using n ≤ H_{j+1} ≤ P^{j+3}(2) − 3 from (3.1). Band 25 starts at H₂₅ + 1 = 99,668. ∎
 
 This uses only the scanned fact A₂₅ ∩ (1, P^{48}(2)] = ∅. In fact, a refinement is needed for the effective constant: at j = 25, P^{j+3}(2) − H_{j+1} = 167,388 − 149,531 = 17,857, and this difference cannot decrease (among any three consecutive letters there is a 2), so
 
@@ -89,7 +89,7 @@ From every starting phase (8,388,608 roots) the program `code/return_bound.cpp` 
 **Proof of the second part of Theorem 4.** Put g = 7499/5000. Since 400g − 184 ≥ 400, Lemma 4.2 and monotonicity of P give P^{46}(n+400) ≥ g^{46} n + 400 by induction on the number of iterations. With (4.1), R(n) + 1 ≥ g^{46}n + 400, and g^{46} = 125,179,746.04… > 125,179,746. Thus R(n) > 125,179,746·n for n > 99,667.
 For the last statement: if the least period of the length-L prefix is p and n = L − p > 0, then p ≥ R(n) and L/p ≤ 1 + n/R(n). For a border n > 99,667 this is < 1 + 1/125,179,746. For a border n ≤ 99,667 and L ≥ 125,179,747·99,667 = 12,476,289,844,249, L/p = L/(L−n) ≤ 1 + n/(L−n) ≤ 1 + 1/125,179,746. If there is no nonempty border, p = L. Since 1/125,179,746 < 8·10⁻⁹, L/p(L) < 1.000000008. ∎
 
-**Remark (repetitions).** L/p(L) is the exponent of the prefix as a periodic word. A return implies repetitions of exponent bounded away from one along a subsequence, but not directly an overlap or a square; the repeated words here are at distance growing with their length.
+**Remark (repetitions).** L/p(L) is the exponent of the prefix as a periodic word. If R(n) ≤ Cn for infinitely many n, then the prefixes of length n + R(n) have exponent at least 1 + 1/C. This does not directly give an overlap or a square; the repeated words are at a distance that grows with their length.
 
 ## 5. The initial critical exponent
 

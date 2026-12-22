@@ -4,7 +4,7 @@
 
 **What this is.** A record of the obstructions that every attack on Keane's question in this project has ended at (does the Kolakoski sequence K have density 1/2?). For each wall it gives a plain statement and an exact one, says why the wall blocks, lists the routes that reached it with the step that failed, and says what a way past would have to supply. It also lists methods imported from other problems that do not transfer, with the step where each fails, the results proved along the way, the conditional reductions that passed a referee, and the open targets stated precisely. It is written so that others can avoid repeating dead ends. **Nothing here proves or disproves Keane's conjecture.** We make no claim that any statement here is new; we did not search the literature for each one.
 
-**Status.** Version 1, December 2026. Every claim carries one of five labels: *released* (proved, refereed, and published in this repository, with a link), *refereed* (checked by one independent blind referee, with the referee's repairs applied, but not released), *in-house* (proved in the project's working notes, not refereed), *computed* (a finite computation with code in the project's internal record; not every computation was rerun independently, and partial reruns are marked where known) and *heuristic* (evidence or a reading, not a proof). Full arguments for the unreleased items exist in the project's internal record; they use internal notation and are not published here. The wall names (O8, O13, O14 and so on) are the project's internal labels, kept so that later records can refer to them.
+**Status.** Version 1.1, 22 December 2026. Every claim carries one of five labels: *released* (proved, refereed, and published in this repository, with a link), *refereed* (checked by one independent blind referee, with the referee's repairs applied, but not released), *in-house* (proved in the project's working notes, not refereed), *computed* (a finite computation with code in the project's internal record; not every computation was rerun independently, and partial reruns are marked where known) and *heuristic* (evidence or a reading, not a proof). Full arguments for the unreleased items exist in the project's internal record; they use internal notation and are not published here. The wall names (O8, O13, O14 and so on) are the project's internal labels, kept so that later records can refer to them.
 
 **Disclosure.** This record was produced with AI research tools, directed by the author. Each refereed step was checked by an independent blind AI referee; the referees reran the computations they relied on.
 
@@ -120,15 +120,15 @@ Seven walls matter now. They are not independent: O8 and O14 are the two halves 
 
 ### 2.5 Barrier U (sparse edits)
 
-**Plain statement.** If an argument would still work after K is changed on a set of positions of density zero, it proves a much stronger statement U: every smooth word is uniformly balanced. U is open and stronger than Keane. So a proof of Keane alone must use exact identities that sparse edits destroy.
+**Plain statement.** If an argument works for every word with runs of length at most 2 that reads itself correctly off a density-zero set, it proves a much stronger statement U: every smooth word is uniformly balanced. U is open and stronger than Keane. So a proof of Keane alone must use exact identities that fail for some of these words.
 
-**Exact statement.** U (every invariant measure on X has mean letter 3/2) is equivalent to Z (every {1,2}-word that reads itself correctly off a density-zero set has mean 3/2) (released: [barrier theorem](../../results/structure/barrier-theorem/NOTE.md)). Arguments stable under o(N) literal edits (alternation, inclusion of derived languages, derivative identities) prove U *(refereed)*. Arguments tolerating 60 unprotected sites per root row, even with exact links at unbounded depth, must exclude regular biased fixed laws globally *(refereed)*.
+**Exact statement.** U (every invariant measure on X has mean letter 3/2) is equivalent to Z (every {1,2}-word whose runs have length at most 2 and which reads itself correctly off a density-zero set has mean 3/2) (released: [barrier theorem](../../results/structure/barrier-theorem/NOTE.md)). Arguments valid for all these words (alternation, inclusion of derived languages, derivative identities) prove U *(refereed)*. Arguments tolerating 60 unprotected sites per root row, even with exact links at unbounded depth, must exclude regular biased fixed laws globally *(refereed)*.
 
 **Why it blocks.** It is a filter. A route that passes it is not refuted; a route that fails it is a route to U, which nobody expects to be easier.
 
 **Routes that reached it.** The route through alternation and derivative identities; return-growth certificates (an O(log N)-edit instance); cancellation across separated intervals (stable under sparse edits); uniform growth bounds in the contiguity climb (vacuous unless they already exclude bias); packing-ratio and martingale routes, which give uniform balance *(all refereed or in-house as listed in §5)*.
 
-**What a way past must supply.** Either a proof of U, or an argument that uses an exact identity of K which fails after some density-zero edit.
+**What a way past must supply.** Either a proof of U, or an argument that uses an exact identity of K which fails for some of these words.
 
 ### 2.6 Wall 1: a uniform spectral gap for an automaton group
 

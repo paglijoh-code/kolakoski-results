@@ -6,7 +6,7 @@
 
 **Standing hypotheses.** Steps 2–10 work inside a returning component: a double type e passing (R), (S), (M), with equal means in all residues and 1.499 ≤ b ≤ 1.501 (assumed for an abstract component; true for K's slopes by Chvátal's bounds).
 
-**Status.** Version 6, 19 December 2026. **The programme is frozen** (section 5b): under a stopping rule fixed in advance, a no-go round and two further rounds did not change its hardest step. This version is the final record of the line. Each step marked *refereed* was checked by one independent blind referee, and the referee's repairs are included in the statement. Steps marked *unrefereed* are reported only as claims. Full proofs exist as the project's refereed working notes; they are long and use internal notation, and cleaned versions will be added to this folder in later versions. Where a step was released as a standalone result, it is linked.
+**Status.** Version 6.1, 22 December 2026. **The programme is frozen** since version 6, 19 December 2026 (section 5b): under a stopping rule fixed in advance, a no-go round and two further rounds did not change its hardest step. This version is the final record of the line. Each step marked *refereed* was checked by one independent blind referee, and the referee's repairs are included in the statement. Steps marked *unrefereed* are reported only as claims. Full proofs exist as the project's refereed working notes; they are long and use internal notation, and cleaned versions will be added to this folder in later versions. Where a step was released as a standalone result, it is linked.
 
 **Disclosure.** This record was produced with AI research tools, directed by the author. Each refereed step was checked by an independent blind AI referee; the referees reran the computations they relied on.
 
@@ -62,7 +62,7 @@ These are routes that look natural and are now known not to work as stated.
 - **Legal shortening by repeated boundary state** (finite scheme; step 6).
 - **Common-copy move** (countable; step 7): two starts sitting in the same copy of a root block jump to a later copy of it; the removed prefixes differ in spelling but have the same length at every expansion depth.
 - **Crossed exchange** (countable, deterministic): uses that a single letter and three following letters (not all equal) from the same ray expand so that all but the last site of the first appears at the start of the second, a property of {1,2} that fails for {1,3} (3 and 111 expand to lengths 9 and 7 with a common prefix of only 4).
-- **Finite changes theorem** ([released](../../results/structure/finite-changes/NOTE.md)): only 128 pairs of two-sided smooth words differ at finitely many sites.
+- **Finite changes theorem** ([released](../../results/structure/finite-changes/NOTE.md)): up to a common translation, only 128 pairs of two-sided smooth words differ at finitely many sites.
 - **Ten-site separation of equal rays** (step 9): a short case check using the {1,2} run rule; it fails for {1,3}, where all cuts of one parity share a ray.
 - **No marked squares** (step 8): in a smooth two-sided row, no word together with its full marks (the ray of future colours at each cut) is a square. This follows from Carpi's bound on squares and makes the displacements at successive contacts superincreasing.
 - **Hellinger criterion for Markov marginals** ([released](../../results/probability/hellinger-markov/NOTE.md)).

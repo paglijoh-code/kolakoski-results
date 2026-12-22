@@ -4,7 +4,7 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence and h(n) the number of 2s minus the number of 1s among its first n terms. Our note [RT] shows that the range of h on [0, N] exceeds log₂log₂N / 6150. That is a statement about extreme values, which could be reached at very few places. Here we show that the mean square of h is unbounded as well, with a rate of the same order: if V_Y is the variance of h(n) for n uniform in {0, …, Y−1}, then the average of V_Y over Y ≤ N with weights 1/Y is at least log₂log₂N / 30000 for every N ≥ 2. The same argument shows that max_{Y≤N} V_Y is at least log₂log₂N / 15000, that for every fixed 0 < δ ≤ 1 lengths Y with large V_Y occur in every window [X, X·2^{(log₂X)^δ}] with X ≥ 17, and that for every B the lengths with V_Y ≥ B have positive lower logarithmic density. The proof is elementary and self-contained.
 
-**Status.** Proved. A first form (a lower bound for the maximum of V_Y) and an averaged form were refereed blind by one independent referee each, who found no wrong step. The version printed here, with better constants and valid for every N ≥ 2, was written by the second of these referees. Its proof and constants have since been checked step by step by a further independent referee, who found no wrong step and asked for a correction to the Context paragraph, made here. `check.sh` re-evaluates the main constants and tests some of the inequalities on K; no step of the proof rests on data about K.
+**Status.** Proved. A first form (a lower bound for the maximum of V_Y) and an averaged form were refereed blind by one independent referee each, who found no wrong step. The version printed here, with better constants and valid for every N ≥ 2, was written by the second of these referees. Its proof and constants have since been checked step by step by a further independent referee, who found no wrong step and asked for a correction to the Context paragraph, made here. `check.sh` re-evaluates the main constants and tests some of the inequalities on K; no step of the proof rests on data about K. Version 1.4 (2026-12-22) adds one sentence to Step 1 of §3 after an outside review.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by independent AI referees.
 
@@ -92,7 +92,7 @@ Then Ω_j(x) ⊂ Λ_j ⊂ [0,Y_j), since x+L < c+T+L ≤ c+2T ≤ M.
 
 Σ_{x<M}(h(σ^jx)−v_j)² ≤ Y_jV_{k+j} ≤ 2r^jM·V_{k+j}.
 
-By Chebyshev, at most 512·M·V_{k+j}r^{−j/2}/L² of the x < M have |h(σ^jx)−v_j| > (L/16)r^{3j/4}. The same bound holds for the right ends x+L. Summed over both ends and all j < I, at most 1024·M·S_k/L² starts are *bad*. This is at most M/8, because L² ≥ 8192a: if 8a ≥ 1, then L² ≥ (256a)² ≥ 8192a; if 8a < 1, then L² ≥ 4^{10} > 1024 > 8192a.
+By Chebyshev, at most 512·M·V_{k+j}r^{−j/2}/L² of the x < M have |h(σ^jx)−v_j| > (L/16)r^{3j/4}. For the starts x in the chunks x+L < M, and x ↦ x+L is injective, so the same bound holds for the right ends x+L. Summed over both ends and all j < I, at most 1024·M·S_k/L² starts in the chunks are *bad*. This is at most M/8, because L² ≥ 8192a: if 8a ≥ 1, then L² ≥ (256a)² ≥ 8192a; if 8a < 1, then L² ≥ 4^{10} > 1024 > 8192a.
 
 For a good x, (F2) gives | |Ω_{j+1}|/r^{j+1} − |Ω_j|/r^j | ≤ (L/16)·r^{−j−1}·r^{3j/4} = (L/24)·r^{−j/4}. Since Σr^{−j/4} < 10.38, the total change is less than 0.433L, and so
 

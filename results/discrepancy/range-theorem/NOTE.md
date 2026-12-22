@@ -4,7 +4,7 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and is its own run-length sequence). Let h(n) = #{i ≤ n : k_i = 2} − #{i ≤ n : k_i = 1}. We prove that h is unbounded: the range W(N) = max_{n≤N} h(n) − min_{n≤N} h(n) satisfies W(N) > log₂log₂N / 6150 for all N ≥ 2. To our knowledge this is the first unconditional growth result for the discrepancy of K; earlier work gives upper bounds on the density of 1s and numerical evidence only. The proof is elementary. It combines the exact identity "run-end position = (3n + h(n))/2", an injective code for positions built from the heights, a counting bound, and an averaging argument over scales. The only external fact needed for the rate is a polynomial bound on the factor complexity of K, which is proved here. Without it the same argument still gives sup|h| = ∞.
 
-**Status:** Proved; independently refereed (blind, twice); computations rerun.
+**Status:** Proved; independently refereed (blind, twice); computations rerun. Version 1.1 (2026-12-22) makes small corrections after an outside review; the theorems and their constants are unchanged.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -59,7 +59,7 @@ K satisfies (S) with ε = +1, (E) by F1 below, and (C) with C = 64, κ = 5 by F4
    - the s parities of the left ends along the way (2^s choices);
    - the offset of n+1 inside the expansion of k_a (≤ 2^s choices).
 
-   So p(ℓ) ≤ 16·4^s ≤ 64·4^{log_{4/3}ℓ} = 64·ℓ^{4.8188} ≤ 64ℓ⁵. ∎
+   So p(ℓ) ≤ 16·4^s ≤ 64·4^{log_{4/3}ℓ} = 64·ℓ^{log_{4/3}4} ≤ 64ℓ⁵, since (4/3)⁵ > 4. ∎
 
 `code/consts.py` checks 16·4^s ≤ 64ℓ⁵ exactly for ℓ ≤ 20000, and checks the growth recursion of step 1.
 
@@ -97,8 +97,8 @@ Fix integers m ≥ 1 and I ≥ 1. Put L = 3m and T = 2^I, and fix a chunk start 
 
 *Proof.* A code with total ≤ I/16 consists of a word and a vector of nonnegative integers. Count each.
 1. **Words.** By F4, p(3m) ≤ 64·243·m⁵ ≤ m⁹, since m⁴ ≥ 65536 > 15552. And m⁹ ≤ 2^{9I/32}, since m ≤ 2^{⌈log₂m⌉} = 2^{I/32}.
-2. **Vectors.** For 0 < z < 1, #{v ∈ ℤ≥0^I : |v| ≤ S} ≤ z^{−S}·Σ_v z^{|v|} = z^{−S}(1−z)^{−I}. With z = 1/16 and S = I/16 this is 2^{I/4}(16/15)^I = 2^{0.3431·I}.
-3. **Total.** The number of low-total codes is < 2^{(0.2813+0.3432)I} = 2^{0.6244·I} < 2^{I−1} = T/2, using I ≥ 128.
+2. **Vectors.** For 0 < z < 1, #{v ∈ ℤ≥0^I : |v| ≤ S} ≤ z^{−S}·Σ_v z^{|v|} = z^{−S}(1−z)^{−I}. With z = 1/16 and S = I/16 this is 2^{I/4}(16/15)^I < 2^{3I/8}, since (16/15)⁸ < 2.
+3. **Total.** The number of low-total codes is < 2^{(9/32+3/8)I} = 2^{21I/32} < 2^{I−1} = T/2, using I ≥ 128.
 
 By Lemma 5 the T starts of the chunk have T distinct codes. So fewer than T/2 starts have total ≤ I/16, and more than T/2 have total > I/16. That gives Σ > (T/2)(I/16) = TI/32. ∎
 
@@ -188,8 +188,8 @@ The proof of Theorem 1 uses exactly the following.
 
 Nothing else is used: no recurrence, no frequencies, no gluing, no measure.
 
-- **Without (C).** Use p(3m) ≤ 2^{3m} and I = 5m. Then 2^{3m}·2^{0.3432·I} < 2^{I−1} holds for m ≥ 4. Lemma 7 and §5 go through verbatim with m_{i+1} = 2^{10m_i+2}, and N_B becomes a tower of height about 1024B, so W(N) ≥ c·log* N. Thus **unboundedness of h needs no complexity input at all**; polynomial complexity is only for the log log rate. For general (C, κ) take I = q⌈log₂m⌉ with q = ⌈κ/0.3⌉ and m ≥ m_*(C, κ); this gives u_{i+1} = 2q·u_i + 2 and again log log N_B = O(B).
-- **Integer ratio is essential.** The Thue–Morse word over {1,2} (1→12, 2→21) satisfies (E) with λ ≡ 2, so σ(n) = 2n. It has |h| ≤ 1. Lemma 5's last step, "2^I divides x′−x", is then empty.
+- **Without (C).** Use p(3m) ≤ 2^{3m} and I = 5m. Then 2^{3m}·2^{0.3432·I} < 2^{I−1} holds for m ≥ 4. Lemma 7 and §5 go through verbatim with m_{i+1} = 2^{10m_i+2}, and N_B becomes a tower of height about 1024B, so W(N) ≥ c·log* N. Thus **unboundedness of h needs no complexity input at all**; polynomial complexity is only for the log log rate. For general (C, κ) take I = q⌈log₂m⌉ with q = max(2, ⌈κ/0.3⌉) and m ≥ m_*(C, κ); this gives u_{i+1} = 2q·u_i + 2 and again log log N_B = O(B).
+- **A non-integer ratio is essential.** The Thue–Morse word over {1,2} (1→12, 2→21) satisfies (E) with λ ≡ 2, so σ(n) = 2n. It has |h| ≤ 1. Lemma 5's last step, "2^I divides x′−x", is then empty.
 - **(E) is essential.** R* = (12,2)/(21,1) (a two-state rule: read x_i in state q_i, q₁ = 0, q_{i+1} = q_i ⊕ [x_i = 2], and write 12 or 2 in state 0, 21 or 1 in state 1) satisfies (S), parity and nonshrinking, and has h ∈ [−1, 2]. It fails (E): the state at a is #2(x₁…x_a) mod 2 = ((a + h(a))/2) mod 2, a function of (a mod 4, h(a) mod 4) but not of h(a). The smallest witness is x₁ = x₇ = 1 with h(0) = h(6) = 0, where the expansions 12 and 21 differ. (Numerically: 2,481,092 code collisions for R* at 10⁸ letters, every one at the predicted level.)
 - **Scope of the class.** The hypotheses of Theorem A hold for every two-state alternation rule with phase-blind lengths {1,2}: K, the other Kolakoski sequence 2,2,1,1,…, the rule 11,2/22,1, and every "height-driven" rule in which block i is f(x_i, h(i−1) mod k). A numerical sweep of about 22,800 fixed points of such rules found no bounded-looking member, while the two control classes (integer ratio; (S) without (E)) contain bounded members. This is finite evidence, not proof; log log growth is invisible numerically.
 
@@ -197,6 +197,7 @@ Nothing else is used: no recurrence, no frequencies, no gluing, no measure.
 
 - **The question.** Brent and Osborn (slides, 2016–2017) define the same discrepancy δ(n) and state that it is open whether δ(n) = o(n); numerics suggest |δ(n)| grows about like √n (computed to about 5·10¹⁷). The OEIS entries A088568 and A294449 treat unboundedness as unproved. Séébold (*Kolakoski revisited*, SSRN 7520340, 2026, Conjecture 2) conjectures that h takes every integer value; the present theorem proves only the weak form sup|h| = ∞ of that conjecture. Chvátal (DIMACS Tech. Rep. 93-84, 1993) observed numerically that over the first 10⁹ terms the discrepancy oscillates over a range of several thousand, and proved the upper density bound 0.50084 for the 1s (and for the 2s).
 - **Literature search.** We found no earlier proof or statement of unbounded h, and no unconditional lower bound on |h| or on its range. The search covered the arXiv listing for "Kolakoski" (21 papers, to November 2026), web searches, and full-text reading of the closest papers. It is not exhaustive; a paper that mentions K only in its body could have been missed. Related to the mechanism but not containing the result: A. Della Corte (2021), Lemma 13 and Conjecture 2 on histories of parity; the 2-adic lift for base-3/2 Thue–Morse in arXiv:2602.21895, whose authors state that their technique does not reach K.
+- **A contemporaneous preprint.** Two days after the first release of this note (18 December 2026), a preprint of C. Liu and C. Liu appeared [7]. Their Theorem 1 states that for every M there is L such that the starts i with max_{ℓ≤L}|h(i+ℓ)−h(i)| > M have positive lower density. This implies that h is unbounded, and says more than Theorem 1 here about how often large local differences occur; it states no lower bound for W(N) in terms of N. Both works recover positions from heights along the ancestors.
 
 ## 8. Files
 
@@ -215,3 +216,4 @@ These computations test the proof's intermediate identities on the actual sequen
 4. P. Séébold, *Kolakoski revisited*, preprint (SSRN 7520340), September 2026.
 5. arXiv:2602.21895 (preprint), 2-adic lift for base-3/2 Thue–Morse (cited only as context).
 6. OEIS A000002 (Kolakoski sequence), A088568, A294449.
+7. C. Liu, C. Liu, *Local discrepancy and divergent interval moments in the classical Kolakoski sequence*, preprint, 20 December 2026, https://hexagonmath.org/pdf/2612.05053.

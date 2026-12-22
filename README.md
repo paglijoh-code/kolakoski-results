@@ -7,18 +7,18 @@ density 1/2? That question remains open.
 **Author:** Johnny Paglino.
 
 **How these results were made.** Every result here was discovered with AI research tools, directed by the author.
-Each proof was checked by an independent blind AI referee. Every computation was rerun, and each folder's
-`check.sh` reproduces it. Each public note was checked line by line against the refereed version, with every
-referee repair applied; anything added for readability that the referee did not see is marked in the note. Treat
-the notes as preprints: corrections are welcome as GitHub issues.
+The proofs were checked by independent blind AI referees, and the computations were rerun. Each note says in its
+status paragraph what was refereed, and marks what is only sketched, what is imported from elsewhere, and what was
+added for readability without a referee seeing it. Each computer-assisted folder has a `check.sh`. Where the full
+computation is long, `check.sh` runs a reduced version; the folder's `README.md` or the script says which, and the
+outputs of the full runs are in the folder. Treat the notes as preprints: corrections are welcome as GitHub issues.
 
 **Layout.** Each `results/<topic>/<result>/` folder holds:
-- `NOTE.md`, a standalone statement and proof;
+- `NOTE.md`, the statement and proof, with the results it imports named;
 - `code/` and `check.sh`, if the result is computer-assisted;
 - `CHANGELOG.md`.
 
-Conditional records of unfinished lines of attack live separately in `programme/` (see the end of this page); they
-are not results.
+Conditional records of unfinished work live separately in `programme/` (see the end of this page); they are not results.
 
 ## Results, in order of importance
 
@@ -27,25 +27,25 @@ are not results.
 
 Start here. Each one stands alone.
 
-1. **[The discrepancy of K is unbounded](results/discrepancy/range-theorem/NOTE.md)**: The difference between the number of 2s and 1s among K's first N terms is unbounded; its range exceeds log₂log₂N / 6150. The first unconditional growth result of this kind for K.
+1. **[The discrepancy of K is unbounded](results/discrepancy/range-theorem/NOTE.md)**: The difference between the number of 2s and 1s among K's first N terms is unbounded; its range exceeds log₂log₂N / 6150. To our knowledge the first unconditional growth result of this kind for K; a preprint by C. Liu and C. Liu, dated two days later, shows (with no stated rate for the range) that large local differences occur at a positive proportion of all places.
 2. **[Density of 2s within 25 ppm of 1/2](results/density/density-bound/NOTE.md)**: 0.499975 ≤ liminf ≤ limsup ≤ 0.500025 for the frequency of 2s (computer-assisted). Improves the best previously published bound.
-3. **[Parity lock is equivalent to morphicity](results/structure/parity-lock-morphicity/NOTE.md)**: K is morphic exactly when every long enough factor occurs at only one parity (a lock). If K is not morphic, it has infinitely many branching pasts and factor complexity at least 2.46·n ln n for large n; unconditionally the complexity is at least 8n − O(1). Any lock has length at least 22,701,074 (computer-assisted). If some tail of K is built by periodic filling (a Toeplitz sequence), then K is morphic.
-4. **[MacAulay's conjecture on run-length decoding groups](results/structure/macaulay-conjecture/NOTE.md)**: For every n and every letter pair p, q with p + q odd, the group of n-fold iterated run-length decoding equals MacAulay's explicit recursive group, which proves Conjecture 1 of arXiv:2605.14234. Hence its order is 2^⌈(2ⁿ+3n)/6⌉, and the first-level stabiliser is a fibre product over a dihedral group. The pair 1, 2 is the Kolakoski case.
+3. **[Parity lock is equivalent to morphicity](results/structure/parity-lock-morphicity/NOTE.md)**: K is morphic exactly when every long enough factor occurs at only one parity (a lock). If K is not morphic, it has infinitely many branching pasts and factor complexity more than n log₂n − 2.028n for every n, and at least 2.46·n ln n for large n (the second uses a published computer-assisted frequency bound). Whether or not K is morphic, the complexity is at least 8n − O(1) (computer-assisted). Any lock has length at least 22,701,074 (computer-assisted). If some tail of K is built by periodic filling (a Toeplitz sequence), then K is morphic.
+4. **[MacAulay's conjecture on run-length decoding groups](results/structure/macaulay-conjecture/NOTE.md)**: For every n and every letter pair p, q with p + q odd, the group of n-fold iterated run-length decoding equals MacAulay's explicit recursive group, which proves Conjecture 1 of arXiv:2605.14234. Hence its order is 2^⌈(2ⁿ+3n)/6⌉. The proof uses MacAulay's inclusion and order formula. Moreover the closures of these groups for all pairs are conjugate to one closed group, which has a dense, finitely generated, amenable subgroup. The pair 1, 2 is the Kolakoski case.
 
 ### Major results
 
 Solid results about K, each with its own note.
 
-5. **[An entropy lower bound for K's ancestor histories](results/entropy/entropy-bound/NOTE.md)**: The joint law of K's ancestor-history labels has Rényi-3 (so Shannon) entropy at least 9.87 bits per observation. We know of no earlier entropy lower bound for K.
+5. **[An entropy lower bound for K's ancestor histories](results/entropy/entropy-bound/NOTE.md)**: Take a uniformly chosen site among the first N letters and record a finite label of its ancestor at every 18th level. The joint law of these labels has Rényi-3 (so Shannon) entropy at least 9.87 bits per observation, up to an additive constant (computer-assisted; uses results 2 and 10). We know of no earlier entropy lower bound of this kind for K.
 6. **[No affine trend fits K's prefix sums](results/discrepancy/no-affine-trend/NOTE.md)**: For every real β, P(n) − βn is unbounded.
 7. **[A growth rate for the mean square of the discrepancy](results/discrepancy/mean-square/NOTE.md)**: The variance of (number of 2s − number of 1s) over the first Y positions, averaged over Y ≤ N with weights 1/Y, is at least log₂log₂N / 30000 for every N ≥ 2. The range theorem bounds extreme values; this bounds an average of squares. That the average is unbounded, without a rate, follows from result 6. Lengths Y with large variance occur in long enough windows at every scale.
-8. **[Exact prefix returns](results/returns/prefix-returns/NOTE.md)**: An exact formula for the prefix-return function R(n), with R(n) > 1.25·10⁸·n for n > 99,667, and ice(K) = 16/9.
-9. **[A barrier theorem for self-reading proofs](results/structure/barrier-theorem/NOTE.md)**: Uniform balance of all smooth words is equivalent to balance of every word that reads itself correctly off a density-zero set. Any proof that uses only edit-stable consequences of self-reading proves the stronger statement.
-10. **[Block discrepancy at most 85 ppm](results/density/block-discrepancy/NOTE.md)**: For any cutting of [1, N] into o(N) consecutive blocks, the total block imbalance Σ|#2 − #1| is at most 84.81·10⁻⁶·N asymptotically (v2; v1 had 87.92).
-11. **[Fit-error rate for K's prefix sums](results/discrepancy/fit-error-rate/NOTE.md)**: The best affine fit to K's prefix sums has error at least ⌊(log₂N)^0.58488⌋·|b − 3/2| for every slope b simultaneously (uses a preprint result of Cassaigne and Henry).
-12. **[Long complementary factor pairs would make K non-morphic](results/structure/reversal-obstruction/NOTE.md)**: If K has only V parity columns (equivalently, K is morphic), it has no factor pair w, CRw with |w| ≥ 4^(V+1) and no pair w, Cw with |w| ≥ 2^(V+2). One long pair per length would make K non-morphic; the special case of complement-closure was known.
-13. **[Finite changes in the smooth shift](results/structure/finite-changes/NOTE.md)**: Exactly 128 pairs of two-sided smooth words differ at finitely many sites (272 if the tails may shift); every difference spans at most 25 sites and changes at most 9. For factors of K: long equal flanks around a difference force the centres onto this finite list. If K is morphic its hull holds at most 3 of the 128.
-14. **[Marked repetitions in smooth words](results/structure/marked-repetitions/NOTE.md)**: Columns are Della Corte's parity histories. Two cuts of K (or of any two-sided smooth word) with equal columns are at least 10 apart, and at least 16 apart by an exhaustive computer search; no marked square occurs; marked repeats obey an explicit gap bound; and different parallel words never nearly contain one another after expansion. Partial steps towards Della Corte's open conjectures.
+8. **[Exact prefix returns](results/returns/prefix-returns/NOTE.md)**: An exact formula for the prefix-return function R(n), with R(n) > 1.25·10⁸·n for n > 99,667 (computer-assisted: a scan of 7·10⁸ cuts and a separate bound on the prefix sums), and ice(K) = 16/9.
+9. **[A barrier theorem for self-reading proofs](results/structure/barrier-theorem/NOTE.md)**: Uniform balance of all smooth words is equivalent to balance of every word over {1, 2} that has no run longer than 2 and reads itself correctly off a density-zero set. So any argument for the balance of K that applies to all such words proves the stronger statement.
+10. **[Block discrepancy at most 85 ppm](results/density/block-discrepancy/NOTE.md)**: For any cutting of [1, N] into o(N) consecutive blocks, the total block imbalance Σ|#2 − #1| is at most (84.81·10⁻⁶ + o(1))·N (computer-assisted: the search behind result 2 and a sign certificate; v2; v1 had 87.92).
+11. **[Fit-error rate for K's prefix sums](results/discrepancy/fit-error-rate/NOTE.md)**: Let P(x) be the sum of K's first x terms and t = ⌊(log₂N)^0.58488⌋. For all large N and every slope b at once, the range (maximum minus minimum) of P(x) − bx over 0 ≤ x ≤ N is at least t·|b − 3/2|. So the best line of slope b, with its intercept fitted, has maximum error at least t·|b − 3/2|/2. With the slope fitted as well, the error still tends to infinity. (Uses a preprint of Cassaigne and Henry, including its computer-assisted frequency bound.)
+12. **[Long complementary factor pairs would make K non-morphic](results/structure/reversal-obstruction/NOTE.md)**: Write C for exchanging 1 and 2 and R for reversal. If K has finitely many parity columns, say V (equivalently, K is morphic), it has no factor pair w, CRw with |w| ≥ 4^(V+1) and no pair w, Cw with |w| ≥ 2^(V+2). So one pair of either kind at each of infinitely many lengths would make K non-morphic. If the factors of K are closed under C, or under CR, this also follows from known results.
+13. **[Finite changes in the smooth shift](results/structure/finite-changes/NOTE.md)**: Up to a common translation, exactly 128 unordered pairs of distinct two-sided smooth words differ at only finitely many sites. Each of these differences spans at most 25 sites and changes at most 9. If the right tails may agree after a shift, there are 272 pairs in all (computer-assisted enumeration). For factors of K: long equal flanks around a difference force the centres onto this finite list. If K is morphic its hull holds at most 3 of the 128.
+14. **[Marked repetitions in smooth words](results/structure/marked-repetitions/NOTE.md)**: Columns are Della Corte's parity histories. Two cuts of K (or of any two-sided smooth word) with equal columns are at least 10 apart, and at least 16 apart by an exhaustive computer search; no marked square occurs; marked repeats obey an explicit gap bound; and if two different words of equal length at least 5 have equal columns at both ends, then after any number of expansions no factor common to both, columns included, leaves at most two letters uncovered at each end. Partial steps towards Della Corte's open conjectures.
 15. **[Invariant measures of the smooth Kolakoski hull](results/structure/smooth-hull/NOTE.md)**: An involution turns Keane's question into the vanishing of Pomeau's time-reversal indicator along an explicit smooth sequence. The note also gives an exact discrepancy transfer under the derivative and shows that every ergodic measure on the smooth hull other than Dekking's is singular to it. Dekking's measure has no type-0 mass in its decomposition, the hull has one ergodic measure or infinitely many, and lift types obey an A1 → P dichotomy. These are structural results; none of them bounds the density.
 16. **[The Kolakoski run-length decoding group](results/structure/group-structure/NOTE.md)**: G contains Z², so it is not virtually free, and it is weakly regular branch. If it is non-amenable, it is just non-amenable: every proper quotient is virtually abelian. The note also gives explicit bounds on return probabilities and an exact dimension law for the harmonic cocycles on its level modules.
 17. **[A zero-or-one-half dichotomy for four guesses](results/density/four-guess-dichotomy/NOTE.md)**: Hide three phase bits of an old ancestor tile and allow four guesses. Either the miss rate is 1/2 for every fixed selector, or some fixed selector of positive mass predicts almost perfectly; the first case holds exactly when K is generic for Dekking's measure and that measure is ergodic. A charge-weighted version of the same finite test would imply Keane's conjecture. Both tests are open for K.
@@ -73,7 +73,7 @@ Conditional criteria, frameworks, a general probability tool, and results about 
 
 ## Research programme (conditional)
 
-Records of lines of attack that have not (yet) produced a result: what a counterexample would have to look like,
+Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
 what is proved along the way, the dead ends with their reasons, and the open steps. Nothing in this section proves
 or disproves Keane's conjecture. Published so that others need not repeat the computation.
 

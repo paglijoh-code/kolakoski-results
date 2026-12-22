@@ -1,0 +1,7 @@
+(1, 2) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:different 16384:ok:different
+(2, 1) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:different 16384:ok:different
+(1, 4) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:equal 16384:ok:equal
+(2, 3) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:equal 16384:ok:equal
+(3, 4) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:different 16384:ok:different
+(5, 2) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:different 16384:ok:different
+(1, 6) 2:ok:equal 4:ok:equal 8:ok:equal 32:ok:equal 256:ok:different 16384:ok:different

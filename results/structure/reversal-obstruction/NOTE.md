@@ -6,14 +6,14 @@
 - K has no pair of factors w and its reversed complement with |w| ≥ 4^{V+1};
 - K has no pair w and its complement with |w| ≥ 2^{V+2}.
 
-Only finitely many columns occur exactly when K is morphic (a [released result](../parity-lock-morphicity/NOTE.md)). So a single long complementary, or reversed-complementary, pair of factors at each of infinitely many lengths would prove that K is not morphic. No closure property is needed: one pair per length suffices. Closure under complementation was already known to imply non-morphicity, by a complexity argument (see Prior art). The bounds, the one-pair-per-length form and the reversed-complement case appear to be new. In particular, closure under w ↦ CRw also implies that K is not morphic. Every closure property mentioned here is open, and nothing here proves that K is not morphic.
+Only finitely many columns occur exactly when K is morphic (a [released result](../parity-lock-morphicity/NOTE.md)). So a single long complementary, or reversed-complementary, pair of factors at each of infinitely many lengths would prove that K is not morphic. No closure property is needed: one pair per length suffices. Closure under complementation was already known to imply non-morphicity, by a complexity argument (see Prior art). The bounds and the one-pair-per-length form, for both kinds of pair, appear to be new. Closure under w ↦ CRw also implies that K is not morphic; this too follows from known results by a short reduction (see Prior art). Every closure property mentioned here is open, and nothing here proves that K is not morphic.
 
-**Status.** Proved. The argument was refereed blind. The repair that referee asked for (writing out case (b)) is included, and the full text of this note was then checked by a second blind referee, with its wording repairs applied. A short program checks the parity pattern of the proof on 2^16 letters of K and on a control sequence.
+**Status.** Proved. The argument was refereed blind. The repair that referee asked for (writing out case (b)) is included, and the full text of this note was then checked by a second blind referee, with its wording repairs applied. The reduction of closure under w ↦ CRw in Prior art was added in version 1.1, after these reports, and was proved again by two further readers. A short program checks the parity pattern of the proof on 2^16 letters of K and on a control sequence.
 
 **Prior art.**
 - Dekking [D, Propositions 1–2] showed that K's factor set is closed under complementation iff it is the set of all smooth (C^∞) words. That set has complexity at least of order n^{2.3} (Weakley's lower bound [W]), while morphic words have complexity O(n²) (Pansiot [P]; Devyatov [Dv]). So complement-closure implies that K is not morphic; Cassaigne and Henry state this as [CH1, Theorem 1.40(i)].
 - The argument here needs no closure and no complexity estimate: one long pair per length suffices.
-- We know of no reference reducing closure under w ↦ CRw to the smooth-word conjecture, so the complexity route does not seem to cover case (a).
+- Closure under w ↦ CRw reduces to the same case. Write θ = CR; it reverses products, and θθw = w. Suppose the factor set is closed under θ. If u is a factor, so is (θu)z for some z of any length, hence so is θ((θu)z) = (θz)u: every factor occurs arbitrarily far to the right. So a nonempty factor u is the list of lengths of consecutive runs of K that do not include the first run. Take these runs with one more letter on each side and apply θ: between the two end letters we see complete runs of K with lengths Ru, so Ru is a factor. (This step is also Della Corte's theorem that recurrence implies reversal invariance [DC, Theorem 3].) Then Cu = θ(Ru) is a factor, and Dekking's criterion applies. So for full closure the complexity route covers both cases. It does not apply to one pair per length.
 - A related "no long complementary pairs" property is proved by Cassaigne and Henry for alphabets whose two letters have the same parity, with no morphic hypothesis [CH2, Proposition 1.33].
 - The parity column of §1 is Della Corte's "history of parity of the integrals" [DC, Definition 7].
 - Closure of K under complementation and under reversal, and non-morphicity of K, are all open [MWW], [DK].
@@ -85,7 +85,7 @@ These letters are complementary. Runs alternate letters, so the second expansion
 
 **Corollary.** If for infinitely many n the word K has a factor w of length n with CRw also a factor, or with Cw also a factor, then V = ∞, so K is not morphic. In particular, if the set of factors of K is closed under complementation, or under w ↦ CRw, then K is not morphic.
 
-*Proof.* By the Theorem and §1. ∎ (For complement-closure the conclusion was known; see Prior art.)
+*Proof.* By the Theorem and §1. ∎ (For closure under complementation or under w ↦ CRw the conclusion also follows from known results; see Prior art.)
 
 ## 4. Remarks
 

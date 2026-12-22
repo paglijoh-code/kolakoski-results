@@ -1,6 +1,6 @@
 # density-bound: reproducing the certificate
 
-Statement and proof: `NOTE.md`. Faithfulness table: `FAITHFULNESS.md`.
+Statement and proof: `NOTE.md`.
 
 ## Quick check (about 2–4 minutes, under 1 GB)
 

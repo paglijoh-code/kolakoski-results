@@ -12,7 +12,7 @@
 
 ## 1. Statements
 
-Cuts are positions 0, 1, 2, …; K begins 1,2,2. Put P(x) = sum of the first x letters (P(0) = 0), S(x) = 2P(x) − 3x, λ = 3/2. (S is twice the "discrepancy" h(x) = #2 − #1 of ../range-theorem: P(x) = (3x + h(x))/2, so S = h.) For a real trend f on {0,…,N} write
+Cuts are positions 0, 1, 2, …; K begins 1,2,2. Put P(x) = sum of the first x letters (P(0) = 0), S(x) = 2P(x) − 3x, λ = 3/2. (S is exactly the discrepancy h(x) = #2 − #1 of ../range-theorem: P(x) = (3x + h(x))/2, so S(x) = h(x) = 2(P(x) − λx).) For a real trend f on {0,…,N} write
 
     R_N(f) = max_{0≤x≤N} (P(x) − f(x)) − min_{0≤x≤N} (P(x) − f(x)),
     V_N(f) = Σ_{i=1}^{N−1} |f(i+1) − 2f(i) + f(i−1)|,
@@ -42,7 +42,7 @@ Thus even refitting both slope and intercept at every N cannot keep the worst er
 
 **Qualifiers (important).**
 - *Not effective.* The proof does not decide which of the two branches (§3, §4) K is in. In the "conflict" branch, "sufficiently large N" means roughly N > 2^(10^237000) even if the unstated constant in the Cassaigne–Henry bound were 1 (§3). In the "locked" branch the constants depend on an unknown substitution.
-- *Content only inside the density band.* By Cassaigne–Henry Prop. 5.1 (§7), |P(N) − 3N/2| ≤ (0.00008 + o(1))N. So for |b − 3/2| > 0.00008 the trivial bound R_N(b) ≥ |P(N) − bN| is linear in N and makes (1) pointless; the same holds for moving trends whose secants stay more than 0.00008 on one side of λ. Inside the band, (1) is at most 0.00008·(log₂N)^0.585. For each fixed b ≠ 3/2 in the band it is a real asymptotic statement: R_N(b) → ∞ like a power of log N, at every large N.
+- *Content only inside the density band.* By Cassaigne–Henry Prop. 5.1 (§7), which is a strict inequality, there is η > 0 such that every sufficiently long factor of K, of length m say, has letter sum between (3/2 − 0.00008 + η)m and (3/2 + 0.00008 − η)m. So for |b − 3/2| ≥ 0.00008 the trivial bound R_N(b) ≥ |P(N) − bN| ≥ ηN is linear in N, uniformly in b, and makes (1) pointless; the same holds for moving trends whose secants stay at least 0.00008 on one side of λ. Inside the band, (1) is at most 0.00008·(log₂N)^0.585. For each fixed b ≠ 3/2 in the band it is a real asymptotic statement: at every large N, R_N(b) is at least a positive constant times (log₂N)^0.58488.
 - *Scope.* A remainder smaller in absolute value than (|b − λ|/2)·⌊(log₂N)^0.58488⌋ on the whole prefix is excluded for large N. A biased line plus square-root fluctuations is compatible with everything here. This is a fluctuation result: it has no bearing on whether the density of 1s exists or equals 1/2.
 - *The exponent* 0.58488 rests on an unrefereed preprint (§7). With the elementary complexity bound p(ℓ) ≤ 64ℓ⁵ proved in ../range-theorem (F4), the same proof gives every exponent below 1/4 (in general every exponent below 1/(κ − 1) for a bound p(n) = O(n^κ)).
 
@@ -68,7 +68,7 @@ They are pairwise distinct: equality at shifts differing by d with 1 ≤ d ≤ n
 
 ## 3. Where opposite signs occur (the conflict branch)
 
-Use the published estimate (Cassaigne–Henry, preprint, Corollary 1.38): the number of length-n factors of smooth words over {1,2} is p_smooth(n) = O(n^a), with a = log 3/log 1.5 + 0.00023. Every factor of K is a smooth word, so p_K(n) ≤ p_smooth(n); (5) uses p = p_K. The exact check (`code/audit.py`) gives 0.58488·(a − 1) < 1 (it equals 0.99999349…).
+Use the estimate of the Cassaigne–Henry preprint (arXiv:2603.10733v6, Corollary 1.38, which rests on the computer-assisted frequency bound of its Proposition 5.1): the number of length-n factors of smooth words over {1,2} is p_smooth(n) = O(n^a), with a = log 3/log 1.5 + 0.00023. Every factor of K is a smooth word, so p_K(n) ≤ p_smooth(n); (5) uses p = p_K. The exact check (`code/audit.py`) gives 0.58488·(a − 1) < 1 (it equals 0.99999349…).
 
 Assume first that conflicts exist at every length. Set n = 3t and H = ⌊log₂(N/(64n))⌋. Then U_H ≤ 8n·2^H ≤ N/8 and P(U_H + n) ≤ N for large N. If there were no conflict at these cuts, (5) would give H = O(n^(a−1)) = o(log N), which is impossible. So there are cuts u, v of opposite parity with identical n-words. Their expansions, which start at P(u) and P(v), are exact letterwise complements through at least n + ⌊n/3⌋ = 4t letters.
 

@@ -1,6 +1,6 @@
 # tile-theorem
 
-Statement and proof: `NOTE.md`. Faithfulness table: `FAITHFULNESS.md`. This is a **conditional criterion** (it needs F_j = o(1.49992^j),
+Statement and proof: `NOTE.md`. This is a **conditional criterion** (it needs F_j = o(1.49992^j),
 which is not proved), not a proof of Keane's conjecture.
 
 ## Quick check (`./check.sh`, about 1 minute, under 300 MB)

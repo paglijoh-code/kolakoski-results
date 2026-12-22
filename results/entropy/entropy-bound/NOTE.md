@@ -2,13 +2,13 @@
 
 Author: Johnny Paglino
 
-Version v1 (draft). Date: 2026-12.
+Version v1.1. Date: 2026-12-22.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
 ## Abstract
 
-Let K = 1 2 2 1 1 2 1 2 2 1 … be the Kolakoski sequence. Every position of K has a chain of "ancestors": the positions whose runs generate it, level by level. We attach to each ancestor a finite label (its letter and the parities of the first few iterated partial sums at that ancestor). We prove that the joint law of the labels met along such a chain, sampled at depths 18 apart, has order-3 Rényi entropy (hence Shannon entropy) at least 9.87 bits per observation, up to an additive constant. The ceiling imposed by the growth rate 3/2 of K's tile lengths is 18·log₂(3/2) ≈ 10.53 bits. The proof combines a finite computer-assisted counting lemma, a Hölder-type backward induction, and two imported quantitative facts about K: a lower bound for the density of 2s, and an upper bound on tile growth. As far as we know, this is the first entropy lower bound of any kind attached to K. The note does not bear on Keane's conjecture on the letter frequencies of K.
+Let K = 1 2 2 1 1 2 1 2 2 1 … be the Kolakoski sequence. Every position of K has a chain of "ancestors": the positions whose runs generate it, level by level. We attach to each ancestor a finite label (its letter and the parities of the first few iterated partial sums at that ancestor). We prove that the joint law of the labels met along such a chain, sampled at depths 18 apart, has order-3 Rényi entropy (hence Shannon entropy) at least 9.87 bits per observation, up to an additive constant. Here the site is uniform among the first N letters. The theorem also holds for predictions that may use the exact starting cut; for those no bound above 18·log₂ 1.50008 < 10.54 bits is possible, since a cut has at most C₀·1.50008^{18n} paths of n segments below it. This is not an upper bound for the entropy of the joint law itself. The proof combines a finite computer-assisted counting lemma, a Hölder-type backward induction, and two imported quantitative facts about K: a lower bound for the density of 2s, and an upper bound on tile growth. As far as we know, no entropy lower bound for ancestor histories of K was known before. The note does not bear on Keane's conjecture on the letter frequencies of K.
 
 ## 1. Setting
 
@@ -46,11 +46,11 @@ Conversely the *ancestor s steps up* of a cut i is J^s(i) (iterating the parent 
 
 Two quantitative facts about K are used, and only through the constants a and b.
 
-**Input A (density).** liminf_{m→∞} P(m)/m ≥ 1.499975; i.e. the frequency of 2 in the first m letters of K is eventually ≥ 0.499975. Consequently, with a = 1.49997, J(m) ≤ m/a + O(1), and J^j(N) ≤ a^{−j} N + O(1) uniformly in j.
+**Input A (density).** liminf_{m→∞} P(m)/m ≥ 1.499975; i.e. the lower limit of the frequency of 2 in the first m letters is at least 0.499975. So P(m)/m ≥ a := 1.49997 for all large m, and consequently J(m) ≤ m/a + O(1), and J^j(N) ≤ a^{−j} N + O(1) uniformly in j.
 
 **Input B (tile growth).** With b = 1.50008 there is a constant C₀ with L_j(e) ≤ C₀ b^j for all types e and all j ≥ 0.
 
-*Status.* These are computer-assisted results proved separately from this note (Input A is the 50 ppm density certificate, an exhaustive search, released as [density-bound](../../density/density-bound/NOTE.md); Input B is the corresponding bound |D_j| ≤ 150·10⁻⁶ L_j + O(1) for tile words from a double with arbitrary phases, which gives L_{j+1} ≤ ((3+0.00015)/2) L_j + O(1) = 1.500075 L_j + O(1); unary types only postpone the start; this is Lemma 3 of [block-discrepancy](../../density/block-discrepancy/NOTE.md), whose proof uses only inequality (10) there, which holds for the tower in every phase state). They are not reproved here, and the Theorem below is conditional on exactly these two statements. For orientation, the best density bound we know of in the published literature is Nilsson's (Acta Phys. Polon. A 126 (2014), 549–552), which puts the frequency of 2 within 0.50007969 of ½ from above; Input A is a sharper certificate.
+*Status.* These are computer-assisted results proved separately from this note (Input A is the 50 ppm density certificate, an exhaustive search, released as [density-bound](../../density/density-bound/NOTE.md); Input B is the corresponding bound |D_j| ≤ 150·10⁻⁶ L_j + O(1) for tile words from a double with arbitrary phases, which gives L_{j+1} ≤ ((3+0.00015)/2) L_j + O(1) = 1.500075 L_j + O(1); unary types only postpone the start; this is Lemma 3 of [block-discrepancy](../../density/block-discrepancy/NOTE.md), whose proof uses only inequality (10) there, which holds for the tower in every phase state). They are not reproved here, and the Theorem below is conditional on exactly these two statements. For orientation, the best density bound we know of in the published literature is Nilsson's (Acta Phys. Polon. A 126 (2014), 549–552), which bounds the upper limit of the frequency of 2 by 0.50007969 (and, by symmetry, the lower limit by 0.49992031 from below); Input A is a sharper certificate.
 
 ## 3. Main result
 
@@ -74,11 +74,11 @@ More precisely, the proof gives the exponent
 
  E(a,b,R) = 27 log₂(a²/b) − ½ log₂ R,
 
-and E(1.49997, 1.50008, 3650) = 9.87351… The same argument with the unweighted bound 5926 in place of the weighted bound gives 9.5239… (see §4).
+and E(1.49997, 1.50008, 3650) = 9.87351… For observations that keep at least 21 phase bits (in particular whole keys), the same argument with the unweighted bound 5926 in place of the weighted one gives 9.5239… (see §4). It says nothing about 18-bit labels.
 
 **Remarks.**
 
-1. *Ceiling.* A path below a given cut has at most log₂(3/2) bits of choice per step on average, as tile lengths grow like (3/2)^s; over 18 steps this is 10.53 bits. So 9.87 is within 0.66 bit of what any argument of this type could give.
+1. *Benchmark.* By Input B a given cut has at most C₀b^{18n} paths of n segments below it, that is at most 18·log₂ b < 10.54 bits per observation. If q_j is the conditional law of the next label under the uniform law on these paths, the loss in (3) is at most 18n·log₂ b + O(1) for every path. So the constant 9.87 in the adaptive form (3) is within 0.67 bit of the best possible. For the joint law Q, which also contains the entropy of the starting cut, we claim no upper bound.
 2. *What the theorem does not show.* It concerns the entropy of the choice of a path below a cut. It is not an entropy bound for a single deep key, it does not change the known density bounds, and it does not decide Keane's conjecture (that the frequency of 2 is ½).
 3. *Comparison with a simpler argument.* A cruder counting argument that bounds the multiplicity of a label by 4 gives threshold 18 log₂(1.499975) − 2 = 8.5289 bits per observation, with a probability rate (8.53 − u) in the analogue of (3). That earlier argument is not reproduced here. The rate in (3) is (2/3)(9.87−u), so it is stronger than 8.53−u only for u > 5.84: the *threshold* improves from 8.53 to 9.87 bits, and for small u the rate does not improve.
 4. *Role of a, b.* Theorem 1 uses A and B only through E(a,b,R); any admissible (a,b) with E > 9.87 gives the same statement.
@@ -95,7 +95,7 @@ For a type e and a label f of 18 phase bits (resp. 21 for the unweighted stateme
 
  Σ_f m_e(f)³ V(f) ≤ 3650 · V(e)  (18-bit labels).  (4b)
 
-The constant 5926 is attained: for the double e whose first 18 phase bits, packed least significant first, are 99293, and whose next 21 phase bits are 896, the 18-tile has 2770 positions, 1718 labels occurring once and 526 occurring twice, so Σm³ = 1718 + 8·526 = 5926. (This is reproduced by literal expansion in `code/constants_and_witness.py`.) The constant 3650 is a *pruning constant* of the search, not the extremum: the true supremum of Σm³V/V(e) at 18 bits lies in [3280, 3650] (the lower value is attained by a double with h = 13 phases, ratio 16403/5).
+The constant 5926 is attained: for the double e whose first 18 phase bits, packed least significant first, are 99293, and whose next 21 phase bits are 896, the 18-tile has 2770 positions, 1718 labels occurring once and 526 occurring twice, so Σm³ = 1718 + 8·526 = 5926. (This is reproduced by literal expansion in `code/constants_and_witness.py`.) The constant 3650 is a *pruning constant* of the search, not the extremum: the true supremum of Σm³V/V(e) at 18 bits lies in [3280, 3650] (a double with h = 13 phases has ratio 16403/5 = 3280.6).
 
 The floor 5 in V is needed: with floor 4 the corresponding statement with 3650 is false (an exploratory run of the same program).
 
@@ -147,7 +147,7 @@ using r = 18n + O(1) and 27 log₂(a²/b) − ½ log₂ R > 9.87 (exact arithmet
 
 ## 5. Notes on the status of the computations
 
-1. The unweighted lemma (4a) alone gives the threshold 9.5239 in place of 9.8735 (R = 5926 in place of 3650 in E).
+1. The unweighted lemma (4a) alone gives the threshold 9.5239 in place of 9.8735 (R = 5926 in place of 3650 in E), for observations that keep at least 21 phase bits.
 2. The first three programs of §4.1 were run to completion; the re-checks agree with them exactly, except for which of several roots attaining the same maximal ratio 3650 is *printed* at h = 18 (this depends on the number of threads). `check.sh` compares the output after normalising that line.
 3. Input A and Input B are not verified by anything in this folder; their programs and checks are in [density-bound](../../density/density-bound/) and [block-discrepancy](../../density/block-discrepancy/).
 4. The exponent depends on a and b only through 27 log₂(a²/b); `code/constants_and_witness.py` prints it.

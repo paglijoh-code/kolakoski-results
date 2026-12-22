@@ -71,18 +71,19 @@ and (2k−3) to D; the O(1) accounts for partial runs at the two ends).
 
 **Lemma 1 (complement identity).** Let w be a word over {1,2} and w̄ its complement (1↔2). Expanding w̄ and w from the same
 first letter, the discrepancies satisfy D(E(w̄)) = −D(E(w)) + (0 if |w| is even, ±3 if |w| is odd), and the lengths add up to
-3|w|. Expanding w from the other first letter negates the discrepancy exactly. (Immediate: runs alternate; the two expansions
-carry complementary letters in matching positions, with run lengths k and 3−k.)
+3|w|. Expanding w from the other first letter negates the discrepancy exactly. (From the same first letter,
+the i-th runs of the two expansions have the same letter and lengths k and 3 − k. So their signed lengths add up to 3 times an
+alternating sum of signs, which is 0 for |w| even and ±3 for |w| odd. Changing only the first letter complements the whole output.)
 
 **Lemma 2 (two orientations).** For every interval I, with the notation of (10),
 
   |D_0| + |D_1| + |Σ_{j=2}^{14} D_j| ≤ b Σ_{j=0}^{14} L_j + b|D_1| + O(1).     (11)
 
-*Proof.* Take the tower over the top word for K's own phases. Flipping the phase of level 27 (the penultimate expansion)
+*Proof.* Take the tower over the top word for K's own phases. Flipping the phase of level 2 (the penultimate expansion)
 leaves the rows I_j, j ≥ 2, unchanged, replaces the row I_1 by its complement (so D_1 ↦ −D_1, L_1 unchanged), and replaces
 the last row by the expansion of the complement of I_1 with the same last phase. By Lemma 1 the new last row has length
 L_0′ = L_0 − D_1 or L_0 (according to whether the flip is made), so L_0′ ≤ L_0 + |D_1|, and its discrepancy has absolute value
-≥ |D_0| − 3; flipping the last phase (level 28) negates D_0′ exactly and leaves its length. Let σ be the sign of Σ_{j≥2}D_j.
+≥ |D_0| − 3; flipping the last phase (level 1) negates D_0′ exactly and leaves its length. Let σ be the sign of Σ_{j≥2}D_j (σ = +1 if the sum is 0).
 Choose the penultimate phase so that σD_1′ = |D_1| and then the last phase so that σD_0′ = |D_0′| ≥ |D_0| − 3. These are towers
 over the same top word with other phases, so (10) applies to them:
 |D_0| − 3 + |D_1| + |Σ_{j≥2}D_j| ≤ σ(D_0′ + D_1′ + Σ_{j≥2}D_j) ≤ b(L_0′ + Σ_{j≥1}L_j) + 3600 ≤ b(Σ_jL_j + |D_1|) + 3600. ∎
@@ -93,7 +94,7 @@ argument stops.)
 **Lemma 3 (every block).** For every interval I, |D(I)| ≤ c|I| + O(1), with c = 3b = 150 ppm.
 
 *Proof.* Flip only the last phase: this complements the last row, so D_0 ↦ −D_0 and no length or other row changes. With σ the sign of
-Σ_{j≥1}D_j and the last phase chosen so that σD_0′ = |D_0|, (10) gives |D_0| ≤ b Σ_{j=0}^{14}L_j + O(1) for every interval I, hence for I_j in place of I:
+Σ_{j≥1}D_j (σ = +1 if the sum is 0) and the last phase chosen so that σD_0′ = |D_0|, (10) gives |D_0| ≤ b Σ_{j=0}^{14}L_j + O(1) for every interval I, hence for I_j in place of I:
 |D_j| ≤ b Σ_{i=j}^{j+14}L_i + O(1) (each of these needs predecessors up to depth j+28 ≤ 42). By (E), Σ_{i=j}^{j+14}L_i ≤ 4L_j + O(1),
 so |D_j| ≤ 4bL_j + O(1) for 1 ≤ j ≤ 14. Substituting in 2L_j = 3L_{j+1}+D_{j+1}+O(1) gives L_{j+1} ≤ (2/(3−4b))L_j + O(1), and
 Σ_{j=0}^{14}(2/(3−4b))^j < 3 (exact arithmetic, see `check.sh`). Hence Σ_{j=0}^{14}L_j < 3L_0 + O(1) and |D_0| ≤ 3bL_0 + O(1). ∎

@@ -16,6 +16,8 @@ refereed (blind), and the referee reproduced the 80 ppm totals exactly with a se
 agree exactly between the two programs, but the line-by-line referee review was done at 80 ppm (which gives
 0.49996 ≤ liminf ≤ limsup ≤ 0.50004), not at 50 ppm. A reduced version of the computation reruns in about 2 minutes
 with `check.sh`; the full run takes about 2 hours per program and sign (see `README.md`).
+Version 1.2 (2026-12-22): the end of the proof of Theorem B was corrected (v1.1) and the credit for the method added, after an
+outside review; the theorems and the computation are unchanged.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
 independent blind AI referee and all computations were rerun.
@@ -137,7 +139,9 @@ claim. ∎
   (about ±39.5·10⁻⁶ in frequency) and for sampled roots down to 40 ppm; the first failure (length cap 1536 reached)
   was observed at 30 ppm on a sample of 2^16 roots. The 50 ppm run here is a full-root run, which succeeded. The constant
   B enters only as an additive term, so any terminating run certifies its ppm.
-* **Method.** The finite smooth-word recognizer and the dictionary of forbidden words used for Fédou–Fici's characterisation
+* **Method.** Bounding the density by the most unbalanced walks through a finite graph of run-length states is Chvátal's
+  method, carried further by Nilsson (graphs G_d up to d = 34). Here several consecutive rows are counted together, and the
+  bound comes from an exhaustive search over positive-cost prefixes from every state instead of a maximal cycle ratio. The finite smooth-word recognizer and the dictionary of forbidden words used for Fédou–Fici's characterisation
   (J.-M. Fédou, G. Fici, *Automata and differentiable words*, Theoret. Comput. Sci. 443 (2012), 46–62, arXiv:1102.0913,
   Lemmas 4.3–4.4) were used for an additional cross-check at 80 ppm in the refereed material (not needed for the proof here).
 * A lifted-graph variant of the passage lemma ("four-history lift") exists in the underlying work; it is not needed for K and
