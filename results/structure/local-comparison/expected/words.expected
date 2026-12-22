@@ -1,0 +1,4 @@
+crossing maps, reflections and recursions agree with literal words: n <= 9
+over {1,3} both crossing maps are the complement: n <= 8
+2 L_(i+1) = 3 L_i + D_i: n <= 10
+error per row below 1.7e-5: True  value 1.67936e-05

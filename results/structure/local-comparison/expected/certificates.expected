@@ -1,0 +1,13 @@
+open prefixes after depth 1, 2, 3, ...  (0 = every ray is covered)
+SC   S(z) <= c L(Cz)                           [1, 0]  PROVED
+FC   L(2v) <= M L(1v)                          [0]  PROVED
+FC   for v = 1... only                         [2, 2, 2, 0]  PROVED
+FC   for v = 2... only                         [1, 0]  PROVED
+CH   L(z) <= c(S(z)+L(Cz))                     [2, 2, 0]  PROVED
+CH   for z = 21... only                        [2, 3, 6, 4, 1, 0]  PROVED
+OP   L(1x) <= E L(2Cx)                         [1, 2, 2, 2, 2, 0]  PROVED
+P1   L(1x) <= K L(1Cx)                         [1, 0]  PROVED
+P2   L(2x) <= K L(2Cx)                         [1, 2, 2, 2, 2, 0]  PROVED
+P3   L_n(z) <= K L_{n+1}(2Cz)                  [1, 2, 2, 2, 2, 0]  PROVED
+N1   L_{n+1}(2g1^2u) <= K(S_n(u)+L_n(g1u))     [2, 0]  PROVED
+N2   S(g2y) <= K(S(y)+L(Cy))                   [2, 3, 5, 7, 6, 1, 0]  PROVED

@@ -1,0 +1,4 @@
+(6.1) and the rules for letters that end at a cut: ok
+T preserves mass functions; (6.3) for random functions; (6.4) for S_n and for T f, f random: ok, n <= 11
+(6.4) fails for the random mass function f itself at 8 of 12 lengths
+example of Proposition 6.2 at 111111: sides 3 2
