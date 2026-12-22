@@ -1,0 +1,21 @@
+1. periodic towers (Lemma 5)
+ok  first colour 1, p = 1: the Kolakoski sequence
+ok  first colour 2, p = 1: the same without its first letter
+ok  30 towers, p <= 4: run lengths of row a+1 are row a
+ok  the same for the words extended to the left
+2. one-row facts, on periodic towers and on a tower with random first colours
+ok  K        exact step, growth, endpoint bound, monotonicity, trivial bound
+ok  (1,2)    exact step, growth, endpoint bound, monotonicity, trivial bound
+ok  (1,1,2)  exact step, growth, endpoint bound, monotonicity, trivial bound
+ok  random   exact step, growth, endpoint bound, monotonicity, trivial bound
+3. the code of Step 2 is injective on chunks (L = 4, references random fractions)
+ok  K        72 chunks, no collision (without the q_j there are some)
+ok  (1,2)    72 chunks, no collision (without the q_j there are some)
+ok  (1,1,2)  72 chunks, no collision (without the q_j there are some)
+ok  random   72 chunks, no collision (without the q_j there are some)
+4. nested block means: energies add up to at most the variance
+ok  exact, 24 cases
+5. weighted average of max V_a(Y), Y <= 40000 (floating point)
+K        5.56   (bound below 0.001)
+(1,2)    11.82   (bound below 0.001)
+(1,1,2)  10.62   (bound below 0.001)
