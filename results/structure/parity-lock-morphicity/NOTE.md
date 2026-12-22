@@ -4,7 +4,7 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence over {1,2} that starts with 1 and equals its own run-length sequence. Say that K has a *parity lock* if for some h every length-h factor of K occurs only at positions of one parity. We prove, with no recurrence hypothesis, that K has **no** parity lock if and only if K is **not morphic** (a letter coding of a fixed point of a possibly nonprimitive substitution), if and only if the two-sided hull of K has infinitely many left-infinite pasts followed by both letters. In that case the first difference of the factor complexity tends to infinity, so p(n)/n → ∞. Unconditionally (computer-assisted, using the published frequency bound for smooth words) the factor complexity satisfies p(n) ≥ 8n − O(1) for large n. Whether K is morphic is a well-known open problem; the theorem identifies the lock question with it exactly. In an appendix we record consequences of a parity lock: p(n) = O(n log n), and the limiting density of 2s, if it exists, is irrational. Version 2 adds a computer-assisted finite bound: a factor of length 22,701,073 occurs at both parities, so any lock has length at least 22,701,074, with counts of the parity columns that occur among the first 2²⁸ cuts. Version 3 adds a rate to the divergence in the unlocked case: if K is not morphic, then p(n) > n log₂n − 2.028n for every n ≥ 1, and p(n) ≥ 2.46·n ln n for all large n.
 
-**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied. Theorem C (version 2) is a finite computation, checked by two independent sets of programs that share no code. Theorem D (version 3) was refereed blind by a separate referee, who found it correct as stated; the explicit form (7.1) was supplied by that referee.
+**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied. Theorem C (version 2) is a finite computation, checked by two independent sets of programs that share no code. Theorem D (version 3) was refereed blind by a separate referee, who found it correct as stated; the explicit form (7.1) was supplied by that referee. Theorem E (version 4, Appendix B) was refereed blind by another separate referee, who found it correct.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -224,12 +224,41 @@ For O(m log m): y = σ^ω(b₀) is a pure morphic word (with σ the block substi
 
 (More generally, define Λ = limsup L_k^{1/k}; by the same theorem Λ is an eigenvalue of A, hence an algebraic integer, and under (II) the density of 2s along (L_k) has no rational limit.)
 
+## Appendix B. A Toeplitz tail forces a lock (version 4)
+
+*[Added in version 4. The proof was refereed blind by a separate referee, who found every step correct and asked for step 0 to be written out.]*
+
+A sequence x₀x₁… is *Toeplitz* if every position n has a period: some p ≥ 1 with x_{n+kp} = x_n for all k ≥ 0. Such sequences are built by filling in periodic patterns one after the other.
+
+**Theorem E.** If some tail of K is a Toeplitz sequence, then (II) holds, so K is morphic.
+
+Consequently no tail of K is Toeplitz if the 2s have density 1/2 (Appendix A), or if every smooth word occurs in K (§7). We do not know whether a morphic K could have a Toeplitz tail; this is a case of a question on substitutions left open in [DG, §4]. Every statement in the proof holds for all positions; no frequencies are used.
+
+*Proof.* In this proof positions start at 0: K = K₀K₁…, P(n) = K₀ + … + K_{n−1}. So run n starts at P(n) and has letter 1 if n is even, 2 if n is odd. Let the tail from position n₀ be Toeplitz. All positions below are ≥ n₀, and "class mod p" means the part of a residue class in [n₀, ∞).
+
+*Step 0 (periods work in both directions).* If n has period p, then K is constant on the class of n mod p. Suppose that n − jp ≥ n₀ carries another letter and has period q. Then n − jp + kpq carries that other letter for all k ≥ 0, but it carries K_n as soon as kq ≥ j, a contradiction.
+
+*Step 1 (reading residues).* For p ≥ 1 let S_p be the word on ℤ/p that shows the letter of each class on which K is constant, and * elsewhere. If p′ is the least period of S_p, then p′ divides p, every class mod p′ that contains a constant class mod p is constant, and S_{p′} has least period p′. Call p *essential* if p is the least period of S_p. So every position has an essential period. *Claim:* if p is essential, there is L such that K[i, i+L) = K[j, j+L) implies i ≡ j (mod p).
+
+Let 0 < r < p. Some class a has S_p(a) = c, a letter, and S_p(a + r) ≠ c. Otherwise the shift by r would map the set of classes showing c into itself, hence onto itself, for both letters c, and r would be a period of S_p. So K_m ≠ c for some m ≡ a + r (mod p). Let q be a period of m. By step 0, K ≠ c on the class of m mod lcm(p, q). Let L be the largest of these p − 1 numbers lcm(p, q). If j − i ≡ r (mod p), the window at j contains a position t in the class of m mod lcm(p, q), where K_t ≠ c; the corresponding position i + (t − j) of the window at i lies in the class a, where K = c. So the windows differ.
+
+*Step 2 (even periods).* If some even p is essential, equal windows of length L in the tail start at positions of equal parity. Then equal windows of length L + n₀ anywhere in K start at positions of equal parity, which is (II). From now on assume that every essential period is odd. The least common multiple of essential periods of the positions of a finite window is then an odd π with the property that the window recurs at distance π.
+
+*Step 3 (odd periods are impossible).* Fix n₁ ≥ n₀. Let p be an essential period of the position P(n₁) ≥ n₁, let L be as in step 1, and put U_n = K[n, n+L).
+- If U_n = U_m and n ≡ m (mod 2), then runs n, …, n+L−1 and runs m, …, m+L−1 have the same lengths and the same letters. So K agrees on L letters from P(n) and from P(m), and P(n) ≡ P(m) (mod p).
+- Call m a *partner* of n if U_m = U_n and m ≢ n (mod 2). Partners exist by step 2, and any two partners of n have equal parity. So c(n) := P(m) − P(n) mod p does not depend on the partner m.
+- Let π be an odd recurrence distance of the window K[n, n+L], which has L + 1 letters. Then n + π is a partner of n, n + 1 + π is a partner of n + 1, and K_{n+π} = K_n. So c(n+1) = c(n), and c is constant.
+- If m is a partner of n, then n is a partner of m, so c = −c. As p is odd, c = 0.
+
+Now take n = n₁ and a partner n₁ + π. Then P(n₁ + π) ≡ P(n₁) (mod p), and p is a period of the position P(n₁), so K has the same letter at both positions. But these are the first letters of runs n₁ and n₁ + π, which have opposite letters because π is odd. This contradiction shows that some essential period is even, and step 2 gives (II). By Theorem A, K is morphic. ∎
+
 ## References
 
 * [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint; version v6, Nov. 2026). Cited: Theorem 1.40, its proof (p. 22), Proposition 5.1 (p. 21).
 * [CH2] J. Cassaigne, R. Henry, *Smooth sequences over two letters of same parity*, arXiv:2611.38850 (preprint). Prop. 1.32, Lemma 2.14 treat the same-parity alphabets, where a lock is automatic.
 * [BKK] J. Byszewski, J. Konieczny, E. Krawczyk, *Substitutive systems and a finitary version of Cobham's theorem*, arXiv:1908.11244 (preprint). Proposition 2.2, Corollary 2.3.
 * [CLR] É. Charlier, J. Leroy, M. Rigo, *Asymptotic properties of free monoid morphisms*, Linear Algebra Appl. 500 (2016), 119–148; arXiv:1507.00206 (Cobham's normal form). See also M.-P. Béal, D. Perrin, A. Restivo, *Decidable problems in substitution shifts*, arXiv:2112.14499.
+* [DG] F. Durand, V. Goyheneche, *Decidability, arithmetic subsequences and eigenvalues of morphic subshifts*, Bull. Belg. Math. Soc. Simon Stevin 26 (2019); arXiv:1811.03942. The question after Proposition 16.
 * [P] J.-J. Pansiot, *Complexité des facteurs des mots infinis engendrés par morphismes itérés*, ICALP 1984, Lecture Notes in Computer Science 172, Springer, pp. 380–389.
 * [D] R. Devyatov, *On subword complexity of morphic sequences*, arXiv:1502.02310 (restates Pansiot's five complexity classes, p. 1).
 * [L] A. Hilion, G. Levitt, *A Pansiot-type subword complexity theorem for automorphisms of free groups*, arXiv:2208.00676 (same classes, p. 2).
