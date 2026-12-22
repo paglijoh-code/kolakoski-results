@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence over {1,2} that starts with 1 and equals its own run-length sequence. Say that K has a *parity lock* if for some h every length-h factor of K occurs only at positions of one parity. We prove, with no recurrence hypothesis, that K has **no** parity lock if and only if K is **not morphic** (a letter coding of a fixed point of a possibly nonprimitive substitution), if and only if the two-sided hull of K has infinitely many left-infinite pasts followed by both letters. In that case the first difference of the factor complexity tends to infinity, so p(n)/n → ∞. Unconditionally (computer-assisted, using the published frequency bound for smooth words) the factor complexity satisfies p(n) ≥ 8n − O(1) for large n. Whether K is morphic is a well-known open problem; the theorem identifies the lock question with it exactly. In an appendix we record consequences of a parity lock: p(n) = O(n log n), and the limiting density of 2s, if it exists, is irrational. Version 2 adds a computer-assisted finite bound: a factor of length 22,701,073 occurs at both parities, so any lock has length at least 22,701,074, with counts of the parity columns that occur among the first 2²⁸ cuts.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence over {1,2} that starts with 1 and equals its own run-length sequence. Say that K has a *parity lock* if for some h every length-h factor of K occurs only at positions of one parity. We prove, with no recurrence hypothesis, that K has **no** parity lock if and only if K is **not morphic** (a letter coding of a fixed point of a possibly nonprimitive substitution), if and only if the two-sided hull of K has infinitely many left-infinite pasts followed by both letters. In that case the first difference of the factor complexity tends to infinity, so p(n)/n → ∞. Unconditionally (computer-assisted, using the published frequency bound for smooth words) the factor complexity satisfies p(n) ≥ 8n − O(1) for large n. Whether K is morphic is a well-known open problem; the theorem identifies the lock question with it exactly. In an appendix we record consequences of a parity lock: p(n) = O(n log n), and the limiting density of 2s, if it exists, is irrational. Version 2 adds a computer-assisted finite bound: a factor of length 22,701,073 occurs at both parities, so any lock has length at least 22,701,074, with counts of the parity columns that occur among the first 2²⁸ cuts. Version 3 adds a rate to the divergence in the unlocked case: if K is not morphic, then p(n) > n log₂n − 2.028n for every n ≥ 1, and p(n) ≥ 2.46·n ln n for all large n.
 
-**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied. Theorem C (version 2) is a finite computation, checked by two independent sets of programs that share no code.
+**Status:** Proved (Theorem A); computer-assisted (Theorem B, via a finite integer search); independently refereed (blind); computations rerun; the Appendix A additions and the §3 κ coding were checked by a separate blind referee, with repairs applied. Theorem C (version 2) is a finite computation, checked by two independent sets of programs that share no code. Theorem D (version 3) was refereed blind by a separate referee, who found it correct as stated; the explicit form (7.1) was supplied by that referee.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -27,7 +27,7 @@ A word is *morphic* if it is the image under a coding (letter-to-letter map) of 
 3. The two-sided hull of K has infinitely many left-infinite pasts with both possible next letters.
 4. For every n there is a word v of length n such that each of v1 and v2 starts at both parities in K.
 
-In this case s(n) → ∞ and hence p(n)/n → ∞. If the hull has only finitely many minimal subsystems, (I) even gives s(n) = Ω(n^{1/d}) for some derivative cycle length d. No converse from superlinear complexity alone is asserted.
+In this case s(n) → ∞ and hence p(n)/n → ∞. If the hull has only finitely many minimal subsystems, (I) even gives s(n) = Ω(n^{1/d}) for some derivative cycle length d. No converse from superlinear complexity alone is asserted. *(Version 3: §7, Theorem D, gives a rate that needs no assumption on the minimal subsystems.)*
 
 **Theorem B (computer-assisted).** Unconditionally, for all sufficiently large n, s(n) ≥ 8 and p(n) ≥ 8n − O(1). The proof uses the published smooth-word frequency interval of [CH, Proposition 5.1] (a computer-assisted result, itself quoting Rao and Nilsson), is not effective in the starting length, and is conditional on that input.
 
@@ -173,6 +173,38 @@ at least that many parity columns.
   witness from the two seed cuts alone; the column counts by a different traversal).
 
 These computations are finite. They do not decide whether K is morphic.
+
+## 7. A rate in the unlocked case (version 3)
+
+*[Added in version 3 and refereed separately.]* Theorem A says that s(n) → ∞ if K is not morphic, and §2(b) gives a power of n when X has finitely many minimal subsystems. The following bound needs no assumption on the minimal subsystems.
+
+**Theorem D.** Suppose that K is not morphic. Then
+
+  s(n) ≥ ⌊log₂((n+2)/3)⌋ + 2 and p(n) > n log₂n − 2.028·n  for every n ≥ 1,  (7.1)
+
+  p(n) ≥ 2.46·n ln n  for all sufficiently large n.  (7.2)
+
+(7.1) uses no computation. (7.2) uses the frequency bound [CH, Proposition 5.1], as Theorem B does, and is not effective in the starting length. (In the same units, n log₂n = 1.4427·n ln n.) All statements are about counting factors; nothing is probabilistic.
+
+Equivalently: a single n ≥ 1 with p(n) ≤ n log₂n − 2.028·n, or arbitrarily large n with p(n) < 2.46·n ln n, would show that K is morphic. Growth above these bounds decides nothing, since a morphic K may have p(n) of order n log n (Appendix A). By Theorem A the hypothesis can be replaced by (I). It would follow from density 1/2 for the 2s (Appendix A), or from the occurrence of every smooth word in K (then an expansion of a given word and the complement of that expansion both occur, so the word itself occurs at both parities).
+
+For a past u and q ∈ {1,2} let F_q(u) be, as in the proof of Lemma 3, the expansion of u into alternating runs whose last complete run has symbol q̄, followed by one letter q.
+
+**Lemma D1 (records).** Every u ∈ R(X) is F_q(u′) for a unique q and a unique u′ ∈ R(X). Iterating gives a sequence c(u) = (q₀, q₁, …), the *record* of u. The map u ↦ c(u) is injective, and the set C of all records satisfies σC ⊆ C, where σ deletes the first digit.
+
+*Proof.* Let q be the last letter of u. The last run of u has length 1 so far, since after a double letter the next letter is forced. Delete it and read the complete runs backwards; this gives u′. The continuation uq completes the current run with length 2, and uq̄ completes it with length 1, so u′ is followed by both letters. Complete runs of a point of X are consecutive letters of K, because K is its own run-length word; so u′ ∈ R(X). Uniqueness is clear, and c(u′) = σc(u). If c(u) = c(v), then u and v have the same last letter, and agreement of u′ and v′ on their last j letters gives agreement of u and v on at least j + 1. The same holds at every level, so u and v agree on arbitrarily many letters, and u = v. ∎
+
+**Lemma D2 (reading length).** The last L_k = 3·2^{k−1} − 2 letters of u determine q₀, …, q_{k−1}. For every β > 1.50008 the same holds with some length L_k ≤ C_β β^k.
+
+*Proof.* L₁ = 1. For k digits it is enough to read the last letter, the L_{k−1} complete runs before it, and one delimiter. So one may take L_k = 2 + S(L_{k−1}), where S(m) is any upper bound for the sum of a factor of length m. With S(m) = 2m this is L_k = 2L_{k−1} + 2, which gives the first claim. By [CH, Proposition 5.1], S(m) = β′m is allowed for large m, for any β′ with 1.50008 < β′ < β. ∎
+
+*Proof of Theorem D.* By Theorem A, R(X) is infinite, so C is infinite by Lemma D1. Let p_C(k) be the number of k-digit prefixes of records; p_C(0) = 1. If p_C(k+1) = p_C(k) for some k, then the first k digits of a record determine the next one. Since σC ⊆ C, the same rule applies after every shift, so the first k digits determine the whole record and C is finite, a contradiction. (This is the argument of Morse and Hedlund.) Hence p_C(k) ≥ k + 1 for every k.
+
+Let n ≥ L_k. By Lemma D2, branching pasts whose records have different k-digit prefixes have different suffixes of length n. These suffixes are right special in K, so s(n) ≥ p_C(k) ≥ k + 1. For n ≥ 1 the first form of L_k allows k = ⌊log₂((n+2)/3)⌋ + 1, which gives the first half of (7.1), and so s(n) > log₂(n+2) + 1 − log₂3 > log₂(n+2) − 0.585; this also holds for n = 0, where s(0) = 1. Since p(n) = 1 + Σ_{m<n} s(m) and log₂((n+1)!) ≥ (n ln n − n)/ln 2, we get p(n) > n log₂n − (1/ln 2 + 0.585)n, and 1/ln 2 + 0.585 < 2.028.
+
+For (7.2) take the largest k with C_β β^k ≤ n. Then s(n) ≥ ln n/ln β − O_β(1) for every large n, and summation gives p(n) ≥ n ln n/ln β − O_β(n). Since 1/ln 1.50008 = 2.46597…, some β > 1.50008 has 1/ln β > 2.46. ∎
+
+*Scope.* If X has finitely many minimal subsystems, §2(b) already gives a larger bound, so Theorem D is new only when there are infinitely many. The theorem does not exclude a lock. *Where K is used:* that K is its own run-length word enters in Lemma D1 (u′ lies in the same hull) and in Theorem A. For the corresponding word over {1,3}, which is morphic and has a built-in lock, R(X) is finite, and the proof stops there. We know no earlier superlinear bound for K; a short literature search found none. A counting argument of the same kind, for a hypothetical proper subsystem, is in our note on [the zero-one law](../dekking-zero-one/NOTE.md), Theorem 29(e).
 
 ## Appendix A. Consequences of a parity lock
 
