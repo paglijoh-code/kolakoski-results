@@ -178,13 +178,65 @@ for n in (10, 20, 40, 80):
     c = len({x[i:i+n] for i in range(len(x)-n)}); assert c <= n*n+n+1; r.append("%.3f" % (c/n/n))
 print("10 control sequence, p(n)/n^2 at n = 10, 20, 40, 80:", " ".join(r))
 c = 4**D*(4/5)**D*(5/3)**(-27*D)*72**-D/27
-# (4.8) as an exact identity, and the range of |theta|
-for k in range(1, 13):
-    for v in M[k]:
-        w = Mw[v]; Y1 = N(v)
-        assert 2*Y1 == 3*Y(v)+2*sum(w)-3*len(w) and 9*abs(2*Y1-3*Y(v)) <= 3*Y(v)
-        assert len(w)*3**k >= 4**k
-assert max(sum(1 for i in range(1, 200) if 2**m*3**i <= 4**i < 2**(m+1)*3**i) for m in range(60)) == 3
-assert 1/math.log(4/3)-1/math.log(5/3) < 1.52
-print("11 (4.8), |theta| <= 1/9, and the count of powers of 4/3: ok")
+# Section 4.6: the window, the ancestor record and one place determine the record and the start;
+# the blocks lose at most 4 letters at each end.
+import random
+random.seed(1)
+def runs(x):                          # (length, letter, start) of each run
+    out = []; i = 0
+    while i < len(x):
+        j = i
+        while j < len(x) and x[j] == x[i]: j += 1
+        out.append((j-i, x[i], i)); i = j
+    return out
+tested = 0; worst = 0
+for _ in range(60):
+    k = 17; z = tuple(random.choice((1, 2)) for _ in range(k))
+    rows = [()]                       # rows[i] = M(z without its first k-i letters)
+    for c0 in reversed(z): rows.append(J(c0, rows[-1]))
+    rows = rows[::-1]                 # now rows[i] = M(z_i)
+    n = 400; big = rows[0]
+    for s in [0, 1, len(big)-n]+[random.randrange(len(big)-n) for _ in range(12)]:
+        x = big[s:s+n]; der = [x]; place = [s]
+        while len(der[-1]) > 30:
+            i = len(der)-1; R = runs(der[-1])
+            end = place[-1]+R[0][0]   # place where the second run of the window starts
+            y = tuple(q[0] for q in R[1:-1])
+            # its number among the runs of rows[i]; run 0 is the left pad
+            pos = 1; g = 0
+            while pos < end: pos += rows[i+1][g]; g += 1
+            assert pos == end and rows[i+1][g:g+len(y)] == y
+            der.append(y); place.append(g)
+        h = len(der)-1
+        assert 14 <= len(der[-1]) <= 30
+        # reconstruct from (x, M(z_h), place)
+        w = rows[h]; g = place[h]; dx = [x]
+        for i in range(h): dx.append(tuple(q[0] for q in runs(dx[-1])[1:-1]))
+        for i in range(h-1, -1, -1):
+            R = runs(dx[i]); col = R[1][1]
+            last = col if (len(w)-g) % 2 == 1 else 3-col      # letter of the last inner run
+            new = J(3-last, w); start = 1+sum(w[:g])-R[0][0]
+            assert new[start:start+len(dx[i])] == dx[i]
+            w = new; g = start
+        assert w == big and g == s
+        tested += 1
+    # loss at the ends: images of a block of 41 sites at level 5, window as tight as possible
+    lev = 5; m = len(rows[lev])
+    for _ in range(12):
+        y0 = random.randrange(m-41); lo, hi = y0, y0+41
+        L = [(lo, hi)]
+        for i in range(lev-1, -1, -1):
+            lo, hi = 1+sum(rows[i+1][:lo]), 1+sum(rows[i+1][:hi]); L.append((lo, hi))
+        L.reverse()                   # L[i] = image in rows[i]
+        a0 = L[0][0]-random.randrange(4); b0 = L[0][1]+random.randrange(4)
+        a0 = max(a0, 0); b0 = min(b0, len(big)); x = big[a0:b0]; p = a0
+        for i in range(lev):
+            R = runs(x); end = p+R[0][0]; pos = 1; g = 0
+            while pos < end: pos += rows[i+1][g]; g += 1
+            x = tuple(q[0] for q in R[1:-1]); p = g
+            worst = max(worst, p-L[i+1][0], L[i+1][1]-(p+len(x)))
+assert worst <= 4
+assert math.log(1.500025)/math.log(1.499975)-1 < 1/12000 and math.log(1.50004)/math.log(1.49996)-1 < 1/7600
+assert math.log(5/3)/12000 < 5e-5
+print("11 Section 4.6: record and start recovered from", tested, "windows; largest loss at an end:", worst, "(proved: 4)")
 print("12 constant c of the proof for h = 27: about %.0e" % c)

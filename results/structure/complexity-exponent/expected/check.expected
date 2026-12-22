@@ -9,5 +9,5 @@
 8  largest number of pairs of one depth in one window: 5 (proved: 6)
 9  Lemma 4.1 on a prefix of K: n <= 24
 10 control sequence, p(n)/n^2 at n = 10, 20, 40, 80: 0.310 0.277 0.263 0.256
-11 (4.8), |theta| <= 1/9, and the count of powers of 4/3: ok
+11 Section 4.6: record and start recovered from 900 windows; largest loss at an end: 3 (proved: 4)
 12 constant c of the proof for h = 27: about 1e-14

@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1221121221… be the Kolakoski sequence and p_K(n) the number of its factors of length n. We prove that p_K(n) has a growth exponent: log p_K(n)/log n converges, to a number 1 + d_K with d_K ≥ 0. The same exponent is already reached by the factors whose starting sites have positive upper Banach density. For their number p₊(n) we prove p₊(n) ≥ c·n^{1+d_K}/log(2n), and the loss log(2n) becomes o(log n) if a convex pressure function, whose zero is d_K, has a derivative at this zero. These factors are exactly the words that some shift-invariant probability on the hull of K charges, so K has the same complexity exponent as the measure centre of its hull. For the number p(n) of all smooth words of length n over {1,2}, with exponent 1 + d, we prove p(n) ≥ c·n^{1+d}. Finally suppose that K omits a smooth word. Put D = log 2/log(3/2) and ρ = 1 + D = 2.7095…. Then either p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, or an explicit moment of order −D grows at least linearly in the number of generations, and p(n) ≥ c·n^ρ·log n. **The theorem says that the exponent exists. It does not give its value, and d_K = 0 is not excluded.** Whether K contains every smooth word is still open, and so is whether the logarithm in the bound for p₊(n) can be removed. Nothing follows for the density of 2s in K.
+**Abstract.** Let K = 1221121221… be the Kolakoski sequence and p_K(n) the number of its factors of length n. We prove that p_K(n) has a growth exponent: log p_K(n)/log n converges, to a number 1 + d_K with d_K ≥ 0. The same exponent is already reached by the factors whose starting sites have positive upper Banach density. For their number p₊(n) we prove p₊(n) ≥ c·n^{1+d_K}/log(2n). The logarithm can be removed if all shift-invariant probabilities on the hull of K give the letter 2 the same mass, or if d_K > 0.7757, and by a computer-assisted frequency bound it can be removed unless 0 < d_K < 1/12000. These factors are exactly the words that some shift-invariant probability on the hull of K charges, so K has the same complexity exponent as the measure centre of its hull. For the number p(n) of all smooth words of length n over {1,2}, with exponent 1 + d, we prove p(n) ≥ c·n^{1+d}. Finally suppose that K omits a smooth word. Put D = log 2/log(3/2) and ρ = 1 + D = 2.7095…. Then either p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, or an explicit moment of order −D grows at least linearly in the number of generations, and p(n) ≥ c·n^ρ·log n. **The theorem says that the exponent exists. It does not give its value, and d_K = 0 is not excluded.** Whether K contains every smooth word is still open. Nothing follows for the density of 2s in K.
 
-**Status.** Proved, with the inputs named in §1.4. An independent reader checked the proofs on an earlier write-up, wrote the proof of Proposition 2 and found the constant 6 in §4.4. The proof of Theorem 6 was written by another reader and checked by a second one. A further blind reader then checked the whole present text line by line, including the simplified proof of Proposition 3.1, found no gap, and asked for small repairs, which are applied. `check.sh` tests identities and inequalities on small cases; no proof depends on it.
+**Status.** Proved, with the inputs named in §1.4; Theorem 6(b) and (c) are computer-assisted (for the level of review of the search see Remark 1 at the end of §4.6). An independent reader checked the proofs of version 1 on an earlier write-up, wrote the proof of Proposition 2 and found the constant 6 in §4.4; a blind reader then checked the whole text of version 1 line by line. Theorem 6 is new in version 2. A further blind reader checked all new text of version 2 line by line, rebuilt the proof of Theorem 6, found no gap in it, and asked for repairs to one remark, to the list of inputs and to some wording, which are applied. `check.sh` tests identities and inequalities on small cases; no proof depends on it.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
 
@@ -60,6 +60,8 @@ c·n^{1+d_K}/log(2n) ≤ p₊(n) ≤ p_K(n) ≤ C_ε·n^{1+d_K+ε}.
 
 The number d_K is the unique zero of the function f(s) = lim_k (1/k)·log Σ Y(p)^{−s}, s ≥ 0, where the sum runs over the records p of depth k for which M(p) is a factor of K.
 
+This theorem uses no computation. By a computer-assisted bound the factor log(2n) can be dropped unless 0 < d_K < 1/12000 (Theorem 6(b)).
+
 The theorem also holds for every set of words between L₊(K) and L(K), for example for the words that occur infinitely often in K.
 
 Let X_K be the *hull* of K: the set of two-sided sequences all of whose factors are in L(K). It is compact and invariant under the shift S. "Invariant probability" means a Borel probability on X_K invariant under S, and μ[w] is the μ-mass of the set of x with x₀x₁⋯x_{|w|−1} = w. The *measure centre* Z_K of X_K is the closure of the union of the supports of all invariant probabilities. It is the smallest closed set that has full measure for all of them.
@@ -91,44 +93,41 @@ K contains every smooth word if and only if lim log p_K(n)/log n = ρ.
 
 Whether the hypothesis holds is not known. It is weaker than the conjecture p(n) = Θ(n^ρ).
 
-**The size of the loss.** Theorem 1 loses a factor log(2n) in the bound for p₊(n). The next theorem compares this loss with the shape of f at its zero. For all real s put
+**Removing the logarithm.** Let θ₋ and θ₊ be the least and the largest mass μ[2] of the letter 2 over the invariant probabilities μ on X_K. Both are attained, and 1/3 ≤ θ₋ ≤ θ₊ ≤ 2/3, since among three consecutive letters of K there are a 1 and a 2.
 
-f(s) = limsup_k (1/k)·log Σ Y(p)^{−s},
+**Theorem 6 (the bound without the logarithm).** *(a)* If d_K = 0, or if
 
-where the sum runs over the records p of depth k for which M(p) has positive upper Banach density. For s ≥ 0 this is the function f of Theorem 1 (§4.1). It is convex and strictly decreasing, so its one-sided derivatives exist. Put
+(1+θ₋)^{1+d_K} > 1+θ₊,
 
-σ₁ = −f′(d_K+), σ₂ = −f′(d_K−), κ_f = 1/σ₁ − 1/σ₂.
+then there is c > 0 with p₊(n) ≥ c·n^{1+d_K} for all n ≥ 1.
 
-Then log(4/3) ≤ σ₁ ≤ σ₂ ≤ log(5/3), and 0 ≤ κ_f < 1.52. We have κ_f = 0 if and only if f is differentiable at d_K. Otherwise f has a *corner* there.
+*(b) (computer-assisted)* p₊(n) ≥ c·n^{1+d_K} for all n ≥ 1, with some c > 0, unless 0 < d_K < 1/12000.
 
-**Theorem 6 (the loss and the corner).** There is a constant c₀ > 0, and for every ε > 0 a constant C_ε, such that for all n ≥ 1
+*(c) (computer-assisted)* In the exceptional case 0 < d_K < 1/12000 we have p_K(n) = O(n^{1+1/12000}). The number of records of depth k for which M(p) is a factor of K grows exponentially in k, at a rate below 5·10^{−5} (natural logarithm). K is then not morphic, and it omits a smooth word.
 
-p₊(n) ≥ c₀·n^{1+d_K}/(C_ε + (κ_f + ε)·log n).
+*What (a) says.* Suppose that the bound fails. Then d_K > 0, and X_K carries two invariant probabilities that give the letter 2 different masses. So the logarithm can be removed, for every value of d_K, if all invariant probabilities on X_K give the letter 2 the same mass, whatever this mass is. It can also be removed if d_K > log(5/3)/log(4/3) − 1 = 0.7756…. This includes the case that K contains every smooth word, where d_K = d ≥ D, and case (ii) of Theorem 3. Part (a) uses no computation.
 
-For n ≥ n_ε one can replace C_ε by 1. The constant c₀ does not depend on ε. *So if f is differentiable at d_K, then the loss is o(log n):* p₊(n)·log n/n^{1+d_K} → ∞.
-
-**Whether f is differentiable at d_K is open.** A convex function has at most countably many corners, but this says nothing about one given point.
-
-**Proposition 7 (two conditions without loss).** For L ≥ 1 let δ(L) be the supremum of |Σw/|w| − 3/2| over the factors w of K with |w| ≥ L, where Σw is the sum of the letters of w. If the blocks of K are balanced with a summable rate, Σ_{i≥0} δ(2^i) < ∞, or if K contains every smooth word, then the logarithm can be removed: p₊(n) ≥ c·n^{1+d_K} for all n ≥ 1, with some c > 0.
-
-Neither condition is known to hold. The first one would imply that the 2s have density 1/2 in K; here it is a hypothesis.
+It is not known whether all invariant probabilities on X_K give the letter 2 the same mass, nor whether d_K lies in the exceptional interval.
 
 ### 1.3 What is random, and what is counted
 
 - *Counting.* p_K, p₊, p and all sums over records count words, each once. "Fair" records of depth k are the uniform law on 2^k records; it is used one depth at a time.
 - *Upper Banach density* is a property of the set of starting sites of one word in K. For different words different windows may be used. It is not turned into one law for all words.
-- *An auxiliary law* on the records of one depth, with weights Y(p)^{−a}, is used in §§4.3 and 4.6 to count. It is marked there **[change of law]**, also where we return to counting.
-- *Invariant probabilities* (a site in a random two-sided sequence) occur only in Proposition 2 and §5, and, as Dekking's law (In4), in Remark 1 of §4.5 and in the second case of Proposition 7.
-- The rest is worst case. No statement is made about a uniformly chosen site or cut of K, or about ancestors of a random site.
+- *An auxiliary law* on the records of one depth, with weights Y(p)^{−a}, is used in §4.3 to count. It is marked there **[change of law]**, also where we return to counting. In §4.6 the same weights are put on triples of a record, a site and a start; this is a weighted count and not a law.
+- *Invariant probabilities* (a site in a random two-sided sequence) occur in Proposition 2 and §5, in Theorem 6 through the two numbers θ₋ and θ₊, and, as Dekking's law (In4), in Remark 1 of §4.5.
+- The rest is worst case. No statement is made about a uniformly chosen site or cut of K, or about ancestors of a random site; Remark 3 of §4.6 only names a condition on random tags, which is not proved.
 
 ### 1.4 Inputs
 
 - **(In1)** [CH, §3], in the form of [OA, §2]: the words M(p) are pairwise different, and p(n+1) − p(n) = 1 + #{p : |M(p)| < n} for n ≥ 0. (In [OA] the tree T over the alphabet {a,b} = {1,2} consists of the words M(p). It is shown there, from [CH, Lemma 3.8], that p(n) = 1 + n + Σ_{1≤j<n} #{p : |M(p)| < j} if b = a+1.)
 - **(In2)** [OM, Lemmas 0.1 and 0.2]: every smooth word is a factor of a word obtained from the single letter 2 by h successive expansions with suitable starting letters, for some h ≥ 1. (An expansion of w is a word with run lengths w₁, w₂, ….)
 - **(In3)** [OA, Theorem 2]: log p(n)/log n converges. We use only the name d; the zero defined in §4.1 is the same number, and §4 proves the convergence again.
-- **(In4)** [CO, §2, (2.1)]: there is a shift-invariant probability on the two-sided sequences over {1,2} (Dekking's law) under which exactly the smooth words have positive mass. It is used only for the case "K contains every smooth word" in Proposition 7 and in Remark 1 of §4.5.
+- **(In4)** [CO, §2, (2.1)]: there is a shift-invariant probability on the two-sided sequences over {1,2} (Dekking's law) under which exactly the smooth words have positive mass. It is used only in Remark 1 of §4.5.
+- **(In5)** [PL, Lemma 1]: X_K has no periodic point. It is used only for the bound p₊(n) ≥ n + 1 in §4.6.
+- **(In6)** [BI, §2, (10)] (computer-assisted): the bound (4.8) for the sum of 15 consecutive rows. It is used only in Theorem 6(b).
+- **(In7)** [PL, Appendix A(ii)] (computer-assisted): if K is morphic, then p_K(n) = O(n log n). It is used only for "K is not morphic" in Theorem 6(c) and in Remark 2 of §4.5.
 
-Everything else is proved here, except the remarks that quote a source. All results of §1.2 are proved without a computation. (The bound d < D + 0.00023 and the remark at the end of §6 are only comments.)
+Everything else is proved here, except the remarks that quote a source. All results of §1.2 except Theorem 6(b) and (c) are proved without a computation. (The bound d < D + 0.00023 and the remark at the end of §6 are only comments.)
 
 ## 2. Records, and where they occur in K
 
@@ -302,64 +301,103 @@ There are n·#V pairs (v,l), and each has a word x(v,l) in L₊(K) of length 4n.
 
 elements v. By Lemma 4.3, p₊(4n) ≥ c′·n^{1+d_K}/log(2n). For N ≥ 4 put n = ⌊N/4⌋ and use that p₊ does not decrease; for N < 4 use p₊(N) ≥ 1. This gives p₊(N) ≥ c″·N^{1+d_K}/log(2N) for all N ≥ 1, and with §4.2 Theorem 1 is proved. ∎
 
-*The logarithm.* It is lost only in (4.5), in the choice of one depth. For a fixed depth a window is used at most 6 times. For different depths the blocks I_j(g) can be nested, and we have no good bound for the number of pairs of all depths that use one window. The constant 6 does not help here. §4.6 shows how the loss depends on the spread of the depths.
+*The logarithm.* It is lost only in (4.5), in the choice of one depth. For a fixed depth a window is used at most 6 times. For different depths the blocks I_j(g) can be nested, and we have no good bound for the number of pairs of all depths that use one window. The constant 6 does not help here. In §4.6 all depths are counted together, in another way: a window, an ancestor of the record and the place of the last derivative in it determine the record.
 
 *Words that occur infinitely often.* They form the language of X_K. Indeed a factor of a point of X_K extends to the left to arbitrarily long factors of K, so it occurs in K arbitrarily far to the right; the converse is compactness. This set lies between L₊(K) and L(K). ∎
 
 ### 4.5 Remarks
 
 1. *Whether L₊(K) = L(K) is open.* Equality would imply that every factor of K occurs infinitely often, that is, that K is recurrent, and this is not known. If K contains every smooth word, then equality holds: then almost every sequence under Dekking's law (In4) has only smooth factors, so it is in X_K. The law charges every smooth word, and Proposition 2 applies.
-2. *What is known about d_K.* We know 0 ≤ d_K ≤ d < D + 0.00023, and d_K = d if K contains every smooth word. We cannot show d_K > 0. By §4.1, d_K = 0 if and only if the number of records of depth k in 𝓡 is e^{o(k)}. So Theorem 1 gives no new explicit lower bound for p_K: for d_K = 0 its bound is weaker than the known p_K(n) ≥ 8n − O(1) [PL, Theorem B] (computer-assisted). If K is morphic, then p_K(n) = O(n log n) [PL, Appendix A(ii)], so d_K = 0. So d_K > 0 would prove that K is not morphic. K is not known to be morphic or not morphic.
+2. *What is known about d_K.* We know 0 ≤ d_K ≤ d < D + 0.00023, and d_K = d if K contains every smooth word. We cannot show d_K > 0. By §4.1, d_K = 0 if and only if the number of records of depth k in 𝓡 is e^{o(k)}. So Theorem 1 gives no new explicit lower bound for p_K: for d_K = 0 its bound is weaker than the known p_K(n) ≥ 8n − O(1) [PL, Theorem B] (computer-assisted). For p₊ we have p₊(n) ≥ n + 1 always (§4.6, *The case d_K = 0*, whose proof does not use d_K = 0). If K is morphic, then p_K(n) = O(n log n) [PL, Appendix A(ii)], so d_K = 0. So d_K > 0 would prove that K is not morphic. K is not known to be morphic or not morphic.
 3. *For general sequences nothing like Theorem 1 holds.* Let x = 1 0 1 00 1 000 1 0000 1 …. A factor of x of length n with at least two letters 1 is determined by the number of 0s before its first 1 and between its first two 1s, so x has at most n² + n + 1 factors of length n. Among them are the words 0^a 1 0^b 1 0^c with a < b, c ≤ b+1 and a + b + c = n − 2, and their number is at least c₀n², c₀ > 0, for large n. So the exponent is 2. But a window of L letters of x contains only O(√L) letters 1. So 0^n is the only factor of length n with positive upper Banach density, and the measure centre is one fixed point. In K the expansion rule excludes this, through (3.2).
 
-### 4.6 Proof of Theorem 6 and Proposition 7
+### 4.6 Proof of Theorem 6
 
-**The function f.** Write a = d_K. For each k the function s ↦ log Z_k⁺(s) is convex on ℝ, by Hölder's inequality, and a limsup of convex functions is convex. For s < t we have, as in §4.1, (t−s)·log(4/3) ≤ f(s) − f(t) ≤ (t−s)·log(5/3), also for negative s. So f is finite, and log(4/3) ≤ σ₁ ≤ σ₂ ≤ log(5/3). (If a = 0, σ₂ is computed from the values f(s), s < 0.) For s ≥ 0 this f is the limit f_{Z⁺}(s) = f_Z(s) of §4.1, and f(a) = 0. Finally 1/log(4/3) − 1/log(5/3) < 1.52.
+**The case d_K = 0.** We show p₊(n) ≥ n + 1 for all n ≥ 0, whatever d_K is. By Proposition 2, L₊(K) is the set of factors of points of the nonempty shift-invariant closed set Z_K. So every word of L₊(K) of length n has an extension to the right in L₊(K), and p₊(n+1) ≥ p₊(n). If equality held for some n, every word of length n would have only one such extension. Then each point of Z_K would be determined to the right by any n consecutive letters of it, and as there are finitely many words of length n it would be periodic to the right of every place, with bounded periods, hence periodic. This contradicts (In5). As p₊(0) = 1, the claim follows by induction. ∎
 
-**The law.** **[Change of law: counting → weights.]** We use the law of §4.3 for 𝓡⁺: let k ∈ 𝒦, and let u ∈ 𝓡⁺_k have the probability Y(u)^{−a}/U_k. For j ≤ k let u_j be the ancestor of u of depth j. By (4.3)
+From now on a = d_K > 0.
 
-Prob(u_j = v) ≤ C₁·Y(v)^{−a} for every v ∈ 𝓡⁺_j,  (4.6)
+**Growth of blocks.** For a block I = (i,j] of K and r ≥ 0 let I^{(r)} = (P^r(i), P^r(j)]. We call it the r-fold *image* of I. The image of a single site is a block, and the images of different sites are disjoint and in the same order. |I^{(r+1)}| is the sum of the letters of K on I^{(r)}. For 1 < α ≤ β let (G) be the statement:
 
-and C₁ depends neither on k nor on j. This is not a law of sites or cuts of K.
+> (G) There is a constant C such that |I^{(r)}| ≤ C·β^r·|I| for all blocks I of K and all r ≥ 0, and |I^{(r)}| ≥ C^{−1}·α^r·|I| if also |I| ≥ 3.
 
-*Large values.* Let y₂ > σ₂. By (4.6), for η > 0,
+**Proposition 4.4.** *Suppose (G) holds for some 1 < α ≤ β, and α^{1+a} ≥ β. Then there is c > 0 with p₊(n) ≥ c·n^{1+a} for all n ≥ 1.*
 
-Prob(log Y(u_j) ≥ j·y₂) ≤ C₁·Σ_{v∈𝓡⁺_j} Y(v)^{−a}·(Y(v)·e^{−jy₂})^η = C₁·e^{−jηy₂}·Z_j⁺(a−η).
+*Proof.* C, C₁, C₂, … and c, c₁, … are positive constants that do not depend on n, k or on records. It is enough to treat large n, since p₊(n) ≥ 1.
 
-As f(a) = 0, f(a−η) = σ₂η + o(η) for η → 0+. So we can fix an η > 0 with f(a−η) < ηy₂, and the right side is at most C·e^{−cj} for all j, with C and c > 0 that depend on y₂ but not on k.
+*Derivatives of a window.* For a word x over {1,2} with runs of length at most 2 let ∂x be the list of the lengths of its runs, **without the first and the last run**; it is empty if x has fewer than three runs. Let ∂⁰x = x, and let
 
-*Small values.* Let 0 < y₁ < σ₁. In the same way
+h(x) = min{h ≥ 0 : |∂^h x| ≤ 30}.
 
-Prob(log Y(u_j) ≤ j·y₁) ≤ C₁·e^{jηy₁}·Z_j⁺(a+η),
+If |x| ≥ 31, then x has at least 16 runs, so |∂x| ≥ 14. If x is a factor of K, so is ∂x: the inner runs are complete runs of K. As l letters of K add up to at least (4l−2)/3, and the inner runs have together at most |x| − 2 letters, |∂x| < (3/4)|x|. So for a factor x of K of length n ≥ 31
 
-and f(a+η) = −σ₁η + o(η). So for a suitable η > 0 this is at most C·e^{−cj}, if C is increased and c is decreased.
+14 ≤ |∂^{h(x)}x| ≤ 30 and 1 ≤ h(x) ≤ 1 + log n/log(4/3).  (4.6)
 
-**The stopping depth.** Let n ≥ 1, t = log(n+4), j₁ = ⌊t/y₂⌋ and j₂ = ⌈t/y₁⌉. Take k ∈ 𝒦 with k ≥ j₂ and 4(4/3)^k ≥ n + 4. Let T be the depth of the ancestor of u in 𝓕(n). As Y increases along the ancestors, T ≤ j if and only if log Y(u_j) ≥ t.
+*Records.* Put U_k = Z_k⁺(a), and let 𝒦 be the infinite set of §4.3, so max_{i≤k} U_i ≤ C·U_k for k ∈ 𝒦. For z ∈ 𝓡⁺_k let z_h be the ancestor of depth k − h, that is, z without its first h letters, and put m_h = Y(z)/Y(z_h). By (2.1), m₀ = 1 and m_h grows by a factor between 4/3 and 5/3 at each step. Fix n > 10⁴ and let
 
-- If T ≤ j₁, then log Y(u_{j₁}) ≥ t ≥ j₁y₂.
-- If T > j₂, then log Y(u_{j₂}) < t ≤ j₂y₁.
+h₀ = h₀(z) = min{h : m_h ≥ n/10⁴}, so that n/10⁴ ≤ m_{h₀} < n/6000.
 
-Both events have probability at most C·e^{−cj₁}, and j₁ → ∞ as n → ∞. So for all large n, with probability at least 1/2, j₁ < T ≤ j₂. These are at most (1/y₁ − 1/y₂)·t + 2 values. So some j has
+So h₀ ≥ 1 and h₀ ≤ 1 + log n/log(4/3). Choose k ∈ 𝒦 so large, depending on n, that |M(z_h)| ≥ 100n² for all z ∈ 𝓡⁺_k and all h ≤ 1 + log n/log(4/3).
 
-Prob(T = j) ≥ 1/(2·((1/y₁ − 1/y₂)·log(n+4) + 2)).
+*M(z) as a block of K.* Fix an occurrence of M(z) in K. By Lemma 2.2(ii) it comes, generation by generation, from occurrences of M(z₁), M(z₂), …, and we read all rows there. M(z_i) consists of a left pad, the runs whose lengths are the letters of M(z_{i+1}), and a right pad. For a site y of M(z_{h₀}) let D(y) be its h₀-fold image. It is a block of M(z).
 
-**[Back to counting.]** T = j means that u_j is in the set V of Lemma 4.3 for this j (by Lemma 2.3 u_j ∈ 𝓡⁺). By (4.6) each element of V has probability at most C₁·(n+4)^{−a}. So #V ≥ n^a·Prob(T = j)/C₁, and Lemma 4.3 gives for large n
+*Step 1: tags.* Let L = |M(z_{h₀})| ≥ 100n². For a site y of M(z_{h₀}) that is not among the first or last 100 let S(y) be the sum of |D(y′)| over the 201 sites y′ with |y′ − y| ≤ 100. The blocks D(y′) are disjoint, so Σ_y S(y) ≤ 201·|M(z)| ≤ 201·Y(z). So the number of y with S(y) > n/4 is at most 804·Y(z)/n = 804·m_{h₀}·Y(z_{h₀})/n ≤ 0.134·(L+4). Discard these y, and also the first 2n and the last 2n sites. At least L/2 sites y remain. For each of them take the starts s of blocks x of length n in M(z) such that the first letter of D(y) is the letter number t of x with n/3 ≤ t ≤ 2n/3. There are at least n/4 such s, because there are at least 2n letters of M(z) on both sides of D(y). We call (y,s) a *tag* of z. **Each z has at least L·n/8 tags.** As S(y) ≤ n/4, the window x of a tag contains the images D(y′) of all 201 sites y′.
 
-p₊(4n) ≥ n^{1+a}/(12·C₁·((1/y₁ − 1/y₂)·log(n+4) + 2)).  (4.7)
+*Step 2: h(x) > h₀ for the window x of a tag.* For 0 ≤ i ≤ h₀ let D_i be the (h₀−i)-fold image of the block of the 201 sites, a block of M(z_i). So D_{h₀} is the block of the 201 sites, D₀ is contained in x, and all |D_i| ≥ 201. For i < h₀ the block D_i consists of complete runs, whose lengths are the letters of D_{i+1}. We claim that ∂^i x contains all of D_i except at most 4 letters at each end. This is true for i = 0. Let it be true for i < h₀, and let t ≤ 4 letters of D_i be missing at the left end.
+- If t = 0, the first run of ∂^i x is outside D_i, or it is the first run of D_i. So at most one letter of D_{i+1} is missing in ∂^{i+1}x.
+- If the t letters end inside a run, then the rest of this run is the first run of ∂^i x. The t letters meet this run and complete runs before it with at most 3 letters. Three run lengths add up to at least 4, so these are at most 2 complete runs, and at most 3 letters of D_{i+1} are missing.
+- If the t letters end with a run, they are complete runs with at most 4 letters, so at most 3 runs. The next run is the first one of ∂^i x. So at most 4 letters of D_{i+1} are missing.
 
-**Proof of Theorem 6.** Let ε > 0. Choose y₁ < σ₁ and y₂ > σ₂ with 1/y₁ − 1/y₂ ≤ κ_f + ε/2. For large n the bracket in (4.7) is at most 2·(1 + (κ_f + ε)·log n). For large N put n = ⌊N/4⌋ ≥ N/8. As p₊ does not decrease, p₊(N) ≥ c₀·N^{1+a}/(1 + (κ_f + ε)·log N) for N ≥ n_ε, with c₀ = 8^{−1−a}/(24·C₁). This c₀ does not depend on ε. For N < n_ε use p₊(N) ≥ 1 and choose C_ε ≥ 1 with C_ε ≥ c₀·n_ε^{1+a}. If κ_f = 0, then liminf p₊(n)·log n/n^{1+a} ≥ c₀/ε for every ε > 0. ∎
+The right end is the same. So |∂^i x| ≥ 193 for all i ≤ h₀. Hence h(x) > h₀, and ∂^{h₀}x contains the site y.
 
-**Proof of Proposition 7.** *If K contains every smooth word,* then L₊(K) = L(K) is the set of all smooth words by Remark 1 in §4.5. So p₊ = p and d_K = d, and Theorem 4 gives the bound.
+*Step 3: the window determines the record.* Let x be a block of length n of M(z), with start s, and h = h(x). By (4.6) and the choice of k, h < k. The pads of M(z_i) are its first and last run. So the inner runs of a block of M(z_i) are runs that come from letters of M(z_{i+1}), and by induction ∂^i x is a block of M(z_i) for all i ≤ h. **Claim: the word x, the record z_h and the place of the block ∂^h x in M(z_h) determine z and s.** Suppose that z_{i+1} and the place of ∂^{i+1}x in M(z_{i+1}) are known, i < h. The word ∂^i x is known, because x is. Its second run is the run of M(z_i) that comes from the first letter of ∂^{i+1}x, whose place is known. The letter of this run is read in ∂^i x. Runs alternate, so all letters of M(z_i) are now known, in particular the right pad. So z_i is known. The place of the second run in M(z_i) and the length of the first run of ∂^i x give the place of ∂^i x. For i = 0 we get z and s. ∎ (Claim)
 
-*Balance with a summable rate.* Let cv ∈ 𝓡⁺ with v ≠ ε. By (2.1) Y(cv) = ΣM(v) + 6, and (3/2)·Y(v) = (3/2)·|M(v)| + 6. M(v) is a factor of K. So
+Then h₀ = h₀(z) is determined as well.
 
-Y(cv) = (3/2)·Y(v)·(1 + θ), |θ| ≤ (2/3)·δ(|M(v)|).  (4.8)
+*Step 4: the count.* Give each tag (y,s) of z ∈ 𝓡⁺_k the weight
 
-By (2.1) also |θ| ≤ 1/9, so |log(1+θ)| ≤ 2|θ|. For v = ε, Y(c) = 6 = (3/2)·Y(ε). If v has depth i ≥ 1, then |M(v)| ≥ 4(4/3)^i − 4 ≥ (4/3)^i. The function δ does not increase, and each interval [2^m, 2^{m+1}) contains at most three of the numbers (4/3)^i. So for every v ∈ 𝓡⁺ of depth j
+Y(z)^{−a}/(n·Y(z_{h₀})).
 
-|log Y(v) − log 4 − j·log q| ≤ (4/3)·Σ_{1≤i<j} δ((4/3)^i) ≤ 4·Σ_{m≥0} δ(2^m) =: E < ∞,
+By Step 1 the tags of z have together at least the weight Y(z)^{−a}/16, since L ≥ Y(z_{h₀})/2. So the total weight is at least U_k/16.
 
-with δ(x) for real x ≥ 1 defined by the condition |w| ≥ x. The records v ∈ 𝓕(n) satisfy log(n+4) ≤ log Y(v) < log(n+4) + log(5/3), by (4.2). So those in 𝓡⁺ have at most (2E + log(5/3))/log q + 1 different depths, a number independent of n. By Lemma 4.2 one depth occurs for at least c·n^{d_K} of them. Lemma 4.3 gives p₊(4n) ≥ c′·n^{1+d_K}, and we pass to all lengths as in §4.4. ∎
+Now fix a word x of length n, a record w ∈ 𝓡⁺_{k−h}, h = h(x), and a place of a block in M(w). By Step 3 at most one pair (z,s) belongs to them. Suppose that this pair has a tag, and put r = h − h₀ ≥ 1. We estimate the weight of all its tags (y,s).
+
+- *Their number.* By Step 2 the site y lies in ∂^{h₀}x, so there are at most |∂^{h₀}x| tags. The block ∂^i x is the image of ∂^{i+1}x with at most 2 letters more on each side. So ∂^{h₀}x is contained in the union of the r-fold image of ∂^h x, a block of at most 30 letters, and the images of these additional letters. By (G), |∂^{h₀}x| ≤ 30C·β^r + 4C·Σ_{0≤i<r} β^i ≤ C₁·β^r.
+- *The sizes.* M(z_{h₀}) contains the r-fold image of M(w), and |M(w)| ≥ 100n². By (G), Y(z_{h₀}) ≥ c₁·α^r·Y(w). So Y(z) = m_{h₀}·Y(z_{h₀}) ≥ c₂·n·α^r·Y(w).
+
+So the weight of these tags together is at most
+
+C₁β^r·(c₂·n·α^r·Y(w))^{−a}·(n·c₁·α^r·Y(w))^{−1} = C₂·n^{−1−a}·Y(w)^{−1−a}·(β/α^{1+a})^r ≤ C₂·n^{−1−a}·Y(w)^{−1−a}.  (4.7)
+
+**There is no sum over r here,** because x, w and the place determine r. There are at most Y(w) places in M(w). So for a fixed word x the weight is at most
+
+C₂·n^{−1−a}·Σ_{w∈𝓡⁺_{k−h(x)}} Y(w)^{−a} = C₂·n^{−1−a}·U_{k−h(x)} ≤ C₂C·n^{−1−a}·U_k.
+
+Each x that occurs is a factor of some M(z) with z ∈ 𝓡⁺, so x ∈ L₊(K), and there are at most p₊(n) such words. Together, U_k/16 ≤ p₊(n)·C₂C·n^{−1−a}·U_k. As U_k > 0, this gives p₊(n) ≥ c·n^{1+a} for n > 10⁴. ∎
+
+**Lemma 4.5.** *Let 1 < α ≤ β and c₀ ≥ 0, and suppose that α|w| − c₀ ≤ Σw ≤ β|w| + c₀ for all factors w of K, where Σw is the sum of the letters of w. Then (G) holds with these α and β.*
+
+*Proof.* Let l_r = |I^{(r)}|, so αl_r − c₀ ≤ l_{r+1} ≤ βl_r + c₀. The upper bound gives l_r ≤ β^r·(l₀ + c₀/(β−1)). For the lower bound let l₀ ≥ 3. A block of l ≥ 3 letters has an image of at least l + ⌊l/3⌋ letters. So there is a fixed r₀ with l_r ≥ 2c₀/(α−1) for r ≥ r₀, and then l_r − c₀/(α−1) ≥ α^{r−r₀}·(l_{r₀} − c₀/(α−1)) ≥ α^{r−r₀}·l₀/2. For r < r₀ use l_r ≥ l₀. ∎
+
+**Proof of Theorem 6(a).** Let ε > 0. We claim that there is an L_ε such that every factor w of K with |w| ≥ L_ε has a proportion of 2s between θ₋ − ε and θ₊ + ε. Otherwise there are factors w_j with |w_j| → ∞ for which this fails. Take the construction of μ_L in §5 along these factors: L = |w_j|, and w_j stands at the sites a_L+1, …, a_L+L. A weak limit is an invariant probability μ on X_K, and μ[2] is a limit of the proportions of 2s in w_j. So μ[2] is not in the interval (θ₋−ε, θ₊+ε), a contradiction.
+
+Since Σw = |w| + #₂(w), the hypothesis of Lemma 4.5 holds with α = 1 + θ₋ − ε, β = 1 + θ₊ + ε and c₀ = 2L_ε. If (1+θ₋)^{1+a} > 1+θ₊, then α > 1 and α^{1+a} ≥ β for small ε, and Proposition 4.4 gives the bound. Finally, θ₋ ≥ 1/3 and θ₊ ≤ 2/3, so the condition holds if (1+a)·log(4/3) > log(5/3). ∎
+
+**Proof of Theorem 6(b).** Let b = 1/20000, α = (3−b)/2 = 1.499975 and β = (3+b)/2 = 1.500025. We show (G) for these numbers. Let I be a block of K, l_i = |I^{(i)}|, and let Δ_i be the number of 2s minus the number of 1s of K on I^{(i)}. Then l_{i+1} = (3l_i + Δ_i)/2. For i ≥ 28 put S_i = l_i + l_{i−1} + … + l_{i−14}. By (In6), applied to the smooth word of K on I^{(i−28)} and its next 28 images,
+
+|Δ_i + Δ_{i−1} + … + Δ_{i−14}| ≤ b·S_i + 3600.  (4.8)
+
+Add the 15 formulas for l_{i+1}, …, l_{i−13}. This gives
+
+α·S_i − 1800 ≤ S_{i+1} ≤ β·S_i + 1800 for i ≥ 28.
+
+The numbers l_i do not decrease, so l_i ≤ S_i ≤ 15·l_i, and l₂₈ ≤ 2²⁸·l₀. Now (G) follows as in Lemma 4.5.
+
+By Proposition 4.4 the bound holds if a > 0 and (1+a)·log α ≥ log β. And log(1.500025)/log(1.499975) − 1 = 8.221…·10^{−5} < 1/12000. The case a = 0 is contained in (a). ∎
+
+**Proof of Theorem 6(c).** Let 0 < a < 1/12000. The first statement is the upper bound of Theorem 1 with a small ε. The number of records of depth k in 𝓡 is Z_k(0), its exponential rate is f(0), and by §4.1 0 < a·log(4/3) ≤ f(0) − f(a) = f(0) ≤ a·log(5/3) < 5·10^{−5}. By Remark 2 in §4.5, K is not morphic, since a > 0. If K contained every smooth word, a would be d ≥ D. ∎
+
+*Remarks.* (1) The input (In6) rests on an exhaustive search that was run with two independently written programs, whose totals agree exactly. The line-by-line review, with a third program, was made for the weaker constant 80·10^{−6} in place of b [DB, status]. With that constant the same proof gives 1/7600 in place of 1/12000. (2) A better constant b shrinks the interval nearly in proportion, but with this proof no b > 0 closes it. (3) The proof bounds the growth of single blocks from above by the largest possible growth. Less would be enough: there are R and δ > 0, independent of n, k and z, such that for every z ∈ 𝓡⁺_k, k ∈ 𝒦, at least the share δ of its tags (y,s) has h(x) ≤ h₀ + R. Then (4.7) holds for these tags without (G). Here y is uniform among the remaining sites of the row h₀. For a start s that is uniform in M(z) the corresponding bound always holds, by Markov's inequality, but this is not enough. We cannot prove the condition for the tags. (4) Version 1 of this note compared the loss with the corner of the function f at d_K: if f is differentiable at d_K, then the loss is o(log n). That theorem is correct and uses no computation. By part (b) it is now needed only for 0 < d_K < 1/12000, and it has been left out; it can be read in version 1, in the history of this repository.
 
 ## 5. Proof of Proposition 2
 
@@ -445,8 +483,7 @@ So M(p) ∈ L(K), p ∈ 𝓡 and |M(p)| < n. By (7.1) and the first paragraph v 
 
 - **The value of d_K.** Theorem 1 defines it as the zero of a limit function. We know only 0 ≤ d_K ≤ d. We do not know how to compute it, because it is not known which records occur in K.
 - **Whether K contains every smooth word.** Theorem 3 and Corollary 5 are conditional, and neither case of Theorem 3 is excluded.
-- **The logarithm.** We do not know whether p₊(n) ≥ c·n^{1+d_K} holds without a hypothesis. We do not know this for p_K(n) either.
-- **The corner.** We do not know whether f is differentiable at d_K. If it is, Theorem 6 gives a loss o(log n), and this still does not remove the loss.
+- **The logarithm for 0 < d_K < 1/12000.** We do not know whether p₊(n) ≥ c·n^{1+d_K} holds there, nor whether d_K can lie there. Theorem 6(a) would settle it if all invariant probabilities on X_K gave the letter 2 the same mass. The same is open for p_K(n).
 - **An upper bound of exact order.** We do not know whether p_K(n) = O(n^{1+d_K}).
 - **The hypothesis of Corollary 5.** It is implied by the conjecture p(n) = Θ(n^ρ), but it is not proved.
 - **Letter frequencies.** Nothing here bears on the density of 2s in K.
@@ -457,19 +494,19 @@ So M(p) ∈ L(K), p ∈ 𝓡 and |M(p)| < n. By (7.1) and the first paragraph v 
 - **Cassaigne and Henry** [CH] prove p(n) = Ω(n^ρ) over every binary alphabet {a,b}, with ρ = log(a+b)/log((a+b)/2) [CH, Theorem 1.31]. This is Theorem 4 for d = D. Over {1,2} they prove p(n) = O(n^{ρ+0.00023}) [CH, Corollary 1.38], and they conjecture, following Dekking and Sing, that p(n) = Θ(n^ρ) [CH, Conjecture 1.19]. The tree of padded words and (In1) are theirs, after Weakley. For K itself they show: if K contains every smooth word, then p_K has the exponent bounds just named, and if it does not and K is uniformly recurrent, then p_K(n) = Θ(n) [CH, Theorem 1.40]. Theorem 1 assumes neither. A preprint of Correia [Co], not peer reviewed, gives d − D < 0.00000002.
 - **Our note [OA]** proves that the exponent of p(n) exists over every two-letter alphabet. It does so with the sums S_k and a submultiplicative inequality like (3.1), for a tree in which all colours are allowed. For two odd letters it has the exact order of p(n) [OA, Theorem 3]. If the critical moment is unbounded, then p(n)/n^ρ → ∞ [OA, Theorem 4]. New here is the version inside K: by Lemma 2.1 the descendants of all marks stay in the language of K, and words of zero upper Banach density can be removed on the way (3.2). Also new, for {1,2}, is that a bound on the masses from one side is enough for the lower count (§4.3).
 - **Our note [OM]** contains Lemma 4.1 and the upper bound that follows from it when Σ_{p∈𝓡} Y(p)^{−s} converges [OM, Lemma 7.4(c)], the bound (2.1) for N, Lemma 6.3 and the results quoted at the end of §6.
-- **Our note [DZ]** uses the rate condition of Proposition 7 for all smooth words [DZ, Proposition 10.2(b)]. Here it is asked only for the factors of K.
 - **Topological entropy** is carried by the measure centre of a system, by the variational principle. Theorem 1 is an analogue at polynomial scale for one sequence. Remark 3 in §4.5 shows that it is not automatic.
-- **The tools are standard:** subadditivity, the zero of a pressure function, stopping a tree at a size, exponential (large-deviation) bounds from a pressure function, and empirical measures. Proposition 2 is a standard fact on orbit closures; we include the proof because the exact form is used.
+- **The tools are standard:** subadditivity, the zero of a pressure function, stopping a tree at a size, and empirical measures. Proposition 2 is a standard fact on orbit closures; we include the proof because the exact form is used.
 - We did not find the existence of the exponent of p_K, its equality with that of p₊, Theorem 3 or Theorem 6 in the literature. The search was short.
 
 ## References
 
 Our notes (Johnny Paglino, this collection):
+- [BI] *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 84.81 ppm*, [results/density/block-discrepancy](../../density/block-discrepancy/NOTE.md). §2, (10), computer-assisted.
 - [CO] *Smooth words over {1,2}: when the count and the entropy have exactly the critical order*, [results/entropy/critical-order](../../entropy/critical-order/NOTE.md). §2, (2.1); the value after Theorem 6.
-- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Proposition 10.2.
+- [DB] *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, [results/density/density-bound](../../density/density-bound/NOTE.md). Status paragraph.
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md). §2, Theorems 2, 3, 4.
 - [OM] *If the Kolakoski sequence misses a phase type, every ergodic law or its derivative has a parity marker*, [results/structure/omission-markers](../omission-markers/NOTE.md), version 3. Lemmas 0.1, 0.2, 7.4, 7.5; Theorems 7.1, 7.2; §7.5.
-- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Theorem B and Appendix A(ii), both computer-assisted.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1; Theorem B and Appendix A(ii), both computer-assisted.
 
 Literature:
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733v6. Theorems 1.31, 1.40, Corollary 1.38, Conjecture 1.19, §3.
