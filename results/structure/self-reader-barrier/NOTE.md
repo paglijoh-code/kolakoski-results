@@ -2,6 +2,8 @@
 
 **Author:** Johnny Paglino
 
+**Version 3.** Input R (§1.2) is now proved in a separate note, [a chain of reductions to opposite-seed counts](../dekking-chain/NOTE.md), Theorem 5; §1.2 points to it. Nothing else has changed since version 2.
+
 **Version 2.** Version 2 adds §6, *A self-reader with a permanent bias* (Theorem 6.1 and Corollary 6.4), refereed separately. The text of version 1 is unchanged apart from this line, the last sentence of the abstract, a status paragraph for version 2, one prior-art item, a pointer at the end of §1.3, the renumbering of the old §6 (Computations) as §7 with one added paragraph, and new references.
 
 **Abstract.** For a cut i of the Kolakoski sequence K = 1,2,2,1,1,2,1,2,2,1,… let X_n(i) be the parities of i, P(i), …, P^{n−1}(i), where P(i) is the sum of the first i letters, and call the next letter c_i the *seed* of i. The *opposite-seed count* m(g,n) of row g is the largest number m such that, for some history t, at least m cuts of the row with X_n = t have seed 1 and at least m have seed 2. A reduction from the author's unpublished work (stated here as an input, not proved) says that Dekking's conjecture — every smooth word is a factor of K — follows if m(g,n) is subexponential in n at the critical depth n on some sequence of rows. We show that this bound cannot be proved from the structural properties that K shares with nearby self-reading words alone. We construct words W over {1, 2, 1+2^s} that read themselves literally (the lengths of the runs of W are the letters of W), alternate the parity of their run values as K does, agree with K on any prescribed prefix, have K's binary crossing rule through any prescribed finite depth at every cut, use the third value on a set of arbitrarily small upper Banach density, have aperiodic rays, and can in addition be taken to have polynomial factor complexity, to omit a block of phases, or both. In all of them m(g,n) ≥ c·N_g at every depth n simultaneously, where N_g is the row length, and at the critical depth the histories carrying both seeds span the whole affine space. The construction uses exactly one freedom that K lacks: an odd run value may be 1+2^s instead of 1. So a proof of the subexponential bound must use that K's run values are exactly the integers 1 and 2. For K itself we add two small facts: first returns to a phase at depth n ≥ 2 never repeat a block (their names form a square-free word), and the largest phase fibre q of an interval of N cuts satisfies q ≤ 3 + 4m·B(⌈4N/(q−1)⌉) with B(L) = 2 + 2⌈log_{4/3} L⌉, so on K the largest fibre and the opposite-seed count are equivalent up to a logarithm. *(Added in version 2.)* For s ≥ 12 and 0 < |η| ≤ 10⁻⁴ we also construct a word over {1, 2, 1+2^s} that equals its own run-length sequence, starts with any prescribed prefix of K, has K's crossing rule through depth 2s + 1 at every cut and at most |J|/2^{s−1} + 1 letters 1+2^s in any interval J, and in which every interval J has (#2 − #odd letters) = η|J| + O(1). So a proof of a tile-variance condition for Keane's density question that uses only these properties must use that every odd run value of K equals 1 (§6).
@@ -44,11 +46,11 @@ The ray X(i) is the parity column of i in the sense of [marked repetitions](../m
 
 Let C_max(r) be the largest number of cuts i ∈ I_g, g = r − n(r), sharing the same *typed key* (c_i, X_{n(r)}(i)). Trivially m_g ≤ C_max(r).
 
-**Input R** (from the author's unpublished work; not proved here). For K:
+**Input R** (proved in our note on [reductions to opposite-seed counts](../dekking-chain/NOTE.md), Theorem 5; not proved here). For K:
 1. C_max(r) ≤ 1 + g(4 + 2m_g);
 2. if C_max(r) = e^{o(n(r))} along some increasing sequence of rows r, then K contains every smooth word.
 
-Hence *Dekking's conjecture follows if log(1 + m_g) = o(n(r)) along some sequence of rows.* The steps of Input R have been checked internally (blind referees for some steps, a formal verification of the finite core for another) but are not yet published. Input R is used only to explain the interest of m_g. Nothing below depends on it.
+Hence *Dekking's conjecture follows if log(1 + m_g) = o(n(r)) along some sequence of rows.* *(Reference updated in version 3.)* Input R is used only to explain the interest of m_g. Nothing below depends on it.
 
 Theorem 2 shows what any proof of a subexponential bound has to use.
 
