@@ -1,0 +1,13 @@
+1  (2.1), the mean 4(3/2)^k, and M injective: depth <= 13
+2  images of marks: right words, gaps >= 6, one bijection per mark: 165 cases
+3  Lemma 2.2: occurrences of M(p) starting at sites <= 20001 are the blocks I_j(g), j <= 7
+4  Proposition 3.1(a), prefix of K: largest ratio at s = D is 11.43, bound 72^D = 1497
+4  Proposition 3.1(a), all records: largest ratio at s = D is 11.43, bound 72^D = 1497
+5  (4.2) and (4.4): #F(n) = p(n+1) - p(n), 1 <= n < 40; p(40) = 1302
+6  E X_k^-D, k = 0..13: 1.00000 1.00000 1.00000 1.00318 1.00400 1.00447 1.00488 1.00518 1.00531 1.00539 1.00544 1.00546 1.00548 1.00549
+7  Lemmas 6.1 and 6.2: ok; least #F(n)/bound = 1.464
+8  largest number of pairs of one depth in one window: 5 (proved: 6)
+9  Lemma 4.1 on a prefix of K: n <= 24
+10 control sequence, p(n)/n^2 at n = 10, 20, 40, 80: 0.310 0.277 0.263 0.256
+11 (4.8), |theta| <= 1/9, and the count of powers of 4/3: ok
+12 constant c of the proof for h = 27: about 1e-14
