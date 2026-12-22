@@ -1,0 +1,4 @@
+paths: 10, endpoints and weights ok
+largest resistance 2.119297 <= 2.12
+shares <= caps for all 160 pairs (family, class)
+largest sum p_j^2/r_j = 0.255586 <= 0.256

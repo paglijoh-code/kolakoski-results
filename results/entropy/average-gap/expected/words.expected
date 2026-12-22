@@ -1,0 +1,9 @@
+last colour not read by L_23: yes
+caps violated: 0 of 10*2^23, ratios violated: 0 of 8*2^23 (exact)
+smallest slack: caps 5.16e-07, ratios 8.26e-07
+M <= 2.32: yes (exact), M = 2.315796; min L_23(2,.) = 5612
+martingale exact: 1; weights sum to one exactly: 1
+mu in [1.0294775246582e-07, 1.0294775246917e-07]
+V_2.73 <= 2.064352820e-07
+V_4.40 <= 2.067974699e-07
+mu < 1.0295e-7, V_4.40 < 2.071e-7, V_2.73 < 2.068e-7: yes

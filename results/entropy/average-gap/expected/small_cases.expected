@@ -1,0 +1,5 @@
+recursions for A, B and the rows: n <= 7
+two-step loss = energy of ten families: n = 6, three random weights and functions
+10 paths join the right keys: n = 9
+coupling of Lemma 8: depth <= 9
+p(n+1) - p(n) = |F| >= (n/6)^D and p(n) >= n^(1+D)/400: n <= 34; p(35) = 974

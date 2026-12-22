@@ -1,0 +1,35 @@
+kappa n=1 2.000000
+kappa n=2 1.000000
+kappa n=3 0.500000
+kappa n=4 0.500000
+kappa n=5 0.301599
+kappa n=6 0.225049
+kappa n=7 0.200173
+kappa n=8 0.165714
+kappa n=9 0.129178
+kappa n=10 0.112104
+kappa n=11 0.101046
+kappa n=12 0.095903
+kappa n=13 0.094023
+kappa n=14 0.095475
+kappa n=15 0.095781
+kappa n=16 0.095596
+kappa n=17 0.094887
+kappa n=18 0.094692
+kappa n=19 0.094784
+kappa n=20 0.094866
+delta n=5 J=3 0.124146
+delta n=5 J=5 0.117968
+delta n=6 J=3 0.103845
+delta n=6 J=5 0.097874
+delta n=7 J=3 0.105227
+delta n=7 J=5 0.107150
+delta n=7 J=7 0.104686
+delta n=8 J=3 0.082298
+delta n=8 J=5 0.083544
+delta n=8 J=7 0.081736
+delta n=9 J=3 0.070173
+delta n=9 J=5 0.069626
+delta n=9 J=7 0.070135
+delta n=9 J=9 0.069924
+delta n=14 J=14 0.055255

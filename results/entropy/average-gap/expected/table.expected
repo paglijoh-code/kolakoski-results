@@ -1,0 +1,7 @@
+caps: ok (all 160)
+ratios: ok (all 128)
+M <= 2.32: ok (max 2.315796)
+min L_23 on seed 2 = 5612, max L_23 = 22988
+martingale (exact): 1  mu = 1.02947752e-07  Var = 2.0589520e-07  max|phi| = 0.8109
+theta = 2.73  V = 2.064353e-07
+theta = 4.40  V = 2.067975e-07

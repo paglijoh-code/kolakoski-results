@@ -1,0 +1,8 @@
+D = log 2/log(3/2) = 1.709511291
+1 - sqrt(3)/2 < 0.134;  C0 = 30.1439 <= 30.15;  with kappa <= 1 only: 46.9386 <= 46.95
+part 1: 14000*30.15*Psi(2*8.79e-8) = 0.999763 < 1
+balance 80 ppm: limsup eta_n <= 7.98340e-05 < 8e-05;  c* <= 7.56358e-08;  Psi(2c*) <= 2.1447e-06
+   sufficient average: 30.15*Psi = 6.4662e-05 = 1/15464;  with kappa <= 1 only: 1.0069e-04 = 1/9931
+balance 50 ppm: limsup eta_n <= 4.98924e-05 < 5e-05;  c* <= 2.95452e-08;  Psi(2c*) <= 1.1990e-06
+   sufficient average: 30.15*Psi = 3.6149e-05 = 1/27663;  with kappa <= 1 only: 5.6291e-05 = 1/17764
+c*/eta^2 -> 11.81809
