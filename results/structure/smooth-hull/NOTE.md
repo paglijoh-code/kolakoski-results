@@ -107,7 +107,7 @@ The right side is Pomeau's time-reversal indicator Ψ₁(τ) = ⟨x(t)[x(t+2τ) 
 
 *Proof.* (iii) ⟹ (ii) is trivial, and (ii) ⟹ (iii) by symmetrising (CR fixes [1212] and [2121]). (ii) ⟹ (i): suppose μ is invariant on X with δ := μ[2] − μ[1] ≠ 0. Some ergodic component has the same sign of δ; take a generic point z for it and root it at a block boundary. For m large, D_m(z) ≈ δ·(length of the m blocks), so |D_m(z)| ≥ |δ|m/2. By Prop. 1.2, |J^{phys}(Iz over m blocks)| ≥ |δ|m/2 − 4 on a window of length at most 4m. A weak limit λ of the empirical measures of Iz on these windows (along a subsequence of constant sign) is invariant, lives on X (closed and invariant under S, C, R and limits), and has |J(λ)| ≥ |δ|/8; its CR-symmetrisation violates (ii). (i) ⟹ (iii): the same argument with z and Iz exchanged turns an invariant law with J ≠ 0 into an unbalanced one. ∎
 
-Statement (i) is the universal (Chvátal-type) balance of smooth words, which is stronger than Keane's question and open. Unique ergodicity of X implies (i).
+Statement (i) is the universal balance of smooth words, which is stronger than Keane's question and open. It is conjectured by Cassaigne and Henry (arXiv:2603.10733, preprint, Remarks 1.3 and 1.37) and implied by Chvátal's Conjecture 1. Unique ergodicity of X implies (i).
 
 **Remark 1.7.** *(Computed; not in the refereed text.)* The periodic word (112122)^∞ is letter-balanced, its orbit is CR-invariant, and J = 1/6; its derivative is (2112)^∞, whose derivative is the constant word 2, so it is not smooth. Any proof that J vanishes on CR-invariant laws must therefore use more than two derivatives. ν_sym itself is R-invariant [De95, p. 8], so J(ν_sym) = 0 (ν_sym[1212] = ν_sym[2121] = 1/18).
 
@@ -387,6 +387,6 @@ The formula |O| = 2^f follows from |O₀| = 1 and |O_j|/|O_{j−1}| ∈ {1, 2}. 
 - [Mac] N. MacAulay, *Group theory of the Kolakoski sequence*, arXiv:2605.14234 (preprint). Definition 5 and the order table in §3.4.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint). §1, Lemma 2.3, Proposition 3.1, §3.2.
 - [O] R. Oldenburger, *Exponent trajectories in symbolic dynamics*, Trans. Amer. Math. Soc. 46 (1939), 453–466. Theorem 2.
-- V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993 (uniform frequency bounds over all smooth words; the universal balance target of Theorem 1.6).
+- V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993 (uniform frequency bounds over all smooth words; his Conjecture 1 implies the universal balance statement of Theorem 1.6).
 - M. S. Keane, *Ergodic theory and subshifts of finite type*, in *Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces*, Oxford Univ. Press, 1991, 35–70 (the density question).
 - W. Kolakoski, Problem 5304: Self generating runs, Amer. Math. Monthly 72 (1965), 674.
