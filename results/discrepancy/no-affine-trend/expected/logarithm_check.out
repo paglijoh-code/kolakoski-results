@@ -1,0 +1,5 @@
+1. expansion/complement failures: 0
+2. stopping-lemma runs: 24 violations: 0
+3. control: P(P(n))=P(n)+floor(n/2): True  max|P(n)-gamma n| = 0.634
+   control: phase sums add to 2*len+|w| failures: 0  2+1/gamma-2gamma = 0.0e+00
+4. d=0.9382  2^0.1*1.501/(2d)=0.8574 (<1)

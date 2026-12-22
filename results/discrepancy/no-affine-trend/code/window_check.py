@@ -21,4 +21,3 @@ for L in (4,7,12):
         assert tau.setdefault(key,ch)==ch          # well defined as a function of (word, parity)
         assert len(ch)==w[a]                       # |tau(letter)| = projected letter
     print("L",L,"letters",len(tau),"tau well defined, fixed point and |tau(v)|=sum pi(v) verified on",lim,"positions")
-# control for brute force: widen window to 1.502, expect x^6-x^5-x^4+x^2-1

@@ -9,3 +9,5 @@ v1.2 (2026-12-22): Context corrected. Earlier versions said that no lower bound 
 v1.3 (2026-12-22): Context: the preprint of Liu and Liu (20 December 2026) is cited; its Theorem 2 also implies that the mean square is unbounded, without a rate. No change to any theorem or proof.
 
 v1.4 (2026-12-22): §3, Step 1: the bound for the right ends x+L was stated without saying that only starts in the chunks are meant; for x close to M the right end leaves the interval. The restriction is now stated. The proof used only these starts, so nothing else changes. Found by an outside review. No theorem has changed.
+
+v1.5 (2026-12-22): Context and reference [NA] adapted to version 2 of the note no-affine-trend. That note no longer contains the part cited here before; its Corollary B(e) now proves, without a rate, that the average in Theorem 1 tends to infinity, under the same law. No theorem or proof has changed.

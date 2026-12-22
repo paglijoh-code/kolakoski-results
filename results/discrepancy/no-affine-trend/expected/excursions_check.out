@@ -1,0 +1,18 @@
+A: min over real b of bad fraction
+12 M=1 L=64: 0.7921  L=256: 1.0000  L=1024: 1.0000  L=4096: 1.0000
+12 M=2 L=64: 0.0434  L=256: 0.4308  L=1024: 0.9239  L=4096: 1.0000
+12 M=3 L=64: 0.0000  L=256: 0.0654  L=1024: 0.4838  L=4096: 0.9712
+13 M=1 L=64: 1.0000  L=256: 1.0000  L=1024: 1.0000  L=4096: 1.0000
+13 M=3 L=64: 0.5224  L=256: 0.6694  L=1024: 0.7407  L=4096: 0.7746
+13 M=6 L=64: 0.0000  L=256: 0.0000  L=1024: 0.0000  L=4096: 0.0000
+21 M=1 L=64: 0.0000  L=256: 0.0000  L=1024: 0.0000  L=4096: 0.0000
+21 M=3 L=64: 0.0000  L=256: 0.0000  L=1024: 0.0000  L=4096: 0.0000
+21 M=6 L=64: 0.0000  L=256: 0.0000  L=1024: 0.0000  L=4096: 0.0000
+B: chunk code on K
+m=2 repeats by depth [7006, 3508, 589, 37, 0, 0, 0, 0, 0, 0] divisibility failures 0
+m=4 repeats by depth [4661, 1162, 167, 8, 0, 0, 0, 0, 0, 0] divisibility failures 0
+m=8 repeats by depth [1407, 213, 21, 0, 0, 0, 0, 0, 0, 0] divisibility failures 0
+C: window substitution, {1,3} control
+letters 82 conflicting images 0 closed True
+spectral radius - beta: -8.9e-16  max over letters of sum_n |d_{n+1}-beta d_n| = 31.728
+K: first cut where a length-m word recurs with the other parity {10: 23, 20: 75, 40: 259, 80: 1245}
