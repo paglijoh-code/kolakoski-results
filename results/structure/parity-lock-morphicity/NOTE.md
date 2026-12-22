@@ -1,4 +1,4 @@
-# Parity lock is equivalent to non-morphicity for the Kolakoski word
+# Parity lock is equivalent to morphicity for the Kolakoski word
 
 **Author:** Johnny Paglino
 

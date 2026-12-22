@@ -115,12 +115,15 @@ and the starting state is one of the 2^28 states. By Lemma 2 and Theorem A,
 
 that is f(P^29(a)) ≤ f(P^14(a)) + B·10⁻⁶ (B the maximum of the two values in Theorem A, so B·10⁻⁶ < 3589). (T)
 
-Now let N ≥ 3 and take the largest a with P^29(a) ≤ N. Since P(n+1) − P(n) ≤ 2, we have N − P^29(a) < 2^29, and f changes by at
-most 1 + 5·10⁻⁵ per letter, so f(N) ≤ f(P^29(a)) + 2^30. Since K has no three equal consecutive letters, among any three
-consecutive letters of K there is a 1, so P(n) ≥ n + ⌊n/3⌋ ≥ 2 + (4/3)(n−2) for n ≥ 2, and therefore
-P^14(a) ≤ 2 + (3/4)^15 (N − 2) < N. Combining with (T) gives f(N) ≤ f(M) + C with M = P^14(a) ≤ 2 + (3/4)^15 (N−2) and
-C a constant (B·10⁻⁶ + 2^30). Iterating until the argument is ≤ 2 takes O(log N) steps, so f(N) = O(log N). Thus
-σΔ(N) ≤ 0.00005·N + O(log N) for both signs, so |Δ(N)|/N ≤ 5·10⁻⁵ + o(1), and q(N) = ½ + Δ(N)/(2N) gives the claim. ∎
+The bound (T) also holds for a = 1, trivially, since P(1) = 1. For N ≥ 3 take the largest a ≥ 1 with P^29(a) ≤ N. Since
+P(n+1) − P(n) ≤ 2, we have 0 ≤ N − P^29(a) < 2^29, and f changes by at most 1 + 5·10⁻⁵ per letter, so
+f(N) ≤ f(P^29(a)) + 2^30. Since K has no three equal consecutive letters, among any three consecutive letters of K there is
+a 2, so P(n) ≥ n + ⌊n/3⌋ ≥ 2 + (4/3)(n−2) for n ≥ 1. Applying this 15 times, M = P^14(a) satisfies
+M − 2 ≤ (3/4)^15 (N − 2), so M < N. Combining with (T) gives f(N) ≤ f(M) + C₀ with C₀ = 3589 + 2^30. Iterating until the
+argument is ≤ 2 takes O(log N) steps, so there is a constant C > 0, the same for both signs, with f(N) ≤ C log N for all
+N ≥ 3. (This is an upper bound only: the two functions f for σ = ±1 add up to −10⁻⁴·N, so they are not both O(log N).) Thus
+σΔ(N) ≤ 0.00005·N + C log N for both signs, that is |Δ(N)| ≤ 0.00005·N + C log N, and q(N) = ½ + Δ(N)/(2N) gives the
+claim. ∎
 
 ## 5. Remarks and comparison with the literature
 

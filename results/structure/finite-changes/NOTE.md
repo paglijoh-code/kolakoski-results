@@ -123,6 +123,6 @@ All programs are Python 3 with the standard library only.
 
 ## References
 - [D] F. M. Dekking, On the structure of self-generating sequences, Séminaire de Théorie des Nombres de Bordeaux, 1980–81, exposé 31.
-- [L] J. Paglino, Parity lock is equivalent to non-morphicity for the Kolakoski word, this repository, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md).
+- [L] J. Paglino, Parity lock is equivalent to morphicity for the Kolakoski word, this repository, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md).
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, Self-similarity and chain mixing of the full Kolakoski shift, arXiv:2611.06878.
 - [W] W. D. Weakley, On the number of C^∞-words of each length, J. Combin. Theory Ser. A 51 (1989), 55–62.

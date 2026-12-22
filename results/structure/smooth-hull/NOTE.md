@@ -379,7 +379,7 @@ The formula |O| = 2^f follows from |O₀| = 1 and |O_j|/|O_{j−1}| ∈ {1, 2}. 
 ## References
 
 - [IG] J. Paglino, *An information gap for the symmetric Kolakoski-type measure, and the exact rate of reverse branch entropy*, kolakoski-results, [results/entropy/information-gap](../../entropy/information-gap/NOTE.md). Used: §1 (definitions, F1, F2), Lemmas 2.1–2.3, Theorem 2.5, Theorem A(1).
-- [PL] J. Paglino, *Parity lock is equivalent to non-morphicity for the Kolakoski word*, kolakoski-results, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1 (stated there for the hull of K).
+- [PL] J. Paglino, *Parity lock is equivalent to morphicity for the Kolakoski word*, kolakoski-results, [results/structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1 (stated there for the hull of K).
 - [AL] L. Arola-Fernández, L. Lacasa, *Irreversibility of symbolic time series: a cautionary tale*, arXiv:2303.11868; Phys. Rev. E 108 (2023), 014201, doi:10.1103/PhysRevE.108.014201.
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint). Prop. 1.10, Thm. 1.21, Cor. 1.22, Cor. 1.38.
 - [De95] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (NATO ASI C 489), Kluwer, 1997, 115–125. The measure μ and its shift, mirror and reversal invariance (p. 8 of the report) and the conjecture that it is the unique invariant measure (p. 9).
