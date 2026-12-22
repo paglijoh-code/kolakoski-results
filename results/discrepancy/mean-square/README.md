@@ -4,4 +4,4 @@
 
 Not claimed: a growing bound for V_N at every single N; that most sites have large |h|; anything about the density of 2s.
 
-`check.sh` (a few seconds, standard-library Python 3) re-evaluates the constants of the proof and tests the elementary inequalities on a prefix of K. No proof step rests on data about K.
+`check.sh` (a few seconds, standard-library Python 3) re-evaluates the main constants of the proof and tests the elementary inequalities on a prefix of K. No proof step rests on data about K.

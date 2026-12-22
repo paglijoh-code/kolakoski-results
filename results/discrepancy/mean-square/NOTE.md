@@ -2,13 +2,13 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence and h(n) the number of 2s minus the number of 1s among its first n terms. Our note [RT] shows that the range of h on [0, N] exceeds log₂log₂N / 6150. That is a statement about extreme values, which could be reached at very few places. Here we show that the mean square of h is unbounded as well, with a rate of the same order: if V_Y is the variance of h(n) for n uniform in {0, …, Y−1}, then the average of V_Y over Y ≤ N with weights 1/Y is at least log₂log₂N / 30000 for every N ≥ 2. It follows that max_{Y≤N} V_Y is at least log₂log₂N / 15000, that lengths Y with large V_Y occur in every window [X, X·2^{(log₂X)^δ}], and that for every B the lengths with V_Y ≥ B have positive lower logarithmic density. The proof is elementary and self-contained.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence and h(n) the number of 2s minus the number of 1s among its first n terms. Our note [RT] shows that the range of h on [0, N] exceeds log₂log₂N / 6150. That is a statement about extreme values, which could be reached at very few places. Here we show that the mean square of h is unbounded as well, with a rate of the same order: if V_Y is the variance of h(n) for n uniform in {0, …, Y−1}, then the average of V_Y over Y ≤ N with weights 1/Y is at least log₂log₂N / 30000 for every N ≥ 2. The same argument shows that max_{Y≤N} V_Y is at least log₂log₂N / 15000, that for every fixed 0 < δ ≤ 1 lengths Y with large V_Y occur in every window [X, X·2^{(log₂X)^δ}] with X ≥ 17, and that for every B the lengths with V_Y ≥ B have positive lower logarithmic density. The proof is elementary and self-contained.
 
-**Status.** Proved. A first form (a lower bound for the maximum of V_Y) and an averaged form were refereed blind by one independent referee each, who found no wrong step. The version printed here, with better constants and valid for every N ≥ 2, was written by the second of these referees. Its constants have been re-evaluated by a program, but the improved version as a whole has not yet been refereed independently of its writer; that check is under way. `check.sh` re-evaluates the constants and tests some of the inequalities on K; no step of the proof rests on data about K.
+**Status.** Proved. A first form (a lower bound for the maximum of V_Y) and an averaged form were refereed blind by one independent referee each, who found no wrong step. The version printed here, with better constants and valid for every N ≥ 2, was written by the second of these referees. Its proof and constants have since been checked step by step by a further independent referee, who found no wrong step and asked for a correction to the Context paragraph, made here. `check.sh` re-evaluates the main constants and tests some of the inequalities on K; no step of the proof rests on data about K.
 
-**Disclosure.** This result was discovered with AI research tools, directed by the author. Earlier forms of the proof were checked by independent AI referees; an independent check of this version is under way.
+**Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by independent AI referees.
 
-**Context.** We found no earlier lower bound for the mean square of h, with or without a rate; the literature search was short. The tools (heights as an injective code for positions, and an average over scales) are those of [RT]. Three things are new here: the references for the code are local means of h, the change from run ends to uniformly chosen sites is paid for explicitly, and the gains at different block lengths are added by orthogonality. That h cannot stay close to any line n ↦ cn is shown in [NA] and, with a rate, in [FE]. Those results concern the largest error, not the mean square.
+**Context.** Without a rate, unboundedness of the mean square already follows from an earlier note of this series: [NA, Part II, Theorem 2 and Corollary 1] states that the mean of log³(2+|h(n)/2−c|), for n ≤ X with weights 1/n, tends to infinity uniformly in the constant c. That proof uses two imported results, and some of its measure-theoretic passages are only sketched. New here are the rate, a proof that is elementary and self-contained, the windows and the density statement. We found no earlier lower bound for the mean square of h with a rate; the literature search was short. The tools (heights as an injective code for positions, and an average over scales) are those of [RT]. Three steps are added to them: the references for the code are local means of h, the change from run ends to uniformly chosen sites is paid for explicitly, and the gains at different block lengths are added by orthogonality. That h cannot stay within a bounded distance of any line n ↦ cn is shown in [NA, Part I] and, with a rate for large N, in [FE]; these two statements concern the largest error.
 
 ---
 
@@ -32,7 +32,7 @@ In particular the mean of V_{M_l} over 0 ≤ l < K*+J is at least s/2053.
 
 **Corollary 3.**
 - (a) *Maximum.* max_{Y≤N}V_Y ≥ (log₂log₂N)/15000 for every N ≥ 2.
-- (b) *Windows.* If R ≥ 2 is real and X ≥ 16·R^{1/500} is an integer, some integer Y in [X, XR] has V_Y ≥ (log₂log₂R)/14700. In particular, for all X ≥ 17 and 0 < δ ≤ 1, the window [X, X·2^{(log₂X)^δ}] contains a Y with V_Y ≥ δ·(log₂log₂X)/14700.
+- (b) *Windows.* If R ≥ 2 is real and X ≥ 16·R^{1/500} is an integer, some integer Y in [X, XR] has V_Y ≥ (log₂log₂R)/14700. In particular, for all integers X ≥ 17 and all 0 < δ ≤ 1, the window [X, X·2^{(log₂X)^δ}] contains a Y with V_Y ≥ δ·(log₂log₂X)/14700.
 - (c) *Density of good horizons.* For every B, the set {Y : V_Y ≥ B} has positive lower logarithmic density.
 - (d) *One site law.* Give y in {0,…,N−1} the probability 1/((y+1)H_N). For every N ≥ 2, the variance of h under this law is at least (log₂log₂N)/60000.
 
@@ -154,7 +154,7 @@ For s ≥ 1 let u₀(s) = ⌈log₄(700s)⌉ and J(s) = 64·128^{s−1}·u₀(s)
 
 ## 5. Proof of Theorem 1
 
-*Small N.* Let x = log₂log₂N ≤ 3000. By (F6) the left side is at least ¼(1−H_N^{(2)}/H_N), where H_N^{(2)} = Σ_{Y≤N}1/Y². The quotient H_N^{(2)}/H_N decreases in N and equals 5/6 at N = 2. For N ≤ 16 the left side is therefore at least 1/24 > 2/30000 ≥ x/30000. For N ≥ 17, H_N > 3.4 and H_N^{(2)} < 1.65, so it is at least 0.128 > 3000/30000.
+*Small N.* Let x = log₂log₂N ≤ 3000. By (F6) the left side is at least ¼(1−H_N^{(2)}/H_N), where H_N^{(2)} = Σ_{Y≤N}1/Y². The quotient H_N^{(2)}/H_N decreases in N (it is an average of the numbers 1/Y over Y ≤ N, so it is at least 1/N, and the next term enters with the smaller value 1/(N+1)) and equals 5/6 at N = 2. For N ≤ 16 the left side is therefore at least 1/24 > 2/30000 ≥ x/30000. For N ≥ 17, H_N > 3.4 and H_N^{(2)} < 1.65, so it is at least 0.128 > 3000/30000.
 
 *Large N.* Let x > 3000 and Λ = log₂N. Take s from (5) with Q = N and D = 1000, and write J = J(s), M₀ = 16·4^J, M_l = σ^l(M₀). Let ℒ be the last index with M_ℒ ≤ N, and K* = ℒ−J.
 
@@ -177,13 +177,13 @@ For s ≥ 1 let u₀(s) = ⌈log₄(700s)⌉ and J(s) = 64·128^{s−1}·u₀(s)
 
 ## 7. Remarks
 
-1. *What is used about K.* The exact step (F2), the expansion rule (F1), and polynomial complexity (F4). (F4) is needed only for the rate.
+1. *What is used about K.* The exact step (F2), the expansion rule (F1), polynomial complexity (F4), and the growth bounds (F3). (F4) is needed only for the rate: with the trivial bound of 2^L words of length L = 4^{u_i}, take I_i = 3·4^{u_i}, u_{i+1} = 2I_i and J = I_{s−1}. Then 2^L·2^{0.431·I_i} ≤ 2^{0.765·I_i} ≤ T/8, the other steps are unchanged, and V_Y is still unbounded, with a much slower rate.
 2. *Limit of the method.* The band conclusion (2) bounds an average over I_i consecutive horizons, and the energy may sit on a few of them. This is why no growing bound for V_N at every N follows.
 3. *Constants.* They are not optimised.
 
 ## 8. What is not proved
 
-- Nothing here bears on whether the letter 2 has density 1/2 in K. The bound is compatible with density 1/2 and with a bias; a bias would make V_Y grow like Y².
+- Nothing here bears on whether the letter 2 has density 1/2 in K. The bound is compatible with density 1/2 and with a bias; if h(n)/n tends to some c ≠ 0, then V_Y ~ c²Y²/12.
 - The rate is far below what is seen: the weighted average of Theorem 1 is about 19 at N = 10⁵ and 110 at N = 10⁶, while the bound is below 0.001.
 
 ## References
