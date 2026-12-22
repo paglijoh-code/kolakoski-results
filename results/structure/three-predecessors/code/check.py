@@ -5,7 +5,7 @@
 3. Theorem 1 by brute force: predecessors and continuations of all short smooth words, and in a prefix of K;
    the construction showing that three is best possible.
 4. Corollary 3(b): from which m every u in S_n is the only predecessor of some v.
-5. Section 6: the acceptance probabilities (exact fractions) and the constants.
+5. Section 10: the acceptance probabilities (exact fractions) and the constants.
 """
 from collections import defaultdict
 from fractions import Fraction as F
@@ -111,7 +111,7 @@ for n in range(1, 9):
     late = max(big[m3 - 1:])
     print(f"   n={n}: M_k={M[k]}, from m={m3} (tested to {TOP - n}), largest {late};  only predecessor from m={m4}")
 
-h, steps = "", 0                               # the remark in section 3: good words h
+h, steps = "", 0                               # the remark in section 7: good words h
 while len(h) < 3000:
     assert all(smooth(h + x) for x in ("2", "11", "12"))
     c, out = 2 if len(h) % 2 == 0 else 1, []    # colour of the first run; the run after h has letter 2
