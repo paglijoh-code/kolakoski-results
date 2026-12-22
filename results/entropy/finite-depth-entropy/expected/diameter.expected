@@ -1,0 +1,12 @@
+xi = 1111111111111 ...; switches at xi and at its complement for k < 13, closing for k < 9, reversal for h < 8: ok
+h, directed diameter of the phase graph, bound 7*2^(h/2), max over phases of L_h(2;t)/(3/2)^h
+1 1 9.9 1.333
+2 2 14.0 1.778
+3 3 19.8 1.778
+4 5 28.0 1.778
+5 7 39.6 1.844
+6 8 56.0 1.931
+7 10 79.2 1.931
+8 11 112.0 1.951
+9 13 158.4 2.003
+10 14 224.0 2.012

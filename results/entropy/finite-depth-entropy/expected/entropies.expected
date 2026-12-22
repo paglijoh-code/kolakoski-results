@@ -1,0 +1,18 @@
+1. direct test of Theorem A: increments of the relative entropy of n-letter words, and (3/2)H_{h+1} - H_h
+h=0: H_h=0.69314718  H_h+1=0.48121183  gap=2.867056e-02, equal to the increments from n=1 on;  mean letter: site law 1.5, run-start law 1.38196601; reverse rate 2.812879e-02
+h=1: H_h=0.48121183  H_h+1=0.32228462  gap=2.215099e-03, equal to the increments from n=2 on;  mean letter: site law 1.5, run-start law 1.48627071; reverse rate 2.209641e-03
+h=2: H_h=0.32228462  H_h+1=0.21561124  gap=1.132245e-03, equal to the increments from n=5 on;  mean letter: site law 1.5, run-start law 1.48949566; reverse rate 1.132609e-03
+2. entropies from the phase matrices (h <= 3 agree with part 1); A_h = (3/2)^h H_h, gap_h = (3/2)H_{h+1} - H_h
+h= 0  H_h=0.69314718  A_h=0.693147  gap_h=2.87e-02
+h= 1  H_h=0.48121183  A_h=0.721818  gap_h=2.22e-03  -log(gap_h)/h=6.11
+h= 2  H_h=0.32228462  A_h=0.725140  gap_h=1.13e-03  -log(gap_h)/h=3.39
+h= 3  H_h=0.21561124  A_h=0.727688  gap_h=1.37e-04  -log(gap_h)/h=2.97
+h= 4  H_h=0.14383201  A_h=0.728150  gap_h=3.36e-05  -log(gap_h)/h=2.58
+h= 5  H_h=0.09591042  A_h=0.728320  gap_h=1.14e-05  -log(gap_h)/h=2.28
+h= 6  H_h=0.06394787  A_h=0.728406  gap_h=6.91e-06  -log(gap_h)/h=1.98
+h= 7  H_h=0.04263651  A_h=0.728485  gap_h=2.34e-06  -log(gap_h)/h=1.85
+h= 8  H_h=0.02842591  A_h=0.728525  gap_h=1.05e-06  -log(gap_h)/h=1.72
+h= 9  H_h=0.01895131  A_h=0.728552  gap_h=2.93e-07  -log(gap_h)/h=1.67
+h=10  H_h=0.01263440  A_h=0.728563  gap_h=1.32e-07  -log(gap_h)/h=1.58
+   phase graph strongly connected for h <= 11
+3. control {2,4}: gaps 2.867e-02, 1.108e-03, then 0 to rounding for h = 2..6; all lengths even for h >= 1; components of the phase graph, h = 0..6: [1, 1, 2, 4, 8, 16, 32]

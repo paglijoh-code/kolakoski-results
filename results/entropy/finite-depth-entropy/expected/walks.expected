@@ -1,0 +1,19 @@
+Lemma 6 on 2793 return loops, h <= 6: ok
+Proposition 5 on these loops, number by j - h: {0: 1981, 1: 547, 2: 163, 3: 58}; least (true increment)/(bound) = 4.3
+competitor of Proposition 5: least (Ent - V Lambda)/(V^2/8 beta) = 1.69 (must be at least 1)
+Theorem C: shortest walk with L_h odd from the heaviest phase
+h=1: letters 2, L_h=3, H_h L_h=1.44, allowed 3.8
+h=2: letters 2, L_h=3, H_h L_h=0.97, allowed 7.7
+h=3: letters 2, L_h=9, H_h L_h=1.94, allowed 15.5
+h=4: letters 6, L_h=27, H_h L_h=3.88, allowed 31.1
+h=5: letters 4, L_h=27, H_h L_h=2.59, allowed 62.1
+h=6: letters 4, L_h=27, H_h L_h=1.73, allowed 124.3
+(L) at small depth: 2^(h+1) times the least mass of an edge, and times the largest threshold that keeps an unbalanced walk
+h=0: 1.000 1.000
+h=1: 0.764 0.764
+h=2: 0.688 1.160
+h=3: 0.684 0.834
+h=4: 0.632 0.980
+h=5: 0.610 0.866
+h=6: 0.593 1.328
+constants of Theorem B: 5.149e-06 e^(-5.9674 h), single gap 7.628e-07 e^(-7.0155 h)
