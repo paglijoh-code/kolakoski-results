@@ -1,0 +1,29 @@
+recursion {1,3}: 2040 words of level 3..10, all agree
+recursion {1,5}: 504 words of level 3..8, all agree
+recursion {3,5}: 120 words of level 3..6, all agree
+recursion {1,7}: 120 words of level 3..6, all agree
+recursion {3,7}: 56 words of level 3..5, all agree
+recursion {5,9}: 24 words of level 3..4, all agree
+direct count {1,3}, n <= 110: p(0..12) = [1, 2, 4, 8, 12, 18, 22, 28, 38, 50, 60, 72, 80]
+    p(110) = 6308 >= 4806 = bound (1); formula (5) exact for every n <= 110
+direct count {1,5}, n <= 90: p(0..12) = [1, 2, 4, 8, 14, 22, 28, 34, 38, 44, 54, 66, 78]
+    p(90) = 2300 >= 1478 = bound (1); formula (5) exact for every n <= 90
+direct count {3,5}, n <= 90: p(0..12) = [1, 2, 4, 6, 8, 12, 14, 16, 20, 24, 28, 32, 36]
+    p(90) = 648 >= 582 = bound (1); formula (5) exact for every n <= 90
+direct count {3,7}, n <= 70: p(0..12) = [1, 2, 4, 6, 8, 12, 16, 20, 24, 28, 32, 36, 40]
+    p(70) = 464 >= 398 = bound (1); formula (5) exact for every n <= 70
+table {1,3}: n, p(n), p(n)/n^2, lower bound (1), exponent over the last factor 4
+2^4 16 140 0.547 106 1.7722
+2^6 64 2104 0.514 1606 1.9548
+2^8 256 34516 0.527 26210 2.0180
+2^10 1024 574620 0.548 435146 2.0286
+2^12 4096 9559768 0.570 7241454 2.0281
+2^14 16384 159073264 0.593 120568222 2.0283
+2^16 65536 2648017956 0.617 2007390426 2.0286
+2^18 262144 44097815100 0.642 33428479394 2.0289
+2^20 1048576 734675195172 0.668 556855426182 2.0292
+constants {1,3}: theta = 1.9964929, 1+t = 2.0025385, rho = 2.0000000
+constants {1,5}: theta = 2.9989708, 1+t = 1.6311269, rho = 1.6309298
+constants {3,5}: theta = 3.9999518, 1+t = 1.5000043, rho = 1.5000000
+constants {1,7}: theta = 3.9987637, 1+t = 1.5001115, rho = 1.5000000
+all checks passed
