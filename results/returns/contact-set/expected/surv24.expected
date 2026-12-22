@@ -1,0 +1,48 @@
+n=1 P(A_n)=0.500000 count=1
+n=2 P(A_n)=0.500000 count=2
+n=3 P(A_n)=0.500000 count=4
+n=4 P(A_n)=0.500000 count=8
+n=5 P(A_n)=0.437500 count=14
+n=6 P(A_n)=0.437500 count=28
+n=7 P(A_n)=0.343750 count=44
+n=8 P(A_n)=0.328125 count=84
+n=9 P(A_n)=0.203125 count=104
+n=10 P(A_n)=0.171875 count=176
+n=11 P(A_n)=0.164062 count=336
+n=12 P(A_n)=0.161133 count=660
+n=13 P(A_n)=0.149902 count=1228
+n=14 P(A_n)=0.142578 count=2336
+n=15 P(A_n)=0.137512 count=4506
+n=16 P(A_n)=0.133514 count=8750
+n=17 P(A_n)=0.130325 count=17082
+n=18 P(A_n)=0.127640 count=33460
+n=19 P(A_n)=0.126476 count=66310
+n=20 P(A_n)=0.125446 count=131540
+n=21 P(A_n)=0.123510 count=259020
+n=22 P(A_n)=0.121882 count=511212
+n=23 P(A_n)=0.120227 count=1008536
+n=24 P(A_n)=0.118476 count=1987692
+k=1 surviving k-prefixes=1 : 1
+k=2 surviving k-prefixes=2 : 11 12
+k=3 surviving k-prefixes=2 : 112 121
+k=4 surviving k-prefixes=2 : 1121 1211
+k=5 surviving k-prefixes=4 : 11211 11212 12111 12112
+k=6 surviving k-prefixes=8 : 112111 112112 112121 112122 121111 121112 121121 121122
+k=7 surviving k-prefixes=16 : 1121111 1121112 1121121 1121122 1121211 1121212 1121221 1121222 1211111 1211112 1211121 1211122 1211211 1211212 1211221 1211222
+k=8 surviving k-prefixes=32 : 11211111 11211112 11211121 11211122 11211211 11211212 11211221 11211222 11212111 11212112 11212121 11212122 11212211 11212212 11212221 11212222 12111111 12111112 12111121 12111122 12111211 12111212 12111221 12111222 12112111 12112112 12112121 12112122 12112211 12112212 12112221 12112222
+k=9 surviving k-prefixes=64
+k=10 surviving k-prefixes=128
+k=11 surviving k-prefixes=252
+k=12 surviving k-prefixes=498
+k=13 surviving k-prefixes=994
+k=14 surviving k-prefixes=1982
+k=15 surviving k-prefixes=3954
+k=16 surviving k-prefixes=7874
+k=17 surviving k-prefixes=15684
+k=18 surviving k-prefixes=31268
+k=19 surviving k-prefixes=62380
+k=20 surviving k-prefixes=124538
+k=21 surviving k-prefixes=248764
+k=22 surviving k-prefixes=497162
+k=23 surviving k-prefixes=993900
+k=24 surviving k-prefixes=1987692

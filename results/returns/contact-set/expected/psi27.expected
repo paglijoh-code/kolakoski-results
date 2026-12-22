@@ -1,0 +1,8 @@
+width 27, exact integer comparisons, all checks pass:
+  psi(2, first 27 letters of u_f) > 15/8                    : yes
+  a^17 * sum of psi over row 17 of (2,u_f) >= 1.8813         : yes
+  every survivor psi(2,p)=1 lies in [1121] or [1211]          : yes
+  8-letter prefixes of survivors in [1121]                   : 11211111 11211112 11212111
+  survivors 112u in [1121]: min psi(u) >= 1.275              : yes
+  survivors 112u with psi(1gu)=1 all start with 112111122    : yes
+  longest agreement of a survivor in [1121] with v_f <= 14   : yes (14)

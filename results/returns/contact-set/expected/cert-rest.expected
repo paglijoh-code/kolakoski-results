@@ -1,0 +1,6 @@
+PASS 2 leaves 1 maxN 1 least l_N-1 = 1/3^1 at 2 
+PASS 122 leaves 3234 maxN 24 least l_N-1 = 317/3^17 at 12211121122221222 
+PASS 1212 leaves 30 maxN 9 least l_N-1 = 217/3^9 at 121211111 
+PASS 1122 leaves 30 maxN 9 least l_N-1 = 217/3^9 at 112211111 
+PASS 111111111111111111 leaves 2 maxN 19 least l_N-1 = 14081189/3^19 at 1111111111111111111 
+ALL PASS

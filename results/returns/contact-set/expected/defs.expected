@@ -1,0 +1,5 @@
+(a) g_s: recursion = literal crossing = parity rule on 16380 words: ok
+(b) children reproduce literal rows: 18432 cases: ok
+(c) rho reverses rows 0..12 for all 4096 words of length 12; rho swaps [1121] and [1211]: ok
+(d) L_n(2,112u) = L_{n-3}(2,u) + L_{n-2}(2,1gu) on 200 random u, 3 <= n <= 15: ok
+(e) Phi(v_f) = v_f on its first 38 letters; v_f begins 112111122211111211212212112212
