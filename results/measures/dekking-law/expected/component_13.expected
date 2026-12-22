@@ -1,0 +1,6 @@
+(1) identity (7.1): 5808 atoms, max relative error below 1e-12: True
+(2) predicted log 4 - h_back = 0.70125 nats (log 4 = 1.38629; fair branch weights would give 0.69315)
+    h=   100  -(1/h) log P(A_h|I) = 0.70550  0.70837  0.73965
+    h=  1000  -(1/h) log P(A_h|I) = 0.69960  0.70558  0.70630
+    h= 10000  -(1/h) log P(A_h|I) = 0.70218  0.70199  0.70067
+    h=200000  -(1/h) log P(A_h|I) = 0.70122  0.70149  0.70174

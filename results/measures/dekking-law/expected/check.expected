@@ -1,0 +1,24 @@
+== Section 2
+masses of all n-words, n<=7: recursion agrees with the law of labels (depth 9, undetermined part bounded)
+formula (1.1) and additivity on both sides: ok for all smooth words, n<=14
+sum of L_h over (type, l_0) is 2*3^h, h<=9
+Lemma 2.3: the three trees list the bispecial words, with the stated tables, |v|<=19
+== Section 3
+Theorem 3.1 for n<=19; n, s(n), E(n), M(n+1): 0:1,1,0 1:2,0,0 2:2,2,2 3:4,0,2 5:4,4,6 10:12,4,14 15:16,16,30 19:32,4,34
+Theorem 3.2 for all right-special u, |u|<=17
+control {2,3}, n: M(n+1) against s(n)-2+E(n): 0: 0,0 1: 0,0 2: 2,0
+== Section 4
+Theorem 4.1: stopped sets complete for h<=6 (all prefixes of length <=46), three-way split and rho^h ok; bounds (c) ok for n<=46
+rho=0.985599 a=0.028397 b=0.050424 heuristic=0.035777; range (5/3)log2/log(5/3)=2.2615 to (5/3)log2/log(4/3)=4.0157; floating point
+Proposition 4.2: additivity, agreement with the law of independent labels, and fair forks over {1,3}, n<=13
+== Section 5
+closed form (5.3) equals the direct sum, r=2,3,4, n<=20; r=2: 1/2, 5/18, 1/6, 19/162, 13/162, 1/18
+length sums (5.2): ok for k<=11
+four-step seed for the upper comparison: ok, containment checked for k<=5
+comparison 2^-t Z <= Y <= 2^(4t+5) Z: ok for t=1,2,3, 1<=k<=11
+== Sections 6 and 7 (floating point)
+E log L_h - E log L_(h-1), h=16,17,18: 0.40546825 0.40546689 0.40546615; log(3/2)=0.40546511
+log 3 / increment at h=18 above 2.7095: True ; log 3/log(3/2) = 2.70951
+lower bound log 3/log(79/50) = 2.40173; log 3/log 1.50008 = 2.70915
+half of h2(4/9): 0.34348079 nats; (log 3 - it)/log(3/2) = 1.862383
+Lemma 6.2: 1334 windows (5<=n<=10, h<=3) with three tiles on each side have one address

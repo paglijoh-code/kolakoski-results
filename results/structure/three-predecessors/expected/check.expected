@@ -1,0 +1,25 @@
+1. p_S(1..12) = [2, 4, 6, 10, 14, 18, 26, 34, 42, 50, 62, 78]  p_S(64) = 4302
+   t_j = [1, 2, 3, 4, 5, 6, 8, 11, 15, 21, 30, 43, 62, 91]  M_j = [1, 3, 6, 11, 19, 31, 49, 77]
+2. common-prefix rule: 3372 cases
+   after five levels each class gives one word of length t_5 = 6, for all 32 colour strings
+3. smooth words: n, proved bound M_k, first m from which all lists have size <= 3, largest list there
+4. last column: first m from which every u in S_n is the only predecessor of some v
+   n=1: M_k=1, from m=1 (tested to 63), largest 2;  only predecessor from m=2
+   n=2: M_k=3, from m=1 (tested to 62), largest 3;  only predecessor from m=7
+   n=3: M_k=6, from m=3 (tested to 61), largest 3;  only predecessor from m=7
+   n=4: M_k=11, from m=6 (tested to 60), largest 3;  only predecessor from m=12
+   n=5: M_k=19, from m=11 (tested to 59), largest 3;  only predecessor from m=17
+   n=6: M_k=31, from m=18 (tested to 58), largest 3;  only predecessor from m=19
+   n=7: M_k=49, from m=18 (tested to 57), largest 3;  only predecessor from m=27
+   n=8: M_k=49, from m=29 (tested to 56), largest 3;  only predecessor from m=29
+   three is best possible: 19 steps of the construction, up to length 4351
+   K, 300000 letters: n=5, m=20, largest list 3
+   K, 300000 letters: n=6, m=35, largest list 3
+   K, 300000 letters: n=8, m=60, largest list 3
+   K, 300000 letters: n=10, m=101, largest list 3
+5. two public bits, |N(v)|=1: member 3/4, nonmember 3/16
+5. two public bits, |N(v)|=2: member 23/32, nonmember 19/64
+5. two public bits, |N(v)|=3: member 43/64, nonmember 85/256
+   three public bits, nonmember: 169/512
+   theta: 1.77566, 1.25986 and 1.0002631
+all checks passed
