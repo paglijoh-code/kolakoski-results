@@ -1,0 +1,16 @@
+self-test: ok
+SC     open prefixes after depth 1, 2, ...: [1, 0]  PROVED
+FC     open prefixes after depth 1, 2, ...: [0]  PROVED
+FC_1   open prefixes after depth 1, 2, ...: [2, 2, 2, 0]  PROVED
+FC_2   open prefixes after depth 1, 2, ...: [1, 0]  PROVED
+CH     open prefixes after depth 1, 2, ...: [2, 2, 0]  PROVED
+CH_21  open prefixes after depth 1, 2, ...: [2, 3, 6, 4, 1, 0]  PROVED
+OP     open prefixes after depth 1, 2, ...: [1, 2, 2, 2, 2, 0]  PROVED
+P1     open prefixes after depth 1, 2, ...: [1, 0]  PROVED
+P2     open prefixes after depth 1, 2, ...: [1, 2, 2, 2, 2, 0]  PROVED
+P3     open prefixes after depth 1, 2, ...: [1, 2, 2, 2, 2, 0]  PROVED
+N1     open prefixes after depth 1, 2, ...: [2, 0]  PROVED
+N2     open prefixes after depth 1, 2, ...: [2, 3, 5, 7, 6, 1, 0]  PROVED
+S1_22  6 prefixes, depth <= 4, radius <= 3, complete: PROVED
+S1_21  15 prefixes, depth <= 6, radius <= 3, complete: PROVED
+S1_1   47 prefixes, depth <= 7, radius <= 4, complete: PROVED

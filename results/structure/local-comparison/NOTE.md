@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Expand a single letter over {1,2} again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. We compare the lengths on the two sides of a cut. These are the lengths of the n-fold expansions of a 2 with first letters x and with the complementary first letters. The *cut comparison* (CR) says that their ratio is bounded, uniformly in n and x. We do not prove it. We prove that it is equivalent to a weaker-looking bound: a single 1 is at most a constant times the 2 on the other side of its cut. It is also equivalent to several other one-line inequalities, some by hand and some by finite certificates, and to the comparison of consecutive letters 2 in all two-sided smooth sequences. Three facts are unconditional. If the 2 is first expanded to 22, the result after n ≥ 2 expansions is longer than if it is first expanded to 11, when all later first letters are the same. Over {1,3} the cut comparison holds, although lengths at the same depth are not within a bounded factor. Over {1,2} the lengths at depth n, for any two choices of first letters, differ by a factor of at most C·e^{0.000034n} (computer-assisted). We also show that a certain class of finite inductive proofs of (CR) cannot exist. **(CR) is open. The largest ratio we have seen is 3.862, over all 2²² choices of first letters at depth 22. This number proves nothing. Nothing follows for Dekking's conjecture that the Kolakoski sequence contains every smooth word, nor for the density of 2s in it.**
+**Abstract.** Expand a single letter over {1,2} again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. We compare the lengths on the two sides of a cut. These are the lengths of the n-fold expansions of a 2 with first letters x and with the complementary first letters. The *cut comparison* (CR) says that their ratio is bounded, uniformly in n and x. We do not prove it. We prove that it is equivalent to a weaker-looking bound: a single 1 is at most a constant times the 2 on the other side of its cut. With constant 1 and the block 22 or 221 in place of the 2, this bound would still prove (CR), by finite certificates. It is open in this form too. A computation shows it for all first letters up to depth 22, with room (ratio below .56), and says nothing about larger depths. (CR) is also equivalent to several other one-line inequalities, some by hand and some by finite certificates, and to the comparison of consecutive letters 2 in all two-sided smooth sequences. Three facts are unconditional. If the 2 is first expanded to 22, the result after n ≥ 2 expansions is longer than if it is first expanded to 11, when all later first letters are the same. Over {1,3} the cut comparison holds, although lengths at the same depth are not within a bounded factor. Over {1,2} the lengths at depth n, for any two choices of first letters, differ by a factor of at most C·e^{0.000034n} (computer-assisted). We also show that a certain class of finite inductive proofs of (CR) cannot exist. **(CR) is open. The largest ratio we have seen is 3.862, over all 2²² choices of first letters at depth 22. This number proves nothing. Nothing follows for Dekking's conjecture that the Kolakoski sequence contains every smooth word, nor for the density of 2s in it.**
 
-**Status.** Theorems 1, 2, 3, 5 and 6 and Proposition 4.1 are proved by hand. Theorem 4 rests on finite certificates that `check.sh` recomputes. Theorem 7 is proved by hand, except for the lines of the table in §1.2 marked "certificate", where it uses the certificates of Theorem 4. It uses the homomorphism χ of [Mac], see [GS, Lemma 0.1]. Theorem 8 rests on the certificate of an earlier note [DB]. An earlier version of this note was read once, line by line, by an independent blind AI referee, who rebuilt every proof, ran `check.sh`, and confirmed the certificates of Theorem 4 with a separate program. No step was found wrong. The repairs of wording and credits that followed were not read again, and the certificate of [DB] was not rerun for this note. That version had a weaker Theorem 7 with a different proof. That referee did not see the present Theorem 7, §4.7 or §6, except for Proposition 6.1. These parts, and the sentences elsewhere that describe them, were read once, line by line, by a second independent blind AI referee, who rebuilt every step and tested the identities and five small cases of the test function of §6.3 with separate programs. No step was found wrong. The repairs from that reading concern the stated scope, wording and credits. They are included here and were not read again.
+**Status.** Theorems 1, 2, 3, 5 and 6 and Proposition 4.1 are proved by hand. Theorem 4 rests on finite certificates that `check.sh` recomputes. Theorem 7 is proved by hand, except for the line (Q) and the lines of the table in §1.2 marked "certificate", where it uses the certificates of Theorem 4. The paragraph "Lists that imply (S1), (Q) or (B)" of §6.3 uses them too. Theorem 7 uses the homomorphism χ of [Mac], see [GS, Lemma 0.1]. Theorem 8 rests on the certificate of an earlier note [DB]. An earlier draft of version 1 was read once, line by line, by an independent blind AI referee, who rebuilt every proof, ran `check.sh`, and confirmed the certificates that version 1 has for Theorem 4 with a separate program. No step was found wrong. The repairs of wording and credits that followed were not read again, and the certificate of [DB] was not rerun for this note. That draft had a weaker Theorem 7 with a different proof. That referee did not see Theorem 7, §4.7 and §6 as published in version 1, except for Proposition 6.1. These parts, and the sentences elsewhere that describe them, were read once, line by line, by a second independent blind AI referee, who rebuilt every step and tested the identities and five small cases of the test function of §6.3 with separate programs. No step was found wrong. The repairs from that reading concern the stated scope, wording and credits. They are included here and were not read again. New in version 2 are the lines (S1), (Q) and (B) of the table in §1.2 and the text below it, their part of §3.6, the files `code/sections.py`, `code/leaves.txt` and `long.sh`, the last two paragraphs of §6.3, the sentences in the abstract and in §§1.2 and 6 that refer to these lines, and in §8 two rows of data and two remarks. These new parts were read once by a third independent blind AI referee, who rebuilt the hand proofs, ran `check.sh` but not `long.sh`, and confirmed the certificates for (S1) and (B) with a separate program. No step of a proof was found wrong; one item of the list in §6.1 was wrong and has been corrected. The repairs from that reading are included here and were not read again.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
 
@@ -55,6 +55,9 @@ The maps g₁, g₂ on rays used below are defined in §2.1. The table lists ine
 | (P3) | L_n(z) ≤ K·L_{n+1}(2Cz) | certificate |
 | (N1) | L_{n+1}(2g₁²u) ≤ K(S_n(u)+L_n(g₁u)) | certificate |
 | (N2) | S_n(g₂y) ≤ K(S_n(y)+L_n(Cy)) | certificate |
+| (S1) | (SC) for z beginning with 1 only, or with 21 only, or with 22 only | certificate |
+| (Q) | L_n(u) ≤ K·L_{n+2}(21Cu) | (S1) for z₀ = 1, by hand (§3.6) |
+| (B) | S_n(w) ≤ K(L_n(Cw)+L_n(g₂Cw)+S_n(g₂²Cw)) | certificate |
 | (FC) for v₀ = 1 only, or for v₀ = 2 only | | certificate |
 | (CH) for z beginning with 21 only | | certificate |
 
@@ -63,6 +66,12 @@ The maps g₁, g₂ on rays used below are defined in §2.1. The table lists ine
 > **Theorem 4 (computer-assisted).** Every other line of the table is also equivalent to (CR).
 
 So none of these is a proper partial step towards (CR). (FC) reverses the inequality of Theorem 2 up to a constant.
+
+**Two order statements that would suffice.** The right side of (B) is K times the length of the block 221 on the other side of the cut, read away from the cut. With K = 1, two lines of the table are order statements like Theorem 2.
+- (S1) for z = 1w reads, after one expansion, S_n(w) ≤ L_n(Cw)+L_n(g₂Cw) for all n ≥ 0 and all rays w: a 1 is never longer than the block 22 on the other side of its cut.
+- (B) says that a 1 is never longer than the block 221 on the other side of its cut. This follows from the first statement, since a positive term is added on the right.
+
+Each of them would prove (CR). **We have proved neither.** They hold for all first letters up to depth 22, with room: the largest ratios of the two sides at depth 22 are .559 for (S1), in either form, and .495 for (B), see §8. These are maxima over all first letters; no law is involved. They say nothing about larger n.
 
 **Local comparison.** A *smooth row* is a two-sided sequence over {1,2} that has run lengths in {1,2}, whose sequence of run lengths again has this property, and so on for ever. A *smooth tower* is a family of rows R_i (i ∈ ℤ) such that R_i is the sequence of run lengths of R_{i+1} for every i. The *mass at height n* of a letter of R_i is the number of its descendants in R_{i+n}. The mass of a block is the sum.
 
@@ -88,7 +97,7 @@ The converse of the corollary is not claimed.
 
 implies (CR) at once. It is open too. It follows from a conjecture of Weakley on the lengths of bispecial smooth words, see §1.3. By Theorem 6 the analogue of "(CR) implies (BR)" is false over {1,3}. So a proof of this implication over {1,2} would have to use the alphabet.
 
-**What an inductive proof cannot look like.** Theorem 7 in §6 concerns finite lists of linear inequalities between lengths near a cut that hold for the true lengths from some height on and are closed under one expansion step. The step has to be valid for all positive functions on rays that obey the reflection rule S_n(Cg₁y) = S_n(y) of Lemma 1. No such list implies (SC), with one constant, for all the functions that satisfy it. And no such list contains (CR) or a line of the table. Inequalities may be required for given first letters only. The list may contain every identity that holds because two crossings lead to the same ray, and every relation between lengths that becomes such an identity after a bounded number of expansions, for example (6.4). Not excluded are lists with other exact relations between lengths, for all rays or for given first letters, if there are any; steps or conclusions that are valid for the true lengths only; infinite lists, for example with growing windows; constants that depend on the height; and non-linear statements or case distinctions by size. The full list is in §6.1.
+**What an inductive proof cannot look like.** Theorem 7 in §6 concerns finite lists of linear inequalities between lengths near a cut that hold for the true lengths from some height on and are closed under one expansion step. The step has to be valid for all positive functions on rays that obey the reflection rule S_n(Cg₁y) = S_n(y) of Lemma 1. No such list implies (SC), (S1), (Q) or (B), with one constant, for all the functions that satisfy it. And no such list contains (CR) or a line of the table. In particular, the room in (S1) and (B) with K = 1 is of no use to a proof of this kind. Inequalities may be required for given first letters only. The list may contain every identity that holds because two crossings lead to the same ray, and every relation between lengths that becomes such an identity after a bounded number of expansions, for example (6.4). Not excluded are lists with other exact relations between lengths, for all rays or for given first letters, if there are any; steps or conclusions that are valid for the true lengths only; infinite lists, for example with growing windows; constants that depend on the height; and non-linear statements or case distinctions by size. The full list is in §6.1.
 
 > **Theorem 8 (slow growth; computer-assisted).** There is a constant C₀ with
 >   C₀⁻¹·e^{−0.000017n} ≤ L_n(x)/(3/2)ⁿ ≤ C₀·e^{0.000017n} for all n and all rays x.
@@ -281,7 +290,19 @@ This proves Theorem 3: (CR) implies all three forms, and (OP) ⇒ (CH) ⇒ (FC) 
 - (P3): L_n(z) ≤ R·L_n(Cz) ≤ R·L_{n+1}(2Cz).
 - (N1): by (2.2), L_{n+2}(21u) ≥ L_{n+1}(g₂(1u)) = L_{n+1}(2g₁²u), and L_{n+2}(11u) = S_n(u)+L_n(g₁u). Use (FC).
 - (N2): S_n(g₂y) ≤ L_n(g₂y) ≤ R·L_n(Cg₂y) = R·L_n(y) ≤ R²·L_n(Cy).
-- The restricted forms are special cases of (FC) and (CH).
+- (Q): by (2.2), L_n(u) = S_{n+1}(2u) = S_{n+2}(12u) ≤ L_{n+2}(12u) ≤ R·L_{n+2}(21Cu).
+- (B): S_n(w) ≤ L_n(w) ≤ R·L_n(Cw).
+- The restricted forms are special cases of (SC), (FC) and (CH).
+
+*(Q) implies (S1) for z₀ = 1.* By (2.2) and g₂(1Cu) = 2g₁²Cu,
+
+  L_{n+2}(21Cu) = S_n(Cu)+S_n(g₁Cu)+L_n(g₁²Cu)+L_n(g₂g₁²Cu).
+
+So (Q) compares a 2 with the block 1122 on the other side of its cut, read away from the cut. Let (Q) hold with K; we may take K ≥ 1. We show S_n(z) ≤ K·L_n(Cz) for z₀ = 1 by induction on n. For n ≤ 1 the left side is 1. Let n ≥ 2.
+- *z = 12u.* S_n(12u) = L_{n−2}(u) and Cz = 21Cu. So the claim is (Q) at height n−2.
+- *z = 11u.* S_n(11u) = S_{n−1}(1u), and L_n(Cz) = L_n(22Cu) ≥ L_{n−1}(2Cu) by (2.2). So the claim follows from the one for 1u at height n−1.
+
+Conversely, (S1) for z = 12u is (Q), with the same constant.
 
 *The converse: how the certificates work.* We need two exact identities.
 
@@ -293,16 +314,22 @@ This proves Theorem 3: (CR) implies all three forms, and (OP) ⇒ (CH) ⇒ (FC) 
 
 Fix a string p of length D and let x = pt with an unread tail t.
 - Letters near the cut with first letters x correspond to words in g₁^{±1}, g₂^{±1}. Expanding D times writes each length L_n(hx) or S_n(hx), with h such a word, as a sum of numbers S_{n−D}(h′t). The words h′ depend on h and p only. Here n > D, and Lemma 4 is used at the last step.
-- An instance of the hypothesis at some depth k ≤ D near the cut becomes: "a sum over a finite set B is at most K times a sum over a finite set A". So if all S_{n−D}(h′t) with h′ ∈ A are ≲ M, then so are those with h′ ∈ B. The same holds for S ≤ L and for Theorem 2. Words that are equal by Lemma 5 are identified.
+- An instance of the hypothesis at some depth k ≤ D near the cut, read to the right or to the left, becomes: "a sum over a finite set B is at most K times a sum over a finite set A". So if all S_{n−D}(h′t) with h′ ∈ A are ≲ M, then so are those with h′ ∈ B. The same holds for S ≤ L and for Theorem 2. Words that are equal by Lemma 5 are identified. If the hypothesis is assumed for given first letters only, an instance is used only where p fixes these letters and they are the right ones.
 - Start with M = L_n(x) and the finite set that belongs to L_n(x), and close up under these implications. If the set that belongs to L_n(Cx) is reached, then L_n(Cx) ≲ L_n(x) for all tails t and all n > D. Only finitely many implications are used, so the constant depends on K and p only.
 
-`code/certificates.py` does this in exact arithmetic of words. For each hypothesis finitely many prefixes p with this property cover all rays. The largest D needed is 7.
+For example, take the cut with first letters y to its right. The block 221 that ends there has, read away from the cut, the masses L(g₂⁻¹y), L(g₂⁻²y) and S(g₁⁻¹g₂⁻²y). By Lemma 1 these are L(Cy), L(g₂Cy) and S(g₂²Cy). So the instance of (B) to the right is (B) at w = y. The one to the left compares S(g₁⁻¹y) = S(Cy) with L(y)+L(g₂y)+S(g₂²y), and this is (B) at w = Cy.
+
+`code/certificates.py` does this in exact arithmetic of words. For each hypothesis finitely many prefixes p with this property cover all rays. For (S1) and (B) they are listed in `code/leaves.txt`: 6 prefixes for z = 22…, 15 for z = 21…, 47 for z = 1…, and 46 for (B). The instances used there lie at most 3, 3, 4 and 5 crossings of single letters away from the descendants of the two letters 2. The largest D needed is 8.
 
 | Hypothesis | (P1) | (P2) | (P3) | (N1) | (N2) | (FC), v₀ = 1 | (FC), v₀ = 2 | (CH) on 21· |
 |---|---|---|---|---|---|---|---|---|
 | Largest D | 2 | 6 | 6 | 2 | 7 | 4 | 2 | 6 |
 
-For n ≤ 7 the ratios are at most 2⁷. This proves (CR). The program also confirms (SC), (FC), (CH) and (OP), at depths 2, 1, 3 and 6. ∎
+| Hypothesis | (S1), z = 1… | (S1), z = 21… | (S1), z = 22… | (B) |
+|---|---|---|---|---|
+| Largest D | 7 | 6 | 4 | 8 |
+
+For n ≤ 8 the ratios are at most 2⁸. This proves (CR). The program also confirms (SC), (FC), (CH) and (OP), at depths 2, 1, 3 and 6. A second program, `code/sections.py`, shares no code with the first; for (S1) and (B) both read the same list of prefixes. It writes the crossings as group elements and passes to deeper rows by (2.1). It confirms all lines except (Q), which was reduced to (S1) by hand, at the same depths. ∎
 
 ## 4. Local comparison: proof of Theorem 5
 
@@ -441,7 +468,7 @@ It is *decided at depth D₀* if its strings q have length at most D₀ and if, 
 
 > **Theorem 7.** Let V be formally inductive and decided at some depth. Then there are no c and k₀ such that
 >   (T^kf)(Cy) ≤ c·(MT^kf)(y)                (6.2)
-> for every mass function f that satisfies V, all k ≥ k₀ and all rays y. Moreover, V contains neither (CR) nor any line of the table in §1.2, with any constant. (For the lines marked "certificate" this is computer-assisted.)
+> for every mass function f that satisfies V, all k ≥ k₀ and all rays y. Moreover, V contains neither (CR) nor any line of the table in §1.2, with any constant. (For (Q) and the lines marked "certificate" this is computer-assisted.)
 
 For f = S_n, (6.2) is (SC) at height n+k.
 
@@ -454,7 +481,7 @@ For f = S_n, (6.2) is (SC) at height n+k.
 - constants that depend on the height;
 - non-linear statements and case distinctions by size;
 - lists that give (6.2) for the true lengths only, or only with a constant that depends on f;
-- lists that give (6.2) for given first letters only, unless they contain a line of the table.
+- lists that give (6.2) for given first letters only, unless they contain a line of the table or give (S1), (Q) or (B) in the sense of the paragraph "Lists that imply (S1), (Q) or (B)" of §6.3. A list that gives (6.2) for all rays y that begin with 11, or for all that begin with 12, or for all that begin with 21, gives (S1) for z = 22…, (S1) for z = 21…, or (Q), so it is excluded. Not covered are, for example, lists that give (6.2) only for rays y that begin with 22. There (6.2) compares a 1 with the block 2211 on the other side of its cut, see §8.
 
 The theorem does not say that (CR) is false.
 
@@ -546,9 +573,14 @@ So (6.7) gives e^{δ(D−1)} ≤ 8c, against the choice of D. This proves the fi
 - (2.2), Lemma 1, Lemma 4 and Lemma 5, which hold for mass functions by §6.1;
 - S ≤ L, which is f ≤ Mf, and Lemmas 2 and 3 and Theorem 2 without strictness;
 - in §3.4, the start of the induction in Step 0;
+- for (Q), the reduction to (S1) in §3.6, which uses (2.2) and, at its two lowest heights, only that ratios are bounded;
 - that ratios at bounded heights are bounded, which is (6.6).
 
 The proofs of Lemma 3, Theorem 2 and Step 0 use (2.2) and their lowest case. For h = 1 the lowest case reads 2 < 4 in both parts of Lemma 3, 2 < 4 in Theorem 2 (at n = 2), and 1 ≤ 4c in Step 0. So these hold for all h with (6.6) if δ is small. Lemma 2 follows from (2.2) for n ≥ 2. ∎
+
+*Lists that imply (S1), (Q) or (B) (computer-assisted, through Theorem 4).* Let V be as in Theorem 7, and take one of these lines, with T^kf and MT^kf in place of S_n and L_n; for (Q) it reads (MT^kf)(u) ≤ K·(MT^{k+2}f)(21Cu). Then there are no K and k₀ such that this inequality holds for every mass function f that satisfies V, all k ≥ k₀ and all rays of that line. Indeed, suppose it does. S_{n₀} satisfies V, so the lengths satisfy the line from height n₀+k₀ on, and below that height with a larger constant. So (CR) holds by Theorem 4. By Step 1, T^{D₀}h satisfies V for h with (6.6) and small δ. So T^kh satisfies the line for k ≥ D₀+k₀, and for smaller k with a larger constant, by (6.6). The rest of Step 6 applies without change. ∎
+
+*Laws.* The uniform law on strings in Step 1 and the counting law on first letters in Step 4 are tools inside the proof. The theorem and the paragraph before this one are statements about all rays, with no law.
 
 ## 7. Slow growth: proof of Theorem 8
 
@@ -598,19 +630,26 @@ with C₂ independent of x and N. For the first N₀ heights enlarge the constan
 | S_n(z)/L_n(Cz), for (SC) | 2.286 | 2.530 | 2.574 | 2.594 | 2.597 |
 | L_n(2v)/L_n(1v), for (FC) | 3.357 | 3.606 | 3.644 | 3.672 | 3.680 |
 | max L_n/min L_n, for (BR) | 3.571 | 3.985 | 4.042 | 4.081 | 4.093 |
+| S_n(1w)/L_n(2Cw), for (S1), z₀ = 1 | .512 | .539 | .552 | .557 | .559 |
+| S_n(w)/(L_n(Cw)+L_n(g₂Cw)+S_n(g₂²Cw)), for (B) | .452 | .486 | .490 | .494 | .495 |
 
-  They increase slowly in this range. This proves nothing about large n.
+  They increase slowly in this range. Each is a maximum over all strings of length n, so no law is involved. This proves nothing about large n.
+- *Constant 1.* By Theorem 4 it would be enough to show that a 1 is never longer than the block 221 on the other side of its cut, or than the block 22. We do not know whether the same bound for the longer block 2211 or 2212, with some constant, implies (CR). A limited search for certificates did not decide it.
 - A failure of (CR) would refute (BR), and so Weakley's conjecture.
 - We do not know whether (CR) implies (BR).
+- *Where the cut comparison is used.* Theorem 3 of [FS] assumes that the space of two-sided sequences all of whose words occur in K has finitely many minimal subsystems, and that the cut comparison holds at all late cuts of K, on both sides. The second assumption follows from (CR). Both are open, so nothing unconditional about K follows.
 - *Dekking's conjecture* that K contains every smooth word [De], and *Keane's question* whether the letter 2 has density 1/2 in K [Ke]: nothing in this note bears on either. All statements are about the worst case over all rays, or conditional on it.
 
 ## 9. Checks
 
-`check.sh` runs four programs and compares their output with `expected/`. It takes about 20 seconds on one core.
+`check.sh` runs five programs and compares their output with `expected/`. It takes about one minute on two cores and less than 2 GB of memory.
 - `code/words.py` compares (2.1), (2.2) and Lemma 1 with literal words for n ≤ 9, does the same over {1,3} for n ≤ 8, and checks the constants of §7 in exact arithmetic.
-- `code/data.cpp` tests Lemmas 1 to 3, Theorem 2, the identities used in §3.1 and the inequalities of Theorem 6 on all strings, for n ≤ 22 over {1,2} and n ≤ 20 over {1,3}, and prints the data of §8. No proof uses it.
-- `code/certificates.py` recomputes the certificates of Theorem 4.
+- `code/data.cpp` tests Lemmas 1 to 3, Theorem 2, the identities used in §3.1 and in the reduction of (Q) to (S1), and the inequalities of Theorem 6 on all strings, for n ≤ 22 over {1,2} and n ≤ 20 over {1,3}, and prints the data of §8. No proof uses it.
+- `code/sections.py` recomputes all certificates of Theorem 4.
+- `code/certificates.py` recomputes them in another way, except those for (S1) with z₀ = 1 and for (B).
 - `code/identities.py` tests (6.1), the rules for T, (6.3), (6.4) and the example in Proposition 6.2 on all strings of length at most 11. No proof uses it.
+
+`long.sh` runs `code/certificates.py` for (S1) with z₀ = 1 and for (B). It takes about 20 minutes on two cores.
 
 The certificate behind (7.2) belongs to [DB]. It is not repeated here.
 
@@ -622,6 +661,7 @@ The certificate behind (7.2) belongs to [DB]. It is not repeated here.
 - [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, this repository, [density/density-bound](../../density/density-bound/NOTE.md).
 - [De] F. M. Dekking, *On the structure of self-generating sequences*, Séminaire de Théorie des Nombres de Bordeaux 1980–81, Exposé 31.
 - [DZO] J. Paglino, *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, this repository, [structure/dekking-zero-one](../dekking-zero-one/NOTE.md).
+- [FS] J. Paglino, *What follows if the Kolakoski sequence has finitely many minimal subsystems*, this repository, [structure/finitely-many-subsystems](../finitely-many-subsystems/NOTE.md).
 - [GS] J. Paglino, *The Kolakoski run-length decoding group*, this repository, [structure/group-structure](../group-structure/NOTE.md).
 - [JMPR] D. Jamet, I. Marcovici, L. Poirier and T. de la Rue, *Frequency of patterns in smooth sequences over the alphabet {1,3}*, preprint, arXiv:2604.11387.
 - [Ke] M. S. Keane, *Ergodic theory and subshifts of finite type*, in: Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces, Oxford University Press, 1991, 35–70.

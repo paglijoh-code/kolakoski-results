@@ -1,0 +1,2 @@
+self-test: ok
+B      46 prefixes, depth <= 8, radius <= 5, complete: PROVED
