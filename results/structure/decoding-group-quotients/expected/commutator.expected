@@ -1,0 +1,9 @@
+n=2  step 2 at all 2 vertices: true
+n=3  step 2 at all 4 vertices: true
+n=4  step 2 at all 8 vertices: true
+n=5  step 2 at all 16 vertices: true
+n=6  step 2 at all 32 vertices: true
+n=2  [S_n,S_n] is the product of the copies of [H,H]: true
+n=3  [S_n,S_n] is the product of the copies of [H,H]: true
+n=4  [S_n,S_n] is the product of the copies of [H,H]: true
+n=5  [S_n,S_n] is the product of the copies of [H,H]: true
