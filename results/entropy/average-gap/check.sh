@@ -10,6 +10,7 @@ python3 -I code/certificate.py code/certificate.txt | diff expected/certificate.
 python3 -I code/closing.py | diff expected/closing.expected -
 python3 -I code/small_cases.py code/certificate.txt | diff expected/small_cases.expected -
 python3 -I code/divergent_sum.py | diff expected/divergent_sum.expected -
+python3 -I code/prefix_law.py | diff expected/prefix_law.expected -
 # the two exact checks of the table at depth 23, over all 2^24 keys
 "$tmp/table" code/certificate.txt | diff expected/table.expected -
 "$tmp/words" code/certificate.txt | diff expected/words.expected -

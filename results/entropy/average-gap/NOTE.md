@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 2 (23 December 2026). New: Section 8, on what follows if only the sum of the gaps diverges. The old Sections 8 and 9 are now 9 and 10. Theorem 1 and its proof are unchanged. See `CHANGELOG.md`.*
+*Version 3 (23 December 2026). New: Section 9, on small eigenvalues and the ergodicity of Dekking's law. The old Sections 9 and 10 are now 10 and 11. Theorem 1, Section 8 and their proofs are unchanged. See `CHANGELOG.md`.*
 
-**Abstract.** Let p(n) be the number of smooth words of length n over {1,2}, and ρ = log 3/log(3/2) = 2.7095…. Dekking conjectured that p(n) has exact order n^ρ. Repeated run-length expansion of a letter gives two permutations A and B of the 2ⁿ strings of n starting letters. Let κ_n be the spectral gap of the simple random walk by A, A⁻¹, B, B⁻¹ on the functions that change sign with the last starting letter. We prove: if the average of κ₁, …, κ_N is at least 1/14000 for N → ∞ (lower limit), then two things follow. First, for fair starting letters the imbalance between 2s and 1s after n expansions is exponentially small compared with the mean length. Second, an inverse moment of the lengths is bounded, and p(n) = Θ(n^ρ). **The hypothesis is not proved,** and no positive lower bound for the average of the κ_n is known to us. The theorem concerns fair choices of the starting letters and the set of all smooth words. For the Kolakoski sequence K itself we get only the trivial consequence that K has at most p(n) factors of length n. Nothing follows for Dekking's conjecture that every smooth word occurs in K, or for the density of 2s in K. The proof is computer-assisted: it uses a finite table over 2²⁴ strings, checked in exact integers by two programs, and two entropy constants that one of them encloses with directed rounding; and for the second conclusion also a published computer-assisted balance bound. A new section shows by hand: if only Σκ_n = ∞, then some right-infinite smooth sequence has equally many 1s and 2s in infinitely many of its beginnings. That the sum diverges is open too, and this sequence need not be K.
+**Abstract.** Let p(n) be the number of smooth words of length n over {1,2}, and ρ = log 3/log(3/2) = 2.7095…. Dekking conjectured that p(n) has exact order n^ρ. Repeated run-length expansion of a letter gives two permutations A and B of the 2ⁿ strings of n starting letters. Let κ_n be the spectral gap of the simple random walk by A, A⁻¹, B, B⁻¹ on the functions that change sign with the last starting letter. We prove: if the average of κ₁, …, κ_N is at least 1/14000 for N → ∞ (lower limit), then two things follow. First, for fair starting letters the imbalance between 2s and 1s after n expansions is exponentially small compared with the mean length. Second, an inverse moment of the lengths is bounded, and p(n) = Θ(n^ρ). **The hypothesis is not proved,** and no positive lower bound for the average of the κ_n is known to us. The theorem concerns fair choices of the starting letters and the set of all smooth words. For the Kolakoski sequence K itself we get only the trivial consequence that K has at most p(n) factors of length n. Nothing follows for Dekking's conjecture that every smooth word occurs in K, or for the density of 2s in K. The proof is computer-assisted: it uses a finite table over 2²⁴ strings, checked in exact integers by two programs, and two entropy constants that one of them encloses with directed rounding; and for the second conclusion also a published computer-assisted balance bound. Two further results are independent of this. The first concerns Dekking's law, a natural shift-invariant probability on the smooth sequences, whose ergodicity is open. **If it is not ergodic, then at every large level exponentially many eigenvalues of 1 − M lie below a small fixed number,** where M is the operator of the walk on these functions, so that κ_n is the smallest eigenvalue of 1 − M. In particular, if κ_n ≥ 1/262000 for infinitely many n, then Dekking's law is ergodic. This is computer-assisted, by the same table and one of the two entropy constants. The computed κ_n are near 0.095 for n up to 23, but that they stay above a positive number along a subsequence is open as well. And by hand: if only Σκ_n = ∞, then some right-infinite smooth sequence has equally many 1s and 2s in infinitely many of its beginnings. That the sum diverges is open too, and this sequence need not be K.
 
-**Status.** Proved, with the inputs named in §1.4; computer-assisted. One blind referee checked the proof and rebuilt the computation with a separate program, on an earlier write-up. A second blind referee then read the text of version 1 line by line, including the new passages, rebuilt every proof, ran both check scripts and recomputed the table with a third program. This reading found no gap and asked for small repairs, which are applied. The passages that were not in the earlier write-up are listed at the end of §1.4. `check.sh` reruns both programs at the full depth 23. Section 8 is new in version 2 and is proved by hand. It was read by the author and by two AI readers, who worked independently of each other but were not blind. A further blind AI referee then read the whole section line by line, rebuilt every proof, compared the cited statements of our own notes with their sources, tested the counting steps with a separate program and ran `check.sh`. No gap was found, and the repairs are entered. This referee did not open [At] or [De] and did not repeat the computation of [FL].
+**Status.** Proved, with the inputs named in §1.4; computer-assisted. One blind referee checked the proof and rebuilt the computation with a separate program, on an earlier write-up. A second blind referee then read the text of version 1 line by line, including the new passages, rebuilt every proof, ran both check scripts and recomputed the table with a third program. This reading found no gap and asked for small repairs, which are applied. The passages that were not in the earlier write-up are listed at the end of §1.4. `check.sh` reruns both programs at the full depth 23. Section 9 is new in version 3. Theorems 19 and 20 are proved and computer-assisted; what they give for the ergodicity of Dekking's law is conditional. Theorem 19 was found by one AI reader and checked by one more. Theorem 20 was found by a second AI tool that worked in parallel, and an AI reader checked it and simplified its proof. A further blind AI referee, who had not found the results, then read Section 9 line by line, rebuilt the proofs, compared the cited statements of our own notes with their sources, tested the inequalities at small depths with a separate program, recomputed μ in floating point and ran `check.sh`. No gap was found, and the repairs are entered. This referee did not repeat the proofs of the cited notes and did not open [De]. Section 8 was new in version 2 and is proved by hand. It was read by the author and by two AI readers, who worked independently of each other but were not blind. A further blind AI referee then read the whole section line by line, rebuilt every proof, compared the cited statements of our own notes with their sources, tested the counting steps with a separate program and ran `check.sh`. No gap was found, and the repairs are entered. This referee did not open [At] or [De] and did not repeat the computation of [FL].
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by AI referees, as described under Status.
 
@@ -69,6 +69,8 @@ For part 2 it is enough that the lower limit in (Gap) is larger than 6.467·10�
 
 *The hypothesis is open.* We do not know whether (Gap) holds. A uniform bound κ_n ≥ c > 0 would be a uniform spectral gap for the level graphs of the run-length decoding group, which is not known [GS]. Even the averaged form (Gap) would show that this group is not amenable (§3.3), and that is open too [GS]. The theorem has one direction only. We do not claim that p(n) = Θ(n^ρ) implies (Gap).
 
+*Dekking's law.* Under a weaker hypothesis, κ_n ≥ 1/262000 for infinitely many n, Dekking's law is ergodic. If it is not ergodic, there are exponentially many small eigenvalues at every large level. These are Theorems 19 and 20 in Section 9, which can be read after §4.
+
 *What is known without the hypothesis.* The order n^ρ in part 2 is a conjecture of Dekking, which Sing extended to all alphabets of two letters [CH, §1.2.4, Conjecture 1.19]. The lower bound is a theorem of Cassaigne and Henry [CH, Theorem 1.31]; we give a short proof in §5.5 with c₁ = 1/400. The upper bound needs the hypothesis. The best bounds known are p(n) = O(n^{ρ+0.00023}) [CH, Corollary 1.38] and, in a preprint that is not peer reviewed, an exponent within 0.00000002 of ρ [Co].
 
 *The constants.* c₁ is explicit. c₂ is not effective, because the hypothesis is a lower limit and gives no starting level.
@@ -83,6 +85,7 @@ For part 2 it is enough that the lower limit in (Gap) is larger than 6.467·10�
 - *Fair pads:* the moment E X_k^{−D}. We pass to it by a coupling (Lemma 8), **[change of law]**, and from it to the count p(n) by the exact identity (1.3).
 - *Worst case:* the balance bound (5.2) holds for every key, and its consequence for η_n for every key with seed 2.
 - *Section 8:* counting measure on the strings of colours, for κ_n, ψ_n and h_n. The theorem itself contains no probability. Only the comparison in §8.3 uses laws of sites, and they are named there.
+- *Section 9:* the law of a typical site under Dekking's law. **[Changes of law]** to the weights w₂₃, which costs the relative entropy μ; from there to counting measure, paid by δ(t) of (9.4); and in §9.4 to the prefix of the key of a site, with a density of at most 4/3.
 
 Nothing is said about a site, a cut or an ancestor in K.
 
@@ -92,7 +95,9 @@ Nothing is said about a site, a cut or an ancestor in K.
 - **(In2)** [CE, (In1)], from [CH, §3]: p(n+1) − p(n) = 1 + #{records p : |M(p)| < n}. Used in part 2.
 - **(In3)** [CE, (2.1)]: for a record p and c ∈ {1,2}, (4/3)Y(p) ≤ Y(cp) ≤ (5/3)Y(p). The number N(p) := Y(1p) = Y(2p) satisfies N(1p) + N(2p) = 3N(p). Used in part 2.
 - **(In4)** [DB, Lemmas 1 and 2, Theorem A], **computer-assisted:** the balance bound for 15 consecutive rows, stated and derived in Lemma 7. Used only for the bounded moment, and so for the upper bound, in part 2.
-- **(In5)** The finite table of §6, **computer-assisted**: the lower bounds in certificate.txt at depth 23, and two entropy constants. Used in both parts.
+- **(In5)** The finite table of §6, **computer-assisted**: the lower bounds in certificate.txt at depth 23, and two entropy constants. Used in both parts. Theorems 19 and 20 use the bounds at depth 23 and the constant μ.
+- **(In6)** [FL, Theorem A(b)], by hand: if Dekking's law is not ergodic, its ergodic components that are invariant under the exchange of 1 and 2 have a total mass of at most 81/202. Used only in Section 9.
+- **(In7)** [SR, §5, (5.1), Theorem 1(a), Corollary R(a)] and [DL, §2, Lemma 2.1, Theorem 6.1(a)], by hand: entropies and frequencies of keys around a typical site under Dekking's law. Lemma 2.1 is used in all of Section 9, the rest only in Theorem 20. The larger exponents in §9.4 also use [DZ, Theorem 23], **computer-assisted**.
 
 **Which balance bound is used where.** Part 1 and the lower bound for p(n) use no balance bound. The bounded moment and the upper bound for p(n) use the bound with 80 parts per million (ppm). Theorem A of [DB] has the stronger level 50 ppm, which implies the level 80 ppm that we need. [DB] also reports a separate full run at 80 ppm, and that run was refereed line by line. So the input holds if either run is right (with the 80 ppm run, the constant 3589 in (5.2) is replaced by the constant of that run; its value plays no role). Section 7 says what the 50 ppm level would give.
 
@@ -388,8 +393,9 @@ This proves Theorem 1.
 | `code/table.cpp` | all 2²⁴ keys of depth 23, built with the recursions (1.2) and (2.2): the 160 caps, the 128 ratios and M. Every fraction is rounded down in integers before it is compared |
 | `code/words.cpp` | the same table by another method: the rows are written out as words, and the inequalities are cross-multiplied in 128-bit integers, without division. Also μ and V_θ over all 2²⁵ strings, with logarithms and exponentials enclosed by directed rounding |
 | `code/certificate.py` | the finite conditions on the certificate in exact fractions: end points and weights of the paths, resistances, shares against caps, mass |
-| `code/closing.py` | Lemmas 4, 5, 7, 9 and the final inequalities, in exact fractions with rational bounds for roots and logarithms |
+| `code/closing.py` | Lemmas 4, 5, 7, 9, the final inequalities and the constants of Theorems 19 and 20, in exact fractions with rational bounds for roots and logarithms |
 | `code/small_cases.py` | tests of the identities on small cases; no proof depends on it |
+| `code/prefix_law.py` | Lemma 22(a), (b) of Section 9 for depths up to 6, in exact fractions; no proof depends on it |
 | `code/divergent_sum.py` | tests of the counting steps of Section 8 for n ≤ 10, in exact integers; no proof depends on it |
 
 `words.cpp` was written by the referee, independently of `table.cpp`. The two programs share only the certificate. All 160 caps, all 128 ratios and M ≤ 2.32 hold in both. The smallest slack is 5·10⁻⁷. This is only the rounding slack of the certificate. The enclosures are
@@ -535,7 +541,7 @@ Corollary 13 follows, since each of its hypotheses contradicts the last line of 
 
 **The exponential lower bound.** Let u be odd on strings of n+1 colours, u₁(v) = u(1v) and u₂(v) = u(2v). By (1.2), P(u) is the sum of the squared norms of u₁ − u₂∘A, u₂ − u₁∘B, u₁ − u₂∘A² and u₂ − u₁∘B². Now u₁ − u₁∘A = (u₁ − u₂∘A²) − (u₁ − u₂∘A)∘A, and u₁∘B − u₁∘B² = (u₂ − u₁∘B²) − (u₂ − u₁∘B); similarly for u₂. With (s+t)² ≤ 2s² + 2t² this gives P(u₁) + P(u₂) ≤ 4P(u), so κ_{n+1} ≥ κ_n/4.
 
-**(Gap) gives more.** Under (Gap) the sum diverges, so Corollary 13 applies. But then Theorem 1 gives density 1/2 for almost every sequence under Dekking's law, because s_n is the mean of |d_n|/L_n over the tile of height n around a typical site [DL, Lemma 2.1(a)], and it tends to 0. (The frequency of the 2s exists almost surely by the ergodic theorem, and the tiles grow on both sides of the site.) **[Law: a typical site under Dekking's law.]** From a positive average of the κ_n below the threshold we had only the statement on amenability in §3.3.
+**(Gap) gives more.** Under (Gap) the sum diverges, so Corollary 13 applies. But then Theorem 1 gives density 1/2 for almost every sequence under Dekking's law, because s_n is the mean of |d_n|/L_n over the tile of height n around a typical site [DL, Lemma 2.1(a)], and it tends to 0. (The frequency of the 2s exists almost surely by the ergodic theorem, and the tiles grow on both sides of the site.) **[Law: a typical site under Dekking's law.]** Section 9 gives ergodicity, and with it density 1/2, under a weaker hypothesis. For still smaller positive averages we have, besides Corollary 13, only the statement on amenability in §3.3.
 
 **Other ways to the same conclusion.** Σκ_n = ∞ is weaker than the other conditions on the κ_n that we use, but it is not the only way to a sequence as in Corollary 13. A balanced ergodic law gives one too. The following is a case of Atkinson's theorem on recurrence [At].
 
@@ -545,14 +551,158 @@ Corollary 13 follows, since each of its hypotheses contradicts the last line of 
 
 So the conclusion of Corollary 13 also holds if Dekking's law is ergodic, or if a set of positive mass of its ergodic components is invariant under the exchange of 1 and 2. Both are open [DL].
 
-## 9. What is not proved
+## 9. Small eigenvalues and the ergodicity of Dekking's law
 
-- **The hypothesis.** We have no positive lower bound for the average of κ_n, and not even a proof that κ_n does not tend to 0, or that Σκ_n = ∞.
+This section does not use Section 8, and of the proof of Theorem 1 it uses only Lemmas 2, 3 and 5, the number μ, the paths of Lemma 6(a) and the bound of the Hellinger distance before (4.2).
+
+### 9.1 The statements
+
+Let ν be Dekking's law on the set X of two-sided smooth sequences [De], [DL, §2]. It is invariant under the shift S and under the exchange C of 1 and 2. Dekking conjectured that it is the only shift-invariant probability on X. Even its ergodicity is open.
+
+Let 𝖬 be the average ¼(A + A⁻¹ + B + B⁻¹) on the odd functions on strings of n colours, as in §3.3. The gap κ_n is the smallest eigenvalue of 1 − 𝖬. **The main result, in words: if ν is not ergodic, then at every large level n exponentially many eigenvalues of 1 − 𝖬 lie below a small fixed number.** For example, at least 2^{0.00018n} of them are smaller than 0.01 for all large n. The exact statement is Theorem 20 in §9.4. The number can be as small as 1/262000, with a much smaller exponent. For the first eigenvalue alone this gives the following, which has a shorter proof.
+
+**Theorem 19 (computer-assisted).** *If κ_n ≥ 1/262000 for infinitely many n, then ν is ergodic. Equivalently: if ν is not ergodic, then κ_n < 1/262000 = 3.81…·10⁻⁶ for all large n.*
+
+(Gap) implies the hypothesis, since 1/262000 < 1/14000. The computed κ_n are about 0.095 for 13 ≤ n ≤ 23. So if ν is not ergodic, κ_n must later fall by a factor of more than 24000. **The table does not exclude this. That κ_n stays above a positive number along some subsequence is open.** It is a strong hypothesis: κ_n would not tend to 0, so by §3.3 the group G would not be amenable, and this is open too.
+
+If ν is ergodic, then almost every sequence under ν has density 1/2, since ν is invariant under C. So the hypothesis of Theorem 19 gives density 1/2 for typical sequences too. Nothing follows for K, for the order of p(n), or for the question whether ν is the only invariant law.
+
+The idea is known in other settings. A spectral gap forces ergodicity for group actions [CG]. For translation flows on compact surfaces it is enough that the squared systole along the Teichmüller flow has a divergent integral, because an invariant function has a bounded total energy [Tr]. See §11.
+
+### 9.2 Proof of Theorem 19
+
+Suppose that ν is not ergodic. Let 𝔟 be the mass of the ergodic components of ν that are invariant under C, and β = 1 − 𝔟.
+
+**Step 1 (many components are not invariant under C).** *β ≥ 121/202.* This is [FL, Theorem A(b)], proved by hand there: 𝔟 ≤ 81/202. That β > 0 has a short proof, which shows where the ergodic components enter. Suppose that every shift-invariant event is invariant under C, up to null sets, and let F be a bounded shift-invariant function. Up to a shift and the exchange C, x is determined by its sequence of run lengths Δx. So F(x) = F₁(Δx) almost surely, and F₁ is shift-invariant. The law of Δx has the density 2y₀/3 with respect to ν [DL, Lemma 2.1(d)], so it has the same null sets, and the argument applies to F₁. By induction F is a function of Δᵏx for every k. In the construction of ν by independent labels [DL, §2], Δᵏx is a function of the labels with index at least k. By Kolmogorov's zero-one law F is constant, and ν is ergodic.
+
+**Step 2 (an odd martingale).** *Law: ν, seen from site 0.* Let ξ be the ergodic component of x. If ξ is not invariant under C, let w be the first word, in a fixed list of all words, with ξ[w] ≠ ξ[Cw], and let F(x) be the sign of ξ[w] − ξ[Cw]. If ξ is invariant under C, let F(x) = 0. So F is shift-invariant, F∘C = −F, and ν{|F| = 1} = β.
+
+Let Y_n be the key of depth n of the tile of height n that contains site 0: the seed is the letter of row n, and the colours are the first letters of the lower rows in this tile. By [DL, §2 and Lemma 2.1(a)] the following holds.
+
+- Y_n has the law w_nU_n. **[Law of a typical site; its density against the fair law is w_n.]**
+- Given Y₁, …, Y_n, the key Y_{n+1} is one of the three parents of Y_n, each with probability 1/3. So Y₁, Y₂, … is the path with the law P of Lemma 6(a), without cancellation.
+- Given Y_n, the place of site 0 in its tile is uniform.
+
+Put Φ_n(y) = E[F | Y_n = y]. Let 𝒢_n be the σ-algebra of Y_n and of the place of site 0 in its tile. It increases with n, and it generates everything up to null sets, since the tiles grow on both sides of the site. As ν and F are shift-invariant, the place says nothing about F, so E[F | 𝒢_n] = Φ_n(Y_n). Hence Φ_n(Y_n) is a martingale that converges to F in L². This gives |Φ_n| ≤ 1,
+
+E Φ_n(Y_n)² → β and E(Φ_{n+2}(Y_{n+2}) − Φ_n(Y_n))² = E Φ_{n+2}(Y_{n+2})² − E Φ_n(Y_n)² → 0.  (9.1)
+
+C changes the last colour of Y_n and nothing else in it. So Φ_n is odd in the last colour.
+
+**Step 3 (from the site law to the weights of depth 23).** Let n ≥ 23 and r = w₂₃U_n as in §2.2. Put
+
+g_n = Φ_n·√(w_n/w₂₃).
+
+Neither w_n nor w₂₃ reads the last colour, so g_n is odd in it. **[Change of law: w_nU_n → r.]** It costs nothing in the norm: E_r g_n² = E Φ_n(Y_n)² by the choice of the factor. The cost appears in the loss.
+
+Let R be the law of a key Y ~ r with two independent uniform roles, and let Z be the grandparent that is reached. Under R it has the law w₂₅U_{n+2}. Let Q be the law of (Y_n, the next two roles) under ν, where Z = Y_{n+2}. The roles are uniform under both laws, so dQ/dR = w_n(Y)/w₂₃(Y). Let Q′ be the law under which Z has the same law as under Q, namely w_{n+2}U_{n+2}, and the way back from Z is drawn as under R. So dQ′/dR = w_{n+2}(Z)/w₂₅(Z). As a predictor of g_n take h = Φ_{n+2}·√(w_{n+2}/w₂₅), a function of Z. By the triangle inequality in L²(R), and since |Φ_{n+2}| ≤ 1,
+
+√𝓓(g_n) ≤ ‖Φ_n(Y)√(dQ/dR) − Φ_{n+2}(Z)√(dQ′/dR)‖ ≤ ‖Φ_n(Y_n) − Φ_{n+2}(Y_{n+2})‖_{L²(ν)} + ‖√(dQ/dR) − √(dQ′/dR)‖.  (9.2)
+
+The first term tends to 0 by (9.1). The square of the second is at most D(Q‖Q′), as before (4.2). Put 𝓗_n = E log w_n(Y_n) (law: ν). Then
+
+D(Q‖Q′) = E log(w_n(Y_n)/w₂₃(Y_n)) − E log(w_{n+2}(Y_{n+2})/w₂₅(Y_{n+2})) = μ − (𝓗_{n+2} − 𝓗_n).  (9.3)
+
+For the last equality note that w_m is a martingale under the fair law. So the first 23 symbols have the same law under Y_n and under Y_{n+2}, with the density w₂₃, and the first 25 symbols of Y_{n+2} have the law π of §4. Hence E log w₂₃(Y_n) = E log w₂₃(Y_{n+2}), and E log(w₂₅/w₂₃)(Y_{n+2}) = E_πφ = μ.
+
+Finally 𝓗_n = E_{U_n}[w_n log w_n]. As x log x is convex and w_n is a martingale under the fair law, 𝓗_n does not decrease. So D(Q‖Q′) ≤ μ for every such n, without an average over n. With (9.2) and (9.1),
+
+limsup δ_n ≤ limsup 𝓓(g_n)/E_r g_n² ≤ μ/β.
+
+**Step 4 (from the weights to counting).** Put
+
+δ(t) = t/(18(√1.2296 + √(0.256t))²).  (9.4)
+
+This increases with t. The proof of Lemma 5, before its last sentence, gives δ_n ≥ δ(κ_n) for all n ≥ 23. **[Change of law: weights w₂₃ → counting measure.]** If κ_n ≥ 1/262000 for infinitely many n, then for these n
+
+δ_n ≥ δ(1/262000) > 1.0295·10⁻⁷·202/121 ≥ μ/β,
+
+with a fixed positive difference (`code/closing.py`). This contradicts limsup δ_n ≤ μ/β. ∎
+
+### 9.3 Remarks
+
+- **Density 1/2 would not be enough.** That almost every component has density 1/2 does not make ν ergodic: a component with density 1/2 can still differ from its image under C, and there can be many. The proof therefore applies the gap to the sign F of the component and not to the letters. The gap bounds *all* odd functions.
+- **What is not used.** Part 1 of Theorem 1, the decay of s_n and the balance bound are not used. (Gap) concerns an average; here a subsequence of levels is enough, because (9.2) and (9.3) hold at every level.
+- **The threshold does not go to 0 in this way.** One could replace the depth 23 by a larger depth J. This would replace μ by the relative entropy between the depths J and J+2, and we do not know that it tends to 0. We also have no bound for the constant in Lemma 5 at depth J. It may grow exponentially in J, and by Proposition 11 a bound for all J in the comparison of Lemma 2 would already prove the order of p(n).
+- **A consistency check: the letters 1 and 3.** Expansion of a 1 or of a 3 changes every colour, since all row lengths are odd. For n ≥ 2 the function that is 1 if the first and the last colour agree, and −1 otherwise, is odd in the last colour and is not changed by either map. So the analogous gaps are κ_n = 0 for n ≥ 2. No ergodic law on the smooth sequences over {1,3} is invariant under the exchange [FL, §8]. The analogue of ν is invariant under it [DL, §4], so it is not ergodic. This agrees with Theorem 19, whose constants we computed for {1,2} only.
+
+### 9.4 Exponentially many small eigenvalues at every large level
+
+**Statement.** Let κ₁(n) ≤ κ₂(n) ≤ … be the eigenvalues of 1 − 𝖬 on the space 𝒱_n of odd functions (§3.3), with multiplicity. So κ₁(n) = κ_n. For t > 0 let N_t(n) be the number of i with κ_i(n) < t, and let δ(t) be as in (9.4).
+
+Let q_n = w_nU_n be the law of Y_n, and let 𝔥 be the limit of −(1/n)·log₂ q_n(Y_n). Since q_n(Y_n) = L_n(Y_n)/(2·3ⁿ), it exists and is constant ν-almost surely [DL, Theorem 6.1(a)]. By hand, q_n(y) ≤ 2(5/9)ⁿ for all y [SR, §5], so 𝔥 ≥ log₂(9/5) > 0.847. With 𝔟 ≤ 81/202 this gives **𝔥 − 𝔟 > 0.44**. With a computer-assisted theorem 𝔥 is within 10⁻⁹ of 1 ([DZ, Theorem 23]; by the proof of [DL, Theorem 6.1], 𝔥 = d/log 2 with the dimension d that is called d(ν) there), and then **𝔥 − 𝔟 > 0.59**.
+
+**Theorem 20 (computer-assisted).** *Suppose that ν is not ergodic. Let t > 0 and 0 < α < 1 satisfy*
+
+√((1−𝔟)·δ(t)) > √μ + √(2(log 2)·𝔟α/(1−α)).  (9.5)
+
+*Then for every s < (𝔥−𝔟)α and all large n, at least 2^{sn} of the 2^{n−1} eigenvalues of 1 − 𝖬 on 𝒱_n are smaller than t.*
+
+As 𝔟 ≤ 81/202, (9.5) holds in the following cases (`code/closing.py`, in exact fractions).
+
+| t | α | s, with 𝔥 − 𝔟 > 0.44 (by hand) | s, with 𝔥 − 𝔟 > 0.59 (computer-assisted) |
+|---|---|---|---|
+| 1/262000 | 10⁻¹³ | 4.4·10⁻¹⁴ | 5.9·10⁻¹⁴ |
+| 0.001 | 4.1·10⁻⁵ | 1.8·10⁻⁵ | 2.4·10⁻⁵ |
+| 0.01 | 4.2·10⁻⁴ | 1.8·10⁻⁴ | 2.4·10⁻⁴ |
+| 0.08 | 2.9·10⁻³ | 1.2·10⁻³ | 1.7·10⁻³ |
+
+All four lines are computer-assisted through δ(t) and μ. "By hand" refers to the exponent only. The first line contains Theorem 19, since 2^{sn} > 0. If 𝔟 = 0, (9.5) only asks δ(t) > μ, which holds for t = 1/438000, and every s < 𝔥 is allowed.
+
+*What the numbers say.* Theorem 19 tests one function. Here a family of functions is tested. Its total norm is the same, and the change of law is paid only once. A larger t leaves room in (9.5), and this room is spent on the entropy of the keys that index the family. So the line t = 0.08 does not contain Theorem 19: it speaks of very many eigenvalues below a much larger number. For 13 ≤ n ≤ 23 even the first eigenvalue is computed to be near 0.095 (floating point; certified to be at least 0.094 for n ≤ 17), so no eigenvalue below 0.08 is seen. This is no contradiction, because the theorem gives no level from which on it holds.
+
+*Its price.* In other words: if for some t and s as in the theorem fewer than 2^{sn} odd eigenvalues lie below t for infinitely many n, then ν is ergodic. So exponentially many small eigenvalues can be allowed in a proof of ergodicity. But this hypothesis too would show that G is not amenable. Indeed let G be amenable and t < 1. By §3.3 the eigenvalue distributions σ_n of 𝖬 on 𝒱_n satisfy liminf ∫((1+x)/2)^k dσ_n ≥ ∫((1+x)/2)^k dν_G ≥ c(1−t/4)^k with c = ν_G((1−t/2, 1]) > 0. The part x ≤ 1−t contributes at most (1−t/2)^k. Take k large: for all large n a fixed positive share of all odd eigenvalues lies below t.
+
+**Notation for the proof.** For a key y let y\* be y with the last colour changed. For a key y of depth l and a key u of depth m ≤ l let p_y(u) be the share of the sites of the tile of y that lie in its subtiles of height m with the key u. So p_y(u) = ν(Y_m = u | Y_l = y). The tile of y\* is the tile of y with 1 and 2 exchanged, so p_{y\*}(u\*) = p_y(u). Let 𝖲_l be the matrix with the entries √p_y(u), as an operator from ℓ²(keys u of depth m) to L²(q_l). Its rows 𝖲_l(y) have norm 1. Put Δ_{m,l} = H(Y_m | Y_{l+2}) − H(Y_m | Y_l), entropies in bits, law ν.
+
+**Lemma 21.** **[Law: ν, seen from site 0.]** *(a) For every η > 0 there are ε_m → 0 such that for all l ≥ m, 𝖲_l = 𝖲′ + 𝖲″ with ‖𝖲′‖² ≤ 2^{−(𝔥−𝔟−2η)m} in operator norm and ‖𝖲″‖² ≤ ε_m in Hilbert–Schmidt norm.*
+*(b) E‖𝖲_l(Y_l) − 𝖲_{l+2}(Y_{l+2})‖² ≤ (log 2)·Δ_{m,l}. All Δ_{m,l} are ≥ 0, and Σ_{l=m}^{N} Δ_{m,l} ≤ 2A_m for all N, with numbers A_m such that A_m/m → 𝔟.*
+
+*Proof.* (a) Let 𝖲″ keep the entries with q_m(u) > 2^{−(𝔥−η)m} or p_y(u) < 2^{−(𝔟+η)m}, and 𝖲′ the others. Then ‖𝖲″‖² is the ν-probability that (Y_l, Y_m) is in one of these two cases. The first has probability o(1) by the definition of 𝔥. For the second let f_m(u;ξ) be the frequency of the key u among the m-tiles of the component ξ of x. Given ξ and Y_l, site 0 is uniform in its tile [SR, (5.1)], so E[f_m(Y_m;ξ)/p_{Y_l}(Y_m) | ξ, Y_l] ≤ Σ_u f_m(u;ξ) = 1. By Markov's inequality p_{Y_l}(Y_m) ≥ 2^{−ηm/2}·f_m(Y_m;ξ), except with probability at most 2^{−ηm/2}. And −(1/m)log₂ f_m(Y_m;ξ) → 𝔟 almost surely [SR, Corollary R(a)]. So the second case has probability o(1), uniformly in l. A row of 𝖲′ has at most 2^{(𝔟+η)m} entries that are not 0, and Σ_y q_l(y)p_y(u) = q_m(u). By Cauchy–Schwarz in each row, ‖𝖲′a‖² ≤ 2^{(𝔟+η)m}·Σ q_m(u)a_u², where only the u with q_m(u) ≤ 2^{−(𝔥−η)m} count. This is the bound for 𝖲′.
+
+(b) Given Y_{l+2}, the law of Y_m is the mixture of the laws p_c over the subtiles c of height l, weighted by their lengths, and Y_l is one of these c, chosen with these weights. So the mean relative entropy of p_{Y_l} against p_{Y_{l+2}} is the mutual information of Y_m and Y_l given Y_{l+2}. It is (log 2)Δ_{m,l} ≥ 0, since Y_m depends on Y_{l+2} only through Y_l. It bounds Σ(√p − √p′)², as before (4.2). The sum telescopes to at most H(Y_m | Y_{N+1}) + H(Y_m | Y_{N+2}) ≤ 2A_m [SR, Theorem 1(a)]. ∎
+
+**Lemma 22 (prefixes).** *Let l < n, and let y|l be the key of the first l+1 symbols of y.*
+*(a) If Y has the law q_n, then Y|l has the density ρ(y) = 1 + d_l(y)/(3L_l(y)) with respect to q_l. So ρ ≤ 4/3 and ρ(y) + ρ(y\*) = 2.*
+*(b) Under ν the pair (Y_n|l, Y_{n+2}|(l+2)) has the density ρ(first entry) with respect to the law of (Y_l, Y_{l+2}).*
+*(c) E‖𝖲_l(Y_n|l) − 𝖲_{l+2}(Y_{n+2}|(l+2))‖² ≤ (log 2)·Δ_{m,l}.*
+
+**[Change of law: the prefix of the key of a site is not the key of a site; the density is at most 4/3.]**
+
+*Proof.* (a) The mean of w_n over the colours after y_l is w_{l+1}, which still reads y_l. By Lemma 1(iii), w_{l+1}/w_l = L_{l+1}/(qL_l) = 1 + d_l/(3L_l), and d_l changes sign with y_l. (b) Given Y_n, the key Y_{n+2} is reached by two independent uniform roles. A role puts a symbol in front, for one of the roles after T⁻¹, and T⁻¹ preserves prefixes. So cutting commutes with the roles. Use (a). (c) The map y ↦ y\* commutes with cutting and with the roles, and it preserves the law of (Y_l, Y_{l+2}). It permutes the columns of both matrices in the same way, so it does not change the squared distance. By (b) the mean on the left is the mean of ρ times this distance under the law of (Y_l, Y_{l+2}), and by symmetry ρ can be replaced by ½(ρ(y) + ρ(y\*)) = 1. Use Lemma 21(b). ∎
+
+*Proof of Theorem 20.* Suppose that s < (𝔥−𝔟)α and that N_t(n) < 2^{sn} for infinitely many n. Choose η > 0 with s < (𝔥−𝔟−2η)α. Let n be one of these levels, large, and m = ⌊αn⌋. By Lemma 21(b) there is l with m ≤ l < n and Δ_{m,l} ≤ 2A_m/(n−m).
+
+*(1) The family.* With Φ_n as in §9.2 put, for the keys u of depth m,
+
+f_u(y) = Φ_n(y)·√p_{y|l}(u), f′_u(z) = Φ_{n+2}(z)·√p_{z|(l+2)}(u), G_u = f_u·√(w_n/w₂₃).
+
+The prefix y|l does not contain the last colour of y, so every G_u is odd in it. The squares √p² have the sum 1 over u, so E_r Σ_u G_u² = E Φ_n(Y_n)² → 1 − 𝔟.
+
+*(2) The loss.* Step 3 of §9.2 applies to all G_u at once, with the predictors f′_u·√(w_{n+2}/w₂₅), and since Σ_u f′_u² ≤ 1, the change of law costs √μ once and not once for each u:
+
+(Σ_u 𝓓(G_u))^{1/2} ≤ (E Σ_u (f_u(Y_n) − f′_u(Y_{n+2}))²)^{1/2} + √μ ≤ ‖Φ_n(Y_n) − Φ_{n+2}(Y_{n+2})‖ + √((log 2)Δ_{m,l}) + √μ.  (9.6)
+
+The second inequality is Lemma 22(c), since |Φ_{n+2}| ≤ 1 and the rows have norm 1.
+
+*(3) The gap.* Let 𝒲 be the space of the functions F on keys of depth n that are odd in the last colour and for which F(2v), as a function of v, is orthogonal in counting measure to the eigenvectors of 1 − 𝖬 in 𝒱_n with eigenvalues below t. Its codimension among the odd functions is at most N_t(n). For F in 𝒲 and u(v) = F(2v) we have P(u) ≥ 4tΣu². Lemmas 2 and 3 hold for all F, so the proof of Lemma 5 gives 𝓓(F) ≥ δ(t)·E_rF². **[Change of law: r → counting measure, paid by δ(t).]** 𝓓 is a quadratic form on the odd functions in L²(r). By the min–max principle its spectral projection Π to the part below δ(t) has rank at most N_t(n) < 2^{sn}. So
+
+Σ_u 𝓓(G_u) ≥ δ(t)·(Σ_u‖G_u‖² − Σ_u‖ΠG_u‖²), norms in L²(r).
+
+*(4) The projection is small.* Multiplication by √(w_n/w₂₃) is an isometry from L²(q_n) to L²(r). By Lemma 22(a) and |Φ_n| ≤ 1, passing from 𝖲_l to the matrix (f_u(y)) enlarges squared norms by at most 4/3. Split 𝖲_l by Lemma 21(a). Both parts give functions that are odd in the last colour, because y|l does not contain it. As the rank of Π is below 2^{sn},
+
+(Σ_u‖ΠG_u‖²)^{1/2} ≤ (2^{sn}·(4/3)·2^{−(𝔥−𝔟−2η)m})^{1/2} + ((4/3)·ε_m)^{1/2} → 0.
+
+*(5) The limit.* Let n → ∞ along these levels. The first term on the right of (9.6) tends to 0 by (9.1), and Δ_{m,l} ≤ 2A_m/(n−m), which tends to 2𝔟α/(1−α). So √((1−𝔟)δ(t)) ≤ √μ + √(2(log 2)𝔟α/(1−α)), against (9.5). ∎
+
+## 10. What is not proved
+
+- **The hypothesis.** We have no positive lower bound for the average of κ_n, and not even a proof that κ_n does not tend to 0, or that Σκ_n = ∞. The hypothesis of Theorem 19 is open too: we know no positive lower bound for κ_n along any subsequence. So is the hypothesis that Theorem 20 allows (fewer than 2^{sn} odd eigenvalues below t for infinitely many n), which for t = 1/262000 is weaker, and so is the ergodicity of Dekking's law.
 - **The upper bound for p(n).** The order n^ρ stays a conjecture.
 - **A converse.** We do not know whether part 1 or part 2 implies anything about κ_n.
-- **Any unconditional statement on K itself.** The theorem does not say that every smooth word occurs in K (Dekking's conjecture), and it does not say that the 2s in K have density 1/2 (Keane's question). We cannot derive either of them from (Gap). The colours are fair or free here, and p(n) counts all smooth words. Section 8 speaks of some sequence in the set of all smooth sequences, not of K.
+- **Any unconditional statement on K itself.** The theorem does not say that every smooth word occurs in K (Dekking's conjecture), and it does not say that the 2s in K have density 1/2 (Keane's question). We cannot derive either of them from (Gap). The colours are fair or free here, and p(n) counts all smooth words. Section 8 speaks of some sequence in the set of all smooth sequences, and Section 9 of typical sequences under Dekking's law, not of K.
 
-## 10. Credits and earlier work
+## 11. Credits and earlier work
 
 "We did not find" refers to our own notes, a bibliography of the Kolakoski literature and a few short web searches. No database of mathematical reviews was searched.
 
@@ -560,6 +710,7 @@ So the conclusion of Corollary 13 also holds if Dekking's law is ergodic, or if 
 - **The gaps κ_n** and the group generated by A and B are studied in [GS].
 - **Tools.** The comparison of energies by weighted paths is a standard method; see Diaconis and Saloff-Coste [DS]. Kesten's theorem, the entropy inequality in step (d) of Lemma 6, and the bound of the Hellinger distance by relative entropy are classical. So are changes of measure for random walks, which prove Proposition 10.
 - **Section 8.** Baire's theorem and the easy direction of Cheeger's inequality are standard tools, and Lemma 18 is a case of a theorem of Atkinson. We found the statement of Theorem 12 nowhere in our notes; the literature was not searched for it.
+- **Section 9.** The law ν and the conjecture on it are Dekking's [De]. The bound for the balanced components is from [FL]. That a spectral gap implies ergodicity is a familiar principle for group actions (see Conze and Guivarc'h [CG]). For translation flows Treviño [Tr, Theorem 3], after Masur, derives unique ergodicity from a divergent integral of the squared systole along the Teichmüller flow; the proof of ergodicity bounds the total energy of an invariant function. Theorems 19 and 20 follow the same idea for Dekking's law. We did not find Theorem 19 itself, or a general statement that contains it. For Theorem 20 two short web searches found no earlier source. It was found by a second AI tool that worked in parallel, directed by the author.
 - **New here, as far as we found:** the passage from an average of the κ_n to the decay of the imbalance and to the order of p(n), the exact form of the two-step loss and its certificate, and Propositions 10 and 11. We did not find a spectral or entropy criterion for the order of p(n).
 
 ## References
@@ -568,16 +719,19 @@ So the conclusion of Corollary 13 also holds if Dekking's law is ergodic, or if 
 - [CO] *Smooth words over {1,2}: when the count and the entropy have exactly the critical order*, [results/entropy/critical-order](../critical-order/NOTE.md). Theorem 2.
 - [CS] *The contact set of the minimal tile-length problem*, [results/returns/contact-set](../../returns/contact-set/NOTE.md).
 - [DB] *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, [results/density/density-bound](../../density/density-bound/NOTE.md), version 1.2. §1, Lemmas 1 and 2, Theorem A, status paragraph.
-- [DL] *The size of windows under Dekking's law on smooth words*, [results/measures/dekking-law](../../measures/dekking-law/NOTE.md), version 1.2. Lemma 2.1(a), §1.
-- [DZ] The note [results/structure/dekking-zero-one](../../structure/dekking-zero-one/NOTE.md), version 6.4. §0.1, Lemma 0.1, Corollary 0.4(b).
-- [FL] *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, [results/structure/free-levels](../../structure/free-levels/NOTE.md), version 1.2. §6.6, §10.
+- [DL] *The size of windows under Dekking's law on smooth words*, [results/measures/dekking-law](../../measures/dekking-law/NOTE.md), version 1.2. §1, §2, Lemma 2.1, §4, Theorem 6.1.
+- [DZ] The note [results/structure/dekking-zero-one](../../structure/dekking-zero-one/NOTE.md), version 6.4. §0.1, Lemma 0.1, Corollary 0.4(b), Theorem 23.
+- [FL] *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, [results/structure/free-levels](../../structure/free-levels/NOTE.md), version 1.2. Theorem A(b), §6.6, §8, §10.
 - [GS] *The Kolakoski run-length decoding group*, [results/structure/group-structure](../../structure/group-structure/NOTE.md). Remark 4.2, §5, in particular §5.0.
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md), version 2. Theorem 4.
+- [SR] *Without balanced ergodic laws, short words keep returning*, [results/structure/short-returns](../../structure/short-returns/NOTE.md), version 1.2. §5: (5.1), Theorem 1(a), Corollary R(a).
 - [At] G. Atkinson, *Recurrence of co-cycles and random walks*, J. London Math. Soc. (2) 13 (1976), 486–488. Not opened; the case that we use is proved in §8.3.
+- [CG] J.-P. Conze, Y. Guivarc'h, *Ergodicity of group actions and spectral gap, applications to random walks and Markov shifts*, arXiv:1106.3248. Introduction and Theorem 3.6 read.
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733v6. Theorem 1.31, Corollary 1.38, Conjecture 1.19, §3.
 - [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125. The chapter was not opened. The equivalence is on p. 7 of the report with the same title, Report 95-100, Delft University of Technology, 1995; see also the paragraph on prior art of our note [results/structure/self-reader-barrier](../../structure/self-reader-barrier/NOTE.md).
 - [DS] P. Diaconis, L. Saloff-Coste, *Comparison theorems for reversible Markov chains*, Ann. Appl. Probab. 3 (1993), 696–730.
 - [K] H. Kesten, *Symmetric random walks on groups*, Trans. Amer. Math. Soc. 92 (1959), 336–354.
 - [K2] H. Kesten, *Full Banach mean values on countable groups*, Math. Scand. 7 (1959), 146–156.
+- [Tr] R. Treviño, *On the ergodicity of flat surfaces of finite area*, arXiv:1211.1313. Theorem 3 (which also gives a new proof of a criterion of Masur); Theorems 1–3, Lemma 2 and the first part of the proof of Theorem 3 read.
 - [W] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62. Not opened.

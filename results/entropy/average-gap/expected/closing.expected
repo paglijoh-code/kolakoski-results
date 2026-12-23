@@ -6,3 +6,8 @@ balance 80 ppm: limsup eta_n <= 7.98340e-05 < 8e-05;  c* <= 7.56358e-08;  Psi(2c
 balance 50 ppm: limsup eta_n <= 4.98924e-05 < 5e-05;  c* <= 2.95452e-08;  Psi(2c*) <= 1.1990e-06
    sufficient average: 30.15*Psi = 3.6149e-05 = 1/27663;  with kappa <= 1 only: 5.6291e-05 = 1/17764
 c*/eta^2 -> 11.81809
+Theorem 19: delta(1/262000)*(121/202)/mu >= 1.001604 > 1
+Theorem 20: t = 3.817e-06, alpha = 1e-13: 3.2111545e-04 > 3.2109400e-04; exponents 4.4e-14 and 5.9e-14
+Theorem 20: t = 0.001, alpha = 4.1e-05: 5.1283439e-03 > 5.0950008e-03; exponents 1.8e-05 and 2.4e-05
+Theorem 20: t = 0.01, alpha = 0.00042: 1.5733354e-02 > 1.5603922e-02; exponents 0.00018 and 0.00024
+Theorem 20: t = 0.08, alpha = 0.0029: 4.1212388e-02 > 4.0529944e-02; exponents 0.0012 and 0.0017

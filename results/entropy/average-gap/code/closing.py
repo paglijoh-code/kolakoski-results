@@ -74,3 +74,25 @@ for beta, eta, theta, V in ((Q(8, 10**5), Q(8, 10**5), Q(44, 10), Q(2071, 10**10
 
 # the constant of section 6.2: c*/eta^2 tends to (1+D)(sqrt D + sqrt(1+D))^2/2
 print("c*/eta^2 -> %.5f" % ((1 + D_hi) * (up(D_hi) + up(1 + D_hi))**2 / 2))
+
+# Section 9: b <= 81/202 (the worst case below, since (9.5) gets harder when b grows), mu <= MU, delta(t) of (9.4)
+B = Q(81, 202)
+LOG2 = two[1]                                   # upper bound of log 2
+
+
+def delta(t):
+    """lower bound of delta(t) = t/(18 (sqrt(1.2296) + sqrt(0.256 t))^2)"""
+    return t / (18 * (up(a) + up(BB * t))**2)
+
+
+t = Q(1, 262000)
+print("Theorem 19: delta(1/262000)*(121/202)/mu >= %.6f > 1" % (delta(t) * (1 - B) / MU))
+assert delta(t) * (1 - B) > MU
+for t, alpha, s, s2 in ((Q(1, 262000), Q(1, 10**13), Q(44, 10**15), Q(59, 10**15)), (Q(1, 1000), Q(41, 10**6), Q(18, 10**6), Q(24, 10**6)),
+                        (Q(1, 100), Q(42, 10**5), Q(18, 10**5), Q(24, 10**5)), (Q(8, 100), Q(29, 10**4), Q(12, 10**4), Q(17, 10**4))):
+    left, right = down(delta(t) * (1 - B)), up(MU) + up(2 * LOG2 * B * alpha / (1 - alpha))
+    print("Theorem 20: t = %.4g, alpha = %.2g: %.7e > %.7e; exponents %.2g and %.2g" % (t, alpha, left, right, s, s2))
+    assert left > right and s <= Q(44, 100) * alpha and s2 <= Q(59, 100) * alpha
+assert Q(9, 5)**1000 > 2**847 and Q(847, 1000) - B > Q(44, 100)  # log2(9/5) > 0.847
+assert 1 - Q(1, 10**9) - B > Q(59, 100)
+assert delta(Q(1, 438000)) > MU                 # the case b = 0
