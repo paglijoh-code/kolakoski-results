@@ -1,0 +1,44 @@
+1. fixed columns = 2 Z_(n-1), rotation, reversal; 254 words, n <= 8; violations: 0
+2. Lemma 3: pairs 3696 ; words with equality at 2k+2 digits: 34 ; violations: 0
+3. s flips only the first digit: True ; B = s x^2: True ; J x J = s x^-1 s: True
+   first changed digit under r: {None: 256, 4: 256} ; under r^3 s^4: {None: 256, 4: 256}
+   first changed digit under h = [x,y]: {4: 512}
+4. share of words of length N that fix a column of n digits, its limit for even N, violations of (5):
+   n = 1  |G_n| = 2 {10: '1.0000', 20: '1.0000', 40: '1.0000'}  limit 1 = 1.0000 ; 0
+   n = 2  |G_n| = 4 {10: '0.5000', 20: '0.5000', 40: '0.5000'}  limit 1/2 = 0.5000 ; 0
+   n = 3  |G_n| = 8 {10: '0.2500', 20: '0.2500', 40: '0.2500'}  limit 1/4 = 0.2500 ; 0
+   n = 4  |G_n| = 32 {10: '0.1758', 20: '0.1877', 40: '0.1875'}  limit 3/16 = 0.1875 ; 0
+   n = 5  |G_n| = 256 {10: '0.1025', 20: '0.1515', 40: '0.1485'}  limit 19/128 = 0.1484 ; 0
+   n = 6  |G_n| = 16384 {10: '0.0781', 20: '0.1267', 40: '0.1250'}  limit 1023/8192 = 0.1249 ; 0
+   unions of cylinders of 2 digits that are the moved set of an element of G_6: 16 of 16
+   {1,8}: the numbers of fixed columns in G_5 have the same distribution as for {1,2}: True
+5. bound 10 (log N/N)^(1/2), even N <= 200000; violations: 0
+6. largest share fixed at 4 and 5 digits, words with 4j+2 ones and 4j+2 twos, j = 0..5: [('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2'), ('1/2', '1/2')]
+   1^(2^k) fixes all columns of 2k digits, not all of 2k+1 digits, k <= 6; violations: 0
+   R = 1 2^15 acts as x^-1 on 8 digits: True ; (R 2 rev R)^2 fixes 256 of 256
+7. length: words, number with no fixed column of the stated number of digits, that number
+   all    1 2 2 1
+   all    2 4 4 4
+   all    3 8 8 1
+   all    4 16 16 7
+   all    5 32 32 1
+   all    6 64 64 5
+   all    7 128 128 1
+   all    8 256 256 13
+   second method, permutations of all columns of 13 digits, words of length <= 8: fixed columns 0
+   smooth 1 2 2 1
+   smooth 2 4 4 4
+   smooth 3 6 6 1
+   smooth 4 10 10 6
+   smooth 5 14 14 1
+   smooth 6 18 18 5
+   smooth 7 26 26 1
+   smooth 8 34 34 8
+   smooth 9 42 42 1
+   smooth 10 50 50 18
+   smooth 11 62 62 1
+   smooth 12 78 78 7
+   smooth 13 94 94 1
+   smooth 14 110 110 17
+   length 10: words that still fix a column of 21 digits: 30 ; up to rotation: ['1111212122', '1111221212', '1112111222']
+8. {1,3}: even words that move a column of 8 digits: 0 ; {1,8}: 1^8 and 8^8 fix 1818...: True True
