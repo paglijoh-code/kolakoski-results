@@ -1,0 +1,36 @@
+1. Types of the lifts of cyclic words (solved on the cycle, not by parity)
+   letters 1,2: 127 primitive cyclic words of length <= 9, 5 levels down; transitions A1>T A2>P P>A1 P>A2 T>P T>T | as in (1): True
+   letters 1,8: 14 primitive cyclic words of length <= 5, 3 levels down; transitions A1>T A2>P P>A1 P>A2 T>P T>T | as in (1): True
+2. The letter band: sums r1+r3+r5 for five consecutive runs without 111, 222 in two derivatives
+   sums [4, 5]  shares of a letter in six runs: 4/9 to 5/9
+3. Theorem B(a): a uniform element of G_n, fair column; law of the types against the chain M(1/2)
+   n=1: |G_n| = 2, mean number of free levels 1/2, equal laws: True
+   n=2: |G_n| = 4, mean number of free levels 3/4, equal laws: True
+   n=3: |G_n| = 8, mean number of free levels 9/8, equal laws: True
+   n=4: |G_n| = 32, mean number of free levels 23/16, equal laws: True
+   n=5: |G_n| = 256, mean number of free levels 57/32, equal laws: True
+   n=6: |G_n| = 16384, mean number of free levels 135/64, equal laws: True
+4. Theorem B(b): the elements of the proof, fair column; law of the types against the chain M(0)
+   (D,c)=(1,1): equal laws for n = 1..11; mean number of free levels 0 1 1 3/2 2 9/4 11/4 25/8 7/2 63/16 69/16
+   (D,c)=(5,3): equal laws for n = 1..11; mean number of free levels 0 1 1 3/2 2 9/4 11/4 25/8 7/2 63/16 69/16
+   (D,c)=(-1,1): equal laws for n = 1..11; mean number of free levels 0 1 1 3/2 2 9/4 11/4 25/8 7/2 63/16 69/16
+   (D,c)=(7,-1): equal laws for n = 1..11; mean number of free levels 0 1 1 3/2 2 9/4 11/4 25/8 7/2 63/16 69/16
+5. Proposition C: the same with real expansions of one cyclic word
+   word of length 44 (12 letters, then 8 letters 2, then letters 1), 6 levels: types as in M(0): True
+6. Lemma 2 in the finite group: pairs of elements of G_5 that keep the first bit
+   1552 pairs with a first half of type A1; its lift has type P for 768; of these without type 0 below: 0
+7. Constants
+   bound 1/(2 + e/3) for the least mean letter e: e=4/3: 9/22  13/9: 27/67  1.49995: 0.4000027  3/2: 2/5
+   b = 27/67  : locked mass 0.597015, h_back >= 0.596424 bits = 0.413410 nats, b/log2(3/2) = 0.688908, log2(3/2) - b = 0.181977
+   b = 0.40001: locked mass 0.599990, h_back >= 0.599990 bits = 0.415881 nats, b/log2(3/2) = 0.683822, log2(3/2) - b = 0.184953
+   0.689*log2(3/2) = 0.403039 > 27/67 = 0.402985: True
+   chain M(0): stationary free mass 2/5, balance equations: True
+   chain M(1/2): stationary free mass 1/3, balance equations: True
+8. Proposition D: the six groups, the table of sections, the reset string, the types
+   elements in G_n for n <= 6; table of sections as closed groups, depth 9: True; types g:P g~:P U:A1 V:A2 t:T t~:T
+   ends of the reset string 010101100 from the six groups: ['g']  shorter reset strings: 0
+   law of the types below g for 11 levels equal to the chain M(0): True
+   remark, n=1: elements in G_m for m <= 6: True; types for 11 levels as stated, share 2/5: True
+   remark, n=2: elements in G_m for m <= 6: True; types for 11 levels as stated, share 1/3: True
+   remark, n=3: elements in G_m for m <= 6: True; types for 11 levels as stated, share 2/7: True
+   remark, n=4: elements in G_m for m <= 6: True; types for 11 levels as stated, share 1/4: True
