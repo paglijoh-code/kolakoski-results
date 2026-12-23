@@ -1,8 +1,15 @@
 1. Types of the lifts of cyclic words (solved on the cycle, not by parity)
    letters 1,2: 127 primitive cyclic words of length <= 9, 5 levels down; transitions A1>T A2>P P>A1 P>A2 T>P T>T | as in (1): True
    letters 1,8: 14 primitive cyclic words of length <= 5, 3 levels down; transitions A1>T A2>P P>A1 P>A2 T>P T>T | as in (1): True
-2. The letter band: sums r1+r3+r5 for five consecutive runs without 111, 222 in two derivatives
-   sums [4, 5]  shares of a letter in six runs: 4/9 to 5/9
+2. Lemma 4 and the equations behind (6b)
+   24480 pieces: largest value of |I| - |y|/2 + |v| for a fourth derivative of length 1, 2, ..., 8: 5/2 5/2 7/2 7/2 7/2 7/2 7/2 7/2
+   f(0.0468) < 0.0468, exactly: True  f(d) < d on a grid of [0.0468, 1/3]: True
+   word 12: |z| <= B and the equations hold on levels 4 to 9: True
+   word 112: |z| <= B and the equations hold on levels 4 to 9: True
+   word 122: |z| <= B and the equations hold on levels 4 to 9: True
+   word 1121221: |z| <= B and the equations hold on levels 4 to 9: True
+   word 2112122122: |z| <= B and the equations hold on levels 4 to 9: True
+   coefficient 5/2 - 1/162 = 202/81 ; terms of (6b) for M(0), mean letters 3/2: 404/405 + 1/405 + 0
 3. Theorem B(a): a uniform element of G_n, fair column; law of the types against the chain M(1/2)
    n=1: |G_n| = 2, mean number of free levels 1/2, equal laws: True
    n=2: |G_n| = 4, mean number of free levels 3/4, equal laws: True
@@ -20,10 +27,11 @@
 6. Lemma 2 in the finite group: pairs of elements of G_5 that keep the first bit
    1552 pairs with a first half of type A1; its lift has type P for 768; of these without type 0 below: 0
 7. Constants
-   bound 1/(2 + e/3) for the least mean letter e: e=4/3: 9/22  13/9: 27/67  1.49995: 0.4000027  3/2: 2/5
+   bound 1/(2 + e/3) for the least mean letter e: e=4/3: 9/22  13/9: 27/67  1.4766: 0.4012519  1.49995: 0.4000027  3/2: 2/5
+   b = 81/202 : locked mass 0.599010, h_back >= 0.598905 bits = 0.415129 nats, b/log2(3/2) = 0.685497, log2(3/2) - b = 0.183972
    b = 27/67  : locked mass 0.597015, h_back >= 0.596424 bits = 0.413410 nats, b/log2(3/2) = 0.688908, log2(3/2) - b = 0.181977
    b = 0.40001: locked mass 0.599990, h_back >= 0.599990 bits = 0.415881 nats, b/log2(3/2) = 0.683822, log2(3/2) - b = 0.184953
-   0.689*log2(3/2) = 0.403039 > 27/67 = 0.402985: True
+   0.686*log2(3/2) = 0.401284 > 81/202 = 0.400990: True  0.58496 - 0.1839 > 81/202: True
    chain M(0): stationary free mass 2/5, balance equations: True
    chain M(1/2): stationary free mass 1/3, balance equations: True
 8. Proposition D: the six groups, the table of sections, the reset string, the types

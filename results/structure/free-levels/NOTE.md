@@ -2,9 +2,11 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Dekking's law is a shift-invariant probability on the two-sided sequences of 1s and 2s whose run lengths can be taken again and again. Whether it is ergodic is open. Let 𝔟 be the mass of its ergodic components that are invariant under exchange of 1 and 2. If the law is ergodic, 𝔟 = 1. We prove that otherwise 𝔟 ≤ 27/67 = 0.4029…, by hand, and 𝔟 ≤ 0.40001 with a computer-assisted bound for letter frequencies. So any proof that 𝔟 > 27/67 would prove ergodicity; before, 1/2 was needed. This lowers the thresholds in several of our criteria. The method stops near 2/5: there are finite words whose repeated expansions, to any given depth, have all the properties used and the shares 1/3 or 2/5. A stationary process of groups driven by independent bits also has the share 2/5. We decide neither ergodicity nor whether 𝔟 > 0. Nothing follows for the Kolakoski sequence.
+*Version 1.1. The bound by hand is now 81/202 = 0.4009… (version 1: 27/67 = 0.4029…). The title keeps the older bound, which stays true. See `CHANGELOG.md`.*
 
-**Status.** Theorem A(a), (b), (d), Theorem B and Propositions C and D are proved by hand, from the results of our earlier notes that are named where they are used. Theorem A(c), Remark 2 in Section 4 and the second numbers in Section 5 are computer-assisted, through [DB, Theorem C] and [DZ, Theorem 23]. *Reading.* One independent blind AI referee read the complete text (Section 6.5 and the passages on it in a second reading), rebuilt the proofs, compared the cited statements with their sources and tested the finite statements with separate programs; no gap was found in the proofs of the theorems, lemmas and propositions. These parts had no other independent reader: Lemma 4 for all laws on X and with it the step from 9/22 to 27/67; Step 1 of the proof of Lemma 2; Remark 2 in Section 4; Theorem B in the form with types; the proof of Proposition C; the remark on the letters 1 and 8. The other parts of Theorem A, Theorem B for free and locked levels, and the construction of Proposition D had been checked before by other AI readers. That construction was found by a second AI research assistant. The last sentences of the remark in Section 6.5 were reworded after the second reading.
+**Abstract.** Dekking's law is a shift-invariant probability on the two-sided sequences of 1s and 2s whose run lengths can be taken again and again. Whether it is ergodic is open. Let 𝔟 be the mass of its ergodic components that are invariant under exchange of 1 and 2. If the law is ergodic, 𝔟 = 1. We prove that otherwise 𝔟 ≤ 81/202 = 0.4009…, by hand, and 𝔟 ≤ 0.40001 with a computer-assisted bound for letter frequencies. So any proof that 𝔟 > 81/202 would prove ergodicity; before, 1/2 was needed. This lowers the thresholds in several of our criteria. The method stops near 2/5: there are finite words whose repeated expansions, to any given depth, have all the properties used and the shares 1/3 or 2/5. A stationary process of groups driven by independent bits also has the share 2/5. We decide neither ergodicity nor whether 𝔟 > 0. Nothing follows for the Kolakoski sequence.
+
+**Status.** Theorem A(a), (b), (d), Theorem B and Propositions C and D are proved by hand, from the results of our earlier notes that are named where they are used. Theorem A(c), Remark 2 in Section 4 and the second numbers in Section 5 are computer-assisted, through [DB, Theorem C] and [DZ, Theorem 23]. *Reading.* One independent blind AI referee read the complete text (Section 6.5 and the passages on it in a second reading), rebuilt the proofs, compared the cited statements with their sources and tested the finite statements with separate programs; no gap was found in the proofs of the theorems, lemmas and propositions. These parts had no other independent reader: the former Lemma 4 for all laws on X and with it the step from 9/22 to 27/67 (version 1; replaced in version 1.1); Step 1 of the proof of Lemma 2; Remark 2 in Section 4; Theorem B in the form with types; the proof of Proposition C; the remark on the letters 1 and 8. The other parts of Theorem A, Theorem B for free and locked levels, and the construction of Proposition D had been checked before by other AI readers. That construction was found by a second AI research assistant. The last sentences of the remark in Section 6.5 were reworded after the second reading. *Version 1.1.* The proof of 𝔟 ≤ 81/202 was found by a further AI research assistant working in parallel (not the one of Proposition D). One other AI reader rebuilt each step, found no error and wrote the text of Lemma 4 and of the proof of (b) that is printed here, apart from changes of notation. The other changes of version 1.1 follow from this bound. An independent blind AI referee then read all changes of version 1.1 and what they rest on, rebuilt Lemma 4, (6a), (6b) and the numbers of Section 5 before comparing, and tested them with a separate program; no gap was found. This referee corrected the comparison with Chvátal's bounds in Section 9 and one reference in the proof of (b); these corrections were not read again.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -51,13 +53,13 @@ The last column is part of Lemma 1. C exchanges A1 and A2 and keeps the other ty
 > P → A1, P → A2, A2 → P, A1 → T, T → P, T → T.  (1)
 >
 > So type 0 does not occur, and A1 → P does not occur.
-> (b) 𝔟 ≤ 27/67 = 0.40298….
+> (b) 𝔟 ≤ 81/202 = 0.40099….
 > (c) 𝔟 ≤ 0.40001 (computer-assisted, through [DB, Theorem C]).
 > (d) If in ν-almost every sequence the letter 2 has the frequency 1/2, then 𝔟 ≤ 2/5.
 
-So 𝔟 = 1 if ν is ergodic, and 𝔟 ∈ [0, 27/67] if it is not. **We do not know which case holds, and we do not know whether 𝔟 > 0.** If 𝔟 > 0, a balanced ergodic law exists; this is weaker than ergodicity of ν.
+So 𝔟 = 1 if ν is ergodic, and 𝔟 ∈ [0, 81/202] if it is not. **We do not know which case holds, and we do not know whether 𝔟 > 0.** If 𝔟 > 0, a balanced ergodic law exists; this is weaker than ergodicity of ν.
 
-The proof takes one page once the types are known. It is a balance of masses between the types in (1). Section 5 lists what changes in our earlier criteria.
+The proof takes one page once the types are known. It is a balance of masses between the types in (1), for (b) together with a bound for the letters that uses three derivatives. Section 5 lists what changes in our earlier criteria.
 
 **The limit of the method.** For 0 ≤ r < 1 let 𝓜(r) be the Markov chain on the types A1, A2, P, T with the steps
 
@@ -144,9 +146,19 @@ This is (Q). By Lemma 1(a) ξ has type T, a contradiction. ∎
 
 ## 4. Proof of Theorem A
 
-**Lemma 4 (letter band).** Every law μ on X has e(μ) ∈ [13/9, 14/9].
+**Lemma 4 (letter band).** For an ergodic law ξ on X put z(ξ) = 2e(ξ) − 3 and e_j = e(D_*^jξ). Then
 
-*Proof* (as for [LL, (1.4)], which is stated for the Kolakoski sequence). Let x ∈ X. No x ∈ X contains 111 or 222, as Δx has only the letters 1 and 2. Take six consecutive complete runs of x with lengths r₁, …, r₆. Suppose that r₁ = r₃ = r₅. Then r₂ and r₄ are different from this number, since Δx contains neither 111 nor 222. So r₂, r₃, r₄ are three consecutive runs of length 1 of Δx, and Δ²x contains 111, which is impossible. So r₁ + r₃ + r₅ is 4 or 5. In the same way r₂ + r₄ + r₆ is 4 or 5. The runs 1, 3, 5 have one letter and the runs 2, 4, 6 the other. So each letter has a share between 4/9 and 5/9 in these six runs. Cut x into groups of six runs, and use Birkhoff's theorem for the ergodic components of μ. ∎
+|z(ξ)| ≤ B(ξ) := 1/(2e₁) − 1/(e₁e₂e₃).
+
+Hence under every law on X each letter has a frequency between 0.4766 and 0.5234, and the mean letter lies in (1.4766, 1.5234).
+
+*Proof.* Let x be typical for ξ, y = Δx, w = Δy, v = Δw. Take a long interval of x and the corresponding intervals of y, w, v; all equations hold up to bounded errors. Let I be the number of 2s minus the number of 1s in x. Then ±I = Σ(−1)^i y_i = Σ(−1)^i(y_i − 3/2). Runs of length 2 in y cancel, and each run of length 1 leaves ±½. So 2I is a sum of signs, one for each letter 1 of w. If k letters 2 stand between two consecutive 1s of w, the places in y differ by 2k + 1, and the letters of y there are equal if and only if k is odd. So the sign changes if and only if k = 1, as w does not contain 222. Two consecutive changes have at least two signs between them, since otherwise w contains 12121 and v contains 111. So with M changes each sign occurs at least M times, and 2|I| ≤ #₁(w) − 2M. The number of runs of 2s in w is |v|/2, and M of them have length 1, so #₂(w) = |v| − M. With #₁(w) + 2#₂(w) = |y| this gives
+
+|I| ≤ |y|/2 − |v|.
+
+Divide by |x|: the quotients |x|/|y|, |y|/|w|, |w|/|v| tend to e₁, e₂, e₃.
+
+Let d be the supremum of |z(ξ)| over the ergodic laws on X. As there is no 111 and no 222, d ≤ 1/3. All e_j lie in [(3 − d)/2, (3 + d)/2], so d ≤ f(d) := (1 − 8/(3 + d)²)/(3 − d). On [0, 1/3] we have 0 < f′ < 1, and f(0.0468) < 0.0468. So d < 0.0468. For other laws use the ergodic decomposition. ∎
 
 *Proof of Theorem A(a).* Let ν be not ergodic. Type 0 has π-mass 0 by Lemma 3. Let N be the set of ergodic laws η of type A1 whose lift has type P. If η ∈ N, then by Lemma 2 η or C_*η has a 2-step lift of type 0. By Lemma 3 and the invariance of π under C, π(N) = 0. So σ(N) = 0. All other pairs that are not in (1) are excluded by Lemma 1. ∎
 
@@ -164,44 +176,62 @@ This is (Q). By Lemma 1(a) ξ has type T, a contradiction. ∎
 
 𝔟 ≤ 1/(2 + e₀/3).  (6)
 
-By Lemma 4 we can take e₀ = 13/9, and (6) is 27/67.
-
 (c) By [DB, Theorem C], which is computer-assisted, in every finite smooth word w the numbers of 2s and 1s differ by at most 10⁻⁴·|w| + 2769. So by Birkhoff's theorem every law on X has a mean letter in [1.49995, 1.50005]. With e₀ = 1.49995, (6) is 𝔟 ≤ 0.4000027.
 
-(d) In this case e(ξ) = 3/2 for π-almost every ξ. Take e₀ = 3/2 in (6). ∎
+(d) In this case e(ξ) = 3/2 for π-almost every ξ. Take e₀ = 3/2 in (6).
+
+(b) All integrals are against π. For a function f of ergodic laws put Jf(ξ) = f(D_*ξ)/e(D_*ξ), and let 1 also stand for the constant function. So B = J1/2 − J³1. **[change of law: from σ to π]** D_* maps π to σ = (e/q)π, so for every Borel set E of ergodic laws
+
+∫_{D_*⁻¹E} Jf = (1/q)∫_E f.  (6a)
+
+Let F = A1 ∪ A2, let U be the set of the laws ξ such that ξ and D_*ξ have type T, and τ = π(U). U is invariant under C, so σ(U) = τ. By (1), up to null sets, D_*⁻¹P = F, D_*⁻¹(A2 ∪ T) = P ∪ U and T = D_*⁻¹A1 ∪ U, where P ∪ U and D_*⁻¹A1 ∪ U are disjoint unions. By (M2) π(P) = σ(P) = 𝔟, and π(A1) = π(A2) = 𝔟/2. J1 is invariant under C, so by (6a) ∫_{A1} J1 = ∫_{A2} J1 = 𝔟/(2q), and
+
+∫_F J³1 = (1/q)∫_P J²1 = (1/q²)∫_{A2∪T} J1 − (1/q)∫_U J²1, ∫_{A2∪T} J1 = 𝔟/q + ∫_U J1.
+
+So ∫_F B = 𝔟/(2q) − 𝔟/q³ + W = 𝔟/27 + W with W = ∫_U ((J²1)/q − (J1)/q²) ≤ τ/q. As B is invariant under C, ∫_{A1} B = 𝔟/54 + W/2. On the other hand T = D_*⁻¹A1 ∪ U gives
+
+1 − 2𝔟 = σ(T) = σ(A1) + τ = 𝔟/2 + ⅓∫_{A1} z + τ.
+
+Together
+
+1 = (202/81)𝔟 + ⅓∫_{A1} (B + z) + (τ − W/6).  (6b)
+
+The second term is ≥ 0 by Lemma 4, and the third is ≥ 8τ/9 ≥ 0. ∎
 
 *Remarks.* 1. The exact form of (5) is σ(T) = σ(A1) + P(Ξ₂ and Ξ₁ have type T). So 𝔟 can be close to the bound in (d) only if T is almost always followed by P.
 
 2. *Another form of (c).* Let δ = log 2 − d ≥ 0 be the constant in [DL, Corollary 7.5(c)], where d is the dimension of the orientation law. (That law is called ν in [DL]; it is not our ν.) By that corollary the π-mean of z(ξ)² is at most 18δ, where z(ξ) = 2ξ[2] − 1 = 2e(ξ) − 3. As z changes its sign under C, the Cauchy–Schwarz inequality gives |∫_{A1} z dπ| ≤ ½∫_{free}|z| dπ ≤ ½(18δ𝔟)^{1/2}. As e/q = 1 + z/3, (5) becomes (5/2)𝔟 ≤ 1 + (δ𝔟/2)^{1/2}. With δ < 3.48·10⁻¹⁰ [DZ, Theorem 23] (computer-assisted) this is 𝔟 < 0.400004. This uses no letter bound for all laws on X.
 
-3. With the trivial bound e₀ = 4/3 (three consecutive letters contain a 2) formula (6) gives 9/22 = 0.4090….
+3. In the proof of (b), Lemma 4 is used only through B + z ≥ 0. With the letter band e₀ = 13/9 of [LL, (1.4)] formula (6) gives 27/67, the bound of version 1. With the band of Lemma 4 alone it gives 0.40125…, so the averaging in (6b) is needed for 81/202. With the trivial bound e₀ = 4/3 (three consecutive letters contain a 2) it gives 9/22 = 0.4090….
+
+4. By (6b), 𝔟 ≤ 2/5 would follow if the last two terms were together at least 1/405. We do not know this. For the chain 𝓜(0) with all mean letters equal to 3/2 they are together exactly 1/405.
 
 ## 5. What changes in earlier criteria
 
-Our notes [IG], [DL] and [SR] contain statements of the form "if ν is not ergodic, then …" and "if …, then ν is ergodic", which use non-ergodicity only through 𝔟 < 1/2. In each of them the condition 𝔟 ≥ 1/2 can be replaced by 𝔟 > 27/67. We use log₂(3/2) = 0.58496….
+Our notes [IG], [DL] and [SR] contain statements of the form "if ν is not ergodic, then …" and "if …, then ν is ergodic", which use non-ergodicity only through 𝔟 < 1/2. In each of them the condition 𝔟 ≥ 1/2 can be replaced by 𝔟 > 81/202. (Later versions of [IG], [DL], [SR] and [SH] quote the bound 27/67 of version 1. In each place 81/202 can be put in its stead, with the numbers below.) "Before" refers to the values from 𝔟 < 1/2. We use log₂(3/2) = 0.58496….
 
 > **Corollary 1.** Suppose that ν is not ergodic.
-> (a) The locked components of ν have mass at least 40/67 = 0.597….
-> (b) Let I(n) be the mutual information, in bits, between the first n levels of the address of a site drawn from ν and its ergodic component [IG, Theorem B]. Then lim I(n)/n ≥ (40/67)·h₂(13/27) > 0.5964, with h₂ the binary entropy (0.4955 in [IG]).
-> (c) Draw x from ν. The frequency with which the window x_{−n}…x_n occurs in x is n^{−κ+o(1)} with a constant κ < 1.6890 (1.8548 in [DL]).
+> (a) The locked components of ν have mass at least 121/202 = 0.599….
+> (b) Let I(n) be the mutual information, in bits, between the first n levels of the address of a site drawn from ν and its ergodic component [IG, Theorem B]. Then lim I(n)/n ≥ (121/202)·h₂(0.4922) > 0.5989, with h₂ the binary entropy (before: 0.4955).
+> (c) Draw x from ν. The frequency with which the window x_{−n}…x_n occurs in x is n^{−κ+o(1)} with a constant κ < 1.6855 (before: 1.8548).
 > With Theorem A(c) the numbers are 0.59999, 0.5999 and 1.6839.
 
-*Proof.* (a) This mass is 1 − π(free) = 1 − 𝔟. (b) By [IG, Theorem B] the limit is ∫h₂((1 + μ_η[2])/3) dσ(η) over the locked laws η, where μ_η is a lift of η. The number (1 + μ_η[2])/3 = e(μ_η)/3 lies in [13/27, 14/27] by Lemma 4, and σ(locked) = 1 − 𝔟. (c) By [DL, Theorem 7.2 and Corollary 7.5], κ = 1 + 𝔟·log 2/γ with a constant γ ≥ log(3/2). So κ ≤ 1 + (27/67)/0.58496… = 1.68890…. The last line is the same with 0.40001 and [1.49995, 1.50005]. ∎
+*Proof.* (a) This mass is 1 − π(free) = 1 − 𝔟. (b) By [IG, Theorem B] the limit is ∫h₂((1 + μ_η[2])/3) dσ(η) over the locked laws η, where μ_η is a lift of η. The number (1 + μ_η[2])/3 = e(μ_η)/3 lies in [0.4922, 0.5078] by Lemma 4, and σ(locked) = 1 − 𝔟. (c) By [DL, Theorem 7.2 and Corollary 7.5], κ = 1 + 𝔟·log 2/γ with a constant γ ≥ log(3/2). So κ ≤ 1 + (81/202)/0.58496… = 1.68549…. The last line is the same with 0.40001 and [1.49995, 1.50005]. ∎
 
 The notation in (a)–(c) of the next corollary is that of [SR]; it is not used elsewhere in this note.
 
 > **Corollary 2.** Each of the following conditions implies that ν is ergodic, and that in ν-almost every sequence both letters have frequency 1/2. None of them is proved.
-> (a) *Entropy in tiles.* In [SR, Corollary 7(b)]: 𝔼_{P_{H(n)}} Ent_n(t) ≥ cn for infinitely many n, with one constant c > 27/67 (before: c = 1/2).
-> (b) *Halves of a cell.* In [SR, Corollary D(c)]: liminf S_n < 0.1819 (before: 0.0849).
-> (c) *A type that occurs once.* For some θ ≥ 0.689 the probability that the n-type of a site drawn from ν occurs only once in its cell of height n + ⌈θn⌉ does not tend to 0 as n → ∞ (before: θ = 1, [SR, Corollary R(d)]).
-> (d) *Late returns.* For x drawn from ν, with positive probability the window x_{−n}…x_n returns only after more than n^{1.689} places, for infinitely many n (before: n^{1.8548}, [DL, Theorem 8.1]).
-> (e) *Different words.* In a sequence drawn from ν, the words of length n that start at ⌈n^{1.689}⌉ consecutive places contain on average at least a fixed positive share of different words, for infinitely many n (before: n^{1.855}, [DL, Corollary 8.6(a)]).
+> (a) *Entropy in tiles.* In [SR, Corollary 7(b)]: 𝔼_{P_{H(n)}} Ent_n(t) ≥ cn for infinitely many n, with one constant c > 81/202 (before: c = 1/2).
+> (b) *Halves of a cell.* In [SR, Corollary D(c)]: liminf S_n < 0.1839 (before: 0.0849).
+> (c) *A type that occurs once.* For some θ ≥ 0.686 the probability that the n-type of a site drawn from ν occurs only once in its cell of height n + ⌈θn⌉ does not tend to 0 as n → ∞ (before: θ = 1, [SR, Corollary R(d)]).
+> (d) *Late returns.* For x drawn from ν, with positive probability the window x_{−n}…x_n returns only after more than n^{1.686} places, for infinitely many n (before: n^{1.8548}, [DL, Theorem 8.1]).
+> (e) *Different words.* In a sequence drawn from ν, the words of length n that start at ⌈n^{1.686}⌉ consecutive places contain on average at least a fixed positive share of different words, for infinitely many n (before: n^{1.855}, [DL, Corollary 8.6(a)]).
 
-*Proof.* By Theorem A(b) it is enough that 𝔟 > 27/67. Then ν is ergodic, it is invariant under C, and the frequencies follow from Birkhoff's theorem. (a) 𝔟 ≥ c by [SR, Corollary 7(a)]. (b) 𝔟 ≥ log₂(3/2) − liminf S_n > 0.58496 − 0.1819 > 27/67 by [SR, Corollary D(c)]. (c) 𝔟 ≥ θ·log₂(3/2) ≥ 0.40303 by [SR, Corollary R(d)]. (d), (e) With ε = 0.689, 𝔟 ≥ εγ/log 2 ≥ 0.40303 by [DL, Theorem 8.1(c) and Corollary 8.6(a)]. ∎
+*Proof.* By Theorem A(b) it is enough that 𝔟 > 81/202. Then ν is ergodic, it is invariant under C, and the frequencies follow from Birkhoff's theorem. (a) 𝔟 ≥ c by [SR, Corollary 7(a)]. (b) 𝔟 ≥ log₂(3/2) − liminf S_n > 0.58496 − 0.1839 > 81/202 by [SR, Corollary D(c)]. (c) 𝔟 ≥ θ·log₂(3/2) ≥ 0.40128 by [SR, Corollary R(d)]. (d), (e) With ε = 0.686, 𝔟 ≥ εγ/log 2 ≥ 0.40128 by [DL, Theorem 8.1(c) and Corollary 8.6(a)]. ∎
 
-With Theorem A(c) one can take c > 0.40001 in (a), 0.1849 in (b), and 0.684 in place of 0.689 in (c), (d) and (e).
+With Theorem A(c) one can take c > 0.40001 in (a), 0.1849 in (b), and 0.684 in place of 0.686 in (c), (d) and (e).
 
-*Not changed.* A positive lower bound for 𝔟 that is below 27/67 still gives only the existence of a balanced ergodic law. The exponent 1.855 in [DZ, Theorems 5 and 6] belongs to another law, on histories of minimal subshifts. Lemma 3 is not available there.
+*Not changed.* A positive lower bound for 𝔟 that is below 81/202 still gives only the existence of a balanced ergodic law. The exponent 1.855 in [DZ, Theorems 5 and 6] belongs to another law, on histories of minimal subshifts. Lemma 3 is not available there.
 
 ## 6. The limit of the method
 
@@ -358,6 +388,7 @@ In Theorem B(b) and Proposition C the element or the word at the top is chosen b
 | Theorem A(a), σ(P), σ(T), left side of (5) | σ: the component of Δⁱx, i ≥ 1. Density e(ξ)/q against π |
 | π(A1) = 𝔟/2 | π. Under σ this is not claimed |
 | Lemma 4, Theorem A(c) | every law on X, worst case |
+| (6a), (6b) | integrals against π; the masses of T and A1 in the last step against σ |
 | Theorem B(a) | Haar measure for g, an independent fair column |
 | Theorem B(b), Proposition C | one fixed element, a fair column |
 | Proposition D | independent fair bits, one for each level i ∈ ℤ |
@@ -370,20 +401,20 @@ A fair column is not the column of a site drawn from ν. For a site the letter 2
 - Nothing here concerns the Kolakoski sequence K: neither the frequency of 2s, nor which smooth words occur in it. K is one sequence, and no statement for almost all sequences drawn from ν applies to it.
 - If ν is ergodic, Theorem A is empty.
 - *Letters 1 and 3.* Every ergodic law on the smooth sequences over {1,3} has the eigenvalue −1 [OD, Proposition 8]. So no ergodic law is balanced, and 𝔟 = 0 for the analogous law. The table of Section 1 needs one odd and one even letter and does not apply.
-- *Letters 1 and 8.* Lemmas 1 and 2 hold with the same proofs if 2 is replaced by an even letter: in Step 1 of Lemma 2 for the letters 1 and b, b even, a run of b letters 1 gives the product (−1)^{b/2} in place of −1, and this constant drops out in Step 3. Lemmas 3 and 4 were not checked for {1,8}, so Theorem A is not claimed there.
+- *Letters 1 and 8.* Lemmas 1 and 2 hold with the same proofs if 2 is replaced by an even letter: in Step 1 of Lemma 2 for the letters 1 and b, b even, a run of b letters 1 gives the product (−1)^{b/2} in place of −1, and this constant drops out in Step 3. Lemma 3 was not checked for {1,8}, and the proof of Lemma 4 uses that the runs have length 1 or 2. So Theorem A is not claimed there.
 
 ## 9. Earlier work
 
-*Our notes.* The types, Lemma 1 and the statements quoted in Section 3 are from [SH]. There A1 → T is proved for all laws on X under a hypothesis that is open [SH, Corollary 4.6]; Theorem A(a) says that it holds for almost every component of ν if ν is not ergodic. The laws π and σ and the bound 𝔟 < 1/2 are from [IG]. The letter band 13/9 is from [LL]. The homomorphisms and the group of sections in Section 6.1 are from [RE]. The conditional laws in Section 6.2 are close to the type-conditioned law of [RE, Section 11].
+*Our notes.* The types, Lemma 1 and the statements quoted in Section 3 are from [SH]. There A1 → T is proved for all laws on X under a hypothesis that is open [SH, Corollary 4.6]; Theorem A(a) says that it holds for almost every component of ν if ν is not ergodic. The laws π and σ and the bound 𝔟 < 1/2 are from [IG]. The letter band 13/9 in Remark 3 of Section 4 is from [LL]. The proof of Theorem A(b) in version 1.1, with the cancellation argument of Lemma 4, is by a further AI research assistant; see the status paragraph. The homomorphisms and the group of sections in Section 6.1 are from [RE]. The conditional laws in Section 6.2 are close to the type-conditioned law of [RE, Section 11].
 
-*Literature.* Dekking's law is from [De]. Lifts of an ergodic law to a two-point extension, and coboundaries as the test for ergodicity, are standard. The groups G_n are MacAulay's [Mac]. A cycle of a tree automorphism whose length doubles at every further level is called stable in work on arboreal Galois groups that goes back to Boston and Jones, where the share of the vertices in stable cycles is studied; see the introduction of [EK]. Our free levels are the levels at which the length of a cycle doubles. By (8) no element of P_∞ has a stable cycle. We did not find Theorem A, Theorem B or a bound for the mass of invariant components of this kind. We searched our own notes, a bibliography of the Kolakoski literature and, briefly, the web; MathSciNet and zbMATH were not searched.
+*Literature.* Dekking's law is from [De]. For the share of a letter in smooth words the bound 0.5234 of Lemma 4 is weaker than Chvátal's bounds [Ch]. They are the largest shares of a letter on a cycle of finite graphs and need a computation: 64/123 = 0.5203… at depth 8 (see [PC, Sections 1 and 5]), and 0.50084 at depth 22, his best value. [DB, Theorem C] is stronger still. We made no search for the inequality of Lemma 4 outside our own notes. Lifts of an ergodic law to a two-point extension, and coboundaries as the test for ergodicity, are standard. The groups G_n are MacAulay's [Mac]. A cycle of a tree automorphism whose length doubles at every further level is called stable in work on arboreal Galois groups that goes back to Boston and Jones, where the share of the vertices in stable cycles is studied; see the introduction of [EK]. Our free levels are the levels at which the length of a cycle doubles. By (8) no element of P_∞ has a stable cycle. We did not find Theorem A, Theorem B or a bound for the mass of invariant components of this kind. We searched our own notes, a bibliography of the Kolakoski literature and, briefly, the web; MathSciNet and zbMATH were not searched.
 
 ## 10. Checks
 
 `check.sh` runs `code/check.py` (Python 3, standard library, about a second) and compares the output with `expected/`. No proof depends on it. It tests, in exact arithmetic except for the logarithms in item 7:
 
 1. the types of the lifts of all cyclic words of length at most 9 over {1,2}, five levels down, with coboundaries solved on the cycle; also (Q), and {1,8} for short words;
-2. the sums in Lemma 4;
+2. the inequality |I| ≤ |y|/2 − |v| + 7/2 for Lemma 4 on pieces of smooth words; |z| ≤ B, (6a) and the equations that lead to (6b), written level by level, on the lifts of five cyclic words;
 3. Theorem B(a): the law of the first n types for all elements of G_n, n ≤ 6;
 4. Theorem B(b): the elements of the proof, built by its recursion, for n ≤ 11;
 5. Proposition C for one word of 44 letters, six levels, by real expansion;
@@ -395,6 +426,7 @@ Periodic sequences are not smooth and never have type 0. So item 1 does not test
 
 ## References
 
+- [Ch] V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993.
 - [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, version 2, this repository, [density/density-bound](../../density/density-bound/NOTE.md).
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125.
 - [DL] J. Paglino, *The size of windows under Dekking's law on smooth words*, this repository, [measures/dekking-law](../../measures/dekking-law/NOTE.md).
@@ -404,6 +436,7 @@ Periodic sequences are not smooth and never have type 0. So item 1 does not test
 - [LL] J. Paglino, *Limit laws of the Kolakoski sequence and its minimal subsystems*, this repository, [structure/limit-laws](../limit-laws/NOTE.md).
 - [Mac] N. MacAulay, *Group theory of the Kolakoski sequence*, arXiv:2605.14234 (preprint).
 - [OD] J. Paglino, *Letter frequency exactly 1/2, or a 2-adic odometer under every ergodic law on smooth sequences*, this repository, [structure/odometer-dichotomy](../odometer-dichotomy/NOTE.md).
+- [PC] J. Paglino, *The passage test for smooth words is complete, and the Chvátal–Nilsson values have the same limit*, this repository, [density/passage-complete](../../density/passage-complete/NOTE.md).
 - [RE] J. Paglino, *Random elements of the run-length decoding group*, this repository, [structure/decoding-group-random-elements](../decoding-group-random-elements/NOTE.md).
 - [SH] J. Paglino, *The smooth Kolakoski hull: a discrepancy–irreversibility involution, an exact discrepancy transfer, and the invariant measures*, this repository, [structure/smooth-hull](../smooth-hull/NOTE.md).
 - [SR] J. Paglino, *Without balanced ergodic laws, short words keep returning*, this repository, [structure/short-returns](../short-returns/NOTE.md).

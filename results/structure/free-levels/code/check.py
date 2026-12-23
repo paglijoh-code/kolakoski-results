@@ -98,16 +98,99 @@ for a, b, length, depth in ((1, 2, 9, 5), (1, 8, 5, 3)):
     print(f"   letters {a},{b}: {words} primitive cyclic words of length <= {length}, {depth} levels down;",
           "transitions", " ".join(f"{s}>{t}" for s, t in sorted(seen)), "| as in (1):", set(seen) == allowed)
 
-print("2. The letter band: sums r1+r3+r5 for five consecutive runs without 111, 222 in two derivatives")
-sums = set()
-for r in product((1, 2), repeat=5):
-    if any(r[i] == r[i + 1] == r[i + 2] for i in range(3)):
-        continue
-    if all(r[i] != r[i + 1] for i in range(4)):     # r2, r3, r4 are single runs: 111 one row up
-        continue
-    sums.add(r[0] + r[2] + r[4])
-shares = [Fr(x, x + y) for x in sums for y in sums]
-print("   sums", sorted(sums), " shares of a letter in six runs:", min(shares), "to", max(shares))
+print("2. Lemma 4 and the equations behind (6b)")
+
+
+def runs(w):
+    out = []
+    for i, a in enumerate(w):
+        if i and w[i - 1] == a:
+            out[-1] += 1
+        else:
+            out.append(1)
+    return out
+
+
+worst, pieces = {}, 0
+for n in range(1, 9):
+    for u in product((1, 2), repeat=n):         # u is the fourth derivative
+        for col in product((1, 2), repeat=4):
+            rows = [u]
+            for a in col:
+                rows.append(expand(rows[-1], a, 1, 2))
+            x = rows[-1]
+            for s, t in ((0, len(x)), (len(x) // 3, len(x)), (len(x) // 5, len(x) - len(x) // 4)):
+                piece = x[s:t]                  # its runs are counted with the cut runs at the ends
+                if not piece:
+                    continue
+                y = runs(piece)
+                v = runs(runs(y))
+                pieces += 1
+                worst[n] = max(worst.get(n, Fr(-99)), abs(Fr(2 * sum(piece) - 3 * len(piece))) - Fr(len(y), 2) + len(v))
+print(f"   {pieces} pieces: largest value of |I| - |y|/2 + |v| for a fourth derivative of length 1, 2, ..., 8:",
+      " ".join(str(worst[n]) for n in sorted(worst)))
+f = lambda d: (1 - 8 / (3 + d) ** 2) / (3 - d)
+print("   f(0.0468) < 0.0468, exactly:", f(Fr(117, 2500)) < Fr(117, 2500), " f(d) < d on a grid of [0.0468, 1/3]:",
+      all(f(Fr(k, 10000)) < Fr(k, 10000) for k in range(468, 3334)))
+
+
+def parity_type(w):
+    a, b = w.count(1) % 2, w.count(2) % 2
+    return {(0, 0): "T", (1, 1): "P", (0, 1): "A1", (1, 0): "A2"}[(a, b)]
+
+
+def tree(V, depth):
+    """levels of (word, type, mean letters of the word and of the rows above it, pi, sigma)"""
+    q = Fr(3, 2)
+    top = [V, tuple(3 - a for a in V)]
+    level = [(w, parity_type(w), (Fr(sum(w), len(w)),), HALF, Fr(sum(w), len(w)) / q * HALF) for w in top]
+    out = [level]
+    for _ in range(depth):
+        nxt = []
+        for w, t, e, _, sig, *_ in level:
+            ls = lifts(w)
+            for z in ls:
+                m = Fr(sum(z), len(z))
+                nxt.append((z, parity_type(z), (m,) + e, sig / len(ls), sig / len(ls) * m / q, t))
+        level = nxt
+        out.append(level)
+    return out
+
+
+def J(e, k):
+    """the function J^k 1 at a law whose rows have the mean letters e[0], e[1], ..."""
+    r = Fr(1)
+    for a in e[1:k + 1]:
+        r /= a
+    return r
+
+
+q = Fr(3, 2)
+for V in ((1, 2), (1, 1, 2), (1, 2, 2), (1, 1, 2, 1, 2, 2, 1), (2, 1, 1, 2, 1, 2, 2, 1, 2, 2)):
+    lev = tree(V, 9)
+    ok = True
+    for i in range(4, 10):                      # level i has at least four rows above it
+        L, L1, L2 = lev[i], lev[i - 1], lev[i - 2]
+        bb = [J(r[2], 1) / 2 - J(r[2], 3) for r in L]
+        ok &= sum(r[3] for r in L) == 1 == sum(r[4] for r in L)
+        ok &= all(abs(2 * r[2][0] - 3) <= b for r, b in zip(L, bb))
+        F = sum(r[3] * b for r, b in zip(L, bb) if r[1][0] == "A")
+        first = sum(r[3] * J(r[2], 1) for r in L if r[1][0] == "A")
+        third = sum(r[3] * J(r[2], 3) for r in L if r[1][0] == "A")
+        ok &= first == sum(r[3] for r in L1 if r[1] == "P") / q
+        ok &= third == sum(r[3] * J(r[2], 2) for r in L1 if r[1] == "P") / q
+        UU = sum(r[3] * J(r[2], 2) for r in L1 if r[1] == "T" == r[5])
+        ok &= third == sum(r[3] * J(r[2], 1) for r in L2 if r[1] in ("A2", "T")) / q ** 2 - UU / q
+        ok &= F == first / 2 - third
+        half = sum(r[3] * b for r, b in zip(L, bb) if r[1] == "A1")
+        ok &= 2 * half == F
+        T = sum(r[4] for r in L if r[1] == "T")
+        ok &= T == sum(r[4] for r in L1 if r[1] == "A1") + sum(r[3] for r in L if r[1] == "T" == r[5])
+        ok &= sum(r[4] for r in L if r[1] == "A1") == sum(r[3] * (1 + (2 * r[2][0] - 3) / 3) for r in L if r[1] == "A1")
+    print(f"   word {''.join(map(str, V))}: |z| <= B and the equations hold on levels 4 to 9:", ok)
+b, tau = Fr(2, 5), Fr(0)
+print("   coefficient 5/2 - 1/162 =", Fr(5, 2) - Fr(1, 162), "; terms of (6b) for M(0), mean letters 3/2:",
+      Fr(202, 81) * b, "+", b / 2 * (Fr(1, 3) - Fr(8, 27)) / 3, "+", tau)
 
 
 # ---------------------------------------------------------------- the group
@@ -404,12 +487,13 @@ def bound(e):
 
 L = log2(1.5)
 h2 = lambda t: -t * log2(t) - (1 - t) * log2(1 - t)
-print("   bound 1/(2 + e/3) for the least mean letter e: e=4/3:", bound(Fr(4, 3)), " 13/9:", bound(Fr(13, 9)),
+print("   bound 1/(2 + e/3) for the least mean letter e: e=4/3:", bound(Fr(4, 3)), " 13/9:", bound(Fr(13, 9)), " 1.4766:", f"{float(bound(Fr(14766, 10000))):.7f}",
       " 1.49995:", f"{float(bound(Fr(149995, 100000))):.7f}", " 3/2:", bound(Fr(3, 2)))
-for name, b, lo in (("27/67  ", 27 / 67, 13 / 27), ("0.40001", 0.40001, (1 + 0.49995) / 3)):
+for name, b, lo in (("81/202 ", 81 / 202, 1.4766 / 3), ("27/67  ", 27 / 67, 13 / 27), ("0.40001", 0.40001, (1 + 0.49995) / 3)):
     print(f"   b = {name}: locked mass {1 - b:.6f}, h_back >= {(1 - b) * h2(lo):.6f} bits = {(1 - b) * h2(lo) * log(2):.6f} nats,"
           f" b/log2(3/2) = {b / L:.6f}, log2(3/2) - b = {L - b:.6f}")
-print(f"   0.689*log2(3/2) = {0.689 * L:.6f} > 27/67 = {27 / 67:.6f}:", 0.689 * L > 27 / 67)
+print(f"   0.686*log2(3/2) = {0.686 * L:.6f} > 81/202 = {81 / 202:.6f}:", 0.686 * L > 81 / 202,
+      f" 0.58496 - 0.1839 > 81/202:", 0.58496 - 0.1839 > 81 / 202)
 for r in (Fr(0), HALF):
     b = 1 / (2 + 1 / (2 * (1 - r)))
     pi = {"A1": b / 2, "A2": b / 2, "P": b, "T": 1 - 2 * b}
