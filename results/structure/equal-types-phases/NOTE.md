@@ -2,9 +2,11 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** A two-sided sequence of 1s and 2s is smooth if one can take its sequence of run lengths again and again without leaving the alphabet {1,2}. Cut a large piece of such a sequence into small pieces of height n. How often is the number of runs between two small pieces of the same type not divisible by 4, or by a higher power of 2? Under Dekking's law, the mean share of such pairs in ever larger pieces stays bounded below as n grows if and only if the ergodic components symmetric under exchange of 1 and 2 have positive total mass. This exact criterion is equivalent to the existence of balanced components of positive mass and does not decide it. For every shift-invariant law we compute the limit of the share from eigenvalues and show monotonicity in both heights. Nothing here concerns the Kolakoski sequence K.
+*Version 1.1 (23 December 2026): Section 6 added (Corollary 7, Lemmas 8 and 9). No earlier statement or proof has changed; the later sections have new numbers.*
 
-**Status.** Proved by hand, with results of our notes [OD] and [SR] where cited. Read in full by one independent blind AI referee, who rebuilt the proofs, compared the cited statements with their sources and tested the formulas with a separate program; no gap was found in the results. The repairs asked for, among them one wrong identity in the proof of Proposition 6, are applied and were not read again. Theorem 1 and Corollary 2 had been read before by one AI reader who was not blind; that reader found Lemma M and the formula of Lemma 4. The constant 1/256 in Proposition 6 is due to the blind referee. The tables are exact computations rerun by `check.sh`; no proof depends on them.
+**Abstract.** A two-sided sequence over {1,2} is smooth if one can take its sequence of run lengths again and again without leaving this alphabet. Cut a large piece of such a sequence into small pieces of height n. How often is the number of runs between two small pieces of the same type not divisible by 4? Under Dekking's law, the mean share of such pairs in ever larger pieces stays bounded below as n grows if and only if the ergodic components symmetric under exchange of 1 and 2 have positive total mass; and it tends to 1/2, its largest possible value, if and only if the law is ergodic. Otherwise the limit is at most 0.4727. These exact criteria decide neither question, and a finite table of shares is no proof of ergodicity. For every shift-invariant law we compute the limit from eigenvalues. Nothing here concerns the Kolakoski sequence K.
+
+**Status.** Proved by hand, with results of our notes [OD], [SR] and [FL] where cited. Version 1, that is, everything except Section 6, was read in full by one independent blind AI referee, who rebuilt the proofs, compared the cited statements with their sources and tested the formulas with a separate program; no gap was found in the results. The repairs asked for, among them one wrong identity in the proof of Proposition 6, are applied and were not read again. Section 6, new in version 1.1, was read in a separate reading by one independent blind AI referee, who rebuilt the proofs of Lemmas 8 and 9 and of Corollary 7, compared the quotations from [FL], [SR] and [DB] with their sources and tested the finite steps with separate programs; no gap was found. The repairs asked for in Section 6 concern wording and citations; they are applied and were not read again. The second number in Corollary 7(c) is computer-assisted. Corollary 7 rests on our note [FL]. *Version 1:* Theorem 1 and Corollary 2 had been read before by one AI reader who was not blind; that reader found Lemma M and the formula of Lemma 4. The constant 1/256 in Proposition 6 is due to the blind referee. The tables are exact computations rerun by `check.sh`; no proof depends on them.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -182,7 +184,95 @@ By Theorem 1(a), φ_n(ν′) ≥ φ_{n,n+3}(ν′) for all n, and β₂(ν′) =
 
 The constant is far from sharp; see the second table below.
 
-## 6. Finite values
+## 6. Ergodicity of Dekking's law
+
+In this section q ≥ 2 is again the exponent of the modulus, and the alphabet is {1,2}. We use our note [FL], which studies ν under the assumption that it is not ergodic.
+
+**Notation.** Let Ξ be the ergodic component of a point drawn from ν, π its law, and e(ξ) the mean letter of a law ξ. By [FL, (M1), (M2)] D_*Ξ and D_*²Ξ have the law σ(dξ) = (2e(ξ)/3)·π(dξ), and π is invariant under C. **[law]** So σ and π have the same null sets, and by the definition of B_j
+
+B_j(ν) = σ{θ : θ lacks the eigenvalue e^{2πi/2^j}}.  (6.1)
+
+A function φ = ±1 on X is a *coboundary* for an ergodic law η if g∘S = φg η-almost everywhere for some measurable g = ±1. Let χ₁(y) = −1 if y₀ = 1 and χ₁(y) = 1 if y₀ = 2, and χ₂ = −χ₁. In Corollary 7, Lemma 8 and their proofs the word *type* is used for laws. In Lemma 9 and its proof it means the type of a cell, as in Section 1. A free law has type 0 if neither χ₁ nor χ₂ is a coboundary for it, type A1 if χ₁ is one, and type A2 if χ₂ is one. (Not both, since χ₁χ₂ = −1 is not one.) A locked law has type T if χ₁ and χ₂ are coboundaries for it, and type P otherwise. C exchanges A1 and A2. A lift of θ is an ergodic ξ with D_*ξ = θ; a free law has exactly one.
+
+*If ν is not ergodic*, the following holds.
+
+- (F1) For π-almost every ξ no k-step lift of ξ, k ≥ 0, has type 0 [FL, Lemma 3].
+- (F2) For π-almost every η of type A1 the lift of η has type T [FL, Theorem A(a)].
+- (F3) π(free laws) = 𝔟 [FL, Section 4, proof of (b)]. By (F1) and the symmetry C, π(A1) = 𝔟/2.
+
+Moreover e(ξ) ∈ [13/9, 14/9] for every law ξ on X [FL, Lemma 4]. Put ε₀ = σ(A1) − 𝔟/2. As |2e/3 − 1| ≤ 1/27, we have |ε₀| ≤ 𝔟/54 and σ(A1) ≥ (13/27)𝔟.
+
+> **Corollary 7.** (a) These are equivalent: ν is ergodic; β_q(ν) = 1 − 2^{1−q} for one q ≥ 2; β_q(ν) = 1 − 2^{1−q} for every q ≥ 2; φ_n(ν) = 1 − 2^{1−q} for one q ≥ 2 and all n ≥ 1. For q = 2 the number is 1/2.
+>
+> (b) If ν is not ergodic, then 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀, and β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}·(13/27)·𝔟 for every q ≥ 2.
+>
+> (c) If ν is not ergodic, then β₂(ν) ≤ 0.4727. (With a computer-assisted bound for letter frequencies: β₂(ν) ≤ 0.4717.)
+
+The value 1 − 2^{1−q} is the largest possible one by (2.1). So β₂(ν) lies in [0, 0.4727] or is 1/2. In particular ν is ergodic if, for q = 2, φ_{n,H_n}(ν) ≥ 0.473 for infinitely many n and some heights H_n ≥ n; and ν is not ergodic if φ_n(ν) < 1/2 for a single n.
+
+**What this gives, and what it does not.** The corollary puts ergodicity of Dekking's law into terms of finite counts: count the runs between equal pieces modulo 4. But it does not bring a proof by computer into reach. For fixed n the share φ_{n,H}(ν) does not decrease when H grows, so each computed value is a lower bound for φ_n(ν), for this one n. As n grows, φ_n(ν) can only fall, and the question is where it ends. A finite table bounds φ_n(ν) from below for finitely many n, and we know no lower bound for φ_{n+1}(ν) in terms of φ_n(ν). So a finite table is no proof of ergodicity, however close to 1/2 its entries are. Nor do such values disprove it: for that we would need an upper bound for φ_n(ν), that is, for all H at once.
+
+**Lemma 8.** Suppose that ν is not ergodic. For π-almost every η of type A1 the lift ξ of η has the eigenvalue i = e^{2πi/4}.
+
+*Proof.* Seen from a run start, a point x of a lift is the pair (y, c) = (Δx, x₀). The next run start is R(y, c) = (Sy, c̄), y₀ sites later. If y has a free law, then (y, c) has this law times a fair coin by (L1), and R is ergodic. By (F2), (F1) and the invariance of π under C, π-almost every η of type A1 has two properties: ξ has type T, and the lifts of the lift ξ′ of C_*η do not have type 0. Fix such an η and g = ±1 with g(Sy) = χ₁(y)g(y).
+
+*Step 1: from type T.* As ξ has type T, by [FL, Lemma 1(a)] there is h = ±1 with h(S²y) = χ₁(y)h(y). Then h·(h∘S) solves the same equation as g. By ergodicity g = ±h·(h∘S). So g or −g is a coboundary for η.
+
+*Step 2: from the other lift.* (This is Step 2 of the proof of [FL, Lemma 2], written out.) C_*η has type A2: g′ = g∘C satisfies g′(Sy) = χ₂(y)g′(y) for C_*η-almost every y. By [FL, Lemma 1] ξ′ has type P, and its two lifts have the types A1 and A2, since they do not have type 0. Take one of them. It gives a measurable a with values in {1,2}, defined ξ′-almost everywhere, with a(Sz) = 3 − a(z), and by [FL, Lemma 1(b)] for ℓ = 1 or ℓ = 2 the function ψ is a coboundary for ξ′, where ψ(z) = −1 if z₀ = 1 and a(z) = ℓ, and ψ(z) = 1 otherwise.
+
+Take the product of ψ over the y₀ sites of the run that starts at (y, c). If c = 2, it is 1. If c = 1 and y₀ = 2, then a takes both values on the run, and it is −1. If c = 1 and y₀ = 1, it is −1 if a(E₁(y)) = ℓ, and 1 otherwise. Now F(y, c) = (−1)^{a(E_c(y))} satisfies F∘R = χ₁F, since a changes y₀ times. The function (−1)^c g′(y) satisfies the same equation, because c changes and χ₂ = −χ₁. By ergodicity of R, F is this function up to a constant sign. So in the third case the product is t·g′(y) with a constant t = ±1.
+
+Hence there is G = ±1 with G(Sy, 1) = G(y, 2) and G(Sy, 2) = τ′(y)G(y, 1), where τ′(y) = t·g′(y) if y₀ = 1 and τ′(y) = −1 if y₀ = 2. So G(S²y, 1) = τ′(y)G(y, 1) for C_*η-almost every y. Put k(y) = G(Cy, 1). As g′(Cy) = g(y), for η-almost every y
+
+k(S²y) = τ(y)k(y), with τ(y) = −1 if y₀ = 1, and τ(y) = t·g(y) if y₀ = 2.
+
+Put w = k·(k∘S). Then w∘S = (k∘S)·τk = τw. So τ is a coboundary for η.
+
+*Step 3: together.* Let ϑ(y) = g(y) if y₀ = 1, and ϑ(y) = −1 if y₀ = 2. If t = 1, then ϑτ = −g. If t = −1, then ϑτ is −g for y₀ = 1 and g for y₀ = 2, so ϑτ = gχ₁. The functions τ and χ₁ are coboundaries, and g is one up to a sign. So there are δ = ±1 and u = ±1 with u(Sy) = δϑ(y)u(y).
+
+*Step 4: the eigenfunction.* Put κ(1) = 1, κ(−1) = i and f(y, c) = u(y)·κ(g(y)). If y₀ = 1, then g(Sy) = −g(y), and κ(−g)/κ(g) = i·g, both for g = 1 and for g = −1. So f(R(y,c)) = δ·g(y)·i·g(y)·f(y,c) = δ·i·f(y,c). If y₀ = 2, then g(Sy) = g(y), and f(R(y,c)) = −δ·f(y,c). In both cases
+
+f∘R = δ·i^{y₀}·f.
+
+If δ = −1, replace f by (−1)^c f; as c changes at each step, now f∘R = i^{y₀}f. For the site number r of the run that starts at (y, c), 0 ≤ r < y₀, let Φ = i^r·f(y, c). Then Φ∘S = iΦ, inside a run and at its end, and |Φ| = 1. ∎
+
+**Lemma 9 (contraction).** Let q = 2, and let A_n be the number 𝔼_ν[−log₂ f_n(T_n(x); Ξ)] of [SR, Section 5], where f_n(v; ξ) is the conditional ξ-probability that an n-cell has type v, given that it starts at site 0. For every M ≥ 2
+
+Σ_{n=2}^{M} φ_n(ν) ≤ 6·ln 2·A_{M+2}. Hence β₂(ν) ≤ 6·ln 2·𝔟.
+
+*Proof. The law.* Fix r ≥ 1. A tile of height r + n is given by its upper type u (a letter and r first letters), which determines the word W of the letters above its n-cells, and by n further first letters. The marked n-cell is given by its place I in W, and its type is (W_I; s₁, …, s_n). Under ν the triple (u, I, s₁…s_n) has the probability L_n(W_I; s₁…s_n)/(2·3^{r+n}). The length L_n does not depend on s_n; we leave out this last letter where it does not matter. Two words with the same run lengths and the first letters 1 and 2 are complementary, so their letter sums add up to 3 times their length. Hence the sum of L_n over s_{n−1} ∈ {1,2} is 3L_{n−1} [SR, (1.2)]. It follows that the law of (u, I, s₁…s_m) is the same for all n ≥ m + 1. **[law]** So we may use one law for all heights n: an upper type u, a place I in W and an infinite string s₁s₂…. The conditional probability of s_m = b, given u, I and s₁…s_{m−1}, is L_{m+1}(W_I; s₁…s_{m−1}b)/(3L_m(W_I; s₁…s_{m−1})), and it is at least 1/3, because it is the letter sum of a word divided by 3 times its length.
+
+*The copies.* Let U be the word of W between the place I and another place J, I included and J not (J > I; for J < I exchange the roles). Let U₀ = U, and let U_m be the word m rows below U with the first letters that belong to it, L_m(U) = |U_m|. Crossing U changes the first letter number m exactly if L_{m−1}(U) is odd. So the cells at I and J have the same type at height n if and only if W_I = W_J and L₀(U), …, L_{n−1}(U) are even, and then the number of runs between them is N = L_{n−1}(U). (For J < I the first letters at J are the same, as the types are equal.) L_{n−1}(U) depends on s₁, …, s_{n−2} only. Let n ≥ 2, let 𝒢_n be the σ-field of (u, I, s₁…s_{n−2}), K_n the number of places J with the same type as I at height n, I included, and V_n the number of those among them with N ≡ 2 mod 4. Both are functions of 𝒢_n, and φ_{n,n+r}(ν) = 𝔼[V_n/K_n].
+
+*One pair.* Let J be counted by V_n. The two words U_{n−1} for s_{n−1} = 1, 2 are complementary, of the even length N. Let O and E be the letter sums of U_{n−1} at the odd and at the even places. For the two choices the values of O add up to 3N/2, and so do those of E. With b = s_n, L_{n+1}(U) = bO + b̄E. So for fixed b the two values of L_{n+1}(U) add up to (b + b̄)·3N/2 = 9N/2, which is odd. (This is [SR, (7.1)] for m = n − 1.) Hence for each b there is one letter a(b) such that L_{n+1}(U) is odd for s_{n−1} = a(b), s_n = b. Given 𝒢_n, the probability that L_{n+1}(U) is odd is Pr(s_{n−1} = a(1), s_n = 1) + Pr(s_{n−1} = a(2), s_n = 2). If a(1) = a(2) = a, this is Pr(s_{n−1} = a) ≥ 1/3. If a(1) ≠ a(2), it is at least ⅓Pr(s_{n−1} = 1) + ⅓Pr(s_{n−1} = 2) = 1/3. If L_{n+1}(U) is odd, J is not counted by K_{n+2}. So
+
+𝔼[K_{n+2} | 𝒢_n] ≤ K_n − V_n/3.
+
+*The sum.* As K_{n+2} ≥ 1, Jensen's inequality for the logarithm and ln(1 − z) ≤ −z give
+
+𝔼 ln K_{n+2} ≤ 𝔼 ln K_n − ⅓φ_{n,n+r}(ν).
+
+Add this over the even n ≤ M and over the odd n ≤ M. K_n does not increase in n, and 1 ≤ K_n ≤ |W|. So each of the two sums of φ_{n,n+r} is at most 3𝔼 ln(|W|/K_{M+2}), and
+
+Σ_{n=2}^{M} φ_{n,n+r}(ν) ≤ 6·𝔼 ln(|W|/K_{M+2}).  (6.2)
+
+*r → ∞.* Put n′ = M + 2 and take the site x in the row n′ levels below W; this is allowed, since K_{n′} depends on s₁…s_{n′−2} only. Then K_{n′}/|W| is the share, by number, of the cells of type T_{n′}(x) among the n′-cells in the tile of x. By Birkhoff's theorem in both directions it tends to f_{n′}(T_{n′}(x); Ξ) for ν-almost every x. The logarithms are uniformly integrable: a type whose share by number is at most z has at most the share 2^{n′}z of the sites, because lengths of n′-cells lie between 1 and 2^{n′}. There are 2^{n′+1} types, and the site is uniform in its tile. So Pr(K_{n′}/|W| ≤ z) ≤ 2^{2n′+1}z for all r. Hence the right side of (6.2) tends to 6·ln 2·A_{M+2}, and the left side to Σφ_n(ν). This is the first claim. As φ_n(ν) ≥ β₂(ν), (M − 1)β₂(ν) ≤ 6·ln 2·A_{M+2}. Divide by M and use A_n/n → 𝔟 [SR, Proposition 6]. ∎
+
+*Proof of Corollary 7.* (a) Let ν be ergodic. ν is invariant under C, so 𝔟 = 1, and β_q(ν) ≥ 1 − 2^{1−q} by Theorem 1(b). By (2.1) there is equality, for every q. As φ_n(ν) lies between β_q(ν) and 1 − 2^{1−q} and tends to β_q(ν), the condition on φ_n is equivalent to the one on β_q. That ν is ergodic if β_q(ν) = 1 − 2^{1−q} for one q follows from (b) if 𝔟 > 0, and from Theorem 1(b) if 𝔟 = 0, since then β_q(ν) = 0.
+
+(b) Let ν be not ergodic. If D_*²Ξ has type A1, then D_*Ξ is its lift, and by Lemma 8 it has the eigenvalue i, almost surely. **[law]** The exceptional set is a null set for π, hence for σ, the law of D_*²Ξ. So by (6.1)
+
+1 − B₂(ν) ≥ Pr(D_*²Ξ has type A1) = σ(A1) = 𝔟/2 + ε₀.
+
+As B₂ = 2β₂, this is 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀. In β_q the number B₂ has the weight 2^{1−q}, all B_j are at most 1, and the weights add up to 1 − 2^{1−q}. So β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}σ(A1), and σ(A1) ≥ (13/27)𝔟.
+
+(c) By (b) with q = 2, β₂ ≤ ½ − (13/54)𝔟. By Lemma 9, 𝔟 ≥ β₂/(6 ln 2). Together β₂·(1 + 13/(324 ln 2)) ≤ ½, so β₂ ≤ 0.47265. By the computer-assisted bound [DB, Theorem C] every law on X has e(ξ) ≥ 1.49995 [FL, Section 4, proof of (c)]. Then σ(A1) ≥ (2·1.49995/3)·𝔟/2 = 0.499983…·𝔟, and in the same way β₂ ≤ 0.47165. ∎
+
+*Remarks.* 1. For 0 < 𝔟 the bounds of (b) and Lemma 9 leave the range (1/2)·𝔟 ≤ β₂(ν) ≤ min{½ − (13/54)𝔟, 6 ln 2·𝔟} if ν is not ergodic. [FL, Theorem A(b)] gives 𝔟 ≤ 27/67 in this case.
+
+2. Over {1,3} the criterion does not carry over: there no ergodic law is balanced, and β₂ > 0 (Section 5). For other alphabets with an odd sum we have not checked the facts from [FL].
+
+## 7. Finite values
 
 All values are exact and computed under the law P_H of (1.1): a tile with weight proportional to its length, and a uniform site in it. By Theorem 1(a) each entry is a lower bound for φ_n(ν) = sup_H φ_{n,H}(ν) in its row. The upper bounds are 1/2 for q = 2 and 3/4 for q = 3.
 
@@ -214,36 +304,40 @@ So, for example, φ_5(ν) ≥ .28 for q = 2. **These values prove nothing about 
 
 Here the limit is positive by Proposition 6. The data suggest β₂(ν′) = 1/2; we have not proved this.
 
-## 7. Relation to our earlier notes
+## 8. Relation to our earlier notes
 
 **[SR].** Theorem 1(b) of [SR] says that if 𝔟 = 0, the parity of the number of runs 22 before an n-cell is almost a function of its type inside a typical large tile, uniformly in H. Proposition 5 of [SR] gives, for every law, the exact limit of the share of the minority sign: half the mass of the components on which the number of runs 22 mod 2 has no transfer. The present Theorem 1 has the same form for the number of all runs. The way through Birkhoff's theorem for a finite extension is taken from there. New here are all powers of 2 instead of one parity, the exact limit for every q, its description by eigenvalues of D_*ξ (Lemma 5), and the monotonicity in n and H, which replaces the mass transport argument of [SR]. The statement for runs modulo 2 is empty, since N is even; so 4 is the first modulus with content.
 
 **[OD].** Theorem 1 of [OD] is an alternative for all ergodic laws together: either a balanced ergodic law exists, or every ergodic law has all eigenvalues e^{2πi/2^k}. The present note turns the second case into a statement on finite tiles, for one given law. Remark 2 in Section 1 is this alternative again. In the second case β_q(λ) = 0 for every law λ and every q.
 
-**Where the law changes.** All shares are taken under the law of a site x drawn from λ. Changes of law, marked **[law]**, occur between ξ and D_*ξ (a typical site and a typical run start) and between π and the law of D_*ξ. Only null sets are carried over.
+**[FL].** If ν is not ergodic, [FL] describes the types of D_*Ξ and D_*²Ξ and proves 𝔟 ≤ 27/67. Lemma 8 adds the eigenvalue i above a law of type A1; its Step 2 is part of the proof of [FL, Lemma 2]. Lemma 9 uses the count A_n of [SR]; its key step, that exactly one of the two values of s_{n−1} makes L_{n+1}(U) odd, is [SR, (7.1)].
 
-## 8. Not claimed
+**Where the law changes.** All shares are taken under the law of a site x drawn from λ. Changes of law, marked **[law]**, occur between ξ and D_*ξ (a typical site and a typical run start) and between π and the law of D_*ξ. Only null sets are carried over, except in Section 6: there the mass of the type A1 is computed under σ, with the density 2e(ξ)/3 with respect to π. Lemma 9 uses one law of a tile, a cell and its first letters for all heights; its first lines say why this is allowed.
+
+## 9. Not claimed
 
 - *No decision.* The criterion is equivalent to the existence of balanced components of positive mass, 𝔟 > 0. It does not decide it, and we do not claim that it is easier.
 - *Nothing about K.* The Kolakoski sequence K need not be typical for ν or for any component of ν. Nothing follows for the frequency of 2 in K, for its recurrence, or for its being morphic.
-- *No ergodicity.* Nothing is proved about Dekking's conjecture that ν is the only law, or about the ergodicity of ν.
+- *No ergodicity.* Corollary 7 is a criterion. We do not prove that ν is ergodic or that it is not, and we prove nothing about Dekking's conjecture that ν is the only law. A finite table is no proof of ergodicity (Section 6).
 - *Means, not every tile.* φ is a mean over tiles. If 𝔟 > 0, nothing is said on tiles that come from other components; if 𝔟 = 0, tiles of small probability can behave differently.
 - *No rate.* For 𝔟 = 0 we give no speed at which φ_n(ν) tends to 0.
-- *Other alphabets.* Part (b) is stated and proved for {1,2} only.
+- *Other alphabets.* Theorem 1(b) and Section 6 are stated and proved for {1,2} only.
 
-## 9. Prior work
+## 10. Prior work
 
 Skew products of a shift with a finite group and their ergodic components are standard; for the densities of words with a given number of letters modulo k see Berthé, Goulet-Ouellet, Nyberg-Brodda, Perrin and Petersen [BG], where the densities are computed from an ergodic lift to such a skew product. Criteria for measurable eigenvalues through the heights of nested towers, with one free phase for each tower, are known for minimal Cantor systems: Bressaud, Durand and Maass, quoted as [DFM, Theorem 7], and Durand, Frank and Maass [DFM]. The formula of Lemma 4 is close to them in spirit: an eigenvalue shows itself in that the phase of a point is almost a function of its place in a tower. For coboundaries and eigenvalues of S-adic and morphic subshifts see [BCY] and [Me]. Most of these results are for minimal systems, and we do not know whether X is minimal. We found no statement there about counts inside a finite tile. Cells, types and Dekking's law in the present form are from [SR] and the notes cited there; the law and the conjecture on it are due to Dekking [De].
 
-We did not find Theorem 1, Corollary 2 or Lemma M in the literature or in our earlier public notes. The search was short (titles and abstracts on arXiv, two web searches, two papers opened in part; December 2026).
+We did not find Theorem 1, Corollary 2 or Lemma M in the literature or in our earlier public notes. The search was short (titles and abstracts on arXiv, two web searches, two papers opened in part; December 2026). For Section 6 no new search of the literature was made.
 
-## 10. Checks
+## 11. Checks
 
-`check.sh` (about 75 seconds, Python 3, standard library, exact fractions) reruns `code/check.py` and compares the output with `expected/check.expected`.
+`check.sh` (about 60 to 75 seconds, Python 3, standard library, exact fractions) reruns `code/check.py` and compares the output with `expected/check.expected`.
 
 - A. φ_{n,H} by two programs: from the definition, with every tile written out as a word and the runs counted between all pairs of copies; and by carrying the first letters along the upper word. They agree for q = 2, 3, 4 and all n ≤ H ≤ 8 over {1,2}, and all n ≤ H ≤ 6 over {1,3}. N is even in all cases.
-- B, C. The tables of Section 6, with a test of both inequalities of Lemma M on neighbouring entries and of the upper bound 1 − 2^{1−q}.
+- B, C. The tables of Section 7, with a test of both inequalities of Lemma M on neighbouring entries and of the upper bound 1 − 2^{1−q}.
 - D. The word W, the claim in the proof of Proposition 6 for m ≤ 8, the value of Σ_s ℓ_n(1;s) for n ≤ 8, and the bound 1/256 for n ≤ 6.
+- E. The inequality 𝔼[K_{n+2} | 𝒢_n] ≤ K_n − V_n/3 of Lemma 9, exactly, for n = 2, 3, 4 and r ≤ 5, for every condition; the factor 1/3 is attained. Also 𝔼[V_n/K_n] = φ_{n,n+r}(ν), with φ from part A.
+- F. The numbers in Corollary 7(c).
 
 ## References
 
@@ -251,6 +345,8 @@ We did not find Theorem 1, Corollary 2 or Lemma M in the literature or in our ea
 - [BG] V. Berthé, H. Goulet-Ouellet, C.-F. Nyberg-Brodda, D. Perrin, K. Petersen, *Density of group languages in shift spaces*, arXiv:2403.17892.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125. (Quoted from [SR].)
 - [DFM] F. Durand, A. Frank, A. Maass, *Eigenvalues of minimal Cantor systems*, J. Eur. Math. Soc. 21 (2019); arXiv:1504.00067v2.
+- [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, version 2, in this repository, `results/density/density-bound`. (Theorem C, computer-assisted, is used through [FL, Theorem A(c)].)
+- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, in this repository, `results/structure/free-levels`.
 - [Me] P. Mercat, *Coboundaries and eigenvalues of morphic subshifts*, arXiv:2404.13656.
 - [OD] J. Paglino, *Letter frequency exactly 1/2, or a 2-adic odometer under every ergodic law on smooth sequences*, in this repository, `results/structure/odometer-dichotomy`, version 1.1.
 - [SR] J. Paglino, *Without balanced ergodic laws, short words keep returning*, in this repository, `results/structure/short-returns`, version 1.1.

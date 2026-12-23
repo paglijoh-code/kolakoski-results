@@ -110,9 +110,49 @@ def partD():
     for n in range(1, 7): assert phi(n, 3, (2,), A)[0] >= lo
     print('D. {1,3}: upper word', s, '; two or four of the sums are 2 mod 4 for m <= 8; phi(n,n+3) >=', lo, 'for n <= 6')
 
+def partE():
+    """the contraction of Lemma 9: site law with n + 2 first letters, condition on the upper word, the cell and s_1..s_(n-2)"""
+    A = (1, 2); least = None; groups = 0
+    for n in (2, 3, 4):
+        N = n + 2; cols = list(product(A, repeat=N)); g = {}
+        for a in A:
+            for s in cols:
+                w, t, l = [a], [], [1]
+                for c in s: t.append(c if len(w) % 2 == 0 else 3 - c); w = expand(w, c, A); l.append(len(w))
+                g[a, s] = (tuple(t), l[n-1], l[N])             # new letters, runs of the n-cell, sites of the (n+2)-cell
+        for r in range(1, 6):
+            share = Fr(0); mass = 0; low = defaultdict(int); base = {}; wt = defaultdict(int)
+            for top in product(A, repeat=r + 1):
+                w = [top[0]]
+                for c in top[1:]: w = expand(w, c, A)
+                for s in cols:
+                    st, e, cells = s, 0, []
+                    for a in w:
+                        t, l, L = g[a, st]; cells.append((a, st, e, L)); st = t; e += l
+                    c2 = Counter((a, x) for a, x, _, _ in cells); c1 = Counter((a, x[:n]) for a, x, _, _ in cells)
+                    cp = Counter((a, x[:n], e % 4) for a, x, e, _ in cells)
+                    for i, (a, x, e, L) in enumerate(cells):
+                        K = c1[a, x[:n]]; V = K - cp[a, x[:n], e % 4]; key = (top, i, x[:n-2])
+                        assert base.setdefault(key, (K, V)) == (K, V)      # K_n and V_n are functions of the condition
+                        low[key] += L*c2[a, x]; wt[key] += L; share += Fr(L*V, K); mass += L
+            assert mass == 2*3**(N + r) and share/mass == phi(n, r, (2,), A)[0]      # the share is phi(n, n+r)
+            for key, (K, V) in base.items():
+                drop = K - Fr(low[key], wt[key]); groups += 1
+                assert drop >= Fr(V, 3)
+                if V: least = drop/V if least is None else min(least, drop/V)
+    print('E. contraction, n = 2, 3, 4 and r <= 5: %d conditions, least (K_n - mean K_(n+2))/V_n = %s, at least 1/3' % (groups, least))
+
+def partF():
+    """upper bound for beta_2 if nu is not ergodic: beta <= 1/2 - k*b and beta <= 6 ln(2) b, with k = e0/6"""
+    from math import log
+    for name, e0 in (('by hand, e0 = 13/9', Fr(13, 9)), ('computer-assisted, e0 = 1.49995', Fr(149995, 100000))):
+        print('F. beta_2 <= %.6f (%s)' % (0.5/(1 + float(e0/6)/(6*log(2))), name))
+
 if __name__ == '__main__':
     partA()
     table('B. phi(n,H),', (1, 2), range(1, 7), range(3, 15), (2, 3))
     print('   H = n + 12, q = 2 and 3:', '  '.join('n = %d: %.4f %.4f' % ((n,) + tuple(map(float, phi(n, 12, (2, 3), (1, 2))))) for n in (2, 3, 4, 5)))
     table('C. phi(n,H),', (1, 3), range(1, 5), range(2, 11), (2, 3))
     partD()
+    partE()
+    partF()
