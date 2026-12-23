@@ -1,0 +1,25 @@
+A. contexts with at most 8 letters: numbers for d=1..9 [2, 8, 30, 110, 210, 262, 266, 266, 266]
+   N(d+2)=3N(d+1)-2N(d) for d in [6, 7, 8, 9, 10] ; 2N(d)<=N(d+1)<=3N(d) for d in [7, 8, 9, 10, 11]
+B. next copy to the right, exact: weights of pairs by birth height h and S-h = 0,1,2,...
+   n = 1 h = 3 [24, 60, 132, 276, 564, 1140, 2292, 4596, 9204, 18420]
+   n = 1 h = 4 [36, 84, 252, 588, 1260, 2604, 5292, 10668, 21420]
+   n = 1 h = 5 [36, 108, 252, 540, 1116, 2268, 4572, 9180]
+   n = 1: Pr(S <= 12) = 0.969191, equal under the site law and under Q
+   n = 2 h = 3 [36, 72, 144, 288, 576, 1152, 2304, 4608, 9216, 18432]
+   n = 2 h = 5 [432, 1332, 3888, 9252, 20196, 42084, 85860, 173412]
+   n = 2 h = 6 [504, 1620, 4356, 10260, 22068, 45684, 92916]
+   n = 2 h = 7 [108, 324, 756, 1620, 3348, 6804]
+   n = 2: Pr(S <= 12) = 0.938516, equal under the site law and under Q
+C. gap words inside tiles of height r (equal end letters, even length); longest string of letters fixed by one
+   r <= 1 words 0 longest 0
+   r <= 2 words 0 longest 0
+   r <= 3 words 6 longest 2
+   r <= 4 words 20 longest 2
+   r <= 5 words 72 longest 17
+   r <= 6 words 268 longest 26
+   so no word between two sites of one tile of height <= 6 fixes a string of 27 letters
+D. most h-cells touched by a word that fits into an h-tile, h = 1..7: [1, 2, 3, 3, 4, 4, 4] (Lemma 5: at most 8)
+E. pairs of equal 3-types with equal neighbours: 90512 ; parents equal with equal offset, distance at least 2 smaller: all
+F. Lemma 1(i), (ii): exact for h <= 12
+G. Proposition 7(a) on strings of 7 letters, words of length <= 8 (fair) and <= 6 (length laws): no violation
+H. theta_k for k = 0..12: 1.0000 0.7778 0.5556 0.3827 0.2593 0.1742 0.1166 0.0779 0.0520 0.0347 0.0231 0.0154 0.0103
