@@ -4,9 +4,11 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, P(x) the sum of its first x terms, and R_N(b) the width (maximum minus minimum over 0 ≤ x ≤ N) of the residual P(x) − bx. We prove that for all sufficiently large N, simultaneously for all real b, R_N(b) ≥ ⌊(log₂N)^0.58488⌋·|b − 3/2|, and more generally for trends with slowly changing slope. We also prove inf_b R_N(b) > log₂log₂⌊(log₂N)^0.58488⌋/24600: even refitting slope and intercept at every N cannot keep the error bounded. The proof combines a finite "parity-locking" lemma with a count of new factors, the polynomial complexity bound of Cassaigne and Henry (a preprint), the range theorem for the slope 3/2 (../range-theorem), and, in the locked branch, a window substitution together with a Pisot-number obstruction (cf. ../no-affine-trend). The bounds are asymptotic and not effective, and the result says nothing about whether K has a density.
 
-**Status:** Proved; independently refereed (blind); computations rerun. Depends on a preprint (Cassaigne–Henry, arXiv:2603.10733, Corollary 1.38 and Proposition 5.1) for the exponent 0.58488 and the density window; see §7.
+*Errors of power size (version 2).* The *column* of the cut x (the place after the first x letters) is the sequence of parities of x, P(x), P(P(x)), …. We prove (computer-assisted): if the first x letters of K contain βx + O(x^θ) letters 2 for some real β and some θ ≤ 0.369, then β = 1/2, or two distinct cuts of K have the same column. In the second case K has an ∞-regular subrow, against a conjecture of Della Corte, and for every N ≥ 3 some word of length at least cN^0.9997 occurs twice among the first N letters. By hand the theorem holds for θ ≤ 0.2389, with 0.563 in place of 0.9997. No density is known for K. It is not known whether two cuts of K have the same column. If K is morphic, they do.
 
-**Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
+**Status:** Theorems 1 and 2: proved; independently refereed (blind); computations rerun. Theorem 3 and the rest of §8 are new in version 2. The statements and proofs of §8 were checked line by line by a separate blind AI referee, who found no gap; the changes of wording that this referee asked for are applied, and the computations were rerun. Theorem 3 is computer-assisted, through the block-discrepancy note [BD]; its version by hand uses no computation and no preprint. Theorems 1 and 2 depend on a preprint (Cassaigne–Henry, arXiv:2603.10733, Corollary 1.38 and Proposition 5.1) for the exponent 0.58488 and the density window; see §7.
+
+**Disclosure:** This result was discovered with AI research tools, directed by the author. The proofs of Theorems 1 and 2 were checked by an independent blind AI referee and all computations were rerun. For Theorem 3 see the status.
 
 ---
 
@@ -45,6 +47,8 @@ Thus even refitting both slope and intercept at every N cannot keep the worst er
 - *Content only inside the density band.* By Cassaigne–Henry Prop. 5.1 (§7), which is a strict inequality, there is η > 0 such that every sufficiently long factor of K, of length m say, has letter sum between (3/2 − 0.00008 + η)m and (3/2 + 0.00008 − η)m. So for |b − 3/2| ≥ 0.00008 the trivial bound R_N(b) ≥ |P(N) − bN| ≥ ηN is linear in N, uniformly in b, and makes (1) pointless; the same holds for moving trends whose secants stay at least 0.00008 on one side of λ. Inside the band, (1) is at most 0.00008·(log₂N)^0.585. For each fixed b ≠ 3/2 in the band it is a real asymptotic statement: at every large N, R_N(b) is at least a positive constant times (log₂N)^0.58488.
 - *Scope.* A remainder smaller in absolute value than (|b − λ|/2)·⌊(log₂N)^0.58488⌋ on the whole prefix is excluded for large N. A biased line plus square-root fluctuations is compatible with everything here. This is a fluctuation result: it has no bearing on whether the density of 1s exists or equals 1/2.
 - *The exponent* 0.58488 rests on an unrefereed preprint (§7). With the elementary complexity bound p(ℓ) ≤ 64ℓ⁵ proved in ../range-theorem (F4), the same proof gives every exponent below 1/4 (in general every exponent below 1/(κ − 1) for a bound p(n) = O(n^κ)).
+
+*(Version 2: Theorem 3, on errors of power size, is stated and proved in §8.)*
 
 ## 2. A finite lemma with a count of new words
 
@@ -156,7 +160,7 @@ A finite observation: any opposite-parity match whose two expansions end by N gi
 
 ## 6. What is and is not claimed
 
-Relative to the range theorem (../range-theorem), which gives the rate log log N for the fixed slope 3/2, this note gives (i) a power of log N for every fixed slope b ≠ 3/2 inside the density band, uniformly in b, at every large N; (ii) the same for N-dependent trends of small total variation; (iii) a rate log log log N for refitting. The ../no-affine-trend result gives unboundedness for every β but no rate. Assuming a limiting bias δ ≠ 0 yields an error o(N) about the corresponding line, and Theorem 1 forces that error to be at least |δ|t/2 in the prefix; these are compatible, and the theorem is not a route to the density. Whether K is locked at some length is left open.
+Relative to the range theorem (../range-theorem), which gives the rate log log N for the fixed slope 3/2, this note gives (i) a power of log N for every fixed slope b ≠ 3/2 inside the density band, uniformly in b, at every large N; (ii) the same for N-dependent trends of small total variation; (iii) a rate log log log N for refitting. The ../no-affine-trend result gives unboundedness for every β but no rate. Assuming a limiting bias δ ≠ 0 yields an error o(N) about the corresponding line, and Theorem 1 forces that error to be at least |δ|t/2 in the prefix; these are compatible, and the theorem is not a route to the density. Whether K is locked at some length is left open. Theorem 3(b) (§8) gives a power of N where Theorem 1 gives a power of log N, but only under the unproved assumption that no two distinct cuts of K have the same column, and then only at infinitely many N.
 
 ## 7. Sources and computations
 
@@ -165,9 +169,107 @@ Imports.
 - [Ca] A. Carpi, *On repeated factors in C^∞-words*, Inform. Process. Lett. 52 (1994), 289–294: K is cube-free.
 - [HM] K. G. Hare, M. J. Mossinghoff, *Negative Pisot and Salem numbers as roots of Newman polynomials*, Rocky Mountain J. Math. 44 (2014), 113–138, eq. (2). (The referee could not open this paper; the three polynomial forms reproduce the classical list of the smallest Pisot numbers exactly: 1.324718, 1.380278, 1.443269, 1.465571, 1.501595, 1.534158, …. The exact page pointer is unverified. The neighbours of the band are 1.465571 and 1.501595, with a margin of 0.0006 above.)
 - [R] The range theorem, ../range-theorem (Theorem 1: W(N) > log₂log₂N/6150 for all N ≥ 2).
+- [BD] *Block discrepancy at most 85 ppm*, [../../density/block-discrepancy](../../density/block-discrepancy/NOTE.md), Lemma 3 (computer-assisted): there is a constant C such that in every factor of K of length n the numbers of 2s and of 1s differ by at most 0.00015n + C. Used in §8 only.
+- [DC] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306. Definitions 3 and 7, Lemma 13, Theorem 2, Conjecture 1; numbers and quotations are those of the arXiv version (v7). Used in §8 only.
+- [MR] *Marked repetitions in smooth two-letter words*, [../../structure/marked-repetitions](../../structure/marked-repetitions/NOTE.md), Theorems 1, 2 and 3. Quoted in §8.4 only.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, [../../structure/parity-lock-morphicity](../../structure/parity-lock-morphicity/NOTE.md), Theorem A with the column formulation at the end of its §3, and the column counts in its §6. Quoted in §8 only.
 - Related context: B. Adamczewski, *Balances for fixed points of primitive substitutions*, Theoret. Comput. Sci. 307 (2003), 47–75 (primitive substitutions; no result of it is imported).
 
-Computations (`check.sh`, about 40 s; python3 with numpy). They exercise finite pieces of the proof and are not part of it:
+Computations (`check.sh`, about 50 s; python3 with numpy). They exercise finite pieces of the proof and are not part of it:
 - `code/audit.py`: exact checks of the Pisot-interval inequalities and of 0.58488·(a − 1) < 1; literal checks of the finite lemma's shifts and substitutions on K (n up to 1536); sensitivity controls on perturbed sequences; exact anchored comparisons of (6).
 - `code/finite_lemma_check.py`: the exhaustive counting check of §2 described there.
 - `code/pisot_enclosure.py`: interval enclosures excluding roots of both families and the sextic in [1.499, 1.501].
+- `code/power_errors.py` (version 2, about 5 s): tests for §8, described in §8.5.
+
+## 8. Errors of power size (version 2)
+
+### 8.1. Statement
+
+The *column* of a cut x ≥ 0 is the 0-1 sequence c(x) = (x, P(x), P²(x), …) mod 2, where Pʲ is the j-fold iterate of P. Its entries are numbered from 0. This is Della Corte's "history of parity of the integrals" [DC, Definition 7]. For M ≥ 1 let Q(M) be the number of different columns among the cuts 0, …, M − 1. Put
+
+    ρ₋ = 1.499925,   ρ₊ = 1.500075,   η(θ) = θ·ln 2/(ln ρ₋ − θ·ln ρ₊).
+
+For 0 ≤ θ ≤ 0.369 the denominator is positive and η(θ) < 1. For example η(0.1) < 0.19, η(0.2) < 0.43 and η(0.3) < 0.74.
+
+**Theorem 3 (computer-assisted, through [BD]).** Suppose that for some real β and some θ with 0 ≤ θ ≤ 0.369 the first x letters of K contain βx + O(x^θ) letters 2. Then β = 1/2, or two distinct cuts of K have the same column. More precisely:
+
+(a) If β ≠ 1/2, there is a constant C with Q(M) ≤ C·M^η(θ) for all M ≥ 1. So at least M^(1−η(θ))/C of the first M cuts share one column.
+
+(b) If no two distinct cuts of K have the same column, there are c > 0 and infinitely many N such that, for all real b at once, R_N(b) ≥ c·N^0.369·|b − 3/2|. By the density bound (../../density/density-bound), (b) is of interest only for |b − 3/2| ≤ 0.000025; for every other fixed b the range R_N(b) grows linearly.
+
+(c) If two distinct cuts of K have the same column, there is c > 0 such that for every N ≥ 3 some word of length at least c·N^0.9997 occurs twice in K[1..N]. For all large N the two occurrences can be chosen to start at cuts with the same column.
+
+**By hand.** Without [BD], and without any other computation or preprint, the same holds with 0.2389 in place of 0.369, with 0.563 in place of 0.9997, and with η(θ) = θ·ln 2/(ln(4/3) − θ·ln(5/3)).
+
+The theorem is conditional: no error bound of this kind is known for K, and no density is known. Parts (b) and (c) do not use the supposition on the letters 2; each has its own condition on the columns. If K is morphic, only finitely many columns occur [PL], so two cuts have the same column. So we need not assume that K is not morphic.
+
+No statement of this section contains a probability. The hypothesis is on every prefix. Statements on cuts are about individual cuts, and Q(M) counts different columns among the first M cuts.
+
+### 8.2. Two lemmas
+
+Write K(u, v] for the letters K_{u+1} … K_v. The letters K_{x+1}, K_{x+2}, … after a cut x are the lengths of the runs that start at the cut P(x), and the first of these runs has the letter 1 + (x mod 2).
+
+**Lemma 8.1 (the column decides the next letters).** For a cut x put e₀(x) = x and e_{d+1}(x) = P(e_d(x)) + 1, and let W_d(x) = K(P^d(x), e_d(x)], of length n_d(x). The word W_d(x) depends only on the first d entries of c(x). Moreover
+
+    n_d(x) ≥ (4/3)^d − 1,   e_d(x) ≤ (5/3)^d·(x + 5/2)   (d ≥ 0),   (10)
+    n_d(x) ≥ c₁·ρ₋^d (d ≥ 1),   e_d(x) ≤ ρ₊^d·(x + C₀) (d ≥ 0),   (11)
+
+with constants c₁, C₀ > 0 that do not depend on x and d. (10) uses no computation.
+
+*Proof.* W₀(x) is empty. The letters of W_d(x) are the lengths of complete runs of K. These runs fill K(P^{d+1}(x), P(e_d(x))], and the next letter of K is the first letter of the following run. So W_{d+1}(x) consists of these runs and this one letter. The runs alternate, and the first letter is given by the parity of P^d(x), which is entry d of the column. So W_d(x) and entry d determine W_{d+1}(x), and
+
+    n_{d+1}(x) = (sum of the letters of W_d(x)) + 1.
+
+Three consecutive letters of K are neither 111 nor 222. So a factor of length n has letter sum at least n + ⌊n/3⌋ ≥ (4n − 2)/3 and at most 2n − ⌊n/3⌋ ≤ (5n + 2)/3. Hence n_{d+1} + 1 ≥ (4/3)(n_d + 1) and e_{d+1} + 5/2 ≤ (5/3)(e_d + 5/2), which gives (10). By [BD] there is C₁ such that every factor of length n has letter sum between ρ₋n − C₁ and ρ₊n + C₁. With C₀ = (C₁ + 1)/(ρ₊ − 1) we get e_{d+1} + C₀ ≤ ρ₊(e_d + C₀), the second part of (11). With C₂ = C₁/(ρ₋ − 1) we get n_{d+1} − C₂ ≥ ρ₋(n_d − C₂). By (10) there is d₀, the same for all x, with n_{d₀}(x) ≥ C₂ + 1. So n_d(x) ≥ ρ₋^(d−d₀) for d ≥ d₀. For 1 ≤ d < d₀ we have n_d(x) ≥ 1. So c₁ = ρ₋^(−d₀) will do. ∎
+
+**Lemma 8.2 (any two cuts with different columns).** Let x < y be cuts whose columns agree in the entries 0, …, d − 1 and differ in entry d, where d ≥ 0. Put L = n_{d+1}(x). The words of length L after the cuts P^{d+1}(x) and P^{d+1}(y) are letterwise complements of each other, and both end by the cut e_{d+1}(y). Hence for every N ≥ e_{d+1}(y) and all real b at once
+
+    R_N(b) ≥ L·|b − 3/2|.   (12)
+
+*Proof.* By Lemma 8.1, W_d(x) = W_d(y). The cuts P^d(x) and P^d(y) have different parities. So the runs with these lengths have opposite letters throughout, and so have the first letters of the runs that follow. This gives two complementary words W_{d+1}(x) and W_{d+1}(y), both of length L. The first ends by e_{d+1}(x) ≤ e_{d+1}(y). Let p and q be the cuts where they start. Complementary letters add up to 3, so P(p+L) − P(p) + P(q+L) − P(q) = 3L. With E(z) = P(z) − bz this reads
+
+    (E(p+L) − E(p)) + (E(q+L) − E(q)) = (3 − 2b)·L.
+
+Each bracket has absolute value at most R_N(b). ∎
+
+*Trends.* The first m letters of the two words are complementary for every m ≤ L. So, as for (2), R_N(f) ≥ m·dist(3/2, I_m) for every trend f on {0, …, N} and every 1 ≤ m ≤ L, where I_m is the closed interval from the smallest to the largest secant slope (f(z+m) − f(z))/m over 0 ≤ z ≤ N − m. There is no condition on the variation of f.
+
+The step from equal words at cuts of opposite parity to complementary words is the one used in §3. It also occurs in the proof of [DC, Lemma 13].
+
+### 8.3. Proof of Theorem 3
+
+**(a)** The hypothesis says P(x) = (1+β)x + O(x^θ), so R_N(1+β) ≤ C·N^θ for N ≥ 1. Here C denotes constants that depend only on β, θ, K and the constant in the hypothesis; it may change from line to line. Let M be given with Q(M) ≥ 2, and let D ≥ 0 be the largest integer with 2^D < Q(M). Choose Q(M) cuts below M with different columns. Two of them, x < y, have the same first D entries, since there are only 2^D possibilities. Let d be the first entry where their columns differ. Then d ≥ D. We do not know d, and different M may give different pairs; the constants in (11) are the same for all of them. Take N = e_{d+1}(y) ≤ ρ₊^{d+1}(M + C₀) ≤ C·ρ₊^d·M. By (11) and (12),
+
+    c₁·ρ₋^{d+1}·|β − 1/2| ≤ C·N^θ ≤ C·ρ₊^(θd)·M^θ.
+
+As β ≠ 1/2, taking logarithms gives d·(ln ρ₋ − θ·ln ρ₊) ≤ θ·ln M + C. The bracket is positive. Since Q(M) ≤ 2^{D+1} ≤ 2^{d+1}, this is (a).
+
+The inequality η(θ) < 1 says θ < ln ρ₋/ln(2ρ₊) = 0.369008…, which holds for θ ≤ 0.369. So in case β ≠ 1/2 we have Q(M) < M for all large M, and two of the first M cuts have the same column. This is the first statement of the theorem.
+
+**(b)** Now Q(M) = M for every M. For D ≥ 0 two of the 2^D + 1 cuts 0, …, 2^D, say x < y, have the same first D entries. Their columns first differ at some entry d ≥ D. Put N = e_{d+1}(y) ≤ ρ₊^{d+1}(2^d + C₀) ≤ C·(2ρ₊)^d. In (12) we have L ≥ c₁ρ₋^{d+1} ≥ c·N^0.369, since ln ρ₋/ln(2ρ₊) > 0.369. This c does not depend on D. As N ≥ L ≥ c₁ρ₋^{D+1}, letting D → ∞ gives infinitely many N.
+
+**(c)** Let x < y have the same column. By Lemma 8.1, W_d(x) = W_d(y) for every d. This word occurs at the cuts P^d(x) < P^d(y), whose columns are again equal (delete the first d entries). It has length at least c₁ρ₋^d and ends by ρ₊^d(y + C₀). For N ≥ ρ₊(y + C₀) let d ≥ 1 be the largest integer with ρ₊^d(y + C₀) ≤ N. Then ρ₊^d > N/(ρ₊(y + C₀)), so the length is at least c·N^(ln ρ₋/ln ρ₊), and ln ρ₋/ln ρ₊ = 0.99975… > 0.9997. For the finitely many smaller N ≥ 3 the letter 2 occurs twice in K[1..3] = 122; make c smaller if necessary. (For N ≤ 2 no letter occurs twice.)
+
+**By hand.** Use (10) in place of (11), and (4/3)^d − 1 ≥ (1/4)·(4/3)^d for d ≥ 1. The three exponents become ln(4/3)/ln(10/3) = 0.23894…, ln(4/3)/ln(5/3) = 0.56317… and the second formula for η. ∎
+
+### 8.4. What the second case means
+
+- *A conjecture.* Two distinct cuts have the same column exactly when |w|, and the length of every iterated expansion of w inside K, is even, where w is the factor between the cuts. Such a w is an *∞-regular subrow* [DC, Definition 3]. Della Corte's Conjecture 1 reads: "There are no ∞−regular subrows in SR(S)." Here S is K and SR(S) is the set of its subrows (factors with their positions). It is open. Under this conjecture an error O(x^θ) with θ ≤ 0.369 is possible only for β = 1/2.
+- *What is known about such cuts.* They are at least 10 apart, and at least 16 by a computer search [MR, Theorem 2]. The repeats in (c), with equal columns at their starts, do not overlap [MR, Theorem 1]. If such a repeat has length w, the gap between its two copies is at least 8 + ((w+4)/5)^0.563 [MR, Theorem 3]. None of this contradicts (c).
+- *Morphic K.* K is morphic exactly when only finitely many columns occur [PL]. So morphic K belongs to the second case. We do not know the converse: one pair of cuts with the same column does not give a finite number of columns. The conclusion of (a) is stronger than one such pair. For θ = 0 it would make K morphic, but for β ≠ 1/2 a bounded error is impossible by Theorem 1.
+- *Recurrent K.* If K is recurrent and some smooth word does not occur in K, then K is also in the second case, by [DC, Theorem 2] and Dekking's theorem that closure of the factors under exchange of the letters gives every smooth word (see [../../structure/omission-markers](../../structure/omission-markers/NOTE.md)).
+- *Data.* At least 116,051,921 different columns occur among the first 2²⁸ cuts [PL, §6]. This does not contradict (a) for any θ > 0, because the constant C is unknown.
+
+**Limits.**
+- The theorem does not show that K has a density, and it does not exclude a density other than 1/2. Numerically the discrepancy of K grows about like √x (see ../range-theorem, §7), so we do not expect an exponent below 1/2, and the hypothesis is strong. The content is a lower bound for the error of a biased density, for a K without equal columns.
+- The exponent θ = 0.369 itself is allowed, so an error o(x^0.369) is included.
+- *Only differences are used.* It is enough that the number of 2s in every block of K[1..N] of length m is βm + O(N^θ), for every large N. In the balance form of §1, the inequality R_N(b) ≤ 2A_N from §5, for b = 1 + q_N, and (b) give: if no two distinct cuts have the same column, then A_N ≥ (c/2)·N^0.369·|q_N − 1/2| for infinitely many N.
+- *One-sided errors are not enough.* A lower bound βx − O(x^θ) alone holds for β = 0 and says nothing.
+- *Subsequences.* The proof gives infinitely many N but does not say which, because we have no upper bound for the entry d where two different columns first differ. So this proof does not allow the hypothesis to be restricted to a sequence of x chosen in advance.
+- *Over {1,3}.* For the analogous sequence 1,3,3,3,1,1,1,… every P(x) has the parity of x. So there are only two columns, they differ in entry 0, and the analogue of Lemma 8.2 gives words of one letter only. The sequence is the image of the fixed point of A → B, B → BC, C → ABC under A → 11, B → 13, C → 33. This substitution is primitive, and its characteristic polynomial x³ − 2x² − 1 has one root outside and two roots inside the unit circle. So the 3s have a density, about 0.603, with a bounded error. This sequence is in the second case. So the second case cannot be dropped by an argument that applies to both sequences.
+
+**Prior art.** We did not find Theorem 3, or another statement that links a rate of convergence of the letter counts to equal columns, in a short search (web searches and our reading notes on the literature on K). The column, the ∞-regular subrows and Conjecture 1 are Della Corte's. The pigeonhole argument on columns is elementary.
+
+### 8.5. Tests
+
+`code/power_errors.py` tests finite pieces on the first 2²⁴ letters and proves nothing about K. It compares the four exponents exactly, in integers. It checks Lemma 8.1 and (10) for the cuts below 3000 and d ≤ 14, with a perturbed word as a control that fails. For D ≤ 12 it checks Lemma 8.2 letter by letter on pairs among the cuts 0, …, 2^D, and (12) for four slopes on one pair for each D. It counts initial segments of columns: the first 4096 cuts all have different columns. It also runs the control over {1,3}.

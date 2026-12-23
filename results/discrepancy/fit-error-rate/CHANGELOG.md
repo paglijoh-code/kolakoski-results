@@ -1,5 +1,8 @@
 # Changelog
 
+## v2 (2026-12-23)
+New §8 with Theorem 3 (errors of power size): if the first x letters of K contain βx + O(x^θ) letters 2 with θ ≤ 0.369, then β = 1/2, or two distinct cuts of K have the same parity column. Under the same hypothesis with β ≠ 1/2 the note also bounds the number of different columns. It says what the second case means and gives a version by hand (θ ≤ 0.2389). New test `code/power_errors.py`. The abstract, the status, the disclosure, §6 and the list of sources are extended, with one pointer in §1. Theorems 1 and 2, their proofs, their computations and all numbers are unchanged.
+
 ## v1.2 (2026-12-22)
 The pointer in §4.1 to the note no-affine-trend is adapted to version 2 of that note, where the steps have new numbers. No theorem, proof or computation has changed.
 
