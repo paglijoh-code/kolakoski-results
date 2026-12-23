@@ -1,0 +1,80 @@
+== chunk 0 of 16
+block range [0,512)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.088
+sign=1 live=23222632220 longest=1369 max_excess=1537822200 unresolved=0 seconds=1355.019
+CERTIFIED
+== chunk 1 of 16
+block range [512,1024)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.368
+sign=1 live=24572237028 longest=1371 max_excess=1456510400 unresolved=0 seconds=1680.473
+CERTIFIED
+== chunk 2 of 16
+block range [1024,1536)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.131
+sign=1 live=23159021162 longest=1374 max_excess=1447952700 unresolved=0 seconds=1778.198
+CERTIFIED
+== chunk 3 of 16
+block range [1536,2048)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=1.854
+sign=1 live=25539563608 longest=1375 max_excess=1519181700 unresolved=0 seconds=1656.481
+CERTIFIED
+== chunk 4 of 16
+block range [2048,2560)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.085
+sign=1 live=23915371753 longest=1325 max_excess=1522342700 unresolved=0 seconds=1579.375
+CERTIFIED
+== chunk 5 of 16
+block range [2560,3072)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.332
+sign=1 live=25060716543 longest=1365 max_excess=1600784100 unresolved=0 seconds=1323.217
+CERTIFIED
+== chunk 6 of 16
+block range [3072,3584)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.006
+sign=1 live=26690846515 longest=1399 max_excess=1534496000 unresolved=0 seconds=1674.830
+CERTIFIED
+== chunk 7 of 16
+block range [3584,4096)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.295
+sign=1 live=27010583919 longest=1353 max_excess=1565579600 unresolved=0 seconds=1785.891
+CERTIFIED
+== chunk 8 of 16
+block range [4096,4608)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.892
+sign=1 live=28210998631 longest=1396 max_excess=1517804100 unresolved=0 seconds=1615.383
+CERTIFIED
+== chunk 9 of 16
+block range [4608,5120)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=1.854
+sign=1 live=27348357857 longest=1380 max_excess=1498044000 unresolved=0 seconds=1356.758
+CERTIFIED
+== chunk 10 of 16
+block range [5120,5632)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.356
+sign=1 live=27279675833 longest=1366 max_excess=1548864500 unresolved=0 seconds=1661.668
+CERTIFIED
+== chunk 11 of 16
+block range [5632,6144)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.284
+sign=1 live=28215018614 longest=1376 max_excess=1578185900 unresolved=0 seconds=2287.650
+CERTIFIED
+== chunk 12 of 16
+block range [6144,6656)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.429
+sign=1 live=30072479529 longest=1378 max_excess=1588662600 unresolved=0 seconds=1988.594
+CERTIFIED
+== chunk 13 of 16
+block range [6656,7168)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.460
+sign=1 live=29818446321 longest=1372 max_excess=1600784100 unresolved=0 seconds=2069.264
+CERTIFIED
+== chunk 14 of 16
+block range [7168,7680)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.506
+sign=1 live=29710447483 longest=1364 max_excess=1498044000 unresolved=0 seconds=1965.465
+CERTIFIED
+== chunk 15 of 16
+block range [7680,8192)
+h=26 r=1 ppm=100 limit=2048 roots=67108864 table_seconds=2.944
+sign=1 live=30178866789 longest=1368 max_excess=1534144200 unresolved=0 seconds=2067.209
+CERTIFIED

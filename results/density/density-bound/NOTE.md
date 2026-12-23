@@ -9,18 +9,24 @@ frequency q(N) of the letter 2 among the first N letters satisfies
 literature is 0.50007969 (Nilsson 2012/2014), so the half-width of the interval drops from about 8.0·10⁻⁵ to 2.5·10⁻⁵.
 The argument has two parts: a "passage lemma" that turns a finite search over positive-cost prefixes of smooth words into
 a uniform bound on all smooth words, and an exact transfer from this bound to K through a tower of 28 run-expansion levels.
+A second search of the same kind gives a bound for every finite smooth word w, in particular for every factor of K, wherever it
+stands: the numbers of 2s and 1s in w differ by at most 10⁻⁴·|w| + 2769. So in long smooth words the frequency of 2 lies in
+[0.49995, 0.50005], up to an error O(1/|w|). This does not improve the bound for the prefixes of K.
 
 **Status.** Computer-assisted. The passage lemma, the transfer and the full 80 ppm computation were independently
 refereed (blind), and the referee reproduced the 80 ppm totals exactly with a separately written program. The
 50 ppm computation reported here (the constant in the title) uses the same method and the same two programs; its totals
 agree exactly between the two programs, but the line-by-line referee review was done at 80 ppm (which gives
-0.49996 ≤ liminf ≤ limsup ≤ 0.50004), not at 50 ppm. A reduced version of the computation reruns in about 2 minutes
+0.49996 ≤ liminf ≤ limsup ≤ 0.50004), not at 50 ppm. A reduced version of the computation reruns in about 2 to 3.5 minutes
 with `check.sh`; the full run takes about 2 hours per program and sign (see `README.md`).
+**Theorem C (§5), new in version 2,** rests on a further exhaustive search over 2^26 roots. Programs A and B, separately implemented, have both completed it, with equal totals. The deduction in §5 (Lemma 3, the change of sign, the
+additive constant) was read line by line by a blind AI referee. The referee read both programs, reran them on a small tower and on single blocks
+and batches of the long search, compared these with a third program, and checked the coverage and the sums in the logs. The referee did not repeat the
+long search. With an unspecified additive constant the deduction is contained in [PC, Lemma 1(c) and the proof of Theorem 1(b)].
 Version 1.2 (2026-12-22): the end of the proof of Theorem B was corrected (v1.1) and the credit for the method added, after an
 outside review; the theorems and the computation are unchanged.
 
-**Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
-independent blind AI referee and all computations were rerun.
+**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs of Theorems A and B were checked by an independent blind AI referee, who also reran the computation at 80 ppm. For Theorem C see the status.
 
 ---
 
@@ -127,7 +133,71 @@ N ≥ 3. (This is an upper bound only: the two functions f for σ = ±1 add up t
 σΔ(N) ≤ 0.00005·N + C log N for both signs, that is |Δ(N)| ≤ 0.00005·N + C log N, and q(N) = ½ + Δ(N)/(2N) gives the
 claim. ∎
 
-## 5. Remarks and comparison with the literature
+## 5. Every smooth word
+
+**Theorem C (computer-assisted).** For every finite smooth word w,
+
+  | #{2s in w} − #{1s in w} | ≤ 10⁻⁴·|w| + 2769.
+
+So, if w is not empty, the share of the letter 2 in w differs from ½ by at most 0.00005 + 1385/|w|.
+
+By Lemma 1 this holds for every factor of K, at any position. It is a worst-case statement on each single word; there is no average in it.
+
+**The search.** Use the definitions of §1 with d = 26 levels, r = 1 counted row (the bottom row only), ppm = 100 and σ = +1. So the cost
+of an input word is c = 10⁶·Δ(v) − 100·|v|, where v is the word that the lowest level writes and Δ(v) = #2 − #1. For all 2^26 starting states:
+
+| program | parts | live words (nonempty) | longest | max cost B |
+|---|---:|---:|---:|---:|
+| A | 16 of 16 | 430,005,263,805 | 1399 | 1,600,784,100 |
+| B | 32 of 32 | 430,005,263,805 | 1399 | 1,600,784,100 |
+
+Every part ended by exhaustion, and no live word reached the cap 2048. The parts of A are ranges of consecutive states, and those of B are unions of 512 residue classes of states modulo 2^14. In both programs the parts contain every state exactly once; `check.sh` checks this, and the sums, on the
+logs in `expected/full-run/`. The proof of Lemma 2 uses nothing about d, r and ppm. So Δ(v) ≤ 10⁻⁴·|v| + B·10⁻⁶ for the bottom row v over
+every finite smooth input, from every state.
+
+**One sign is enough.** Exchange the letter that level 1 will write next. The flip of a level depends only on the letters it reads. So no
+other level changes, and the bottom row is replaced by its complement: Δ(v) changes its sign, and |v| stays. This pairs the states, and the
+live words for σ = −1 from a state are those for σ = +1 from its partner. So the search for σ = −1 has the same totals, and
+
+  |Δ(v)| ≤ 10⁻⁴·|v| + 1600.7841  for every bottom row v of 26 levels over a finite smooth input.  (C)
+
+With several counted rows this argument fails, because the other rows keep their sign. This is why Theorem A needs two searches.
+
+**Lemma 3 (every smooth word is a bottom row, up to its ends).** Let w be finite smooth and k ≥ 0. Then w = u v u′, where v is the bottom row of k
+levels over D^k(w) from some state, and u and u′ are each a product of at most k words, at most one for each i = 0, …, k−1: the bottom
+row of i levels fed with one single letter, from some state. (With 0 levels the bottom row is the input itself.)
+
+*Proof.* Induction on k; k = 0 is clear. Let k ≥ 1, and let D(w) = u₁ v₁ u₁′ be the decomposition for D(w) and k−1. By the definition of D,
+w = e·E·e′, where e and e′ are empty or one letter, and E consists of the consecutive runs of w whose lengths are the letters of D(w). So a
+new lowest level that is fed with D(w), and will first write the first letter of E, writes E. The parts of E written while it reads u₁, v₁
+and u₁′ are consecutive words. The part over v₁ is a bottom row of k levels over D^{k−1}(D(w)) = D^k(w). A part over a bottom row of i levels
+fed with one letter is a bottom row of i+1 levels fed with one letter. The letters e and e′ are the words with i = 0. ∎
+
+**The ends.** Let M_i be the largest |#2 − #1| in the bottom row of i levels fed with one letter, over both letters and all 2^i states. The
+program `code/ends.cpp` computes them exactly:
+
+| i | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| M_i | 1 | 2 | 2 | 2 | 2 | 3 | 3 | 3 | 4 | 4 | 6 | 8 | 8 | 9 | 10 | 14 | 16 | 19 | 24 | 32 | 36 | 47 | 57 | 73 | 89 | 110 |
+
+Their sum is 584. These are the numbers F_i of [TT, §4], where they were computed before.
+
+*Proof of Theorem C.* Take k = 26 in Lemma 3. The input D^26(w) is finite smooth, so (C) holds for v. The words u and u′ contribute at most 584 each. So
+
+  |Δ(w)| ≤ |Δ(v)| + 2·584 ≤ 10⁻⁴·|v| + 1600.7841 + 1168 < 10⁻⁴·|w| + 2769. ∎
+
+Without the numbers M_i one can use M_i ≤ 2^i. Then the constant is 2^27 + 1599 in place of 2769.
+
+**What this adds.**
+
+* *Before.* For every factor of K we had 1.5·10⁻⁴ in place of 10⁻⁴ [BD, Lemma 3], from Theorem A; the proof given there holds for every smooth word
+  (written out in [WF, Lemma 2]). Cassaigne and Henry [CH, Proposition 5.1, preprint] state for long smooth words that the share of 2 differs from ½
+  by at most 0.00008; they quote computations of Rao and Nilsson. Here the number is 0.00005, and the search is in this folder.
+* *Not for the prefixes of K.* There Theorem B is better by a factor 2. It counts 15 rows of K at once, and these rows are consecutive pieces of K itself.
+* *Not the end of the method.* Let β\* be the infimum of the numbers that can stand in place of 10⁻⁴, with any additive constant. The search with one counted row closes for every β > β\* and for no
+  β < β\*, at every number of levels [PC, Theorem 1]. Theorem C says β\* ≤ 10⁻⁴. Whether β\* = 0 is open.
+
+## 6. Remarks and comparison with the literature
 
 * **Previous bounds.** Chvátal (1993) gave the upper bound 0.50084 for the frequency of 2s. Nilsson (*Letter frequencies in the Kolakoski sequence*, Acta Phys. Polon. A 126 (2014), 549–552; see also his
   *A space efficient algorithm for the calculation of the digit distribution in the Kolakoski sequence*, J. Integer Seq. 15
@@ -149,6 +219,11 @@ claim. ∎
 
 ## References
 
+* [BD] *Block discrepancy of the Kolakoski sequence*, [../block-discrepancy](../block-discrepancy/NOTE.md).
+* [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, arXiv:2603.10733 (preprint).
+* [PC] *The passage test for smooth words is complete*, [../passage-complete](../passage-complete/NOTE.md).
+* [TT] *Tile theorem*, [../tile-theorem](../tile-theorem/NOTE.md).
+* [WF] *Explicit bounds for the frequency of every word of length up to 38*, [../word-frequencies](../word-frequencies/NOTE.md).
 * V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84 (1993).
 * J. Nilsson, *Letter frequencies in the Kolakoski sequence*, Acta Phys. Polon. A 126 (2014), 549–552.
 * J. Nilsson, *A space efficient algorithm for the calculation of the digit distribution in the Kolakoski sequence*, J. Integer

@@ -267,7 +267,7 @@ We did not find Theorem 1, Theorem 2 or Corollary 3 in a short search (web searc
 
 ## References
 
-- [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 84.81 ppm*, this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
+- [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 82.09 ppm* (84.81 ppm in versions 1 and 2), this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
 - [BeD] V. Berthé and V. Delecroix, *Beyond substitutive dynamical systems: S-adic expansions*, arXiv:1309.3960.
 - [CH] J. Cassaigne and R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733.
 - [Ch] V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993.

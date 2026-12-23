@@ -777,7 +777,7 @@ The certificate behind (7.2) belongs to [DB].
 
 ## References
 
-- [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 84.81 ppm*, this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
+- [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 82.09 ppm* (84.81 ppm in versions 1 and 2), this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
 - [BF] J. Paglino, *Regular biased fixed laws of the run-length derivative: a one-type criterion, and a three-edge lemma*, this repository, [measures/biased-fixed-laws](../../measures/biased-fixed-laws/NOTE.md).
 - [CA] J. Paglino, *The two sides of a cut on average*, this repository, [structure/cut-averages](../cut-averages/NOTE.md).
 - [CH] J. Cassaigne and R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733.

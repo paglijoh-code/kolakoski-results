@@ -1,0 +1,160 @@
+== chunk 0 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=57.6 peak_MB=1032
+batch range [0,512) of 16384
+sign=+1 ppm=100 roots=2^26 live=13578990990 longest=1372 maxB=1548864500 (root 10912162 depth 725) depthsum=2071998512156 unresolved=0 seconds=1695.1 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 1 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=41.3 peak_MB=1032
+batch range [512,1024) of 16384
+sign=+1 ppm=100 roots=2^26 live=13497563960 longest=1349 maxB=1395172700 (root 65585939 depth 510) depthsum=2059812884776 unresolved=0 seconds=2361.1 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 2 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=62.8 peak_MB=1032
+batch range [1024,1536) of 16384
+sign=+1 ppm=100 roots=2^26 live=13483679429 longest=1355 maxB=1472018600 (root 525352 depth 558) depthsum=2058171755185 unresolved=0 seconds=1995.6 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 3 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=51.7 peak_MB=1032
+batch range [1536,2048) of 16384
+sign=+1 ppm=100 roots=2^26 live=13426640563 longest=1396 maxB=1442622200 (root 5097342 depth 693) depthsum=2048658874312 unresolved=0 seconds=1897.1 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 4 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=40.5 peak_MB=1032
+batch range [2048,2560) of 16384
+sign=+1 ppm=100 roots=2^26 live=13491804547 longest=1374 maxB=1548864500 (root 5425418 depth 725) depthsum=2059071157270 unresolved=0 seconds=1663.4 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 5 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=47.2 peak_MB=1032
+batch range [2560,3072) of 16384
+sign=+1 ppm=100 roots=2^26 live=13460717502 longest=1369 maxB=1445022300 (root 27708002 depth 548) depthsum=2054140854741 unresolved=0 seconds=1810.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 6 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=56.5 peak_MB=1032
+batch range [3072,3584) of 16384
+sign=+1 ppm=100 roots=2^26 live=13463240400 longest=1313 maxB=1565579600 (root 66342033 depth 380) depthsum=2054448670437 unresolved=0 seconds=2030.9 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 7 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=41.1 peak_MB=1032
+batch range [3584,4096) of 16384
+sign=+1 ppm=100 roots=2^26 live=13392914702 longest=1368 maxB=1505503100 (root 32378828 depth 701) depthsum=2043677072861 unresolved=0 seconds=1406.9 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 8 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=46.1 peak_MB=1032
+batch range [4096,4608) of 16384
+sign=+1 ppm=100 roots=2^26 live=13473261259 longest=1399 maxB=1498044000 (root 23531958 depth 519) depthsum=2056652735248 unresolved=0 seconds=1413.4 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 9 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=44.2 peak_MB=1032
+batch range [4608,5120) of 16384
+sign=+1 ppm=100 roots=2^26 live=13433778305 longest=1365 maxB=1462064000 (root 23614403 depth 492) depthsum=2049717127020 unresolved=0 seconds=1662.0 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 10 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=41.6 peak_MB=1032
+batch range [5120,5632) of 16384
+sign=+1 ppm=100 roots=2^26 live=13457117764 longest=1303 maxB=1537822200 (root 51828079 depth 348) depthsum=2054514870404 unresolved=0 seconds=1666.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 11 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=56.1 peak_MB=1032
+batch range [5632,6144) of 16384
+sign=+1 ppm=100 roots=2^26 live=13400208702 longest=1290 maxB=1480894800 (root 33150493 depth 702) depthsum=2045265493528 unresolved=0 seconds=2299.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 12 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=46.5 peak_MB=1032
+batch range [6144,6656) of 16384
+sign=+1 ppm=100 roots=2^26 live=13418939092 longest=1363 maxB=1522342700 (root 1349933 depth 722) depthsum=2048087861086 unresolved=0 seconds=2298.0 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 13 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=57.3 peak_MB=1032
+batch range [6656,7168) of 16384
+sign=+1 ppm=100 roots=2^26 live=13371475459 longest=1378 maxB=1600784100 (root 10328692 depth 388) depthsum=2040504826215 unresolved=0 seconds=1936.5 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 14 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=52.2 peak_MB=1032
+batch range [7168,7680) of 16384
+sign=+1 ppm=100 roots=2^26 live=13472770911 longest=1332 maxB=1476470200 (root 13245942 depth 470) depthsum=2056407498618 unresolved=0 seconds=1946.4 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 15 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=52.5 peak_MB=1032
+batch range [7680,8192) of 16384
+sign=+1 ppm=100 roots=2^26 live=13331679360 longest=1325 maxB=1486282300 (root 11902918 depth 697) depthsum=2033803415105 unresolved=0 seconds=2002.6 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 16 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=49.6 peak_MB=1032
+batch range [8192,8704) of 16384
+sign=+1 ppm=100 roots=2^26 live=13380103179 longest=1329 maxB=1534144200 (root 17342544 depth 347) depthsum=2042079605201 unresolved=0 seconds=2035.6 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 17 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=57.8 peak_MB=1032
+batch range [8704,9216) of 16384
+sign=+1 ppm=100 roots=2^26 live=13432075774 longest=1371 maxB=1565111000 (root 19620386 depth 386) depthsum=2050107473411 unresolved=0 seconds=1830.2 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 18 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=58.4 peak_MB=1032
+batch range [9216,9728) of 16384
+sign=+1 ppm=100 roots=2^26 live=13425328032 longest=1366 maxB=1588662600 (root 55813212 depth 387) depthsum=2048621421598 unresolved=0 seconds=1789.1 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 19 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=60.2 peak_MB=1032
+batch range [9728,10240) of 16384
+sign=+1 ppm=100 roots=2^26 live=13396306183 longest=1318 maxB=1566654700 (root 28305221 depth 387) depthsum=2045141480858 unresolved=0 seconds=1901.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 20 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=72.1 peak_MB=1032
+batch range [10240,10752) of 16384
+sign=+1 ppm=100 roots=2^26 live=13525224907 longest=1338 maxB=1498044000 (root 59041960 depth 519) depthsum=2064344750186 unresolved=0 seconds=1894.2 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 21 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=60.4 peak_MB=1032
+batch range [10752,11264) of 16384
+sign=+1 ppm=100 roots=2^26 live=13490893725 longest=1356 maxB=1578185900 (root 10840610 depth 381) depthsum=2058607680305 unresolved=0 seconds=2372.2 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 22 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=59.9 peak_MB=1032
+batch range [11264,11776) of 16384
+sign=+1 ppm=100 roots=2^26 live=13391470585 longest=1380 maxB=1470857600 (root 3108111 depth 560) depthsum=2043511270252 unresolved=0 seconds=2418.1 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 23 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=61.2 peak_MB=1032
+batch range [11776,12288) of 16384
+sign=+1 ppm=100 roots=2^26 live=13396255563 longest=1357 maxB=1528873400 (root 1322748 depth 723) depthsum=2043942608800 unresolved=0 seconds=2175.6 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 24 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=52.6 peak_MB=1032
+batch range [12288,12800) of 16384
+sign=+1 ppm=100 roots=2^26 live=13489678997 longest=1376 maxB=1430355600 (root 8155433 depth 487) depthsum=2059113814188 unresolved=0 seconds=2309.8 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 25 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=49.1 peak_MB=1032
+batch range [12800,13312) of 16384
+sign=+1 ppm=100 roots=2^26 live=13466704681 longest=1367 maxB=1600784100 (root 63075189 depth 388) depthsum=2055264986414 unresolved=0 seconds=1950.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 26 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=73.4 peak_MB=1032
+batch range [13312,13824) of 16384
+sign=+1 ppm=100 roots=2^26 live=13428468035 longest=1333 maxB=1383841300 (root 6878448 depth 486) depthsum=2049840212316 unresolved=0 seconds=1727.2 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 27 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=60.8 peak_MB=1032
+batch range [13824,14336) of 16384
+sign=+1 ppm=100 roots=2^26 live=13424424733 longest=1326 maxB=1499696000 (root 61880033 depth 338) depthsum=2048480704125 unresolved=0 seconds=2021.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 28 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=66.1 peak_MB=1032
+batch range [14336,14848) of 16384
+sign=+1 ppm=100 roots=2^26 live=13501338178 longest=1375 maxB=1472018600 (root 32799009 depth 558) depthsum=2061225894488 unresolved=0 seconds=2032.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 29 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=50.3 peak_MB=1032
+batch range [14848,15360) of 16384
+sign=+1 ppm=100 roots=2^26 live=13347368206 longest=1305 maxB=1557254200 (root 36305420 depth 349) depthsum=2036930650470 unresolved=0 seconds=2133.9 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 30 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=43.9 peak_MB=1032
+batch range [15360,15872) of 16384
+sign=+1 ppm=100 roots=2^26 live=13390173116 longest=1318 maxB=1430721400 (root 14482594 depth 463) depthsum=2043543614486 unresolved=0 seconds=1584.2 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
+== chunk 31 of 32
+table d=26 r=1 B=13 bytes=1073741824 build_s=49.2 peak_MB=1032
+batch range [15872,16384) of 16384
+sign=+1 ppm=100 roots=2^26 live=13364666966 longest=1286 maxB=1447128100 (root 10534460 depth 697) depthsum=2039714977481 unresolved=0 seconds=1363.3 peak_MB=1044
+EXHAUSTED (no live word reaches cap)
