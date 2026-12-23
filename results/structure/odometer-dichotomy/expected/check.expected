@@ -1,0 +1,39 @@
+1. Lemma 4, all words of even length <= 10
+  {1,2}: least power of 2 in the sum, n = 1, ..., 4: [0, 1, 1, 2]
+  {2,3}: least power of 2 in the sum, n = 1, ..., 4: [0, 1, 1, 2]
+  {1,4}: least power of 2 in the sum, n = 1, ..., 4: [0, 1, 1, 2]
+  {3,4}: least power of 2 in the sum, n = 1, ..., 4: [0, 1, 1, 2]
+  {1,8}: least power of 2 in the sum, n = 1, ..., 4: [0, 1, 1, 2]
+2. Proposition 10
+  k = 1, 3, 5, 7: residues mod 4 as in the table of Step 1, period 4 from n = 5 (to n = 21)
+  k = 1: pC occurs in u at place 367, p'A in v at place 1895
+  k = 3: pC occurs in u at place 7823, p'A in v at place 104471
+  k = 2, 4, 6: 2^r divides L_n for n >= 5r (to n = 20)
+3. Proposition 11, Steps 1 to 3
+  k = 1, 3, 5, 7: list of Step 2 right below x-bar and below y-bar, period 4 from n = 5 (to n = 17)
+  k = 1, x-bar: (8) holds; the substitution on 48 pairs is primitive (all entries positive at power 4)
+  k = 1, y-bar: (8) holds; the substitution on 48 pairs is primitive (all entries positive at power 4)
+  k = 3, x-bar: (8) holds; the substitution on 48 pairs is primitive (all entries positive at power 4)
+  k = 3, y-bar: (8) holds; the substitution on 48 pairs is primitive (all entries positive at power 4)
+4. Proposition 11, sequences built from run lengths alone
+  k = 1, x-bar: 600000 letters agree with the table; state right after 9 pieces; 8 states, prefixes have >= 7 derivatives; first 60 letters as in the note
+  k = 1, y-bar: 600000 letters agree with the table; state right after 10 pieces; 8 states, prefixes have >= 6 derivatives; first 60 letters as in the note
+  k = 1: E_(b,1,1,1)(x) = E_(1,1,1)(y-bar) on 10000 letters
+  k = 3, x-bar: 20000 letters agree with the table; state right after 0 pieces; 8 states, prefixes have >= 5 derivatives
+  k = 3, y-bar: 20000 letters agree with the table; state right after 0 pieces; 8 states, prefixes have >= 4 derivatives
+5. b = 8: letters in prefixes of E_(1,1,1)(x-bar)
+  below   8 half-steps: length 2481816, share of 8: 1/2 +2.784e-02
+  below  32 half-steps: length about 10^21, share of 8: 1/2 +1.704e-02
+  below 128 half-steps: length about 10^81, share of 8: 1/2 +2.801e-03
+  below 512 half-steps: length about 10^323, share of 8: 1/2 +2.043e-06
+  growth of #8 - #1: exponent 0.987
+6. Even k
+  k = 2, 1 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 2, 2 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 2, 3 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 2, 4 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 4, 1 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 4, 2 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 4, 3 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+  k = 4, 4 rows: all crossing maps are 1 from n = 5 on (below x-bar), n = 5 (below x)
+all checks passed

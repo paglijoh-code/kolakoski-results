@@ -119,7 +119,7 @@ and r(t) = r(σ(t))/ℓ for the small letters t. We claim that (Mr)(t) ≤ ℓ·
 
 [CH1, Conjecture 1.16]: "Over mixed alphabets, every smooth sequence x satisfies ℒ(x) = 𝒞_f^∞, and in particular p_x(n) = p_{𝒞^∞}(n) = p_{𝒞_f^∞}(n)." It fails like (i) of Conjecture 1.21. (It is also Conjecture 7.0.1 of Henry's thesis [H].) The limit |u|_b/|u| → 1/2 over smooth words u, which [CH1, Remark 1.37] calls "conjectured over mixed alphabets", fails by Theorem 2(a).
 
-**What stays open over {1,8k}.** Parts (ii) and (iii) of Conjecture 1.21, that every smooth sequence is uniformly recurrent and has uniform frequencies: x has both properties (Theorem 1(b) and [Q]), x̄ too, and we know nothing about the other smooth sequences. Also open is the upper bound in the conjecture that the number of smooth words of length n has the order n^ρ ([CH1, Conjecture 1.19], after Sing); the lower bound is [CH1, Theorem 1.31].
+**What stays open over {1,8k}.** Parts (ii) and (iii) of Conjecture 1.21, that every smooth sequence is uniformly recurrent and has uniform frequencies: x has both properties (Theorem 1(b) and [Q]), x̄ too. For odd k there are also explicit smooth sequences in which both letters have the uniform frequency exactly 1/2 ([structure/odometer-dichotomy](../../structure/odometer-dichotomy/NOTE.md), Proposition 11). We know nothing about the other smooth sequences. Also open is the upper bound in the conjecture that the number of smooth words of length n has the order n^ρ ([CH1, Conjecture 1.19], after Sing); the lower bound is [CH1, Theorem 1.31].
 
 ## 4. What is not claimed
 
