@@ -1,0 +1,27 @@
+1. constants
+   log(4/3)/log(3/2)            = 0.709511
+   log(1.499975)/log(3/2)       = 0.999959
+   1/log2(1+log2(5/3))          = 1.255384, half of it 0.627692
+   log(4/3)/log(5/3)            = 0.563171
+   log(1.499975)/log(1.500025)  = 0.999918
+   kappa = 0.25: beta = 0.0643
+   kappa = 0.50: beta = 0.1710
+   kappa = 0.75: beta = 0.3822
+   kappa = 0.90: beta = 0.6499
+   kappa = 0.99: beta = 0.9533
+2. smooth words that fix strings of digits
+   length  2:   4 words, at most  3 digits
+   length  4:  10 words, at most  5 digits
+   length  6:  18 words, at most  4 digits
+   length  8:  34 words, at most  7 digits
+   length 10:  50 words, at most 17 digits
+   length 12:  78 words, at most  6 digits
+   length 14: 110 words, at most 16 digits
+   length 16: 142 words, one of them fixes a string of 31 digits
+   r(1..31) = 2 2 2 4 4 8 8 10 10 10 10 10 10 10 10 10 10 16 16 16 16 16 16 16 16 16 16 16 16 16 16
+3. comparison of two cuts
+   39402 pairs of cuts below 400, exact agreement up to 16 digits: comparison cuts before a 2,
+   equal tiles on all levels, exact agreement at 87583 inner cuts
+4. children and determined words
+   1000 cuts, 10 digits: both children as stated
+   500 cuts, 10 digits: the determined word stands in K, at least 74 letters on each side
