@@ -11,7 +11,7 @@ def need(cond, what):
 
 # ---------------------------------------------------------------- tables
 # A column y = y_1...y_h is stored as an integer with y_1 in the top bit (letter 1 -> 0, letter 2 -> 1).
-HM = 15
+HM = 16
 g1, g2 = [[0]], [[0]]
 L2, B2, L1, B1 = [[1]], [[1]], [[1]], [[-1]]    # length and (#2 - #1) of the expansion of a 2 / of a 1
 for h in range(1, HM + 1):
@@ -58,66 +58,127 @@ for h in range(0, 9):
             need(len(w) == LT[h][y] and 2 * sum(w) - 3 * len(w) == BT[h][y], "tables")
             back = expand(c, letters(h, comp(h, g[h][y])))
             need(back == w[::-1], "reading backwards")
+_N = [2]
+_K = [1, 2, 2]
+def cutN(i):
+    """N_i = P^i(2): read from K."""
+    while len(_N) <= i:
+        while len(_K) < _N[-1]:
+            _K.extend([3 - _K[-1]] * _K[_K_state[0]])
+            _K_state[0] += 1
+        _N.append(sum(_K[:_N[-1]]))
+    return _N[i]
+_K_state = [2]
 print("tables, crossing maps and backward reading agree with literal words, h <= 8")
 
 eta = [None] + [max(abs(psi(h, y) - psi(h, comp(h, y))) for y in range(1 << h)) for h in range(1, HM + 1)]
 e = eta[1:]                                      # e[m] = eta[m+1]
-R = [1.0]
-for h in range(1, HM + 1):
-    R.append(max(R[-1], max(L2[h][y] / L2[h][comp(h, y)] for y in range(1 << h))))
-for h in range(1, HM + 1):
-    need(math.log(R[h]) <= sum(e[:h - 1]) / 2 + EPS, "log R_m <= half the sum of e_j")
-    if h >= 3:
-        need(min(L2[h]) >= 2 + (4 / 3) ** (h - 3) - EPS, "lower bound for lengths")
-print("e_m, m = 0..14:", " ".join("%.4f" % v for v in e))
-print("R_m, m = 0..15:", " ".join("%.3f" % v for v in R))
+for h in range(3, HM + 1):
+    need(min(L2[h]) >= 2 + (4 / 3) ** (h - 3) - EPS, "lower bound for lengths")
+print("e_m, m = 0..15:", " ".join("%.4f" % v for v in e))
 
-# ---------------------------------------------------------------- Lemma 2 and Lemma 3 (heights)
+# ---------------------------------------------------------------- Lemma 2
 used = 0.0
 for n in range(2, HM + 1):
     for v in range(1 << (n - 1)):
         lhs = abs(psi(n, g2[n - 1][v]) - psi(n - 1, v))          # top bit 0: column 1 g_2 v
         need(lhs <= eta[n] + eta[n - 1] + EPS, "Lemma 2")
         used = max(used, lhs / (eta[n] + eta[n - 1]))
-print("Lemma 2 (new first letter): all columns, n <= 15; largest share of the bound used %.3f" % used)
+print("Lemma 2 (new first letter): all columns, n <= 16; largest share of the bound used %.3f" % used)
 
-cnt = 0
-mx_lam = mx_G = mx_E = 0.0
-for j in range(3, 14):
-    for x in range(1 << (j - 1)):                # first letter 1
+# ---------------------------------------------------------------- the opposite column (Lemma 3)
+TT = [{} for _ in range(HM + 1)]                    # TT[a][u] = [(mass, bias) of T_i(u), i = 0, 1, ...]
+for a in range(1, HM):
+    for u in range(1 << a):
+        tail = [1] + letters(a, g2[a][u])
+        row = []
+        for i in range(HM - a):
+            y = number([2] * i + tail)
+            row.append((L2[a + 1 + i][y], psi(a + 1 + i, y)))
+        TT[a][u] = row
+
+n3 = n4 = 0
+u3 = u4 = 0.0
+for a in range(1, HM):
+    for u in range(1 << a):
+        w, b = L2[a][u], psi(a, u)
+        v = comp(a, g2[a][u])                       # v = C g_2 u
+        need(L2[a][v] == w and abs(psi(a, v) - b) < EPS and comp(a, g2[a][v]) == u, "u and v")
+        gap = lambda z, i: abs(TT[a][z][i][1] - b)
+        for i in range(2, HM - a):
+            h = a + 1 + i
+            opp = number([1] * i + [2] + letters(a, v))
+            M, B = TT[a][v][i - 2]
+            need(L2[h][opp] == w + M and abs(psi(h, opp) - (w * b + M * B) / (w + M)) < EPS, "opposite tile")
+            bd = eta[h] + M / (w + M) * gap(v, i - 2)
+            need(gap(u, i) <= bd + EPS, "inequality (2.2)")
+            n3, u3 = n3 + 1, max(u3, gap(u, i) / bd)
+            if i >= 4:
+                M4 = TT[a][u][i - 4][0]
+                bd = eta[h] + M / (w + M) * (eta[h - 2] + M4 / (w + M4) * gap(u, i - 4))
+                need(gap(u, i) <= bd + EPS, "(2.2) used twice")
+                n4, u4 = n4 + 1, max(u4, gap(u, i) / bd)
+print("opposite column: (2.2) in %d cases, largest share used %.3f; used twice in %d cases, %.3f" % (n3, u3, n4, u4))
+
+# ---------------------------------------------------------------- one split 11
+cnt = heavy = small = 0
+mE = mS = mG = mp = 0.0
+for j in range(2, HM):
+    dl = [None] + [max(eta[a:j]) if a < j else 0 for a in range(1, j + 1)]
+    for x in range(1 << (j - 1)):                    # first letter 1
         ls = letters(j, x)
         l = 0
         while l < j and ls[l] == 1:
             l += 1
-        a = j - l - 1
+        sib = g1[j][x]
+        S, sb = L1[j][sib], B1[j][sib] / L1[j][sib]
+        w, wb = L1[j][x], B1[j][x] / L1[j][x]
+        d, p = abs(wb - sb), w / (w + S)
+        a = j - l - 1 if l < j else 0                # x = 1^j: a single 1, w = 1
+        need(p <= 4 * 4.0 ** a / cutN(j) + EPS, "share of a waiting child")
+        mp = max(mp, p * cutN(j) / (4 * 4.0 ** a))
+        if j >= 8 and (l == j or 4 * a < j):
+            q = w * S / (w + S) ** 2 * d * d
+            need(q <= 13 * 0.892 ** j, "small waiting children")
+            small, mS = small + 1, max(mS, q / 0.892 ** j)
         if a < 1:
             continue
         u = number(ls[l + 1:])
-        w, su = L2[a][u], psi(a, u)
-        need(w == L1[j][x], "singleton")
-        v = [number([2] * i + [1] + letters(a, g2[a][u])) for i in range(l)]
-        N = [L2[a + 1 + i][v[i]] for i in range(l)]
-        Ps = [psi(a + 1 + i, v[i]) for i in range(l)]
-        sib = g1[j][x]
-        need(N[-1] == L1[j][sib] and abs(Ps[-1] - B1[j][sib] / L1[j][sib]) < EPS, "sibling")
-        need(w <= R[a] * (1 + R[a]) * N[0] + EPS, "Lemma 3")
-        p = [(N[i + 1] - N[i]) / N[i + 1] for i in range(l - 1)]
+        T = TT[a][u][:l]
+        need(T[-1][0] == S and abs(T[-1][1] - sb) < EPS and w == L2[a][u], "sibling")
+        D = [abs(t[1] - wb) for t in T]
+        need(D[0] <= eta[a] + eta[a + 1] + EPS, "(3.2), first part")
         for i in range(l - 1):
-            need(abs(Ps[i + 1] - Ps[i]) <= p[i] * eta[a + 1 + i] + EPS, "chain step")
-        G = eta[a] + eta[a + 1] + sum(p[i] * eta[a + 1 + i] for i in range(l - 1))
-        need(abs(su - Ps[-1]) <= G + EPS, "bound (3.2)")
-        need(G <= 2 * sum(eta[a:j]) + EPS, "bound (3.3)")
-        lam = max(0.0, math.log(w / N[0]))
-        E = w * N[-1] / (w + N[-1]) * (su - Ps[-1]) ** 2
-        bd = 6 * w * (eta[a] ** 2 + eta[a + 1] ** 2)
-        for i in range(l - 1):
-            bd += (3 * w * lam + 6 * (N[i + 1] - N[i])) * eta[a + 1 + i] ** 2
-        # the bound must hold for w G^2 itself, not only for the true energy
-        need(w * G * G <= bd + EPS, "bound (3.5)")
-        cnt += 1
-        mx_lam, mx_G, mx_E = max(mx_lam, w / N[0]), max(mx_G, abs(su - Ps[-1]) / G), max(mx_E, E / bd)
-print("runs 11: %d splits with j <= 13, a >= 1; largest w/N_0 %.3f; used: (3.2) %.3f, (3.5) %.3f"
-      % (cnt, mx_lam, mx_G, mx_E))
+            need(D[i + 1] <= D[i] + (1 - T[i][0] / T[i + 1][0]) * eta[a + 1 + i] + EPS, "(3.2), second part")
+        q = 0
+        for i in range(l):
+            if T[i][0] <= w:
+                q = i
+                need(D[i] ** 2 <= 7 * sum(v * v for v in eta[a:a + 2 + i]) + EPS, "(3.3)")
+        heavy += q > 0
+        bd = 14 * w * sum(v * v for v in eta[a:a + 2 + q])
+        bd += 4 * sum((T[i + 1][0] - T[i][0]) * eta[a + 1 + i] ** 2 for i in range(q, l - 1))
+        need(w * d * d <= bd + EPS, "(3.4)")
+        g = dl[a] * (6 + math.log(1 / p))
+        need(d <= g + EPS, "(8.3)")
+        cnt, mE, mG = cnt + 1, max(mE, w * d * d / bd), max(mG, d / g)
+print("splits 11 with a >= 1, j <= %d: %d; share used of (3.4) %.3f, of (8.3) %.3f; splits with q > 0: %d"
+      % (HM - 1, cnt, mE, mG, heavy))
+print("small waiting children, 8 <= j <= %d: %d, constant at most %.2f (bound 13); share used of (8.1) %.3f"
+      % (HM - 1, small, mS, mp))
+
+# ---------------------------------------------------------------- constants of Section 8
+N = [cutN(i) for i in range(HM + 1)]
+need(N[8] == 50, "N_8")
+need(all(L2[h][(1 << h) - 1] == N[h] - 1 for h in range(HM + 1)), "column 2^h")
+rho = 2 ** 0.25 * 0.75
+need(4 * 50 / 48 / (1 - rho) < 40 and 16 / 3 / (1 - rho) < 50 and rho < 0.892, "constants 40 and 50")
+need(18 * math.e ** 3 * 8 / 7 < 414 and 6624 * 256 < 2e6, "constants 414 and 5e-7")
+need(all(math.sqrt(p / 1e4) * (6 - math.log(p / 1e4)) ** 2 <= 36 + EPS for p in range(1, 10001)), "maximum 36")
+for h in range(8, HM):
+    y = 0                                            # column 1^(h+1): children of mass 1 and N_(h-1) - 1
+    need(L2[h + 1][y] == N[h - 1] and L1[h][0] == 1 and B1[h][0] == -1, "extreme tile")
+print("constants of Section 8 and the extreme tiles 1^(k+1), 8 <= k <= %d" % (HM - 1))
 
 # ---------------------------------------------------------------- literal tiles: energy and charging
 def tile(H, ls):
@@ -151,7 +212,7 @@ def study(H, ls):
         for i, (_, par) in enumerate(rows[H - h + 1]):
             kids[h][par].append(i)
     b = lambda h, i: bias[h][i] / mass[h][i]
-    total, late = 0.0, 0.0
+    total, late, low = 0.0, 0.0, H
     single, second = set(), set()
     for h1 in range(1, H + 1):
         j = h1 - 1
@@ -163,7 +224,7 @@ def study(H, ls):
             total += en
             if rows[H - j][s][0] == 2:
                 if j >= 1:
-                    late += en
+                    late, low = late + en, min(low, j - 1)
                 continue
             # follow both children; the singleton is the one that stays a 1 for one more step
             if j == 0:
@@ -193,19 +254,13 @@ def study(H, ls):
                 need(abs(near - dict(chain)[h - 1]) == 1, "T_i is next to the singleton")
                 T_, h = near, h - 1
             if a >= 2 and 4 * a >= j:
-                late += en
+                late, low = late + en, min(low, a - 1)
     M = bias[H][0] / T
     need(abs(total / T - (1 - M * M)) < 1e-9, "energies add up")
     for h in range(H + 1):
         need(sum(mass[h][i] for (hh, i) in single if hh == h) <= T, "mass in (Ch1)")
-    bound = 0.0
-    i = 0
-    while (1 << i) <= H - 1:
-        block = range(1 << i, min(2 << i, H))
-        bound += min(sum(e[m] for m in block) ** 2, sum((1 + math.log(R[m])) * e[m] ** 2 for m in block))
-        i += 1
-    bound += e[0] ** 2 / 4                         # runs 22 with j = 1
-    need(late / T <= 61 * bound + EPS, "the sum over blocks")
+    bound = sum(e[m] ** 2 for m in range(low, H - 1))
+    need(late / T <= 19 * bound + EPS, "the sum over heights")
     return total / T, late / T, bound, len(single), len(second)
 
 n = ns = nt = 0
@@ -229,7 +284,7 @@ for H, ls in jobs:
     n, ns, nt = n + 1, ns + s1, nt + s2
     worst = max(worst, late / bd)
 print("literal tiles: %d; singleton letters %d and second children %d, each charged once" % (n, ns, nt))
-print("largest quotient (energy with a >= max(2, j/4), and runs 22)/(sum over blocks): %.3f, against 61 in the proof" % worst)
+print("largest quotient (energy with a >= max(2, j/4), and runs 22)/(sum of e_m^2 over the heights used): %.3f, against 19 in the proof" % worst)
 
 # ---------------------------------------------------------------- the rows of K
 m = []
@@ -246,6 +301,33 @@ for H in range(2, HM + 1):
     need(abs(m[H] - m[H - 1]) <= eta[H] + eta[H - 1] + EPS, "neighbouring rows")
 print("rows of K: expansions of K_3, g_2 kappa = shifted kappa, |m_H - m_(H-1)| <= e_(H-1) + e_(H-2), H <= 15")
 print("m_H for H = 5, 10, 15, 20, 25:", " ".join("%.5f" % m[H] for H in (5, 10, 15, 20, 25)))
+
+# ---------------------------------------------------------------- complementary tiles in the rows of K
+cells = 0
+text = "".join(map(str, K))
+flip = str.maketrans("12", "21")
+for H in range(4, 21):
+    lo, hi = cuts[H], cuts[H + 1]
+    mH = m[H]
+    for j in range(1, H + 1):
+        weight = {}
+        for s0 in range(cuts[H - j], cuts[H - j + 1]):
+            x, y = s0, s0 + 1
+            for _ in range(j):
+                x, y = P[x], P[y]
+            word = text[x:y]
+            weight[word] = weight.get(word, 0) + y - x
+        tot = hi - lo
+        need(sum(weight.values()) == tot, "tiles fill the row")
+        omega = sum(min(c, weight.get(v.translate(flip), 0)) for v, c in weight.items()) / tot
+        second = far = 0.0
+        for v, c in weight.items():
+            beta = (2 * v.count("2") - len(v)) / len(v)
+            second += c * (beta - mH) ** 2 / tot
+            far += c * (abs(beta - mH) >= abs(mH) - EPS) / tot
+        need(mH * mH * omega <= second + EPS and omega <= 2 * far + EPS, "(9.1) and the proof of Corollary 6")
+        cells += 1
+print("complementary tiles: (9.1) and omega_j <= 2 Pr(|M_j - m_H| >= |m_H|) for %d pairs j <= H, 4 <= H <= 20" % cells)
 
 # ---------------------------------------------------------------- the barrier model, three waves
 s = {2: 0.5, 3: 0.5, 4: 0.5}
