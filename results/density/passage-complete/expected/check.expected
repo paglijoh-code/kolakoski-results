@@ -1,0 +1,16 @@
+Lemma 1: all words of length 12 agree, 7 alphabets
+machine: 140 random towers agree
+proof of Theorem 1(c): short factors of deep rows are smooth
+cycle ratios: decreasing; 7 values printed by Chvatal and Sing agree
+| alphabet | ρ, d = 1 | d = 3 | d = 5 | d = 7 | d = 10 | closes at β, d = 1, 2, 3, 4 | longest live word, d = 1, 2, 3, 4 | open at β, d = 1, 2, 3, 4 (length) | β\* |
+|---|---:|---:|---:|---:|---:|---|---|---|---|
+| {1,2} | 0.33334 | 0.11112 | 0.04348 | 0.04066 | 0.01961 | 0.02 | 241, 158, 112, 74 | – | unknown |
+| {2,3} | 0.20000 | 0.04616 | 0.00953 | 0.00330 | 0.00082 | 0.02 | 55, 20, 14, 6 | – | unknown |
+| {1,3} | 0.50000 | 0.40000 | 0.38462 | 0.38236 | 0.38203 | 0.385 | 19, 12, 5, 3 | 0.38 (200) | (3−√5)/2 = 0.38196… |
+| {1,8} | 0.77778 | 0.21778 | 0.07822 | 0.07460 | 0.07200 | 0.08 | 1385, 582, 127, 18 | 0.07 (200) | at least 0.0700 |
+| {2,4} | 0.33334 | 0 | 0 | 0 | 0 | 0 | 5, 0, 0, 0 | – | 0 |
+{1,3}: rho_d = F_k/F_(k+2), k = d or d-1 odd, for d = 3, ..., 12
+{1,3}, two rows, d = 10: 55/186 for sign +, 89/233 for sign -
+{1,3}, two rows, d = 2, beta = 0.33: sign + closes, 5 live words, longest 3; sign - open at length 100
+{1,3}, formula (2): largest error 2
+{1,3}, 20 levels over 3 with alternating initial letters: |D|/length = 0.38185 (rounded)
