@@ -1,0 +1,11 @@
+n = 1: total mass 2*9^n: True; U(n,n) = 18/18 = 1.000000
+n = 2: total mass 2*9^n: True; U(n,n) = 162/162 = 1.000000
+n = 3: total mass 2*9^n: True; U(n,n) = 1458/1458 = 1.000000
+n = 4: total mass 2*9^n: True; U(n,n) = 13122/13122 = 1.000000
+n = 5: total mass 2*9^n: True; U(n,n) = 116802/118098 = 0.989026
+n = 6: total mass 2*9^n: True; U(n,n) = 1041282/1062882 = 0.979678
+n = 7: total mass 2*9^n: True; U(n,n) = 9331722/9565938 = 0.975516
+n = 8: total mass 2*9^n: True; U(n,n) = 83428650/86093442 = 0.969048
+n = 9: total mass 2*9^n: True; U(n,n) = 748314234/774840978 = 0.965765
+n = 10: total mass 2*9^n: True; U(n,n) = 6759192330/6973568802 = 0.969259
+n = 11: total mass 2*9^n: True; U(n,n) = 61178816502/62762119218 = 0.974773

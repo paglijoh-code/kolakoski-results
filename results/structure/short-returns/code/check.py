@@ -222,13 +222,32 @@ for name, base in (("1", [1]), ("112", [1, 1, 2]), ("11212", [1, 1, 2, 1, 2]), (
     res = [model([(base, F(1, 2)), (flip(base), F(1, 2))], n) for n in range(1, 5)]
     print("8. top row (%s) and its exchange, n = 1..4: (5.3): %s; A_n = B_n: %s" % (name, all(r[0] for r in res), all(r[1] for r in res)))
 
+# Kac's lemma (5.11) and Theorem R(a) on the same systems: mean of the j-th return, by sites, given component and type, is j/f; mean of log2(tau) <= A_n
+def returns(tops, n):
+    good, mt, A = True, 0.0, 0.0
+    for per, wt in tops:
+        for cyc in cycles(per, n):
+            f = freqs(per, cyc); at = defaultdict(list); N = len(cyc)
+            for k, (i, s) in enumerate(cyc): at[(per[i],) + s].append(k)
+            for v, ks in at.items():
+                m = len(ks); L = len(rows(v[:1], v[1:])[-1]); w = wt * F(L, len(per) * 2**n)
+                for j in (1, 2, 3):
+                    tau = [ks[(a + j) % m] + N * ((a + j) // m) - ks[a] for a in range(m)]
+                    good &= F(sum(tau), m) == j / f[v]
+                    if j == 1: mt += sum(float(w) * log2(z) for z in tau)
+                A += float(w) * m * log2(1 / f[v])
+    return good and mt <= A + 1e-9
+from math import log2
+print("8. mean return (5.11) for j = 1, 2, 3, and Theorem R(a), on these systems:",
+      all(returns([(b, F(1, 2)), (flip(b), F(1, 2))], n) for b in ([1], [1, 1, 2], [1, 1, 2, 1, 2], [1, 2, 2, 1, 1, 2, 1]) for n in range(1, 7)))
 print("   conditional probabilities that occur:", ", ".join(str(z) for z in sorted(ms)))
 
 # 9. constants of Corollary 9 (1 - z <= exp(-z)) and of Proposition 11
+from math import log2
 E10 = F(1, 10**10)
 r = lambda a, rho: rho / (2 * a * 2**a)
-print("9. constants:", 2 * F(348, 100) < 7, r(23, F(1, 2)) > F(129, 10) * E10, r(8, F(3, 10**6)) > F(73, 10) * E10, r(8, F(1, 10**5)) > 24 * E10,
-      3**8 < F(10000, F(3, 2)) < 3**9)
+print("9. constants:", F(348, 100) < F(35, 10), r(24, F(1, 2)) > F(62, 10) * E10, r(8, F(15, 10**7)) > F(366, 100) * E10, r(10, F(1, 10**5)) > F(48, 10) * E10,
+      3**8 < F(10000, F(3, 2)) < 3**9, F(855, 1000) * F(58496, 10**5) > F(1, 2) and F(58496, 10**5) < log2(1.5))
 
 # 10. Proposition D: entropy inside a tile = sum over h of the information of the n-type about the half (floating point logarithms, exact weights)
 from math import log2
@@ -273,3 +292,35 @@ for n, H in ((1, 2), (2, 4), (3, 6), (4, 8), (5, 10), (6, 12), (2, 7)):
                     two[h] += P * sum(z for u, z in C.items() if u in A and u in B) / T
     print("10. n = %d, H = %d: (5.6): %s; mean probability that the type is in both halves: %.4f"
           % (n, H, abs(E[H] - sum(info.values())) < 1e-9, sum(two.values()) / (H - n)))
+
+# 11. Theorem U(a): entropy >= mean of log2(L_k / L_n), k = min(rho_n - 1, H) (floating point logarithms); U(n,r) exactly
+for n, H in ((1, 2), (2, 4), (3, 6), (4, 8), (5, 10), (6, 12), (1, 7), (2, 7), (3, 9)):
+    M = {(c, s): Len((c, s)) for c in (1, 2) for s in prod((1, 2), repeat=n)}
+    low = E = 0.0; U = [0] * (H - n + 1); ok = True
+    for c in (1, 2):
+        for s in prod((1, 2), repeat=H):
+            cs = cells(c, s, n); T = sum(M[u] for u in cs); C = Counter()
+            for u in cs: C[u] += M[u]
+            E += T * ent(C)
+            # below[k]: for each letter of row k (height H - k) the number of n-cells below it
+            rows = [[c]]
+            for u in s[:H - n]: rows.append(ex(rows[-1], u))
+            below = [[1] * len(rows[-1])]
+            for row in rows[-2::-1]:
+                it = iter(below[0]); below.insert(0, [sum(next(it) for _ in range(z)) for z in row])
+            ok &= sum(below[0]) == len(cs)
+            last = [M[u] for u in cs]                   # length of the largest cell in which the type of cell i is unique
+            alive = [True] * len(cs)
+            for h in range(n + 1, H + 1):
+                p = 0
+                for m in below[H - h]:
+                    B = Counter(cs[p:p + m]); S = sum(M[u] for u in cs[p:p + m])
+                    for i in range(p, p + m):
+                        one = B[cs[i]] == 1; ok &= alive[i] or not one; alive[i] = one
+                        if one: last[i] = S; U[h - n] += M[cs[i]]
+                    p += m
+                ok &= p == len(cs)
+            low += sum(M[u] * log2(b / M[u]) for u, b in zip(cs, last))
+    N = 2 * 3**H; E /= N; low /= N
+    print("11. n = %d, H = %d: Theorem U(a): %s; entropy/n %.4f, bound/n %.4f; U(n,H-n) = %s = %.4f"
+          % (n, H, ok and E >= low - 1e-9, E / n, low / n, F(U[-1], N), U[-1] / N))

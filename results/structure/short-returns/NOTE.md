@@ -2,22 +2,26 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1. Added: Theorems U and R and Corollaries U and R at the end of Section 5. With Corollary U Theorem 2 is stronger and has a shorter proof, and the sufficient estimate (2.1) and Corollary 9 have better numbers. The changes are listed in `CHANGELOG.md`.*
 
 **Abstract.** A two-sided sequence over {1,2} is smooth if one can pass to its sequence of run lengths again and again without leaving the alphabet. These are the sequences around the Kolakoski sequence K. Call an ergodic shift-invariant probability on them *balanced* if it is invariant under exchange of 1 and 2. It is open whether a balanced ergodic law exists. If none exists, every ergodic law has the 2-adic odometer as a factor [OD]. We draw finite consequences from this second case.
 
-Expand a letter 2n times, with free first letters, and cut the last row into the n-fold expansions of the letters n rows above it. If no balanced ergodic law exists, then
+Dekking's law [De] is a shift-invariant probability on the smooth sequences (Section 1). It is open whether it is ergodic. Choose a site at random, that is, a site of a sequence drawn from Dekking's law. The *piece of height n* around it is the n-fold expansion of one letter, n rows above. The *type* of the piece is this letter together with the n first letters of the piece in the rows below it; it determines the piece. Our simplest criterion is this. **If the probability that the type of the piece of height n around a random site occurs only once in the piece of height 2n around the same site does not tend to 0 as n → ∞, then Dekking's law is ergodic, and in almost every sequence drawn from it both letters have frequency 1/2** (Corollary R(d)). It is not proved that this happens. For n ≤ 11 this probability is at least 0.965, which proves nothing about large n.
 
+A typical piece is the piece around a random site. If no balanced ergodic law exists, then
+
+- the type of the piece of height n around a random site occurs again to the right after only e^{o(n)} pieces of height n, with probability tending to 1 (Theorem R);
+- for every θ > 0, the type of the piece of height n around a random site occurs a second time in the piece of height (1 + θ)n around it, with probability tending to 1 (Corollary U);
 - inside a typical large piece almost all sites lie in small pieces of only 2^{o(n)} types, although 2^{n+1} types exist, and the parity of the number of runs 22 before a small piece is almost a function of its type (Theorem 1);
 - in the mean over the heights of the large pieces, the two halves of a typical large piece contain the small pieces of each type in almost equal proportions, unless one half is only a small part of the piece (Corollary D);
-- for all large n there is a smooth word V of even length at most e^{3.5·10⁻¹⁰n} that returns at least the share e^{−7·10⁻¹⁰n} of all strings of n first letters to themselves (Theorem 2, with a computer-assisted constant);
+- for every γ > 0 and all large n there is a smooth word V of even length at most e^{γn} that returns at least the share e^{−3.5·10⁻¹⁰n} of all strings of n first letters to themselves (Theorem 2, with a computer-assisted constant);
 - for such a word, and for almost all of these strings, high powers of 2 divide the lengths of almost all of the first n expansions of V (Corollary 9).
 
-So an upper bound for the probability of such divisibility would prove that a balanced ergodic law exists. We give the exact rule that governs the powers of 2 over two levels. We also show that the identities between lengths and letter imbalances behind it, together with any bound on the imbalance of the form c·length, cannot give the upper bound: there are formal towers of integers that satisfy these identities and such a bound, and stay divisible by 2⁹ with probability close to 1 (Proposition 12).
+So if one of these conclusions fails, a balanced ergodic law exists. The first one gives a condition on returns: *a balanced ergodic law exists if, for infinitely many n and with probability bounded below, the type of the piece of height n around a random site next occurs to the right only after exponentially many pieces of height n* (Theorem R(b)). It also exists if, for some γ > 0 and infinitely many n, the divisibility in the last item is less probable than stated in (2.1) for every smooth word V of even length at most e^{γn}. None of these conditions is proved. We give the exact rule that governs the powers of 2 over two levels. We also show that the identities between lengths and letter imbalances behind it, together with any bound on the imbalance of the form c·length, cannot give the bound (2.1): there are formal towers of integers that satisfy these identities and such a bound, and stay divisible by any given power of 2 with probability close to 1 (Proposition 12).
 
 We do not know whether a balanced ergodic law exists. Nothing here concerns the density of 2s in K.
 
-**Status.** Theorem 1, Theorem 2 with the constant δ, Theorem 3, Propositions 4, 5, 6, 10, 12 and D and Corollaries 7 and D are proved by hand, from [OD], [IG] and [DZ]. The *value* δ < 3.48·10⁻¹⁰ in Theorem 2, in the sufficient estimate (2.1) and in Corollary 9 is computer-assisted: it is [DZ, Theorem 23], which rests on the exhaustive search of [DB]. Proposition 11 uses the computer-assisted letter bound of [WF, Lemma 2]. An independent blind AI reader read the whole text except the part on the two halves of a cell, checked every proof line by line, opened the quoted theorems except [De], and found no error in the proofs; the repairs of wording are applied. In a second pass the same reader read that part, checked its proofs line by line and by enumeration for n ≤ 6, and found no error in Proposition D and Corollary D(a), (c); the reading of Corollary D(b) was corrected. Corollary 7(b) with the constant 1/2, the paragraph on formal towers in Section 8, the form of Corollary D(b) with ε and the details on H(T_h)/h in the proof of Corollary D(c) were supplied by that reader and checked by a second AI reader who was not blind. `check.sh` tests the finite identities on small cases. No proof depends on it.
+**Status.** Theorem 1, Theorem 2 with the constant δ, Theorem 3, Propositions 4, 5, 6, 10, 12 and D, Theorems U and R and Corollaries 7, D, U and R are proved by hand, from [OD], [IG], [DZ] and [DL]. The *value* δ < 3.48·10⁻¹⁰ in Theorem 2, in the sufficient estimate (2.1) and in Corollary 9 is computer-assisted: it is [DZ, Theorem 23], which rests on the exhaustive search of [DB]. Proposition 11 uses the computer-assisted letter bound of [WF, Lemma 2]. Corollary R and the remark on sharpness after it were supplied by the version 1.1 reader named next and checked by another AI reader who was not blind. The other parts new in version 1.1 were read by a further independent blind AI reader (the version 1.1 reader), in two passes: first Theorem U and Corollary U with their proofs, the present form of Theorem 2 with the part of its proof after Claim 3, and the present form of (2.1) and Corollary 9; then Theorem R with its proof and the paragraph on the order of the sufficient conditions in Section 7. This reader checked them line by line, tested (5.8), Theorem U(a) and Step 2 of the proof of Theorem 2 by enumeration for n ≤ 7, and (5.11) and Theorem R(a) on periodic rows, and found no error in the proofs; the repairs of wording are applied. Remark 4 after Corollary U, with the bound c < 3/2 in Theorem 1(d) that rests on it, was supplied by the version 1.1 reader and checked by another AI reader who was not blind. Version 1 was read as follows. An independent blind AI reader read the whole text except the part on the two halves of a cell, checked every proof line by line, opened the quoted theorems except [De], and found no error in the proofs; the repairs of wording are applied. In a second pass the same reader read that part, checked its proofs line by line and by enumeration for n ≤ 6, and found no error in Proposition D and Corollary D(a), (c); the reading of Corollary D(b) was corrected. Corollary 7(b) with the constant 1/2, the paragraph on formal towers in Section 8, the form of Corollary D(b) with ε and the details on H(T_h)/h in the proof of Corollary D(c) were supplied by that reader and checked by a second AI reader who was not blind. `check.sh` tests the finite identities on small cases, and `check-unique.sh` recomputes the values of U(n,n) for n ≤ 11. No proof depends on them.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -92,7 +96,7 @@ M_n(t) = Σ_v min{p_t(v,+), p_t(v,−)}, Ent_n(t) = −Σ_v p_t(v) log₂ p_t(v)
 >
 > (c) So let 𝔟 = 0, for instance because no balanced ergodic law exists. For every ε > 0, uniformly in H ≥ n and with probability tending to 1 as n → ∞, a list of at most 2^{εn} types, each with one sign, contains the type and the sign of all n-cells of t except for a share at most ε of the sites. The list may depend on t.
 >
-> (d) Let 𝔟 = 0, H = 2n and 1 < c < 27/20. Choose a uniform site of t, and let v be the type of its n-cell. With probability tending to 1, t contains at least cⁿ cells of type v, and all but a share o(1) of them have the same sign.
+> (d) Let 𝔟 = 0, H = 2n and 1 < c < 3/2. Choose a uniform site of t, and let v be the type of its n-cell. With probability tending to 1, t contains at least cⁿ cells of type v, and all but a share o(1) of them have the same sign.
 
 *Sampling.* t is a finite tile drawn from P_H, that is, with weight proportional to its length; the site is uniform in t. K is not involved.
 
@@ -100,23 +104,23 @@ M_n(t) = Σ_v min{p_t(v,+), p_t(v,−)}, Ent_n(t) = −Σ_v p_t(v) log₂ p_t(v)
 > fix_n(V) = 2^{−n}·#{s ∈ {1,2}ⁿ : g_n(V)s = s},
 > which is the probability, for fair letters s₁, …, s_n, that L₀, L₁, …, L_{n−1} in (1.1) are all even. Let δ ≥ 0 be the constant of Section 6; by [DZ, Theorem 23] (computer-assisted) δ < 3.48·10⁻¹⁰. Suppose that 𝔟 = 0.
 >
-> (a) *Word form.* For all γ > δ and κ > 2δ and all large n there is a smooth word V of even length |V| ≤ e^{γn} with fix_n(V) ≥ e^{−κn}.
+> (a) *Word form.* For all γ > 0 and κ > δ and all large n there is a smooth word V of even length |V| ≤ e^{γn} with fix_n(V) ≥ e^{−κn}.
 >
-> (b) *Mean form.* Let (T′, i) have the law R_n: T′ is a tile type of height n with probability χ(U)/3^{n+1}, where U = W_n(T′), and i is a place in U = U₀U₁…U_{ℓ−1} chosen with probability U_i/χ(U). For all γ > δ and η > δ and all large n
+> (b) *Mean form.* Let (T′, i) have the law R_n: T′ is a tile type of height n with probability χ(U)/3^{n+1}, where U = W_n(T′), and i is a place in U = U₀U₁…U_{ℓ−1} chosen with probability U_i/χ(U). For all γ > 0 and η > δ and all large n
 > 𝔼_{(T′,i)} Σ_{j : i<j≤i+e^{γn}, j<ℓ, U_j=U_i} fix_n(U_iU_{i+1}…U_{j−1}) ≥ e^{−ηn}.
 
-The numbers are small: with γ = 3.5·10⁻¹⁰ the word V has at least two letters only if n > 1.9·10⁹. The statement is asymptotic, and no finite computation can test it.
+So there are such words V_n with |V_n| = e^{o(n)} and fix_n(V_n) ≥ e^{−(δ+o(1))n}. Version 1 needed γ > δ in both parts, and κ > 2δ in (a). The statement is asymptotic: we have no bound for the n from which on it holds, and no finite computation can test it.
 
 > **Theorem 3 (low powers of 2 are fatal).** Let V be a word of even length, s₁, s₂, … fair letters, L_j as in (1.1) and v_m = v₂(L_m), the exponent of 2 in L_m (v₂(0) = ∞). For a ≥ 1, 0 < ϱ < 1 and n ≥ 1
 > Pr(L₀, …, L_{n−1} are even, and v_m ≤ a for at least ϱn of the levels m < n) ≤ (1 − 2^{−a})^{ϱn/(2a) − 2}.
 
 Theorems 2 and 3 together say that in the second case of the alternative there are short words whose lengths stay divisible by high powers of 2 with a probability that is not very small (Corollary 9). Conversely:
 
-> **Corollary (a sufficient estimate; computer-assisted through the value of δ).** Suppose that for infinitely many n every smooth word V of even length |V| ≤ e^{3.5·10⁻¹⁰n} satisfies, for fair letters,
-> Pr(L₀, …, L_{n−1} are even, and 2⁹ divides L_m for at least (1 − 10⁻⁵)n of the levels m < n) ≤ e^{−7.2·10⁻¹⁰n}.  (2.1)
+> **Corollary (a sufficient estimate; computer-assisted through the value of δ).** Suppose that for some γ > 0 and infinitely many n every smooth word V of even length |V| ≤ e^{γn} satisfies, for fair letters,
+> Pr(L₀, …, L_{n−1} are even, and 2¹¹ divides L_m for at least (1 − 10⁻⁵)n of the levels m < n) ≤ e^{−3.6·10⁻¹⁰n}.  (2.1)
 > Then 𝔟 > 0. In particular a balanced ergodic law exists, and there are smooth sequences in which both letters have frequency exactly 1/2.
 
-(2.1) is not proved. Proposition 12 says that the identities of Section 7 do not suffice for it. A mean over the words of Theorem 2(b) is enough (Corollary 9(c)).
+(2.1) is not proved. It asks for less than the estimate in version 1, which had γ = 3.5·10⁻¹⁰, the power 2⁹ and the bound e^{−7.2·10⁻¹⁰n}: now γ > 0 may be as small as we like, the event is smaller, and the bound is larger. Proposition 12 says that the identities of Section 7 do not suffice for it. A mean over the words of Theorem 2(b) is enough (Corollary 9(c)).
 
 ## 3. Runs 22 and balanced laws
 
@@ -254,7 +258,7 @@ The entropy is taken inside each tile, and then averaged. The entropy of the ave
 
 *Proof of Theorem 1(c).* In t keep the types with p_t(v) ≥ 2^{−εn}. There are at most 2^{εn}. The other types have together at most the share Ent_n(t)/(εn), because each of their sites contributes at least εn to the mean of −log p_t(v). For each type kept choose its more frequent sign. The share of sites left out is at most Ent_n(t)/(εn) + M_n(t). By (a) and (b) its mean tends to 0, uniformly in H ≥ n. Use Markov's inequality. ∎
 
-*Proof of Theorem 1(d).* Choose a and ε > 0 with 5c/3 < a < 9/4 and 2^ε < 3a/(5c). There are 2·4ⁿ tiles of height 2n, so
+*Proof of Theorem 1(d).* For the number of copies with c < 3/2 see Remark 4 after Corollary U; its proof does not use (d). Here is a proof for c < 27/20 that needs only (1.4). Choose a and ε > 0 with 5c/3 < a < 9/4 and 2^ε < 3a/(5c). There are 2·4ⁿ tiles of height 2n, so
 
 P_{2n}(L_{2n}(t) < aⁿ) ≤ 2·4ⁿ·aⁿ/(2·9ⁿ) = (4a/9)ⁿ → 0.
 
@@ -262,7 +266,7 @@ As in (c), p_t(v) ≥ 2^{−εn} for the sampled type v with probability tending
 
 p_t(v)L_{2n}(t)/L_n(v) ≥ ¼(3a/(5·2^ε))ⁿ,
 
-by (1.4). This is more than cⁿ for large n. The mean share of the copies of v that have the less frequent sign is 𝔼 M_n(t) → 0. ∎
+by (1.4). This is more than cⁿ for large n. For the signs: the mean share of the copies of v that have the less frequent sign is 𝔼 M_n(t) → 0. ∎
 
 **Consequences in the other direction.** Since (5.5) holds without any hypothesis, a lower bound for the entropy inside finite tiles says something about ν.
 
@@ -307,6 +311,118 @@ The exception in (b) is not the rule. A cell lies below the letter 2 with probab
 
 No lower bound of the kind asked for in Corollary D is proved for infinitely many n. For n ≤ 6 and h ≤ 2n exact enumeration gives S_n ≤ 0.0034, and each term of (5.6) is at least 0.57. These are small cases and prove nothing about large n.
 
+**The first height with a second copy.** For x ∈ X let ρ_n(x) be the least h > n such that the h-cell of site 0 contains at least two n-cells of the type T_n(x), and ρ_n(x) = ∞ if there is no such h. For r ≥ 1 put
+
+U(n,r) = ν(ρ_n > n + r).
+
+This is the probability that the n-type of site 0 occurs only once in the cell of height n + r of site 0. The h-cells of site 0 grow with h, so a second copy, once it is there, stays, and U(n,r) does not increase in r. Let L_h = L_h(T_h) be the length of the h-cell of site 0. It does not decrease in h. Put
+
+α = log 3 − d/ln 2,
+
+with the constant d ≤ ln 2 of Section 6. So α ≥ log₂(3/2) = 0.58496….
+
+> **Theorem U.** (a) For H > n ≥ 1 and k = min{ρ_n − 1, H},
+> 𝔼_{P_H} Ent_n(t) ≥ 𝔼_ν log(L_k/L_n).
+> (b) Let B > 0, and let R(n) ≥ 1 be integers with R(n) ≤ Bn. Put K = min{ρ_n − 1, n + R(n)} − n. Then
+> 𝔼_ν log(L_{n+K}/L_n) = α·Σ_{r=1}^{R(n)} U(n,r) + o(n),
+> and therefore 𝔟 ≥ α·limsup_{n→∞} (1/n)Σ_{r=1}^{R(n)} U(n,r).
+
+> **Corollary U.** (a) 𝔟 ≥ α·limsup_n (1/n)Σ_{r=1}^{n} U(n,r) ≥ α·limsup_n U(n,n). So if there is a c₀ > 0 such that for infinitely many n the n-type of site 0 occurs only once in its cell of height 2n with probability at least c₀, then a balanced ergodic law exists. If limsup_n U(n,n) ≥ 0.855, then ν is ergodic. (By Corollary R(d) any positive number can stand in place of 0.855.)
+> (b) If 𝔟 = 0, for instance because no balanced ergodic law exists, then U(n,⌈θn⌉) → 0 for every θ > 0. In other words, (ρ_n − n)/n → 0 in probability under ν.
+
+*Proof of Theorem U(a).* Let n < h ≤ H. We show
+
+I(J_h ; T_n | T_h) ≥ 𝔼_ν[1[h < ρ_n]·log(L_h/L_{h−1})].  (5.8)
+
+Fix t = T_h. If t lies below the letter 1, the h-cell and the (h−1)-cell of the site are the same, and both sides are 0 for this t. Let t lie below the letter 2. The information given t is Σ_v p_t(v)D_v, where p_t(v) is the share of the n-type v in t, and D_v ≥ 0 is the relative entropy of the law of J_h given t and T_n = v with respect to the law of J_h given t. If v occurs in one half only, J_h is known given v, and D_v = log(1/λ), where λ is the share of this half in t. For a site in an n-cell of type v this half is its (h−1)-cell, so 1/λ = L_h/L_{h−1}. Drop the types v that occur in both halves. So the information given t is at least the mean of log(L_h/L_{h−1}) over the uniform site of t, restricted to the sites whose n-type occurs in one half only. If h < ρ_n, the n-type of the site occurs only once in t, hence in one half only. The logarithm is ≥ 0. This proves (5.8).
+
+Sum (5.8) over n < h ≤ H. On the right, for each x, the heights h = n + 1, …, k remain, and the logarithms add up to log(L_k/L_n). On the left use (5.6). ∎
+
+*Proof of Theorem U(b).* *Growth of one cell.* By (1.5) T_h has the probability L_h/(2·3^h). By the proof of Corollary D(c), −(1/h) log of this probability converges to d/ln 2 in probability. So
+
+(1/h) log L_h → α in probability under ν, as h → ∞.  (5.9)
+
+*Uniformity.* We claim that
+
+m_n := (1/n)·max_{0≤r≤Bn} |log(L_{n+r}/L_n) − αr| → 0 in probability under ν.  (5.10)
+
+Let M ≥ 1 be an integer and g = ⌈n/M⌉. Consider the heights h_i = n + ig for 0 ≤ i ≤ I, where I is the least integer ≥ BM. Their number does not depend on n, they are at least n, they are at most (1 + (BM + 1)(1/M + 1/n))n, and h_I ≥ n + Bn. By (5.9), for every ε > 0, with probability tending to 1 we have |log L_{h_i} − αh_i| ≤ εn for all i at once. Let h_{i−1} ≤ h ≤ h_i. As log L_h does not decrease in h,
+
+log L_h − αh ≤ log L_{h_i} − αh_i + αg ≤ εn + αg, and log L_h − αh ≥ log L_{h_{i−1}} − αh_{i−1} − αg ≥ −εn − αg.
+
+Take this for h = n + r and for h = n. So m_n ≤ 2ε + 2αg/n ≤ 2ε + 2α(1/M + 1/n) with probability tending to 1. As ε > 0 and M are free, (5.10) follows.
+
+*Integrability.* By (1.4) and L_n ≥ 1, 0 ≤ log(L_{n+r}/L_n) ≤ 2 + (1 + B)n·log(5/3) for 0 ≤ r ≤ Bn. So m_n is at most a constant that depends only on B, and (5.10) gives 𝔼_ν m_n → 0.
+
+*The random height.* 0 ≤ K ≤ R(n) ≤ Bn. For every x, |log(L_{n+K}/L_n) − αK| ≤ n·m_n. No independence of K and the lengths is needed. So 𝔼_ν log(L_{n+K}/L_n) = α𝔼_ν K + o(n). For 1 ≤ r ≤ R(n), K ≥ r holds if and only if ρ_n > n + r. So 𝔼_ν K = Σ_{r=1}^{R(n)} U(n,r).
+
+*The bound for 𝔟.* Use (a) with H = n + R(n), so that k = n + K. By Theorem 1(a), A_n ≥ α·Σ_{r=1}^{R(n)} U(n,r) − o(n). Divide by n, and use A_n/n → 𝔟. ∎
+
+*Proof of Corollary U.* (a) Take R(n) = n. As U(n,r) does not increase in r, the mean over r ≤ n is at least U(n,n). If limsup U(n,n) ≥ 0.855, then 𝔟 ≥ 0.855·0.58496 > 1/2, and ν is ergodic by the proof of Corollary 7(b). (b) Take R(n) = ⌈θn⌉. The sum is at least θn·U(n,⌈θn⌉). So 0 = 𝔟 ≥ αθ·limsup U(n,⌈θn⌉). And ρ_n > n always, while ν(ρ_n > n + ⌈θn⌉) = U(n,⌈θn⌉). ∎
+
+*Remarks.* 1. For a single height the bound 𝔟 ≥ αθ·limsup U(n,⌈θn⌉) needs only Theorem 1(a) and (5.10), not Proposition D. The entropy is the ν-mean of −log p_t(T_n) for t = T_H, and p_t(T_n) = L_n/L_H if the n-type of the site occurs only once in t. Proposition D gives the bound with the mean over all heights.
+
+2. Corollary D(c) and Theorem U do not contain each other. If the type occurs twice in the h-cell, but in one half only, this counts against Theorem U at the height h and at all greater heights, and not against Corollary D(c) at the height h. On the other hand, Corollary D(c) subtracts a full bit whenever the type is in both halves, while (5.8) loses only the growth log(L_h/L_{h−1}).
+
+3. No lower bound for U(n,n) for infinitely many n is proved. For small n exact enumeration gives values close to 1: U(n,n) = 1 for n ≤ 4, and 0.9890, 0.9797, 0.9755, 0.9690, 0.9658, 0.9693, 0.9748 for n = 5, …, 11 (rounded; the exact values are in `expected/unique.expected`). This proves nothing about large n.
+
+4. *The number of copies.* Let N = N(n,r) be the number of n-cells of the type T_n(x) in the (n+r)-cell of site 0, and let θ > 0, r = ⌈θn⌉. The type has the share N·L_n/L_{n+r} in this cell. So for t with law P_{n+r}
+
+𝔼 Ent_n(t) = 𝔼_ν log(L_{n+r}/L_n) − 𝔼_ν log N.
+
+By Theorem 1(a) and (5.10), 𝔟 ≥ αθ − liminf_n (1/n)𝔼_ν log N(n,⌈θn⌉). So a balanced ergodic law exists if for some c > 0 and infinitely many n, 𝔼_ν log N(n,n) ≤ (α − c)n. If 𝔟 = 0, then (1/n) log N(n,⌈θn⌉) → αθ in probability. Indeed the difference log(L_{n+r}/L_n) − log N is ≥ 0, its mean is at most A_n = o(n), and (5.10) gives the first term. For θ = 1 this is the number of copies in Theorem 1(d), since 2^α ≥ 3/2.
+
+**The next copy to the right.** The n-cells of x ∈ X form a two-sided sequence. Number them from left to right, so that the n-cell of site 0 has the number 0. For j ≥ 1 let τ_{n,j}(x) be the number of the j-th cell to the right of the cell 0 that has the type T_n(x), and τ_n = τ_{n,1}. (Put ∞ if there is no such cell. By (5.11) this has ν-probability 0.) So τ_n = 1 if the next n-cell has the same type.
+
+> **Theorem R.** (a) For all n, j ≥ 1, 𝔼_ν log τ_{n,j} ≤ A_n + log j. Hence
+> 𝔟 ≥ limsup_{n→∞} (1/n)𝔼_ν log τ_n,
+> and if 𝔟 = 0, then (1/n) log τ_{n,j} → 0 in probability under ν, for every fixed j.
+> (b) Suppose that for some γ > 0 and c₀ > 0, ν(τ_n > e^{γn}) ≥ c₀ for infinitely many n. Then 𝔟 ≥ c₀γ/ln 2. So a balanced ergodic law exists.
+> (c) Let B > 0 and let R(n) ≥ 1 be integers with R(n) ≤ Bn. Then 𝔼_ν log τ_n ≥ α·Σ_{r=1}^{R(n)} U(n,r) − o(n). For all θ, ε > 0, ν(τ_n ≥ 2^{(αθ−ε)n}) ≥ U(n,⌈θn⌉) − o(1). So if U(n,n), or U(n,⌈θn⌉) for some θ > 0, is bounded below along a sequence of n, the condition in (b) holds.
+
+By (a) and (c) the bound for 𝔟 in Theorem U(b) follows from Theorem R as well. The condition in (b) speaks of one direction only and needs no large tile. It is not proved.
+
+*Proof of (a).* *Mean return (Kac's lemma [Kac]).* Fix an ergodic law ξ and n. Let Y be the set of all x at whose site 0 an n-cell starts, so ξ(Y) = a_n(ξ) > 0. Let ψ: Y → Y move the origin to the start of the next n-cell. This is the first return map of S to Y. So it is invertible, preserves ξ(·|Y) and is ergodic. Let v be a type with f = f_n(v; ξ) > 0 and A = {x ∈ Y : T_n(x) = v}. So ξ(A|Y) = f, and on A τ_n is the first return time of ψ to A. Almost every y ∈ Y visits A in the past and in the future. For i ≥ 0 the set ψ^i{x ∈ A : τ_n(x) > i} consists of the y whose last visit to A, up to the present, was i steps ago. So these sets are disjoint and cover Y up to a null set, and Σ_{i≥0} ξ(A ∩ {τ_n > i} | Y) = 1. Divide by f: the mean of τ_n under ξ(·|A) is 1/f. The return map x ↦ ψ^{τ_n(x)}x of A preserves ξ(·|A), and τ_{n,j} is the sum of τ_n over the first j points of an orbit of it. So the mean of τ_{n,j} under ξ(·|A) is j/f.
+
+**[law]** *From the starts of cells to sites.* Now let x be drawn from ν. Given Ξ = ξ, x has the law ξ. By invariance {T_n = v, j_n = i} is the image of A under Sⁱ, for each i < L_n(v), and τ_{n,j} is the same for all sites of one n-cell. So given Ξ = ξ, T_n = v and j_n = i, τ_{n,j} has the same law as under ξ(·|A), whatever i is. Hence
+
+𝔼_ν[τ_{n,j} | Ξ, T_n] = j/f_n(T_n; Ξ).  (5.11)
+
+The lengths of the cells weight the types in the outer mean only, and there the weight is that of ν, the same as in the definition of A_n. No other law and no density enters.
+
+*Conclusion.* The logarithm is concave. So by Jensen's inequality, given Ξ and T_n, 𝔼_ν log τ_{n,j} ≤ 𝔼_ν log(j/f_n(T_n; Ξ)) = log j + A_n. By Proposition 6, A_n/n → 𝔟. If 𝔟 = 0, then for ε > 0 Markov's inequality gives ν(log τ_{n,j} > εn) ≤ (A_n + log j)/(εn) → 0, as log τ_{n,j} ≥ 0. ∎
+
+*Proof of (b).* As log τ_n ≥ 0, 𝔼_ν log τ_n ≥ c₀·γn/ln 2 for infinitely many n. Use (a). ∎
+
+*Proof of (c).* Let N⁺_h be the number of n-cells in the h-cell of site 0 that lie to the right of the n-cell of site 0. We claim: for every ε > 0, with ν-probability tending to 1,
+
+log(1 + N⁺_{n+r}) ≥ αr − εn for all r with 0 ≤ r ≤ Bn.  (5.12)
+
+*One height.* Let h = h(n) ≥ n with h/n bounded. Let 0 < η < 1/3 and λ = 2^{(α+ε)n}. By (5.9), ν(L_n > λ) → 0. This is the mean of the share of the sites of T_h that lie in n-cells longer than λ. So with probability tending to 1 this share is at most η. Given T_h, site 0 is uniform in its h-cell. So the probability that fewer than 3ηL_h sites of the h-cell lie to the right of site 0 is at most 3η + 1/L_h, and L_h → ∞ in probability. Hence, except for an event of probability at most 3η + o(1), at least 2ηL_h sites to the right of site 0 lie in n-cells of length at most λ of the h-cell. These are the n-cell of site 0 or among the N⁺_h cells to its right. So (1 + N⁺_h)λ ≥ 2ηL_h. By (5.9), L_h ≥ 2^{αh−εn} with probability tending to 1. So log(1 + N⁺_h) ≥ α(h − n) − 2εn + log(2η) ≥ α(h − n) − 3εn for large n, except for an event of probability at most 3η + o(1). As η is free, this holds with probability tending to 1. *This settles the right end of the cell:* the site is close to it, on the scale of the cell, with small probability only.
+
+*All heights.* Use the grid h_0, …, h_I with the step g from the proof of (5.10). With probability tending to 1 the last inequality holds for all h_i at once. N⁺_h does not decrease in h. So for h_{i−1} ≤ h ≤ h_i, log(1 + N⁺_h) ≥ α(h_{i−1} − n) − 3εn ≥ α(h − n) − αg − 3εn, and g ≤ n/M + 1. As M and ε are free, (5.12) follows.
+
+*Conclusion.* Let ρ_n > n + r. Then no other n-cell in the (n+r)-cell of site 0 has the type T_n(x), so τ_n ≥ 1 + N⁺_{n+r}. With r = ⌈θn⌉ and (5.12) for B = θ + 1 this gives the second statement. For the first one let K = min{ρ_n − 1, n + R(n)} − n as in Theorem U(b). Then ρ_n > n + K, so τ_n ≥ 1 + N⁺_{n+K}, and by (5.12) log τ_n ≥ αK − εn with probability tending to 1. Always log τ_n ≥ 0 and αK ≤ αBn. So 𝔼_ν log τ_n ≥ α𝔼_ν K − εn − o(n), and 𝔼_ν K = ΣU(n,r), as in the proof of Theorem U(b). ∎
+
+*Remark.* All this holds for the next copy to the left too, with the same proof.
+
+*Relation to earlier work.* Parts (a) and (b) are not essentially new. By [DL, Theorem 7.1 and Corollary 7.4(b)] the frequency of the type of a random site in its ergodic component decays at a constant exponential rate, almost surely, and this rate is 𝔟 (see Corollary R). Theorem R(a) is this fact, in the mean form of Proposition 6, together with Kac's lemma and Jensen's inequality.
+
+> **Corollary R.** (a) −(1/n) log f_n(T_n; Ξ) → 𝔟 ν-almost surely.
+> (b) For every j ≥ 1, limsup_{n→∞} (1/n) log τ_{n,j} ≤ 𝔟 ν-almost surely.
+> (c) If for some γ > 0 and c₀ > 0, ν(τ_n > e^{γn}) ≥ c₀ for infinitely many n, then 𝔟 ≥ γ/ln 2, whatever c₀ is.
+> (d) If for some θ > 0 the numbers U(n,⌈θn⌉) do not tend to 0, then 𝔟 ≥ αθ. In particular, if U(n,n) does not tend to 0, then ν is ergodic, and in ν-almost every sequence both letters have frequency 1/2.
+
+*Proof.* (a) Let Ξ_i be the ergodic component of Δⁱx and e(ξ) the mean letter of ξ. By (5.1), −log f_n(T_n; Ξ) = −log Ξ(T_n, j_n) + log a_n(Ξ), where Ξ(T_n, j_n) is the Ξ-mass of the points with the type and position of x. A run start of x has the ξ-mass 1/e(D_*ξ), so a_n(Ξ) = Π_{i=1}^n 1/e(Ξ_i). By [DL, Theorem 7.1], −(1/n) ln Ξ(T_n, j_n) → ln 3 − h_back almost surely. For i ≥ 1, Ξ_i is one fixed function of the independent labels Z_i, Z_{i+1}, … [DL, Section 7]. So by Birkhoff's theorem for the shift of the labels (1/n)Σ_{i≤n} ln e(Ξ_i) → 𝔼 ln e(Ξ₁) almost surely. By definition h_back = 𝔼Φ(Ξ₁), where Φ(ξ) = ln 3 − ln e(ξ) if ξ is not balanced, and Φ(ξ) = 0 if it is; in the second case ln 3 − ln e(ξ) = ln 2. **[law]** By (C1) Ξ₁ has the density e(θ)/q with respect to π, and e(θ) = q for balanced θ. So Ξ₁ is balanced with probability 𝔟, and h_back = ln 3 − 𝔼 ln e(Ξ₁) − 𝔟 ln 2. Hence −(1/n) ln f_n(T_n; Ξ) → 𝔟 ln 2.
+
+(b) By (5.11) and Markov's inequality, given Ξ and T_n, ν(τ_{n,j} > n²j/f_n(T_n; Ξ)) ≤ n^{−2}. By the Borel–Cantelli lemma log τ_{n,j} ≤ −log f_n(T_n; Ξ) + 2 log n + log j for all large n, almost surely. Use (a).
+
+(c) With probability at least c₀ the event happens for infinitely many n. So limsup (1/n) log τ_n ≥ γ/ln 2 with positive probability. Use (b). (d) Let U(n,⌈θn⌉) ≥ c₀ > 0 for infinitely many n, and 0 < ε < αθ. By Theorem R(c), ν(τ_n ≥ 2^{(αθ−ε)n}) ≥ c₀/2 for infinitely many n. As in (c), 𝔟 ≥ αθ − ε. For θ = 1, 𝔟 ≥ α ≥ 0.58496 > 1/2. By the proof of Corollary 7(b) ν is ergodic. ∎
+
+So U(n,⌈θn⌉) → 0 for every θ > 𝔟/α, without any hypothesis. As U(n,r) ≤ 1, this gives limsup (1/n)Σ_{r≤R(n)}U(n,r) ≤ 𝔟/α again. The threshold 0.855 in Corollary U(a) can be replaced by any positive number.
+
+*Is the bound sharp?* For late returns it is: for fixed n, 𝔼_ν log τ_{n,j} − log j → A_n as j → ∞. Indeed, given Ξ and T_n, the ergodic theorem for the return map of A gives τ_{n,j}/j → 1/f_n in the mean; all these numbers are ≥ 1, where log is Lipschitz, so the conditional means of log(τ_{n,j}/j) converge to −log f_n; they lie between 0 and −log f_n, and 𝔼_ν[−log f_n] = A_n is finite. For the first return we do not know whether (1/n)𝔼_ν log τ_n → 𝔟 if 𝔟 > 0. By Corollary R this holds if and only if (1/n) log τ_n → 𝔟 in probability. It fails if, with probability bounded below, the copies of a type come in clusters, so that log τ_n ≤ (𝔟 − c)n for some c > 0 and infinitely many n. Ergodicity and Kac's lemma do not exclude this. Example: let φ₀, φ₁, … be independent random elements of F₂^ℕ with independent coordinates, the k-th one equal to 1 with probability p_k > 0, Σp_k ≤ ε < 1/2, and x_{i+1} = x_i + φ_i with x₀ uniform and independent of them. This stationary system is ergodic, and the first n coordinates of x₀ have 2ⁿ equally likely values. So the bound of Theorem R(a) is n. But τ_n = 1 with probability at least 1 − ε, and by Jensen's inequality 𝔼 log τ_n ≤ εn + 1. The system does not come from words.
+
 ## 6. Near returns: proof of Theorem 2
 
 **The constant δ.** For letters x₁, …, x_r put ω[x₁…x_r] = L_{r+1}(2; x₁, …, x_r, ·)/(2·3^r); the last letter does not matter. By (1.2) these are the cylinder masses of a probability ω on {1,2}^ℕ. This is the length measure of [DZ, Theorem 16(b), (10.9)]. By [DZ, Theorem 22(b)] there is a constant d such that −(1/r) ln ω[x₁…x_r] → d for ω-almost every x. Put δ = ln 2 − d. Then δ ≥ 0 [DZ, Theorem 22(c)], and
@@ -337,26 +453,27 @@ L_n(2; x) = 2·3^{n−1}ω[x₁…x_{n−1}] ≤ 2·3^{n−1}e^{−(d−η)(n−
 
 Let U_i = 1. Suppose that x = 1^k2x′ with k ≤ n − 2. As I₁(1) = 1 and I₂(1) = 2, the first k rows below the letter 1 are the single letter 1, and the next one is the single letter 2. Hence L_n(1; x) = L_{n−k−1}(2; x′). By (1.3) the probability of this k is 4·3^{n−k−2}/(2·3^{n−1}) = 2·3^{−k−1}, and given k the string x′ has the law of Claim 1 for the letter 2 and height n − k − 1. For each fixed k the first case gives the bound with probability tending to 1, and k is bounded in probability. ∎
 
-*Proof of Theorem 2.* Fix a small η > 0, with δ + 3η < ln 1.4. The following hold with probability tending to 1.
+*Proof of Theorem 2.* Let 𝔟 = 0, γ > 0 and η > 0. Choose θ with 0 < θ < 1 and θ·ln(5/3) < γ. Let n be so large that r := ⌈θn⌉ ≤ n. Put G = ⌊e^{γn}⌋.
 
-1. L_{2n}(t) ≥ e^{−ηn}(3/2)ⁿℓ. The tiles t where this fails have together the probability at most Σ_{T′} 2ⁿ·e^{−ηn}(3/2)ⁿℓ(T′)/(2·9ⁿ) = e^{−ηn}, since each T′ has 2ⁿ continuations s and Σ_{T′} ℓ(T′) = 2·3ⁿ.
-2. ℓ ≥ 1.4ⁿ. By Claim 1 T′ has probability χ(U)/3^{n+1} ≤ 2ℓ/3^{n+1}, and there are 2^{n+1} types T′. So the probability of ℓ < 1.4ⁿ is at most (4/3)(2.8/3)ⁿ.
-3. The type v of the cell of the site has p_t(v) ≥ e^{−ηn}. The probability that this fails is at most 𝔼 Ent_n(t)·ln 2/(ηn) → 0, by Theorem 1(a) and 𝔟 = 0. *This is the only use of the hypothesis.*
-4. L_n(v) ≤ Λ, by Claim 3.
+*Step 1: a copy in a short cell.* By Corollary U(b), with probability 1 − ν(ρ_n > n + r) → 1 the cell of height n + r of the site contains at least two n-cells of the type of the site's n-cell. *This is the only use of the hypothesis.* As n + r ≤ 2n, this cell is a part of t and consists of consecutive n-cells of t. Their number is the length of a cell of height r. By (1.4) it is at most 4(5/3)^{θn+1}, and this is ≤ G for all large n.
 
-Let G = ⌊e^{(δ+5η)n}⌋. Call a cell of t *lonely* if none of the next G cells has the same type. For one type the gaps between consecutive cells of this type add up to at most ℓ. So at most ℓ/G + 1 of its cells are lonely. At most e^{ηn} types have p_t(v) ≥ e^{−ηn}. So the lonely cells whose types satisfy 3 and 4 contain at most e^{ηn}(ℓ/G + 1)Λ sites. If 1 and 2 hold, their share in t is at most
+*Step 2: a copy to the right.* Given the (n+r)-cell of the site as a word and the type v of the site's n-cell, the site is uniform in the union of the n-cells of type v in this (n+r)-cell. These n-cells have equal lengths, so each of them is equally likely to contain the site. If there are N ≥ 2 of them, all except the last one have a copy to the right in the same (n+r)-cell, and (N − 1)/N ≥ 1/2. Let i be the number of the site's n-cell in t and x = x_i. By Claim 2, with probability at least 1/2 − o(1) there is a j with
 
-e^{ηn}(ℓ/G + 1)Λ·e^{ηn}(2/3)ⁿ/ℓ = 2e^{(δ+3η)n}(1/G + 1/ℓ) → 0.
+i < j ≤ i + G, j < ℓ, U_j = U_i and x ∈ Fix(U_i…U_{j−1}),
 
-Hence with probability tending to 1 the cell i of the site satisfies 4, and there is a j with i < j ≤ i + G and j < ℓ such that U_j = U_i and x ∈ Fix(U_i…U_{j−1}), where Fix(V) = {s : g_n(V)s = s} (Claim 2). By Claim 1 and the union bound over j,
+where Fix(V) = {s : g_n(V)s = s}. By Claim 3 this and L_n(U_i; x) ≤ Λ hold together with probability at least 1/2 − o(1).
 
-1 − o(1) ≤ 𝔼_{(T′,i)} Σ_j Σ_{x ∈ Fix(U_i…U_{j−1}), L_n(U_i;x) ≤ Λ} L_n(U_i; x)/(2U_i·3^{n−1}) ≤ 3e^{(δ+η)n}·𝔼_{(T′,i)} Σ_j fix_n(U_i…U_{j−1}),  (6.4)
+*Step 3: fair letters.* By Claim 1 and the union bound over j,
 
-because 2ⁿΛ/(2·3^{n−1}) = 3e^{(δ+η)n}. **[law]** This is the change from the length-weighted law of x to fair letters. It costs only the typical length, not the largest one, because of 4.
+1/2 − o(1) ≤ 𝔼_{(T′,i)} Σ_j Σ_{x ∈ Fix(U_i…U_{j−1}), L_n(U_i;x) ≤ Λ} L_n(U_i; x)/(2U_i·3^{n−1}) ≤ 3e^{(δ+η)n}·𝔼_{(T′,i)} Σ_j fix_n(U_i…U_{j−1}),  (6.4)
 
-(b) Given γ > δ and η′ > δ, choose η with δ + 5η ≤ γ and δ + η < η′. Then (6.4) gives the claim with η′ for all large n.
+where j runs over i < j ≤ i + G, j < ℓ, U_j = U_i. The last step holds because 2ⁿΛ/(2·3^{n−1}) = 3e^{(δ+η)n}. **[law]** This is the change from the length-weighted law of x to fair letters. It is made once. It costs only the typical length, not the largest one, because of Claim 3.
 
-(a) The sum in (6.4) has at most G terms, so one of its words has fix_n(V) ≥ (1 − o(1))e^{−(δ+η)n}/(3G) ≥ e^{−(2δ+7η)n} for large n, and |V| ≤ G. Choose η with 2δ + 7η < κ and δ + 5η ≤ γ. V is a factor of a row, so it is smooth, and |V| is even since fix_n(V) > 0. ∎
+(b) Given γ > 0 and η′ > δ, choose η with δ + η < η′. Then (6.4) gives the claim with η′ for all large n.
+
+(a) Let γ > 0 and κ > δ. We may make γ smaller, so let δ + γ < κ. Choose η > 0 with δ + γ + 2η < κ. The sum in (6.4) has at most G terms, so one of its words has fix_n(V) ≥ (1/2 − o(1))e^{−(δ+η)n}/(3G) ≥ e^{−(δ+γ+2η)n} ≥ e^{−κn} for large n, and |V| ≤ G ≤ e^{γn}. V is a factor of a row, so it is smooth, and |V| is even since fix_n(V) > 0. ∎
+
+Step 2 gives a copy to the right, as in Theorem 2(b), without a second law: the site is not moved, and only the last copy in its cell is given up.
 
 ## 7. Powers of 2 along the expansions
 
@@ -380,25 +497,29 @@ For v_m = 1 this says: if L_m ≡ 2 mod 4, then exactly one of the two values of
 
 *Count.* The low levels from τ_i on and before τ_{i+1} lie among 2a levels. So on 𝒜 at least (ϱn − 1)/(2a) of the τ_i are ≤ n − 1. All of these except the last one satisfy τ_i + 2a ≤ n − 1. Let k be the least integer ≥ (ϱn − 1)/(2a) − 1. Then k ≥ ϱn/(2a) − 2. If k ≤ 0, the bound of the theorem is at least 1. If k ≥ 1, then on 𝒜 the first k trials start, end at a level ≤ n − 1 and find no odd length. Multiply the conditional probabilities: Pr(𝒜) ≤ (1 − 2^{−a})^k. ∎
 
-> **Corollary 9.** (a) Suppose 𝔟 = 0. For all large n there is a smooth word V of even length at most e^{3.5·10⁻¹⁰n} such that with probability at least e^{−7.1·10⁻¹⁰n}, for fair letters, L₀, …, L_{n−1} are all even, 2²⁴ divides L_m for more than half of the levels m < n, and 2⁹ divides L_m for all levels m < n except for a share 3·10⁻⁶.
+> **Corollary 9.** (a) Suppose 𝔟 = 0. For every γ > 0 and all large n there is a smooth word V of even length at most e^{γn} such that with probability at least e^{−3.6·10⁻¹⁰n}, for fair letters, L₀, …, L_{n−1} are all even, 2²⁵ divides L_m for more than half of the levels m < n, and 2⁹ divides L_m for all levels m < n except for a share 1.5·10⁻⁶.
 >
 > (b) The sufficient estimate (2.1) implies 𝔟 > 0.
 >
-> (c) In (2.1) the maximum over V can be replaced by a mean: let 𝒟_n(V) be the event in (2.1). If for infinitely many n
-> 𝔼_{(T′,i)} Σ_{j : i<j≤i+e^{3.5·10⁻¹⁰n}, j<ℓ, U_j=U_i} Pr(𝒟_n(U_i…U_{j−1})) ≤ e^{−3.6·10⁻¹⁰n},
+> (c) In (2.1) the maximum over V can be replaced by a mean: let 𝒟_n(V) be the event in (2.1). If for some γ > 0 and infinitely many n
+> 𝔼_{(T′,i)} Σ_{j : i<j≤i+e^{γn}, j<ℓ, U_j=U_i} Pr(𝒟_n(U_i…U_{j−1})) ≤ e^{−3.6·10⁻¹⁰n},
 > with (T′,i) as in Theorem 2(b), then 𝔟 > 0.
 
 All three use (6.1), so they are computer-assisted.
 
 *Proof.* For given a and ϱ the bound of Theorem 3 is at most 4·e^{−rn} with r = ϱ·2^{−a}/(2a), as 1 − z ≤ e^{−z} and (1 − 2^{−a})^{−2} ≤ 4.
 
-(a) Take κ = 7.0·10⁻¹⁰ > 2δ and γ = 3.5·10⁻¹⁰ > δ in Theorem 2(a). For a = 23, ϱ = 1/2 we get r > 1.29·10⁻⁹. For a = 8, ϱ = 3·10⁻⁶ we get r > 7.3·10⁻¹⁰. So the two exceptional events have probability at most 4e^{−1.29·10⁻⁹n} + 4e^{−7.3·10⁻¹⁰n}. Subtract this from e^{−7.0·10⁻¹⁰n}.
+(a) Take κ = 3.5·10⁻¹⁰ > δ in Theorem 2(a). For a = 24, ϱ = 1/2 we get r > 6.2·10⁻¹⁰. For a = 8, ϱ = 1.5·10⁻⁶ we get r > 3.66·10⁻¹⁰. So the two exceptional events have probability at most 4e^{−6.2·10⁻¹⁰n} + 4e^{−3.66·10⁻¹⁰n}. Subtract this from e^{−3.5·10⁻¹⁰n}.
 
-(b) Suppose 𝔟 = 0. For a = 8, ϱ = 10⁻⁵ we get r > 2.4·10⁻⁹. So the word V of (a) has Pr(𝒟_n(V)) ≥ e^{−7.0·10⁻¹⁰n} − 4e^{−2.4·10⁻⁹n} > e^{−7.2·10⁻¹⁰n} for all large n. This contradicts (2.1). By Section 1 a balanced ergodic law gives the frequencies 1/2.
+(b) Suppose 𝔟 = 0, and let γ be as in (2.1). For a = 10, ϱ = 10⁻⁵ we get r > 4.8·10⁻¹⁰. So the word V of Theorem 2(a) for this γ and κ = 3.5·10⁻¹⁰ has Pr(𝒟_n(V)) ≥ e^{−3.5·10⁻¹⁰n} − 4e^{−4.8·10⁻¹⁰n} > e^{−3.6·10⁻¹⁰n} for all large n. This contradicts (2.1). By Section 1 a balanced ergodic law gives the frequencies 1/2.
 
-(c) Suppose 𝔟 = 0. By Theorem 2(b) with η = γ = 3.5·10⁻¹⁰ the sum with fix_n in place of Pr(𝒟_n) is at least e^{−3.5·10⁻¹⁰n}. The difference is at most e^{3.5·10⁻¹⁰n}·4e^{−2.4·10⁻⁹n}. So the sum in (c) is larger than e^{−3.6·10⁻¹⁰n} for all large n. ∎
+(c) Suppose 𝔟 = 0. The sum in (c) does not grow if γ is made smaller, so let γ ≤ 10⁻¹⁰. By Theorem 2(b) with η = 3.5·10⁻¹⁰ the sum with fix_n in place of Pr(𝒟_n) is at least e^{−3.5·10⁻¹⁰n}. The difference is at most e^{10⁻¹⁰n}·4e^{−4.8·10⁻¹⁰n} = 4e^{−3.8·10⁻¹⁰n}. So the sum in (c) is larger than e^{−3.6·10⁻¹⁰n} for all large n. ∎
 
-A power smaller than 2⁹, or fewer levels, would make the event larger and the estimate (2.1) harder to prove. If δ = 0 were known, then any fixed power of 2, any fixed share < 1 of the levels and any fixed positive rate would do in (2.1), for words of length at most e^{γn} with any fixed γ > 0.
+A power smaller than 2¹¹, or fewer levels, would make the event larger and the estimate (2.1) harder to prove. If δ = 0 were known, then any fixed power of 2, any fixed share < 1 of the levels and any fixed positive rate would do in (2.1).
+
+**The order of the sufficient conditions.** (2.1) and the condition in Corollary 9(c) each imply the condition in Theorem R(b). For suppose that the latter fails for all γ > 0 and c₀ > 0. Then (1/n) log τ_n → 0 in probability under ν. Let γ > 0. By (5.12) with r = n, the 2n-cell t of the site contains at least 2^{αn/2} n-cells to the right of the site's n-cell, with probability tending to 1. As τ_n ≤ min{e^{γn}, 2^{αn/2}} with probability tending to 1, j = i + τ_n satisfies i < j ≤ i + ⌊e^{γn}⌋ and j < ℓ with probability tending to 1. So the cells i and j of t have the same type. This replaces Steps 1 and 2 in the proof of Theorem 2, with 1 − o(1) in place of 1/2 − o(1), and 𝔟 = 0 is used nowhere else in that proof and in the proof of Corollary 9(b), (c). So for all large n the conclusions of Theorem 2 hold, and (2.1) and the condition in Corollary 9(c) fail.
+
+So the condition in Theorem R(b) is the weakest of those in Theorem R(b), Corollary U(a), (2.1) and Corollary 9(c). (If limsup (1/n)ΣU(n,r) = c > 0 in Corollary U(a), then U(n,⌈cn/4⌉) ≥ c/4 for infinitely many n, since U(n,r) ≤ 1 does not increase in r. So Theorem R(c) applies.) We do not know whether the conditions in Corollaries 7 and D and in Remark 4 after Corollary U imply it too. They concern the share of a type in a tile. A type with a small share can still return soon, if its copies come in clusters.
 
 **The exact rule over two levels.** For a word w = w₁w₂…w_r put
 
@@ -428,7 +549,7 @@ The signs (−1)^{o_i} alternate along the letters 1 of w. Their number is 2|w| 
 
 *Proof.* All W_j are smooth. The difference of the numbers of letters 2 and 1 in W_j is D_j = 2L_{j+1} − 3L_j. So |D_j| ≤ βL_j + C₀. If j and j + 1 are sharp, D_j is divisible by the smaller one of 2^{v_j} and 2^{v_{j+1}+1}. Both are larger than βL_j + C₀, as L_{j+1} ≥ L_j. So D_j = 0. Let j, …, j + t be sharp. Then L_{j+t} = (3/2)^tL_j and v_{j+t} = v_j − t, so 2^{v_j−t} > β(3/2)^tL_j, that is 3^t < 2^{v_j}/(βL_j) ≤ 1/β < 6667. As 3⁹ = 19683, t ≤ 8. ∎
 
-So the full power 2^{v_j} cannot stay within a constant factor (about 6667) of L_j for more than 9 levels, once L_j is large. This does not contradict Corollary 9, which asks only for 2⁹ or 2²⁴, while L_j grows exponentially.
+So the full power 2^{v_j} cannot stay within a constant factor (about 6667) of L_j for more than 9 levels, once L_j is large. This does not contradict Corollary 9, which asks only for 2⁹ or 2²⁵, while L_j grows exponentially.
 
 ## 8. These identities alone cannot prove the estimate
 
@@ -461,7 +582,7 @@ J_t is determined before the trials t + 1, t + 2, … are made. So the probabili
 
 If no such t exists, u_t ≥ A + 1 for all t. Then 2^{A+1} divides L_{2t}, 2^A divides L_{2t+1} = 3L_{2t}/2, and the tower never stops. ∎
 
-Take L₀ = |V| = 2^K close to e^{γn} with a fixed γ > 0. Then the formal tower has all its lengths divisible by 2⁹ with probability 1 − O(e^{−γn}), for all levels at once. An estimate like (2.1) fails for it. So (2.1) cannot follow from (F1)–(F3), and in particular not from Lemma 8, Theorem 3 and a bound β|w| on the imbalances, however small the constant β is.
+Take L₀ = |V| = 2^K close to e^{γn} with a fixed γ > 0. Then the formal tower has all its lengths divisible by 2¹¹ with probability 1 − O(e^{−γn}), for all levels at once. An estimate like (2.1) fails for it. So (2.1) cannot follow from (F1)–(F3), and in particular not from Lemma 8, Theorem 3 and a bound β|w| on the imbalances, however small the constant β is.
 
 This is an obstruction to a method. It is not a counterexample to (2.1): the formal towers do not come from words. In a real tower E_{m+1} = |g(W_{m−1})|/2 is not free. A proof of (2.1) has to use how these numbers arise from the word, or an average over the words V of Theorem 2(b).
 
@@ -478,6 +599,8 @@ This is an obstruction to a method. It is not a counterexample to (2.1): the for
 | Theorem 1, Sections 4, 5 | tile t, site in it | P_H and uniform: a site of a ν-typical sequence, seen in its H-cell |
 | Proposition 5 | tile around site 0 | the site law of an arbitrary law λ |
 | Proposition D, Corollary D | h-cell, half, n-type of the site | P_h and uniform: a site of a ν-typical sequence |
+| Theorem U, Corollary U | the h-cells of one site, h ≥ n | ν; ρ_n, K and the lengths L_h are functions of the same sequence |
+| Theorem R, Corollary R | the n-cells of one sequence, seen from a site | ν; the mean return is first computed from the start of a cell, under ξ(·|Y), and is the same from every site of the cell |
 | (3.1), (C1) | components of ν | from ξ to D_*ξ the masses change by the factor e(θ)/q |
 | Proposition 6, Step 2 | row Δx | seen from a site of x; density y₀/q with respect to ν |
 | Theorem 2(b) | (T′, i) | R_n: the letter n rows above a ν-typical site, in its n-cell |
@@ -488,16 +611,16 @@ This is an obstruction to a method. It is not a counterexample to (2.1): the for
 
 ## 11. What is not proved
 
-- *Existence of a balanced ergodic law over {1,2}* stays open, and so does the value of 𝔟. Theorems 1 and 2 are conditional on 𝔟 = 0. Neither the estimate (2.1) nor its mean form is proved, and we know no lower bound of the kind asked for in Corollaries 7 and D.
+- *Existence of a balanced ergodic law over {1,2}* stays open, and so does the value of 𝔟. Theorems 1 and 2 are conditional on 𝔟 = 0. Neither the estimate (2.1) nor its mean form is proved, and we know no lower bound of the kind asked for in Corollaries 7, D and U and in Theorem R(b). In particular we do not know whether U(n,n) tends to 0, or whether ν is ergodic.
 - *The converse.* We do not know whether (2.1) follows from 𝔟 > 0.
 - *The Kolakoski sequence.* Nothing here concerns the density of 2s in K, or the questions whether K is morphic, is recurrent or contains every smooth word. K is a single point. A balanced ergodic law, if there is one, says something about almost every point of that law only.
 - In the second case of the alternative the frequency 1/2 is not excluded.
 
 ## 12. Earlier work
 
-The alternative and the two-lift lemma are from [OD]; see there for the earlier sources. The maps g_n(V) are the run-length decoding automata studied by MacAulay [Mac]. The rule behind Lemma 8 rests on his work: he shows that if crossing w is trivial to depth 2k, then 2^k divides the sum of the letters of w ([Mac, Definition 10, Theorems 1(b) and 2(b)]; a direct proof is [OD, Lemma 4]), and Step 3 of that direct proof contains the same two sums as (7.1). Lemma 8 is the version for a single column. For a single column divisibility can fail (crossing 1212 fixes the column (2,1,1,1), and the sum is 6), which is why only a probabilistic statement remains. The mean 2(3/2)^{n−1} of the lengths, a form of (1.3), is the identity behind [CH, Theorem 1.31]. A word V that fixes a column to every depth is an ∞-regular row in the sense of Della Corte [DC], who conjectures that K has none; see [MR], where such words are shown to have length at least 10 by hand, and at least 16 by computer. That a power of 2 is lost at each level at which the two letters are balanced, the core of Proposition 11, is used in [FE, Lemma 6]. The structure of the component law of ν and the bound p > 1/2 used in Corollary 7(b) are from [IG]. The argument for (5.4) and (5.5) is standard.
+The alternative and the two-lift lemma are from [OD]; see there for the earlier sources. The maps g_n(V) are the run-length decoding automata studied by MacAulay [Mac]. The rule behind Lemma 8 rests on his work: he shows that if crossing w is trivial to depth 2k, then 2^k divides the sum of the letters of w ([Mac, Definition 10, Theorems 1(b) and 2(b)]; a direct proof is [OD, Lemma 4]), and Step 3 of that direct proof contains the same two sums as (7.1). Lemma 8 is the version for a single column. For a single column divisibility can fail (crossing 1212 fixes the column (2,1,1,1), and the sum is 6), which is why only a probabilistic statement remains. The mean 2(3/2)^{n−1} of the lengths, a form of (1.3), is the identity behind [CH, Theorem 1.31]. A word V that fixes a column to every depth is an ∞-regular row in the sense of Della Corte [DC], who conjectures that K has none; see [MR], where such words are shown to have length at least 10 by hand, and at least 16 by computer. That a power of 2 is lost at each level at which the two letters are balanced, the core of Proposition 11, is used in [FE, Lemma 6]. The structure of the component law of ν and the bound p > 1/2 used in Corollary 7(b) are from [IG]. The argument for (5.4) and (5.5) is standard. That the mean return time is the inverse of the frequency is Kac's lemma [Kac]; its use with Jensen's inequality is standard too. The exponential rate of the frequency of a type in its ergodic component is from [DL, Theorem 7.1, Corollary 7.4(b)], and the limit A_n/n → 𝔟 in Proposition 6 can also be derived from it. So Theorem R(a), (b) is a consequence of known facts, and Corollary R(a), (b) is a short step from them. We claim no novelty for these four statements.
 
-We did not find Theorem 1, Theorem 2, Theorem 3 or Proposition 12 in the literature (arXiv listings for the Kolakoski sequence and smooth words, two web searches, and the notes in this repository, December 2026). MathSciNet and zbMATH were not searched.
+We did not find Theorem 1, Theorem 2, Theorem 3 or Proposition 12 in the literature (arXiv listings for the Kolakoski sequence and smooth words, two web searches, and the notes in this repository, December 2026). MathSciNet and zbMATH were not searched. No separate search was made for Theorem U, Corollary U and the use of Theorem R and Corollary R as criteria.
 
 ## References
 
@@ -505,9 +628,11 @@ We did not find Theorem 1, Theorem 2, Theorem 3 or Proposition 12 in the literat
 - [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, this repository, [density/density-bound](../../density/density-bound/NOTE.md).
 - [DC] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125.
+- [DL] J. Paglino, *The size of windows under Dekking's law on smooth words*, this repository, [measures/dekking-law](../../measures/dekking-law/NOTE.md).
 - [DZ] J. Paglino, *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, this repository, [structure/dekking-zero-one](../dekking-zero-one/NOTE.md).
 - [FE] J. Paglino, *Entropies of the finite-depth shifts around the smooth hull*, this repository, [entropy/finite-depth-entropy](../../entropy/finite-depth-entropy/NOTE.md).
 - [IG] J. Paglino, *An information gap for the symmetric Kolakoski-type measure*, this repository, [entropy/information-gap](../../entropy/information-gap/NOTE.md).
+- [Kac] M. Kac, *On the notion of recurrence in discrete stochastic processes*, Bull. Amer. Math. Soc. 53 (1947), 1002–1010.
 - [Mac] N. MacAulay, *Group theory of the Kolakoski sequence*, arXiv:2605.14234 (preprint).
 - [MR] J. Paglino, *Marked repetitions in smooth two-letter words*, this repository, [structure/marked-repetitions](../marked-repetitions/NOTE.md).
 - [OD] J. Paglino, *Letter frequency exactly 1/2, or a 2-adic odometer under every ergodic law on smooth sequences*, this repository, [structure/odometer-dichotomy](../odometer-dichotomy/NOTE.md).

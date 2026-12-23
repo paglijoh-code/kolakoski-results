@@ -15,8 +15,9 @@
 8. top row (112) and its exchange, n = 1..4: (5.3): True; A_n = B_n: True
 8. top row (11212) and its exchange, n = 1..4: (5.3): True; A_n = B_n: True
 8. top row (1221121) and its exchange, n = 1..4: (5.3): True; A_n = B_n: True
+8. mean return (5.11) for j = 1, 2, 3, and Theorem R(a), on these systems: True
    conditional probabilities that occur: 1/3, 1/2, 2/3, 1
-9. constants: True True True True True
+9. constants: True True True True True True
 10. n = 1, H = 2: (5.6): True; mean probability that the type is in both halves: 0.0000
 10. n = 2, H = 4: (5.6): True; mean probability that the type is in both halves: 0.0000
 10. n = 3, H = 6: (5.6): True; mean probability that the type is in both halves: 0.0000
@@ -24,3 +25,12 @@
 10. n = 5, H = 10: (5.6): True; mean probability that the type is in both halves: 0.0022
 10. n = 6, H = 12: (5.6): True; mean probability that the type is in both halves: 0.0034
 10. n = 2, H = 7: (5.6): True; mean probability that the type is in both halves: 0.1070
+11. n = 1, H = 2: Theorem U(a): True; entropy/n 0.6667, bound/n 0.6667; U(n,H-n) = 1 = 1.0000
+11. n = 2, H = 4: Theorem U(a): True; entropy/n 0.6041, bound/n 0.6041; U(n,H-n) = 1 = 1.0000
+11. n = 3, H = 6: Theorem U(a): True; entropy/n 0.5920, bound/n 0.5920; U(n,H-n) = 1 = 1.0000
+11. n = 4, H = 8: Theorem U(a): True; entropy/n 0.5881, bound/n 0.5881; U(n,H-n) = 1 = 1.0000
+11. n = 5, H = 10: Theorem U(a): True; entropy/n 0.5841, bound/n 0.5839; U(n,H-n) = 721/729 = 0.9890
+11. n = 6, H = 12: Theorem U(a): True; entropy/n 0.5821, bound/n 0.5815; U(n,H-n) = 19283/19683 = 0.9797
+11. n = 1, H = 7: Theorem U(a): True; entropy/n 1.8700, bound/n 1.6782; U(n,H-n) = 17/243 = 0.0700
+11. n = 2, H = 7: Theorem U(a): True; entropy/n 1.2230, bound/n 1.1308; U(n,H-n) = 125/243 = 0.5144
+11. n = 3, H = 9: Theorem U(a): True; entropy/n 1.0569, bound/n 1.0383; U(n,H-n) = 1445/2187 = 0.6607
