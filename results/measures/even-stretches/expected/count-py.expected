@@ -1,0 +1,20 @@
+definition with stretches = count of types: 15 cases
+n <= 6, d <= 8: Z >= 0, F and Z do not increase in d, 2^(n+1)F(n,d) = 2^n F(n-1,d) + Z(n,d)
+d = n, letters 1 and 2, exact
+n  1  Z   0.666667  (4/3)^n   1.333333  2^(n+1)F   2.666667  pairs i<>j in it  0.000000
+n  2  Z   1.777778  (4/3)^n   1.777778  2^(n+1)F   3.555556  pairs i<>j in it  0.000000
+n  3  Z   2.172840  (4/3)^n   2.370370  2^(n+1)F   4.740741  pairs i<>j in it  0.000000
+n  4  Z   3.160494  (4/3)^n   3.160494  2^(n+1)F   6.320988  pairs i<>j in it  0.000000
+n  5  Z   4.097499  (4/3)^n   4.213992  2^(n+1)F   8.465608  pairs i<>j in it  0.037625
+n  6  Z   5.617296  (4/3)^n   5.618656  2^(n+1)F  11.360038  pairs i<>j in it  0.122726
+n  7  Z   7.477889  (4/3)^n   7.491541  2^(n+1)F  15.201555  pairs i<>j in it  0.218473
+n  8  Z  10.007431  (4/3)^n   9.988721  2^(n+1)F  20.369639  pairs i<>j in it  0.392196
+n  9  Z  13.391940  (4/3)^n  13.318295  2^(n+1)F  27.269034  pairs i<>j in it  0.632444
+fixed n, growing d: 2^(n+1)F and Z
+n 1  4.0000 2.0000  1.7778 0.4444  1.2302 0.1498  1.0620 0.0400  1.0168 0.0117
+n 2  8.0000 4.0000  3.5556 1.7778  1.8568 0.6266  1.2425 0.1805  1.0778 0.0610
+n 3  16.0000 8.0000  7.1111 3.5556  3.1605 1.3037  1.7361 0.4936  1.2605 0.1827
+letters 1 and 3, 2 <= n <= 5, d <= 5: F >= 1/4 and Z = 2^n F
+model, n <= 8, d = n: F = (2/3)^n, and Z = (4/3)^n for n >= 4
+22 and its expansions: lengths 2, 4, 6, 9 for all first letters
+all assertions hold

@@ -1,0 +1,12 @@
+n  1  Z   0.666667  (4/3)^n   1.333333  2^(n+1)F   2.666667  pairs i<>j in it  0.000000  longest tile 2
+n  2  Z   1.777778  (4/3)^n   1.777778  2^(n+1)F   3.555556  pairs i<>j in it  0.000000  longest tile 4
+n  3  Z   2.172840  (4/3)^n   2.370370  2^(n+1)F   4.740741  pairs i<>j in it  0.000000  longest tile 6
+n  4  Z   3.160494  (4/3)^n   3.160494  2^(n+1)F   6.320988  pairs i<>j in it  0.000000  longest tile 9
+n  5  Z   4.097499  (4/3)^n   4.213992  2^(n+1)F   8.465608  pairs i<>j in it  0.037625  longest tile 14
+n  6  Z   5.617296  (4/3)^n   5.618656  2^(n+1)F  11.360038  pairs i<>j in it  0.122726  longest tile 22
+n  7  Z   7.477889  (4/3)^n   7.491541  2^(n+1)F  15.201555  pairs i<>j in it  0.218473  longest tile 33
+n  8  Z  10.007431  (4/3)^n   9.988721  2^(n+1)F  20.369639  pairs i<>j in it  0.392196  longest tile 50
+n  9  Z  13.391940  (4/3)^n  13.318295  2^(n+1)F  27.269034  pairs i<>j in it  0.632444  longest tile 77
+n 10  Z  17.777634  (4/3)^n  17.757727  2^(n+1)F  36.304841  pairs i<>j in it  0.789388  longest tile 116
+n 11  Z  23.687516  (4/3)^n  23.676969  2^(n+1)F  48.245923  pairs i<>j in it  0.891986  longest tile 174
+n 12  Z  31.550502  (4/3)^n  31.569292  2^(n+1)F  64.063456  pairs i<>j in it  0.924873  longest tile 263
