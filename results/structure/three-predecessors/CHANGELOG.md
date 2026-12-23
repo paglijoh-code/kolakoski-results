@@ -1,5 +1,14 @@
 # Changelog
 
+## v4 (2026-12-23)
+Additions next to Theorem D; everything else is kept.
+- **Proposition D1** (new): if some cut M ≥ 3 has the column of cut 2, then the reversals of the prefixes of K₃K₄K₅… occur in K at linear distance, and these prefixes return at linear distance. **Corollary D2** (new): this, or L(K) = S, holds if K₃K₄K₅… is recurrent. By hand.
+- **Remark on cut 1** (new): if K is recurrent and L(K) ≠ S, the column of cut 1 occurs at infinitely many cuts. In substance this is contained in Della Corte's Lemmas 8 and 9. The bound 66,008,055,103 for such cuts is computer-assisted.
+- **Data on the column of cut 2** (§6.3): no repetition below 10⁸, by two programs, and none below 99,012,092,372, by one program. Version 3 had 13,084.
+- The new text was read in full by an independent reader. Another one had checked Proposition D1 and Corollary D2 in an earlier wording.
+- New programs `mirror.py`, `cut2_walk.c`, `cut2_heights.cpp`. `check.sh` takes about 4 minutes; `--quick` leaves out the last two.
+- All numbers of statements, formulas and sections are unchanged. The new formula is (12a).
+
 ## v3 (2026-12-22)
 Sharper bounds for the number R(t) of later letters needed at site t; everything else is kept.
 - **Theorem B(c)** is replaced. For t uniform on {3,…,N}: Pr(R(t) > m) ≥ 1/(7m) for all m ≥ 1 and N ≥ 60m, and with any constant below 1/4 in place of 1/7 when m and N/m are large enough. Version 2 had an unspecified constant and an extra factor 1/(1+κ log m). The proof is new and shorter, uses Lemma 11 (new), and no band.

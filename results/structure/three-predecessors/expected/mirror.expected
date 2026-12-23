@@ -1,0 +1,4 @@
+reversed prefix at even n goes to the one at P(n)-1 by F: 0 failures
+steps to a complete centre: {'11': 2, '12': 3, '21': 1, '22': 2} ; centre 212 iff first letter 2: 0 failures
+F(Z U) = Z' 2 E_1(U) and U_j = K_3..K_{P^j(2)}: 0 failures
+remark on cut 1: 6672 cuts, 0 failures

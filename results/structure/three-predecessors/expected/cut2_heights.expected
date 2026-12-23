@@ -1,0 +1,16 @@
+v (53 bits) = 01110110011010011111010111100010010011110111110100010
+K stored to 3855959406; cuts s < 100000000; P^h(N-1): 99999999 149999323 224998049 337495660 506242223 759361391 1139039797 1708558220 2562835401 3844249845
+control: 1156042 table bits compared with direct iteration of P, 0 differ
+agreement >= 20 bits: 100 cuts 3 <= s < N
+agreement >= 21 bits: 40 cuts 3 <= s < N
+agreement >= 22 bits: 18 cuts 3 <= s < N
+agreement >= 23 bits: 9 cuts 3 <= s < N  4938742(after 1)  17699842(after 1)  26549544(after 1)  30729566(after 1)  39824022(after 1)  46094166(after 1)  69141064(after 1)  85437416(after 2)  88925908(after 2)
+agreement >= 24 bits: 5 cuts 3 <= s < N  17699842(after 1)  26549544(after 1)  30729566(after 1)  46094166(after 1)  69141064(after 1)
+agreement >= 25 bits: 4 cuts 3 <= s < N  17699842(after 1)  30729566(after 1)  46094166(after 1)  69141064(after 1)
+agreement >= 26 bits: 2 cuts 3 <= s < N  30729566(after 1)  46094166(after 1)
+agreement >= 27 bits: 1 cuts 3 <= s < N  30729566(after 1)
+agreement >= 28 bits: 0 cuts 3 <= s < N
+agreement >= 29 bits: 0 cuts 3 <= s < N
+exact agreement k, k = 16..28: 767 394 200 97 60 22 9 4 1 2 1 1 0 ; >= 29: 0
+cut 82452: agreement 16 by direct iteration, letters before it 22
+cut 367362: agreement 22 by direct iteration, letters before it 22

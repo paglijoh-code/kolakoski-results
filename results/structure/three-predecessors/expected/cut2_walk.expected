@@ -1,0 +1,10 @@
+v = 0111011001101001111101011110
+control against P: 3061308 bits compared, 0 differ
+cuts n < 100000000, 28 bits
+v=c(2)  largest agreement: after a 1: 27 (n=30729566), after a 2: 23 (n=85437416)
+O       largest agreement: after a 1: 24 (n=17349640), after a 2: 24 (n=93815568)
+I       largest agreement: after a 1: 23 (n=26024251), after a 2: 25 (n=96147707)
+a=Cv    largest agreement: after a 1: 28 (n=5244417), after a 2: 27 (n=7866609)
+1v      largest agreement: after a 1: 26 (n=11799877), after a 2: 27 (n=30729565)
+0a      largest agreement: after a 1: 28 (n=5244418), after a 2: 27 (n=49963074)
+exact agreement k with v, counts for k = 16..D: 767 394 200 97 60 22 9 4 1 2 1 1 0
