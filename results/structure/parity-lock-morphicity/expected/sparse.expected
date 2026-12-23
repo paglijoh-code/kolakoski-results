@@ -1,0 +1,5 @@
+1. the identity (C.8), C(P^2(r)) = P^2(r) - P(r) - floor(r/2)
+   holds for all r < 1333297
+2. fractions other than 1/9 in the closed interval for the slope kappa
+   [1.499975, 1.500025]: 1/9 - 1.85189e-05 to 1/9 + 1.85181e-05; least denominator 6002: 667/6002
+   [1.49992, 1.50008]: 1/9 - 5.92631e-05 to 1/9 + 5.92555e-05; least denominator 1880: 209/1880
