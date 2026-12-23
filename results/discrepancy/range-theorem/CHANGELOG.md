@@ -7,5 +7,5 @@ Small corrections after an outside review. No theorem or constant has changed.
 - §6: for a general complexity exponent κ the choice of q failed for very small κ; it is now at least 2. A heading said "integer ratio" where "non-integer ratio" was meant.
 - §7: the preprint of C. Liu and C. Liu (20 December 2026) is cited and compared.
 
-## v1 (draft)
+## v1
 First staged version.

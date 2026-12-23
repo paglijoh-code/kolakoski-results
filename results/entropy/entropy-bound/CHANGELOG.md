@@ -11,5 +11,5 @@ Corrections after an outside review. Theorem 1, its proof and the computations a
 - Input A was restated wrongly (a lower limit of at least 0.499975 does not give "eventually at least 0.499975"); the proof uses only the weaker value 1.49997.
 - Wording: Nilsson's bound, the witness 16403/5 = 3280.6, and the claim about earlier entropy bounds.
 
-## v1 (draft, 2026-12)
+## v1 (2026-12)
 - First version of the note, code, expected outputs and check script.

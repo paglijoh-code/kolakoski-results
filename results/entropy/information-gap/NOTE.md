@@ -4,8 +4,8 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the sequence that equals its own run-length
 sequence. Its run-length structure suggests a natural shift-invariant measure ν_sym on the two-sided "smooth" subshift X
-of {1,2}^ℤ: the measure whose adic digits are i.i.d. uniform ternary. Whether ν_sym is ergodic is open (it is equivalent to
-unique ergodicity of X). We prove a dichotomy: *either ν_sym is ergodic, or its ergodic components carry an
+of {1,2}^ℤ: the measure whose adic digits are i.i.d. uniform ternary. Whether ν_sym is ergodic is open (unique ergodicity
+of X would imply it; the converse is not known). We prove a dichotomy: *either ν_sym is ergodic, or its ergodic components carry an
 information-theoretic signature.* If ν_sym is not ergodic then (A) its ergodic decomposition has no atoms, and the mutual
 information between the first n levels of the digit address and the ergodic component Ξ satisfies
 liminf I(A_n;Ξ)/n ≥ p·h₂(2/3) ≥ h₂(2/3)/2 = 0.4591479… bits per level, where p ≥ 1/2 is the mass of components that are
@@ -14,8 +14,8 @@ lim I(A_n;Ξ)/n = h_back = ∫ h₂((1+μ[2])/3) dσ, which is at least p·h₂(
 upper estimate of I(T_n;Ξ) below these thresholds along a subsequence would therefore prove ν_sym ergodic. Nothing here
 decides whether ν_sym is ergodic, and nothing is claimed about K itself.
 
-**Status:** Version 1.2. Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
-are imported from earlier unpublished work and are not reproved here. Remark 5.3 (p > 1/2) was added in this version and checked by a separate reader.
+**Status:** Version 1.3. Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
+are imported and not reproved here: F1 is proved in [smooth-hull](../../structure/smooth-hull/NOTE.md), Proposition 3.1(1); F2 is from earlier unpublished work. Remark 5.3 (p > 1/2) was added in version 1.2 and checked by a separate reader.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
 independent blind AI referee and all computations were rerun.
@@ -94,7 +94,8 @@ depth-n cylinder (c₀,Z₁,…,Z_n) has mass ½·3^{−n}. Equivalently (c_{n+1
 > Not in the refereed version: F1 and F2 are earlier results of the same research programme that the refereed sources cite
 > and use; their proofs are not reproduced there or here. For F1 the only part visible from the digit law is that both ends of the
 > n-tile grow almost surely (digit (2,1) grows the left side, (2,0) the right, each with probability 1/3 at each level, so both
-> occur infinitely often by Borel–Cantelli).
+> occur infinitely often by Borel–Cantelli). *Added in version 1.3:* a proof of F1 is in [smooth-hull](../../structure/smooth-hull/NOTE.md),
+> Proposition 3.1(1); the coding itself is due to Mitchell, Walton and Whittaker, see there.
 
 **Definition 1.4.** A_n := (c₀,Z₁,…,Z_n); H(A_n) = 1 + n log 3 exactly.
 

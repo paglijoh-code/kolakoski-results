@@ -4,7 +4,7 @@
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence. Expanding the run-length structure of K gives a tree of "types", each type (a letter and a binary phase ray) having one or two children. To each type attach the minimum cost u of a cut meeting every descending path, and the maximum cost l of an antichain of doubles, both normalised by powers of 3/2; the *packing ratio* is r = l/u on doubles (types with letter 2). We prove that for almost every phase ray the ratio equals a single extended constant R = C/c, the ratio of the global upper and lower length distortions; that R > 4.1101; that every double has ratio at least 3.0144 (computer-assisted), and in fact at least 3.5 (Section 6); and an *exponential alternative*: below R, bounded packing ratios have exponentially small probability, so to prove R finite it suffices to rescue 2^{n−o(n)} of the 2^n starting phases at one fixed cost bound. None of this decides whether the density of 2s in K is 1/2 (Keane's conjecture); it is a reformulation of a sufficient condition for uniform balance of all smooth words, with unconditional lower bounds on the relevant ratios.
 
-**Status:** Version 1.1. Proved for Theorems 1 and 4; computer-assisted for Theorems 2, 3, 5 and 6; independently refereed (blind); computations rerun. The remark after Theorem 2 (R > 4.1101) was added in this version and checked by a separate reader.
+**Status:** Version 1.2. Proved for Theorems 1 and 4; computer-assisted for Theorems 2, 3, 5 and 6; independently refereed (blind); computations rerun. The remark after Theorem 2 (R > 4.1101) was added in version 1.1 and checked by a separate reader.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -150,4 +150,4 @@ If A = R < ∞ then every double has r = R, the sandwich c·l_n ≤ W_n ≤ C·u
 
 ## References
 
-None beyond the definitions above are used. For context: the conjecture that the density of 2s in K is 1/2 is due to W. Kolakoski and M. Keane (see M. S. Keane, *Ergodic theory and subshifts of finite type*, in Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces, Oxford University Press, 1991, pp. 35–70); uniform balance of all smooth words is Chvátal's conjecture (V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993).
+None beyond the definitions above are used. For context: the conjecture that the density of 2s in K is 1/2 is due to W. Kolakoski and M. Keane (see M. S. Keane, *Ergodic theory and subshifts of finite type*, in Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces, Oxford University Press, 1991, pp. 35–70); uniform balance of all smooth words is conjectured by J. Cassaigne and R. Henry (arXiv:2603.10733, preprint, Remark 1.37) and would follow from Conjecture 1 of V. Chvátal ( *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84, 1993).

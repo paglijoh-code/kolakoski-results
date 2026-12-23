@@ -9,7 +9,7 @@
 
 No rate of finite-window prediction is assumed anywhere. Both (L4) and (W4) are open for K.
 
-*Version 1.1 (22 December 2026): one credit corrected.*
+*Version 1.1 (22 December 2026): one credit corrected. Version 1.2 (22 December 2026): one clause of Lemma 1.5 narrowed. Version 1.3 (23 December 2026): this line is brought up to date.*
 
 **Status.** Every result is proved here. The proofs were refereed blind by an independent referee, who found no gap; the referee's repairs (the precise form "(L4) ⟺ G", the factor 2 in Step 1, the definition and continuity of the derivative map D, the uniform constant in (W4), and the marking of one paragraph as a remark) are applied. §4 reports a finite computation as numerical context only; it plays no role in the proofs.
 

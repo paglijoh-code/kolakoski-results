@@ -2,7 +2,7 @@
 
 `NOTE.md`: Theorem 1 (r = R almost surely), Theorem 2 (R > 4.1029, and R > 4.1101 in the remark after it), Theorem 3 (r ≥ 3.0144 on every double), Theorem 4 (exponential alternative), Theorem 5 (A > 7/2), Theorem 6 (certified deadlines), plus the table of the ratio on K up to height 71.
 
-**Prior art not yet checked.** No literature check has been done for this result.
+**Prior art.** A short search on 2026-12-23 (the 21 arXiv entries for "kolakoski", by title; three further arXiv queries and three web searches on cutsets, antichains and lengths of smooth words; our own literature index; no full texts and no MathSciNet) found neither the packing ratio nor a bound for R; the closest statement we know is Weakley's conjecture on the lengths of bispecial smooth words, which would bound the ratio of the longest to the shortest expansion of a 2 at each height ([dekking-zero-one](../../structure/dekking-zero-one/NOTE.md), Remark 10.2).
 
 ## Checks
 

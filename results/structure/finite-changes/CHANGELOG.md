@@ -1,4 +1,5 @@
 # Changelog
+- v2.1 (2026-12-23): the bound on letter sums of factors of K used in the remark on nearly linear flanks (§9) was called unpublished; it is Lemma 3 of `density/block-discrepancy`, and the text now cites it. No statement or proof has changed.
 - v2 (2026-12-22): new results; everything that version 1 proves is kept.
   - **Theorem D (§6).** For n ≥ 46 all windows of length n that meet a finite change are pairwise different words, so exactly n+s−1 words gain and exactly n+s−1 lose one occurrence, where s is the span. 46 is best possible.
   - **Theorem E (§7).** An upper bound for the flanks of a replacement that is not on the finite list, in terms of the length ratio of expansions of the letter 2. If this ratio is bounded, which is an open problem, flanks of length C·max(|u|,|v|) are enough. Without this hypothesis: an exponent below 1.00027 (computer-assisted input) or 1.26 for all smooth words, in place of 1.7757; the constants are not given.

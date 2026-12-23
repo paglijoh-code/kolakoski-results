@@ -18,5 +18,5 @@
 - Part II of version 1 is removed. Its straight-line case is replaced by Theorem B, with one logarithm in place of a cubed logarithm and with a complete proof. Its remaining statements (higher logarithmic moments for iterated returns and for analytic, oscillating or moving trends) had proofs that were sketched in part. They are no longer claimed; they can be found in version 1 in the repository history.
 - `identities_check.py`, which served mainly Part II, is removed; three check scripts are added. `check.sh` takes about a minute.
 
-## v1 (draft)
+## v1
 First staged version.

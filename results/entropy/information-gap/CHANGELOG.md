@@ -1,3 +1,4 @@
+v1.3 (2026-12-23): the abstract said that ergodicity of ν_sym is equivalent to unique ergodicity of X. Only one direction is known (Theorem 2.5(e)); corrected. The status and §1.4 now point to a published proof of F1. No theorem or proof has changed.
 v1.2 (2026-12-22), after an outside review. New: Remark 5.3 with a proof that the mass p of locked components is larger than 1/2 if ν is not ergodic (before: p ≥ 1/2), and the sharper numerical bound that follows from an imported frequency bound. Wording: the closing remark of §0 quoted the constant 0.4591 of Theorem A although Theorem B gives 0.4955; it now quotes the better one. The component Ξ is now defined for a point drawn from ν, not for a “generic” point, since for a nonergodic measure a typical point is generic for its own component. Theorems A and B and their proofs have not changed.
 v1.1 (2026-12-20): corrected two rounded constants in Theorem B and its proof, step (6). They now read h₂(4/9) = 0.9910760598… and h_back ≥ 0.495538029… (previously 0.99107606 and 0.495538030, which were rounded up; the old bound was false at p = 1/2). The argument is unchanged. Found by Lean formalization.
-v1 (draft)
+v1

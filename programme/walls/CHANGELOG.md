@@ -1,3 +1,4 @@
 # Changelog
 - v1 (2026-12-19): first version. Checked against the internal record by an independent blind faithfulness referee; its corrections applied.
 - v1.1 (2026-12-22): section 2.5 corrected after an outside review. The statement Z left out the condition that all runs have length at most 2, and the barrier covers arguments valid for every such word, not arguments that survive small changes of K. No other section has changed.
+- v1.2 (2026-12-23): brought up to date with the released results. Corrected: the entropy bound has no proved ceiling for the joint law (§§2.1, 3), uniform balance is not Chvátal's own conjecture (§§2.4, 6), and it is open, not false, that non-morphicity implies Keane (§6). Added: the {1,8} control (§1), what the passage test can reach (§2.4), newer results in §4, and the released status of the current equivalence (§5).
