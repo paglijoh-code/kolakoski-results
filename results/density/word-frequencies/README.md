@@ -20,7 +20,7 @@ About two minutes on one core (2.1 GHz), below 0.5 GB. Needs g++ (C++17) and Pyt
 3. all 74 searches of the shorter list (20 levels), comparing live words, longest live word and largest cost;
 4. the tables from both lists, and `code/audit.py`, which rebuilds the classes, the coverage of all words, the bounds by hand, both tables and the bounds of Corollary 2 from the statements of the note without importing the other files.
 
-The searches of the longer list (24 levels) are not rerun by `check.sh`; only the arithmetic based on them is. The 30 with one row and four of the 44 with twelve rows were repeated in full by `code/second.cpp`, see §10 of the note.
+The searches of the longer list (24 levels) are not rerun by `check.sh`; only the arithmetic based on them is. All 74 were repeated in full by the separately implemented program, see §10 of the note.
 
 ## Longer run
 
