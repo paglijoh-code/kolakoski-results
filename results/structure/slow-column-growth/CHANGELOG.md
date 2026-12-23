@@ -1,3 +1,11 @@
 # Changelog
 
-v1 (2026-12-23): first version.
+## v2 (2026-12-23)
+- New: Section 6.3 (differences that are bounded on long intervals: Theorem 7, Lemmas 7 and 8, Corollaries 3 to 5) and Section 6.4 (few phases, and short common words with the beginning of K: Theorems 8 and 9).
+- The table in Section 7 is new. It has one column for each of two hypotheses, and replaces the table of version 1.
+- The status says first that the note is conditional.
+- Section 8 cites the work on Bratteli diagrams of finite rank. One sentence at the end of Section 6.2, on limits of histories, is cut.
+- Theorems 1 to 6, Lemmas 1 to 6, Corollaries 1 and 2 and their proofs are unchanged. Some remarks are shorter, and some are cut.
+
+## v1 (2026-12-23)
+First version.
