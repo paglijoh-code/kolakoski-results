@@ -1,0 +1,26 @@
+1. Self-reading words over {a,b}, a+b even: states (letter, parity of the place),
+   f = characteristic polynomial of the substitution on states (coefficients from X^0 up)
+   {1,3}: f = [1, -1, 2, -3, 1], relation exact on the first 18642 cuts: True
+   {3,1}: f = [1, -1, 2, -3, 1], relation exact on the first 18641 cuts: True
+   {1,5}: f = [4, -4, 3, -4, 1], relation exact on the first 5298 cuts: True
+   {3,5}: f = [1, -1, 4, -5, 1], relation exact on the first 2988 cuts: True
+   {2,4}: f = [0, 0, 0, -3, 1], relation exact on the first 7408 cuts: True
+   {4,2}: f = [0, 0, 0, -3, 1], relation exact on the first 7407 cuts: True
+   {1,3}, f = X^3-2X^2-1: Z_f(n) = 0 for even n, -2 for odd n, on 411140 cuts: True
+   {1,3}: last ratio P^(j+1)(2)/P^j(2) = 2.2056 (root of f: 2.2056)
+2. The word 1212...: values of 2P(n)-3n: [-1, 0]
+3. K: rank over F_2 of the functions 1, n, P(n), ..., P^t(n) on the cuts 0..n_max
+   t = 5: rank 7 (full) with n_max = 6
+   t = 10: rank 12 (full) with n_max = 18
+   t = 15: rank 17 (full) with n_max = 18
+   t = 20: rank 22 (full) with n_max = 21
+   t = 25: rank 27 (full) with n_max = 30
+   t = 30: rank 32 (full) with n_max = 34
+   largest t reached: 33, n_max = 34
+   so no nontrivial relation a_0 n + ... + a_t P^t(n) = c with t <= 33 holds for all n >= 0
+4. Column counts of Section 6: 116051921 > 2^26: True ; difference 48943057
+5. Least degrees (the constant is included in the rank)
+   {1,3}: rank of 1, n, ..., P^3(n): 5 of 5, so no relation of degree <= 3
+   {1,8}: degree 12 relation exact on all 24 symbols of the table: True ; fifth lengths even: True
+   {1,8}: exact on the cuts 0 to 2999 ; iterated sums compared with direct summation: 15906
+   {1,8}: rank of the constant and the first 12 iterated sums: 13 of 13, so no relation of degree <= 11
