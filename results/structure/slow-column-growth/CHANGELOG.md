@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.1 (2026-12-23)
+- Section 8 names work on recognizability as related to Theorem 2, after a literature search. Two references are added. No mathematical change.
+
 ## v2 (2026-12-23)
 - New: Section 6.3 (differences that are bounded on long intervals: Theorem 7, Lemmas 7 and 8, Corollaries 3 to 5) and Section 6.4 (few phases, and short common words with the beginning of K: Theorems 8 and 9).
 - The table in Section 7 is new. It has one column for each of two hypotheses, and replaces the table of version 1.
