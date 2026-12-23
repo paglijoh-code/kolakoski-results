@@ -1,0 +1,12 @@
+1. depth 9, cuts 5 to 10392 : column and record determine each other, the block of the record lies in six expansions: True
+   columns: 512  records: 512  largest quotient of the two lengths: 0.834
+   the 4 colours at a marked cut of M(v), |v| = 5, determine the next 4 record letters: True
+2. closed words ((1, 2, 2), (1, 1, 2, 2, 1, 2)), k = 4, 10 laws: H(string | row) = 3.639830, sum of F + G = 3.639830, sum of overlaps = 3.132715, product of means: True
+2. closed words ((1, 2), (1, 1, 2)), k = 5, 20 laws: H(string | row) = 3.999566, sum of F + G = 3.999566, sum of overlaps = 3.350185, product of means: True
+2. closed words ((1, 2, 1, 2, 2), (2, 2, 1, 1)), k = 4, 16 laws: H(string | row) = 3.129986, sum of F + G = 3.129986, sum of overlaps = 2.693929, product of means: True
+3. {1,2}, all strings, k = 4: sum of J = 4.0000, log2 of the number of strings = 4.0000
+3. {1,3}, golden strings, k = 5: sum of J = 3.9720, log2 of the number of strings = 4.0000
+3. {1,3}, golden strings, k = 6: sum of J = 4.6542, log2 of the number of strings = 4.7004
+4. {1,3}, golden strings: h = 0.69424 (counted 0.69424), zero of the pressure = 0.6511, h/log2(2) = 0.6942
+   best quotient G / (mean of log2 b) of a Markov law: 0.6510 at p = 0.40, not above the zero: True
+5. 1/log2(5/3) = 1.3569, 1/log2(1.500075) = 1.7093, log 2/log(3/2) = 1.7095
