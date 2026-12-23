@@ -10,12 +10,12 @@ information-theoretic signature.* If ν_sym is not ergodic then (A) its ergodic 
 information between the first n levels of the digit address and the ergodic component Ξ satisfies
 liminf I(A_n;Ξ)/n ≥ p·h₂(2/3) ≥ h₂(2/3)/2 = 0.4591479… bits per level, where p ≥ 1/2 is the mass of components that are
 locked (defined below); and (B) the limit exists and equals an explicit integral,
-lim I(A_n;Ξ)/n = h_back = ∫ h₂((1+μ[2])/3) dσ, which is at least p·h₂(4/9) ≥ 0.4955 bits per level. A finite-sample
+lim I(A_n;Ξ)/n = h_back = ∫ h₂((1+μ[2])/3) dσ, which is at least p·h₂(4/9) ≥ 0.4955 bits per level; with p ≥ 40/67 and μ[2] ∈ [4/9, 5/9], both from our later note [FL], the limit is at least 0.5964. A finite-sample
 upper estimate of I(T_n;Ξ) below these thresholds along a subsequence would therefore prove ν_sym ergodic. Nothing here
 decides whether ν_sym is ergodic, and nothing is claimed about K itself.
 
-**Status:** Version 1.3. Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
-are imported and not reproved here: F1 is proved in [smooth-hull](../../structure/smooth-hull/NOTE.md), Proposition 3.1(1); F2 is from earlier unpublished work. Remark 5.3 (p > 1/2) was added in version 1.2 and checked by a separate reader.
+**Status:** Version 1.4. Proved; independently refereed (blind; Part A twice, Part B once); the 'no atoms' step of Part A was repaired after refereeing and the repair was refereed separately; computations rerun. Two facts (F1, F2 in §1.4)
+are imported and not reproved here: F1 is proved in [smooth-hull](../../structure/smooth-hull/NOTE.md), Proposition 3.1(1); F2 is from earlier unpublished work. Remark 5.3 (p > 1/2) was added in version 1.2 and checked by a separate reader. The constants quoted from [FL] and Remark 5.5, which is a restatement of [DL, Theorem 7.1], were added in version 1.4 and checked by a separate AI reader.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an
 independent blind AI referee and all computations were rerun.
@@ -44,8 +44,8 @@ Throughout, ν = ν_sym is the measure of Definition 1.3, x is drawn from ν, an
 > density of the letter 2 in μ. Moreover p·h₂(4/9) ≤ h_back ≤ p, so h_back ≥ 0.495538029….
 
 Both are conditional statements about a measure whose ergodicity is unknown: an *information gap*. A bound
-liminf I(T_n;Ξ)/n < h₂(4/9)/2 = 0.4955380… along a subsequence would contradict nonergodicity. No such bound is proved here.
-The inequality p ≥ 1/2 is in fact strict (Remark 5.3).
+liminf I(T_n;Ξ)/n < h₂(4/9)/2 = 0.4955380… along a subsequence would contradict nonergodicity; by [FL, Corollary 1(b)] a bound below 0.5964 is enough. No such bound is proved here.
+The inequality p ≥ 1/2 is in fact strict (Remark 5.3), and p ≥ 40/67 by [FL, Corollary 1(a)].
 
 ---
 
@@ -257,8 +257,9 @@ H(B_i|Ξ_{i+1}=η)=h₂((1+ξ₊[2])/3) on locked η, 0 on free η, and h_back=�
 (6) Every run in a point of X has length ≤ 2, so every three consecutive letters contain a 2 and a 1, giving μ[2]∈[1/3,2/3] for every invariant μ on X. Then (1+μ[2])/3∈[4/9,5/9],
 h_back ≥ p h₂(4/9)=0.9910760598…·p ≥ 0.4955380299 for p ≥ 1/2. Also h₂≤1 gives h_back ≤ p. ∎
 
-**Remark 5.2.** The upper bound I(A_n;Ξ) ≤ p n+1 also holds (a free level has one lift, a locked level two). Better constants than 0.4955 would follow from a uniform bound on the density
-of 2 in invariant measures closer to 1/2; none is proved here (Remark 5.3 uses an imported one).
+**Remark 5.2.** The upper bound I(A_n;Ξ) ≤ p n+1 also holds (a free level has one lift, a locked level two). Better constants than 0.4955 follow from a better bound for p, or from a uniform bound on the density
+of 2 in invariant measures closer to 1/2. *Added in version 1.4:* by [FL, Corollary 1(a) and Lemma 4], p ≥ 40/67 and this density lies in [4/9, 5/9],
+so h_back ≥ (40/67)·h₂(13/27) > 0.5964, by hand.
 
 **Remark 5.3 (strict inequality).** *[Added in version 1.2; checked by a separate reader.]* *If ν is not ergodic then p > 1/2, so h_back > h₂(4/9)/2.*
 
@@ -271,11 +272,17 @@ P(L_i ∩ L_{i+1}) = p − P(F_i ∩ L_{i+1}) = 0, so locked and free levels alt
 E = Δ⁻²E mod ν′, and ν′(E) = 1/2. Then E = Δ⁻²ⁿE mod ν′ for all n. Since x^(2n) is a function of (Z_{2n}, Z_{2n+1}, …), E is mod ν′ a
 function of these variables, for every n ≥ 1. The Z_j are independent under ν′, so ν′(E) ∈ {0, 1} by Kolmogorov's zero–one law, a contradiction. ∎
 
-The argument gives no positive lower bound for p − 1/2. If one imports the computer-assisted bound |μ[2] − 1/2| ≤ 0.00008 for all invariant
+The argument gives no positive lower bound for p − 1/2. Such a bound is [FL, Corollary 1] (added in version 1.4): p ≥ 40/67 by hand, and p ≥ 0.59999
+with a computer-assisted letter bound; then h_back > 0.5999. With p > 1/2 only, if one imports the computer-assisted bound |μ[2] − 1/2| ≤ 0.00008 for all invariant
 measures on X (`results/density/tile-theorem/NOTE.md`, §3), then (1+μ[2])/3 is within 0.00008/3 of 1/2, and
 h_back ≥ p·h₂(1/2 − 0.00008/3) > h₂(1/2 − 0.00008/3)/2 > 0.49999999.
 
-**Remark 5.3.** A proof of ergodicity along these lines would need an upper bound on I(T_n;Ξ)/n below the thresholds along a subsequence; this note does not provide one.
+**Remark 5.4.** A proof of ergodicity along these lines would need an upper bound on I(T_n;Ξ)/n below the thresholds along a subsequence; this note does not provide one.
+
+**Remark 5.5 (the rate at a single site).** *[Added in version 1.4.]* Theorem B is about means. The same rate holds pointwise. Let [A_n] be the set of the points with
+the same address to depth n as x. Then ν[A_n] = 1/(2·3ⁿ), and I(A_n;Ξ) is the mean of i_n(x) = log(Ξ[A_n]/ν[A_n]). By [DL, Theorem 7.1], −(1/n) log Ξ[A_n] → log 3 − h_back
+for ν-almost every x and in L^p for every p < ∞. (That note uses natural logarithms.) So i_n/n → h_back in the same sense. The number i_n is the same for the type T_n in place of the address: the set of the points with
+the type of x consists of the address sets for the possible offsets in the tile; these are shifts of each other, so they have equal mass under ν, and equal mass under Ξ.
 
 ## 6. Computations
 
@@ -285,6 +292,8 @@ exact computation gives 0.988304). Run `./check.sh`; expected outputs are in `ex
 
 ## References
 
+- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, this repository, [structure/free-levels](../../structure/free-levels/NOTE.md).
+- [DL] J. Paglino, *The size of windows under Dekking's law on smooth words*, this repository, [measures/dekking-law](../../measures/dekking-law/NOTE.md).
 - R. Oldenburger, *Exponent trajectories in symbolic dynamics*, Trans. Amer. Math. Soc. 46 (1939), 453–466.
 - W. Kolakoski, Problem 5304: Self generating runs, Amer. Math. Monthly 72(6) (1965), 674.
 - M. S. Keane, *Ergodic theory and subshifts of finite type*, in Ergodic Theory, Symbolic Dynamics and Hyperbolic Spaces, Oxford Univ. Press, 1991, 35–70 (the frequency conjecture that motivates ν_sym).

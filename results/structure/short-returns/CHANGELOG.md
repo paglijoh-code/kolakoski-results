@@ -1,3 +1,7 @@
+v1.2 (2026-12-23):
+- Lower thresholds, from the new note `structure/free-levels`: if Dekking's law is not ergodic, its balanced components have mass at most 27/67 (before: less than 1/2). So Dekking's law is ergodic already if one of these holds: the mean entropy in Corollary 7(b) is at least cn for infinitely many n with one constant c > 27/67 (before: n/2); liminf S_n < 0.1819 in Corollary D(c) (before: 0.0849); limsup U(n,n) ≥ 0.689 in Corollary U(a) (before: 0.855); U(n,⌈θn⌉) does not tend to 0 for one θ ≥ 0.689 in Corollary R(d) (before: θ = 1). None of these is proved.
+- Status, Section 5, the credits and the references are adapted. No other statement has changed.
+
 v1.1 (2026-12-23):
 - Added: Corollary R in Section 5. If the probability U(n,n) that the n-type of a random site is unique in its cell of height 2n does not tend to 0, then Dekking's law is ergodic, and in almost every sequence drawn from it both letters have frequency 1/2. It is not proved that this happens. The corollary is the almost sure form of Theorem R; it uses results in `measures/dekking-law`. A remark on the sharpness of Theorem R follows it.
 - Added: Theorem R in Section 5, a sufficient condition for a balanced ergodic law. One exists if, for infinitely many n and with probability bounded below, the n-type of a random site next occurs to the right only after exponentially many n-cells. Its parts (a) and (b) follow from results in `measures/dekking-law` and Kac's lemma. The conditions in Corollary U and in (2.1) each imply this one (Section 7).

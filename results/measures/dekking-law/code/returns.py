@@ -119,7 +119,7 @@ S = [first(w, W, R.randrange(n//2), 0) for _ in range(4000)]
 tail = [sum(x is None or x > 2*4**k for x in S)/len(S) for k in range(7)]
 print("(4) control: T_h by brute force lies between 4^h and 4^h*j(y^(h)), %d cases; sampled tail of j below (15/16)^(floor(k/2)+1): %s"
       % (c, all(t <= (15/16)**(k//2+1) for k, t in enumerate(tail))))
-print("(5) 1 + log 2/(2 log(3/2)) = %.6f; log 12/log 4 = %.6f; 18*3.48e-10 = %.3e" % (1+log(2)/(2*log(1.5)), log(12)/log(4), 18*3.48e-10))
+print("(5) 1 + (27/67) log 2/log(3/2) = %.6f; log 12/log 4 = %.6f; 18*3.48e-10 = %.3e" % (1+27*log(2)/(67*log(1.5)), log(12)/log(4), 18*3.48e-10))
 
 # ---- (6) Corollary 8.6 on periodic laws: formula (8.1), and the mean length of the i-th neighbour ----
 c = 0

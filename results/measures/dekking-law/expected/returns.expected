@@ -3,5 +3,5 @@
 (2) E log L_(h+1) - E log L_h = E' log(mean letter of the h-tile), h<=12: True
 (3) Lemma 8.2 in one tile of 14979 sites: (a) 110117 cases, (b) 278986 cases, no failure
 (4) control: T_h by brute force lies between 4^h and 4^h*j(y^(h)), 300 cases; sampled tail of j below (15/16)^(floor(k/2)+1): True
-(5) 1 + log 2/(2 log(3/2)) = 1.854756; log 12/log 4 = 1.792481; 18*3.48e-10 = 6.264e-09
+(5) 1 + (27/67) log 2/log(3/2) = 1.688908; log 12/log 4 = 1.792481; 18*3.48e-10 = 6.264e-09
 (6) mean number of different words = sum of Pr(return > k), 4800 cases; mean neighbour length at most A, 24000 cases, no failure

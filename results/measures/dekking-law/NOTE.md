@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.1. New: Corollary 7.5 (the exponent inside a component is 1 + 𝔟 log 2/γ) and Section 8 (return times, and different words in a block). The old Sections 8 and 9 are now 9 and 10. See `CHANGELOG.md`.*
+*Version 1.2. The thresholds for the case that μ is not ergodic are better: they now use 𝔟 ≤ 27/67 from [FL] in place of 𝔟 < ½. New in version 1.1: Corollary 7.5 (the exponent inside a component is 1 + 𝔟 log 2/γ) and Section 8 (return times, and different words in a block). The old Sections 8 and 9 are now 9 and 10. See `CHANGELOG.md`.*
 
-**Abstract.** A two-sided sequence over {1,2} is smooth if its sequence of run lengths, the run lengths of that, and so on, are all sequences over {1,2}. Dekking's law μ is a shift-invariant probability on the smooth sequences, conjectured by Dekking to be the only one. We compute how the μ-probability of the window x_{−n}…x_n decays. For a typical x it is n^{−e+o(1)} with one constant e, 2.7095 < e < 2.7096. Inside an ergodic component of μ the exponent is again one constant, the same for almost all components; it equals e if μ is ergodic and is below 1.8548 if it is not. It is 1 + 𝔟 log 2/γ, where 𝔟 is the probability that the component is invariant under the exchange of 1 and 2, and γ is the growth rate of the pieces of x around a typical site. The same number bounds the exponent of the time after which a typical window returns. So if typical windows of length n return later than n^{1+ε} infinitely often, for some ε > 0, then an ergodic law invariant under the exchange exists. It is enough to count words: such a law also exists if, for some ε > 0 and infinitely many n, a block of about n^{1+ε} consecutive places in a sequence drawn from μ contains on average at least a fixed positive share of different words of length n, that is, the mean number of different n-letter words that start there is at least a fixed fraction of the number of places. With ε = 0.855 this would even make μ ergodic. It is not proved that this happens for any ε. The probability that independent samples from μ agree on n sites has an exact finite formula and decays like a power of n, whose exponent is given by the moments of tile lengths. Two further results accompany this: the number of minimal forbidden words is counted exactly by evenly split forks, and the probability of a word under μ is compared, with an exact formula, with its probability under the walk that chooses each free letter by a fair coin. Nothing here decides whether μ is ergodic or whether such a law exists, and nothing is proved about the Kolakoski sequence K.
+**Abstract.** A two-sided sequence over {1,2} is smooth if its sequence of run lengths, the run lengths of that, and so on, are all sequences over {1,2}. Dekking's law μ is a shift-invariant probability on the smooth sequences, conjectured by Dekking to be the only one. We compute how the μ-probability of the window x_{−n}…x_n decays. For a typical x it is n^{−e+o(1)} with one constant e, 2.7095 < e < 2.7096. Inside an ergodic component of μ the exponent is again one constant, the same for almost all components; it equals e if μ is ergodic and is below 1.6890 if it is not. It is 1 + 𝔟 log 2/γ, where 𝔟 is the probability that the component is invariant under the exchange of 1 and 2, and γ is the growth rate of the pieces of x around a typical site. The same number bounds the exponent of the time after which a typical window returns. So if typical windows of length n return later than n^{1+ε} infinitely often, for some ε > 0, then an ergodic law invariant under the exchange exists. It is enough to count words: such a law also exists if, for some ε > 0 and infinitely many n, a block of about n^{1+ε} consecutive places in a sequence drawn from μ contains on average at least a fixed positive share of different words of length n, that is, the mean number of different n-letter words that start there is at least a fixed fraction of the number of places. With ε = 0.689 this would even make μ ergodic. It is not proved that this happens for any ε. The probability that independent samples from μ agree on n sites has an exact finite formula and decays like a power of n, whose exponent is given by the moments of tile lengths. Two further results accompany this: the number of minimal forbidden words is counted exactly by evenly split forks, and the probability of a word under μ is compared, with an exact formula, with its probability under the walk that chooses each free letter by a fair coin. Nothing here decides whether μ is ergodic or whether such a law exists, and nothing is proved about the Kolakoski sequence K.
 
-**Status.** Proved, with the cited inputs. The parts of version 1 were checked by independent referees part by part and once as a whole. Corollary 7.5 and Section 8, new in version 1.1, were read line by line by a further independent blind AI reader. All repairs are applied. Corollary 8.6, the short proof of unique ergodicity in Proposition 8.5, the strict inequality in Corollary 7.5(b) with Theorem 8.1(d), the case of U(h,r) after Theorem 8.4 and the last lines on {1,3} were supplied by this reader and checked by another AI reader who was not blind. No database of mathematical reviews was searched, and Weakley (1989) was not read. `check.sh` tests the finite statements; one numerical bound (2.7095) uses a floating-point sum, or alternatively a cited computer-assisted theorem.
+**Status.** Proved, with the cited inputs. The parts of version 1 were checked by independent referees part by part and once as a whole. Corollary 7.5 and Section 8, new in version 1.1, were read line by line by a further independent blind AI reader. All repairs are applied. Corollary 8.6, the short proof of unique ergodicity in Proposition 8.5, the strict inequality 𝔟 < ½ that version 1.1 used in Corollary 7.5(b) and Theorem 8.1(d), the case of U(h,r) after Theorem 8.4 and the last lines on {1,3} were supplied by this reader and checked by another AI reader who was not blind. No database of mathematical reviews was searched, and Weakley (1989) was not read. The changes of version 1.2, which are the numbers that follow from [FL, Theorem A] and the strict inequality in Theorem 8.1(d) and Corollary 8.6(a), were checked by a separate AI reader. `check.sh` tests the finite statements; one numerical bound (2.7095) uses a floating-point sum, or alternatively a cited computer-assisted theorem.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees, as described under Status.
 
@@ -16,9 +16,9 @@
 
 ## 1. Results
 
-*Why this law.* Dekking conjectured that μ is the only shift-invariant probability on X, the set of two-sided smooth sequences. If so, every word w has frequency μ[w] in every smooth sequence, in particular in K. So the masses of μ are the expected frequencies, and Theorem A says how rare a typical long window is. It also puts the weaker question, whether μ is ergodic, in the form of a gap: if, with positive μ-probability, the window x_{−n}…x_n occurs in x with frequency at most n^{−1.8548} for infinitely many n, then μ is ergodic.
+*Why this law.* Dekking conjectured that μ is the only shift-invariant probability on X, the set of two-sided smooth sequences. If so, every word w has frequency μ[w] in every smooth sequence, in particular in K. So the masses of μ are the expected frequencies, and Theorem A says how rare a typical long window is. It also puts the weaker question, whether μ is ergodic, in the form of a gap: if, with positive μ-probability, the window x_{−n}…x_n occurs in x with frequency at most n^{−1.6890} for infinitely many n, then μ is ergodic.
 
-*Either, or.* Draw x from μ and ask how often its own window x_{−n}…x_n occurs in x. For μ-almost every x this frequency is n^{−κ+o(1)}, and there are two cases. If μ is ergodic, then κ > 2.7095. If μ is not ergodic, then κ < 1.8548. Nothing in between is possible. Which case holds is open. These are limits without a rate, so no finite sample decides between them, and they say nothing about a single given sequence such as K.
+*Either, or.* Draw x from μ and ask how often its own window x_{−n}…x_n occurs in x. For μ-almost every x this frequency is n^{−κ+o(1)}, and there are two cases. If μ is ergodic, then κ > 2.7095. If μ is not ergodic, then κ < 1.6890. Nothing in between is possible. Which case holds is open. These are limits without a rate, so no finite sample decides between them, and they say nothing about a single given sequence such as K.
 
 *Definitions.* Δx is the sequence of run lengths of x, the run through site 0 getting index 0. For a finite word w with all runs of length ≤ 2, w′ is the word of its run lengths with the first and the last letter deleted if they are 1. A word is *smooth* if it can be differentiated in this way down to the empty word ε. For a smooth w ≠ ε let D(w) be the largest D with w^{(D)} ≠ ε. Dekking's law [De] is given by
 
@@ -28,7 +28,7 @@ Two constants occur. d(ν) ≤ log 2 is the dimension of the orientation law ν 
 
 **Theorem A (typical windows).** Let x have law μ (site 0 is a typical site).
 - (i) Almost surely D(x_{−n}…x_n)/log n → 1/γ and −log μ[x_{−n}…x_n]/log n → log 3/γ, and 2.7095 < log 3/γ ≤ log 3/log(3/2) = 2.70951….
-- (ii) Let ξ be the ergodic component of μ that contains x. Almost surely −log ξ[x_{−n}…x_n]/log n → (log 3 − h_back)/γ = 1 + 𝔟 log 2/γ. This exponent is 1 if and only if 𝔟 = 0. If μ is ergodic, then ξ = μ, h_back = 0 and 𝔟 = 1. If μ is not ergodic, the exponent is less than 1.8548. (ξ[x_{−n}…x_n] is the frequency of the window in x itself.)
+- (ii) Let ξ be the ergodic component of μ that contains x. Almost surely −log ξ[x_{−n}…x_n]/log n → (log 3 − h_back)/γ = 1 + 𝔟 log 2/γ. This exponent is 1 if and only if 𝔟 = 0. If μ is ergodic, then ξ = μ, h_back = 0 and 𝔟 = 1. If μ is not ergodic, the exponent is less than 1.6890 (by [FL, Theorem A]). (ξ[x_{−n}…x_n] is the frequency of the window in x itself.)
 - (iii) Let t_n(x) ≥ 1 be the least t with x_{t+i} = x_i for all |i| ≤ n. Almost surely limsup log t_n(x)/log n = χ₊, a constant with 1 ≤ χ₊ ≤ 1 + 𝔟 log 2/γ. So if χ₊ > 1, then 𝔟 > 0, and an ergodic law on X invariant under C exists. It is not proved that χ₊ > 1. It would follow if, for some ε > 0 and infinitely many n, a block of ⌈n^{1+ε}⌉ consecutive starting places contained on average a fixed positive share of different words of length n (Corollary 8.6). (Section 8.)
 
 **Theorem B (matches).** For real r > 1 put S_r(n) = Σ_{|w|=n} μ[w]^r. For integer r this is the probability that r independent samples from μ agree at sites 1, …, n. Then S_r(n) has the exact finite formula (5.3); for r = 2 and n = 1, …, 6 its values are 1/2, 5/18, 1/6, 19/162, 13/162, 1/18. Let L_k be the length of the k-tile of site 0 (§2). The limit Λ(s) = lim (1/k) log E_μ[L_k^s] exists for s ≥ 0, and
@@ -264,9 +264,9 @@ The first average tends to E V_N by Birkhoff's theorem for θ, and the second to
 
 *L^p.* E[μ(W_n)/Ξ(W_n)] ≤ 1, so −log Ξ(W_n) exceeds −log μ(W_n) by more than t with probability at most e^{−t}. With the tails from §6 all powers of −log Ξ(W_n)/log n are uniformly integrable, and the one-sided quantities are smaller. ∎
 
-**Corollary 7.4.** (a) (site law) The mutual information of x_{−n}…x_n and Ξ, divided by log n, tends to h_back/γ. (b) (component law) If B_h(x) is the set of points with the same pair (U_h,l₀) as x, then −(1/h) log Ξ[B_h(x)] → d(ν) − h_back almost surely. So h_back ≤ d(ν), and the exponent in Theorem 7.2 is at least 1. (c) Suppose μ is not ergodic (this is open). Then h_back ≥ ½h₂(4/9) log 2 = 0.34348… nats, h₂ the binary entropy in bits.
+**Corollary 7.4.** (a) (site law) The mutual information of x_{−n}…x_n and Ξ, divided by log n, tends to h_back/γ. (b) (component law) If B_h(x) is the set of points with the same pair (U_h,l₀) as x, then −(1/h) log Ξ[B_h(x)] → d(ν) − h_back almost surely. So h_back ≤ d(ν), and the exponent in Theorem 7.2 is at least 1. (c) Suppose μ is not ergodic (this is open). Then h_back ≥ (40/67)h₂(13/27) log 2 = 0.41340… nats, h₂ the binary entropy in bits.
 
-*Proof.* (a) It is E[log Ξ(W_n) − log μ(W_n)], and both logarithms converge in L¹ after division by log n. (b) By Lemma 2.1(a), B_h(x) consists of L_h(x) address sets, one for each offset, and they are shifts of each other. So Ξ[B_h(x)] = L_h(x)·Ξ[A_h(x)]. By Theorems 6.1(a) and 7.1 the limit is log 3 − h_back − γ = d(ν) − h_back. It is ≥ 0, since probabilities are at most 1; hence log 3 − h_back ≥ γ. (c) By [IG, Lemma 3.3 and Theorem B], at least half of the components (for π) are not C-invariant, and h_back ≥ ½h₂(4/9) log 2. This uses no computation. ∎
+*Proof.* (a) It is E[log Ξ(W_n) − log μ(W_n)], and both logarithms converge in L¹ after division by log n. (b) By Lemma 2.1(a), B_h(x) consists of L_h(x) address sets, one for each offset, and they are shifts of each other. So Ξ[B_h(x)] = L_h(x)·Ξ[A_h(x)]. By Theorems 6.1(a) and 7.1 the limit is log 3 − h_back − γ = d(ν) − h_back. It is ≥ 0, since probabilities are at most 1; hence log 3 − h_back ≥ γ. (c) This is [FL, Corollary 1(b)]. It uses no computation. ∎
 
 **Corollary 7.5 (what the exponent measures).** Let 𝔟 = π{ξ : Cξ = ξ}. Then
 
@@ -274,7 +274,7 @@ d(ν) = h_back + 𝔟 log 2,  (7.2)
 
 so the exponent in Theorem 7.2 is 1 + 𝔟 log 2/γ.
 - (a) It is 1 if and only if 𝔟 = 0, that is, if and only if h_back = d(ν).
-- (b) If μ is not ergodic, then 𝔟 < ½, and the exponent is less than 1 + log 2/(2 log(3/2)) < 1.8548. So 𝔟 ≥ ½ forces μ to be ergodic.
+- (b) If μ is not ergodic, then 𝔟 ≤ 27/67, and the exponent is at most 1 + (27/67) log 2/log(3/2) < 1.6890. So 𝔟 > 27/67 forces μ to be ergodic.
 - (c) (component law) Put δ = log 2 − d(ν) ≥ 0. Then δ = (1 − 𝔟) log 2 − h_back, and the mean of (2ξ[2] − 1)² over the law π of ξ is at most 18δ.
 
 By [DZ, Theorem 23], which is computer-assisted, δ < 3.48·10⁻¹⁰, so the mean in (c) is less than 6.3·10⁻⁹. If μ is ergodic, then 𝔟 = 1 and h_back = 0, so d(ν) = log 2 and the exponent is log 3/log(3/2); this case is known from [OR, Theorem 6(b)] with [DZ, Theorem 25].
@@ -291,7 +291,7 @@ Both ends of Q_j recede from site 0 μ-almost surely (Lemma 2.1(c)). So by Birkh
 
 h_back = E_σΦ(ξ) = (1 − 𝔟) log 2 − E_σ log(m̄(ξ)/q) = (1 − 𝔟) log 2 − γ + log q,
 
-by Step 1. Since γ = log 3 − d(ν) and log q = log 3 − log 2, this is (7.2). So (log 3 − h_back)/γ = (γ + 𝔟 log 2)/γ, and (a) follows. (b) By [IG, Remark 5.3 (strict inequality)], if μ is not ergodic, then 1 − 𝔟 > ½. ([IG, Lemma 3.3] has 1 − 𝔟 ≥ ½.) Use γ ≥ log(3/2) and 1 + log 2/(2 log(3/2)) = 1.85475…. (c) The first claim is (7.2). Put u = (2ξ[2] − 1)/3, so m̄(ξ)/q = 1 + u and u changes its sign under C. By Steps 1 and 2 and the C-invariance of π,
+by Step 1. Since γ = log 3 − d(ν) and log q = log 3 − log 2, this is (7.2). So (log 3 − h_back)/γ = (γ + 𝔟 log 2)/γ, and (a) follows. (b) By [FL, Theorem A(b)], if μ is not ergodic, then 𝔟 ≤ 27/67. Use γ ≥ log(3/2) and 1 + (27/67) log 2/log(3/2) = 1.68890…. (c) The first claim is (7.2). Put u = (2ξ[2] − 1)/3, so m̄(ξ)/q = 1 + u and u changes its sign under C. By Steps 1 and 2 and the C-invariance of π,
 
 δ = γ − log q = E_π[(1 + u) log(1 + u)] = E_πφ(|u|), φ(z) = ½[(1+z) log(1+z) + (1−z) log(1−z)] ≥ z²/2.  (7.4)
 
@@ -315,7 +315,7 @@ So t_n is the first return time of the window x_{−n}…x_n, counted in sites, 
 - (a) χ₊ and χ₋ are μ-almost surely constant, and limsup (1/h) log T_h = γχ₊, liminf (1/h) log T_h = γχ₋ almost surely.
 - (b) 1 ≤ χ₋ ≤ χ₊ ≤ (log 3 − h_back)/γ = 1 + 𝔟 log 2/γ. So 𝔟 log 2 ≥ γ(χ₊ − 1).
 - (c) Suppose that for some ε > 0 the set of x with t_n(x) > n^{1+ε} for infinitely many n has positive μ-probability. Then χ₊ ≥ 1 + ε, and 𝔟 ≥ εγ/log 2 > 0. So there is an ergodic law on X that is invariant under C, and in almost every sequence drawn from such a law both letters have frequency ½.
-- (d) If χ₊ − 1 ≥ log 2/(2γ), then μ is ergodic. For this χ₊ ≥ 1.8548 is enough.
+- (d) If χ₊ − 1 > (27/67) log 2/γ, then μ is ergodic. For this χ₊ ≥ 1.6890 is enough.
 
 It is not proved that χ₊ > 1. Ergodicity of μ is not assumed in (a) and (b), and we do not know whether it implies χ₊ > 1.
 
@@ -327,7 +327,7 @@ It is not proved that χ₊ > 1. Ergodicity of μ is not assumed in (a) and (b),
 
 (b) The lower bound is Lemma 8.2(a) with Theorem 6.1(a). For the upper bound, x has law ξ given Ξ = ξ, and ξ is ergodic. So by Kac's lemma [Kac] the mean of T_h, given Ξ and the address A_h(x), is 1/Ξ[A_h(x)]. By Markov's inequality T_h > h²/Ξ[A_h(x)] has probability at most h^{−2}. By Borel–Cantelli and Theorem 7.1, limsup (1/h) log T_h ≤ log 3 − h_back almost surely. Use Corollary 7.5.
 
-(c) On this set χ₊(x) ≥ 1 + ε, so χ₊ ≥ 1 + ε by (a), and (b) gives the bound for 𝔟. If 𝔟 > 0, then some component of μ is invariant under C. (d) By (b), 𝔟 ≥ ½, so μ is ergodic by Corollary 7.5(b). As γ ≥ log(3/2), log 2/(2γ) < 0.8548. ∎
+(c) On this set χ₊(x) ≥ 1 + ε, so χ₊ ≥ 1 + ε by (a), and (b) gives the bound for 𝔟. If 𝔟 > 0, then some component of μ is invariant under C. (d) By (b), 𝔟 > 27/67, so μ is ergodic by Corollary 7.5(b). As γ ≥ log(3/2), (27/67) log 2/γ < 0.6890. ∎
 
 **Theorem 8.3 (a test shell by shell; site law).** For c > 0 and l ≥ 1 let E_l(c) be the event that T_h > e^{ch} for some h with 2^l ≤ h < 2^{l+1}. Then
 
@@ -349,7 +349,7 @@ The hypothesis is not proved. The bound for 𝔟 alone is [SR, Corollary R(c)]; 
 
 Let 0 < ε < α/2 and T = e^{(γ+α−2ε)h}. The first return to the h-address takes place in the tile number τ_h, so τ_h tiles start in (0,T_h]. Given Ξ, the mean number of h-tiles that start in (0,T] is at most T·Ξ[D_h]. If Ξ[D_h] ≤ e^{−(γ−ε)h}, then by Markov's inequality the conditional probability of {T_h ≤ T, τ_h > e^{αh}} is at most T·Ξ[D_h]·e^{−αh} ≤ e^{−εh}. So μ(T_h > T) ≥ a − o(1) along the given h. Hence with probability at least a, T_h > e^{(γ+α−2ε)h} for infinitely many h. By Theorem 8.1(a), γχ₊ ≥ γ + α − 2ε. Let ε → 0 and use Theorem 8.1(b). ∎
 
-*Order of the conditions.* The hypothesis of Theorem 8.4 is the condition in [SR, Theorem R(b)], and by [SR, Section 7] the conditions in Corollary U(a), in (2.1) and in Corollary 9(c) of that note imply it. So each of them gives χ₊ > 1, and χ₊ > 1 gives 𝔟 > 0. One case has a number. Let U(h,r) be the probability that the pair (U_h,l₀) occurs only once in Q_{h+r}. If for some θ > 0 the numbers U(h,⌈θh⌉) do not tend to 0, then χ₊ ≥ 1 + θ, by [SR, Theorem R(c)] and Theorem 8.4 for every α < θγ. For θ = 1 this exceeds the bound in Theorem 8.1(d), so μ is ergodic, as in [SR, Corollary R(d)]. We do not know whether either implication can be reversed.
+*Order of the conditions.* The hypothesis of Theorem 8.4 is the condition in [SR, Theorem R(b)], and by [SR, Section 7] the conditions in Corollary U(a), in (2.1) and in Corollary 9(c) of that note imply it. So each of them gives χ₊ > 1, and χ₊ > 1 gives 𝔟 > 0. One case has a number. Let U(h,r) be the probability that the pair (U_h,l₀) occurs only once in Q_{h+r}. If for some θ > 0 the numbers U(h,⌈θh⌉) do not tend to 0, then χ₊ ≥ 1 + θ, by [SR, Theorem R(c)] and Theorem 8.4 for every α < θγ. For θ ≥ 0.689 this exceeds the bound in Theorem 8.1(d), so μ is ergodic, as in [SR, Corollary R(d)]. We do not know whether either implication can be reversed.
 
 **What cannot prove χ₊ > 1.** In the upper bound of Theorem 8.1(b) we used only Kac's lemma. Could equal masses, equal scaling at all levels and Kac's lemma also give a lower bound above 1? The next example says no.
 
@@ -374,7 +374,7 @@ Now suppose that S is not ergodic for m. Expand a nonconstant invariant function
 **Different words in a block (site law).** For ε > 0 and n ≥ 1 put M = ⌈n^{1+ε}⌉, and let V_n(ε) be the mean, for x ∼ μ, of the number of different words among x_i…x_{i+n−1}, 0 ≤ i < M, divided by M.
 
 **Corollary 8.6.**
-- (a) Suppose that for some ε > 0 and η > 0, V_n(ε) ≥ η for infinitely many n. Then χ₊ ≥ 1 + ε and 𝔟 ≥ εγ/log 2, so an ergodic law on X invariant under C exists. If moreover ε ≥ log 2/(2γ), for which ε = 0.855 suffices, then μ is ergodic, and in almost every sequence drawn from μ both letters have frequency ½.
+- (a) Suppose that for some ε > 0 and η > 0, V_n(ε) ≥ η for infinitely many n. Then χ₊ ≥ 1 + ε and 𝔟 ≥ εγ/log 2, so an ergodic law on X invariant under C exists. If moreover ε > (27/67) log 2/γ, for which ε = 0.689 suffices, then μ is ergodic, and in almost every sequence drawn from μ both letters have frequency ½.
 - (b) V_n(ε) → 0 for every ε > χ₊ − 1. So if 𝔟 = 0, then V_n(ε) → 0 for every ε > 0. In any case V_n(ε) → 0 for ε ≥ 1.7096.
 - (c) Let ε₁, ε₂ and ε₃ be the suprema of the ε > 0 for which, respectively, limsup_n V_n(ε) > 0, limsup_n μ(t_n > n^{1+ε}) > 0, and limsup_h μ(τ_h > e^{εγh}) > 0 (0 if there is no such ε). Then ε₁ = ε₂ = ε₃ ≤ χ₊ − 1.
 
@@ -388,7 +388,7 @@ V_n(ε) = (1/M)·Σ_{0≤k<M} μ(r_n > k).  (8.1)
 
 μ(t_n > (η/2)n^{1+ε}) ≥ μ(r_n > (η/2)n^{1+ε}) ≥ η/3.  (8.2)
 
-As this holds for infinitely many n, with probability at least η/3 the event t_n > (η/2)n^{1+ε} occurs for infinitely many n. By Theorem 8.1(a), χ₊ ≥ 1 + ε. The rest is Theorem 8.1(b), (d), the invariance of μ under C, and log 2/(2γ) < 0.8548.
+As this holds for infinitely many n, with probability at least η/3 the event t_n > (η/2)n^{1+ε} occurs for infinitely many n. By Theorem 8.1(a), χ₊ ≥ 1 + ε. The rest is Theorem 8.1(b), (d), the invariance of μ under C, and (27/67) log 2/γ < 0.6890.
 
 (b) The first claim is (a) read backwards. If 𝔟 = 0, then χ₊ = 1. Always χ₊ − 1 ≤ log 2/log(3/2) < 1.7096.
 
@@ -448,4 +448,4 @@ We searched our own public notes, a bibliography of the Kolakoski literature and
 - [PS] E. A. Petrova, A. M. Shur, *Branching frequency and Markov entropy of repetition-free languages*, arXiv:2105.02750.
 - [S] B. Sing, *More Kolakoski sequences*, Integers 11B (2011), A14; arXiv:1009.4061.
 - [W] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62. Not read; cited through [CH].
-- Our public notes: [DZ] `structure/dekking-zero-one`, [IG] `entropy/information-gap`, [KC] `measures/keane-criteria`, [OR] `measures/one-ray`, [SH] `structure/smooth-hull`, [SR] `structure/short-returns` (version 1.1).
+- Our public notes: [FL] `structure/free-levels`, [DZ] `structure/dekking-zero-one`, [IG] `entropy/information-gap`, [KC] `measures/keane-criteria`, [OR] `measures/one-ray`, [SH] `structure/smooth-hull`, [SR] `structure/short-returns` (version 1.2).
