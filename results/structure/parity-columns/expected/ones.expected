@@ -1,0 +1,6 @@
+q=11 p=9 f=27 l=28 steps n=25, cuts 65, 6-digit elements 16384
+target 2047: after 9 cuts 645870, not reached from 0 strings
+targets 2047..2047: 0 not always reached, 0 strings
+q=12 p=11 f=27 l=29 steps n=26, cuts 99, 6-digit elements 16384
+target 4095: after 9 cuts 8951836, not reached from 0 strings
+targets 4095..4095: 0 not always reached, 0 strings

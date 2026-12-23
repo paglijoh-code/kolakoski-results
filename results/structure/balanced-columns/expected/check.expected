@@ -1,0 +1,24 @@
+1. Constants
+   1/log(log 3) = 1.5050, 1/log(1+log(5/3)) = 1.2554, 1/log(1+log 1.50005) = 1.5049
+2. Lemma 1 on random rows
+   300 examples, 17 of them with a late pivot: index and inequality (2) hold
+3. Lemma 2: g_1 and g_2 are transitive on strings of k digits
+   checked for k = 1, ..., 12
+4. Section 3 on a beginning of K
+   k =  6:   64 phases,  128 edges, cycle space of dimension  65 (first 3000 cuts); mean lengths / (3/2)^j between 0.9993 and 1.0000
+   k = 10:  976 phases, 1604 edges, cycle space of dimension 629 (first 3000 cuts); mean lengths / (3/2)^j between 0.9993 and 1.0003
+   k = 14: 2714 phases, 2856 edges, cycle space of dimension 143 (first 3000 cuts); mean lengths / (3/2)^j between 0.9993 and 1.0003
+5. Section 6: letters 2 at even and at odd places
+   before the cut P(10^6): 374953 even places, 375069 odd places, share of all places 0.24997 and 0.25004
+6. The control over {1,3}
+   columns of 4 digits: [(0, 0, 0, 0), (1, 1, 1, 1)] ; mean letter 2.20557
+7. Section 7: other alphabets {a,b}
+   {1,2}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {2,3}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {1,4}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {3,4}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {1,8}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {2,5}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 4 8 16 32 64 128 256
+   {2,4}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 2 2 2 2 2 2 2
+   {1,3}: orbit of the string 0...0 under g_a and g_b, k = 1, ..., 8: 2 2 2 2 2 2 2 2
+   {2,4}: ranges of at most 4 in 9 successive expansions

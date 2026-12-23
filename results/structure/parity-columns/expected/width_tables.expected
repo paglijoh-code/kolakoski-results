@@ -1,0 +1,27 @@
+length 10 bad 1020
+length 11 bad 2034
+length 12 bad 4050
+length 13 bad 8046
+length 14 bad 15930
+length 15 bad 31375
+length 16 bad 61325
+length 17 bad 118512
+length 18 bad 225178
+length 19 bad 417095
+length 20 bad 743630
+length 21 bad 1252393
+length 22 bad 1937205
+length 23 bad 2641801
+length 24 bad 2990770
+length 25 bad 2583839
+length 26 bad 1510843
+length 27 bad 506329
+length 28 bad 78007
+length 29 bad 3995
+length 30 bad 49
+length 31 bad 0
+digits 10, 11 = 0 0: 225 cuts after 11 steps, least number of strings 2893
+digits 10, 11 = 1 0: 226 cuts after 11 steps, least number of strings 2923
+digits 10, 11 = 0 1: 225 cuts after 11 steps, least number of strings 2873
+digits 10, 11 = 1 1: 226 cuts after 11 steps, least number of strings 2942
+least number of strings of 12 digits reached: 2873
