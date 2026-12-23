@@ -1,0 +1,30 @@
+D 5 sites 486 (2*3^D = 486) W 3.1330282542  D log2(3/2) - 1/50 = 2.9048125036  margin -0.228216
+integer numerator (log2 n rounded up to 1/1024) 1559440 over 1024*sites = 497664
+tiles with M=|U| (cap active): 64 of 64
+D 6 sites 1458 (2*3^D = 1458) W 3.7215084467  D log2(3/2) - 1/50 = 3.4897750043  margin -0.231733
+integer numerator (log2 n rounded up to 1/1024) 5556824 over 1024*sites = 1492992
+tiles with M=|U| (cap active): 128 of 128
+D 7 sites 4374 (2*3^D = 4374) W 4.2552052445  D log2(3/2) - 1/50 = 4.0747375050  margin -0.180468
+integer numerator (log2 n rounded up to 1/1024) 19060860 over 1024*sites = 4478976
+tiles with M=|U| (cap active): 208 of 256
+D 8 sites 13122 (2*3^D = 13122) W 4.7776227389  D log2(3/2) - 1/50 = 4.6597000058  margin -0.117923
+integer numerator (log2 n rounded up to 1/1024) 64203680 over 1024*sites = 13436928
+tiles with M=|U| (cap active): 392 of 512
+D 9 sites 39366 (2*3^D = 39366) W 5.3125976834  D log2(3/2) - 1/50 = 5.2446625065  margin -0.067935
+integer numerator (log2 n rounded up to 1/1024) 214177252 over 1024*sites = 40310784
+tiles with M=|U| (cap active): 768 of 1024
+D 10 sites 118098 (2*3^D = 118098) W 5.8640292169  D log2(3/2) - 1/50 = 5.8296250072  margin -0.034404
+integer numerator (log2 n rounded up to 1/1024) 709218292 over 1024*sites = 120932352
+tiles with M=|U| (cap active): 1536 of 2048
+D 11 sites 354294 (2*3^D = 354294) W 6.4264036445  D log2(3/2) - 1/50 = 6.4145875079  margin -0.011816
+integer numerator (log2 n rounded up to 1/1024) 2331690740 over 1024*sites = 362797056
+tiles with M=|U| (cap active): 3072 of 4096
+D 12 sites 1062882 (2*3^D = 1062882) W 6.9962172626  D log2(3/2) - 1/50 = 6.9995500087  margin 0.003333
+integer numerator (log2 n rounded up to 1/1024) 7615211976 over 1024*sites = 1088391168
+tiles with M=|U| (cap active): 6144 of 8192
+D 13 sites 3188646 (2*3^D = 3188646) W 7.5711202427  D log2(3/2) - 1/50 = 7.5845125094  margin 0.013392
+integer numerator (log2 n rounded up to 1/1024) 24722769000 over 1024*sites = 3265173504
+tiles with M=|U| (cap active): 12288 of 16384
+D 8 d 12 h 4: 8192 d-tiles (cap |U| active in 6272), violations 0, attained 6144, max(touched - M) = 0, max(touched - k) = 3
+D 9 d 13 h 4: 16384 d-tiles (cap |U| active in 12288), violations 0, attained 12288, max(touched - M) = 0, max(touched - k) = 3
+D 12 d 14 h 2: 32768 d-tiles (cap |U| active in 24576), violations 0, attained 24576, max(touched - M) = 0, max(touched - k) = 4

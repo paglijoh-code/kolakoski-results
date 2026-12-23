@@ -1,0 +1,3 @@
+Lemma 2: X, Y as differences of B, X <= Y, Y increasing in d: true for m + d <= 9
+Lemma 5: G_l for l = 1 .. 9 : 0.6667 0.6667 0.6122 0.5960 0.5915 0.5885 0.5867 0.5858 0.5854
+Lemma 4: greatest number of placements of a closed word at its birth height d = 1 .. 8: [1, 0, 2, 2, 6, 6, 6, 9]
