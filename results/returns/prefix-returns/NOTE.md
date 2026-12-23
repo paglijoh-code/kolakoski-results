@@ -2,11 +2,14 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and equals its own run-length sequence) and let R(n) be the least positive offset at which the length-n prefix of K occurs again. We give an exact formula for R(n) in terms of iterates of the partial-sum map P(m) = K₁+…+K_m and the parities of P^i(m) (the "staircase theorem"). A scan of the first 7·10⁸ cuts, together with the separate computer-assisted bound P(t) ≥ (7499/5000)t − 184 (Lemma 4.2), then shows R(n) > 1.25·10⁸·n for every n > 99,667. The prefix-return statement "R(n)/n stays bounded along a subsequence" is shown to be equivalent to the existence of an *infinitely regular prefix* in the sense of Della Corte, so our bounds are quantitative evidence for his conjecture that none exists. We also compute the initial critical exponent ice(K) = sup_L L/p(L) = 16/9 (p(L) the least period of the length-L prefix), and prove by exhaustive search an *isolation theorem* for the endpoints of depth-seven diamonds in the tree of phase types.
+*Version 2 (23 December 2026). New: Theorem 4′ and Section 4.3, a longer scan of cuts, with a larger constant for longer prefixes. All other statements are unchanged. See `CHANGELOG.md`.*
+
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and equals its own run-length sequence) and let R(n) be the least positive offset at which the length-n prefix of K occurs again. We give an exact formula for R(n) in terms of iterates of the partial-sum map P(m) = K₁+…+K_m and the parities of P^i(m) (the "staircase theorem"). A scan of the first 7·10⁸ cuts, together with the separate computer-assisted bound P(t) ≥ (7499/5000)t − 184 (Lemma 4.2), then shows R(n) > 1.25·10⁸·n for every n > 99,667. A scan to 9.9·10¹⁰ cuts, done by two separately written programs, gives with the same lemma R(n) > 1.08·10¹⁰·n for every n > 8,622,646. The prefix-return statement "R(n)/n stays bounded along a subsequence" is shown to be equivalent to the existence of an *infinitely regular prefix* in the sense of Della Corte, so our bounds are quantitative evidence for his conjecture that none exists. We also compute the initial critical exponent ice(K) = sup_L L/p(L) = 16/9 (p(L) the least period of the length-L prefix), and prove by exhaustive search an *isolation theorem* for the endpoints of depth-seven diamonds in the tree of phase types.
 
 **Status:** Computer-assisted; independently refereed (blind) for Sections 1–3, the inference of Section 4 from the scan values, and the logic of Section 6; scans and searches rerun. The effective constant 1.25·10⁸ and its corollary (Section 4.2) and the value ice(K) = 16/9 (Section 5) come from a short follow-up whose proofs were checked and whose computations were rerun but which was not separately refereed.
+*New in version 2:* the scan of Section 4.3 was done in full by two separately written programs, and they agree. The step from the scan to Theorem 4′ is by hand and short. An independent reader checked it from the definitions, recomputed its numbers with a separate program, and compared the stored outputs of the two scans. The two long scans were not repeated. The constant also uses Lemma 4.2, whose search is done by one program (`code/return_bound.cpp`).
 
-**Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
+**Disclosure:** This result was discovered with AI research tools, directed by the author. The proof of version 1 was checked by an independent blind AI referee, and all computations of version 1 were rerun. The new parts of version 2 were checked by an independent AI reader; the two long scans were not repeated.
 
 **Prior art.** The values R(n)+1 are tabulated to n = 10,000 in OEIS A022294, without a formula. A. Della Corte (arXiv:2002.08306) defines k-regular and ∞-regular prefixes (Definition 3) and shows that K is recurrent iff it has a k-regular prefix for every k (Lemma 8), and that an ∞-regular prefix w gives the prefixes w^{−nk}w^{−(n−1)k}⋯w^{−k}w for a fixed k and every n (Theorem 1). A bounded return ratio along a subsequence follows at once, since |w^{−nk}| ≤ 2^k·|w^{−(n−1)k}|; the first-return formula, the converse and the quantitative bounds below do not appear there. The value 16/9 for ice(K) does not appear in the literature we know. Known repetition results for K (Lepistö; Carpi) give only squares of bounded period, hence ice(K) ≤ 2.
 
@@ -22,6 +25,7 @@ K = K₁K₂K₃… = 1221121221221121…, indexed from 1. P(m) = Σ_{i≤m} K_i
 * **Theorem 2 (staircase theorem).** On each band H_j < n ≤ H_{j+1}, j ≥ 0 (band 0 is 3 ≤ n ≤ 4), S(n) = {P^{j+1}(m) − 1 : m ∈ A_j} and R(n) = P^{j+1}(a_j) − 1, where A_j = {m > 1 : K_{m+1} = 2 and the first j+1 bits of C(m) are all 1} and a_j = min A_j. Here min ∅ = ∞ and P(∞) = ∞.
 * **Theorem 3 (dichotomy).** Either the sequence (a_j) is bounded (equivalently, K has an infinitely regular nonempty prefix) and R(n)/n is bounded, or a_j → ∞ and R(n)/n → ∞ (values ∞ allowed). Intermediate behaviour does not occur.
 * **Theorem 4 (computer-assisted).** a₂₅ = 675,612,269 > P^{48}(2) = 556,582,010, hence R(n) + 1 ≥ P^{46}(n) for every n > 99,667, and R(n) > 125,179,746·n for every n > 99,667. Consequently L/p(L) < 1.000000008 for every L ≥ 12,476,289,844,249.
+* **Theorem 4′ (computer-assisted).** R(n) ≥ P^{57}(n+3) and R(n) > 10,811,872,312·n for every n > 8,622,646. So liminf R(n)/n > 1.08·10¹⁰, and L/p(L) < 1.0000000001 for every L ≥ 93,226,947,552,200,198. No cut b with 1 ≤ b ≤ 99,012,092,369 has the column 0^∞.
 * **Theorem 5.** ice(K) = sup_{L≥1} L/p(L) = 16/9, attained only at L = 16 (prefix 1221121221221121 with least period 9).
 * **Theorem 6 (isolation; computer-assisted).** The common endpoint of a depth-seven diamond (defined in Section 6) is not p-periodic for any 1 ≤ p ≤ 23, even up to agreement in d_p + 1 typed bits, with d_p listed in Section 6.
 
@@ -89,11 +93,42 @@ From every starting phase (8,388,608 roots) the program `code/return_bound.cpp` 
 **Proof of the second part of Theorem 4.** Put g = 7499/5000. Since 400g − 184 ≥ 400, Lemma 4.2 and monotonicity of P give P^{46}(n+400) ≥ g^{46} n + 400 by induction on the number of iterations. With (4.1), R(n) + 1 ≥ g^{46}n + 400, and g^{46} = 125,179,746.04… > 125,179,746. Thus R(n) > 125,179,746·n for n > 99,667.
 For the last statement: if the least period of the length-L prefix is p and n = L − p > 0, then p ≥ R(n) and L/p ≤ 1 + n/R(n). For a border n > 99,667 this is < 1 + 1/125,179,746. For a border n ≤ 99,667 and L ≥ 125,179,747·99,667 = 12,476,289,844,249, L/p = L/(L−n) ≤ 1 + n/(L−n) ≤ 1 + 1/125,179,746. If there is no nonempty border, p = L. Since 1/125,179,746 < 8·10⁻⁹, L/p(L) < 1.000000008. ∎
 
+### 4.3 A longer scan
+
+Let J(b) be the number of leading zeros of the column C(b), possibly ∞.
+
+**Scan result (computer-assisted, two programs).**
+1. No cut b with 1 ≤ b < 79,161,021,730 has J(b) ≥ 36.
+2. J(79,161,021,730) = 40.
+3. No other cut b ≤ 99,012,092,369 has J(b) ≥ 36.
+
+The next cut, 99,012,092,370, has at least 40 leading zeros. We do not know its value of J.
+
+*The two programs.* The step from C(b) to C(b+1) over the letter c is C(b+1) = g_c C(b), with g_c as in Section 6. Both programs use this rule with their own tables.
+- `code/scan35.cpp` walks from cut 0 and computes 35 digits of the column of every cut up to 901,999,951,872.
+- `code/scan34.cpp` computes 34 digits for every cut up to 1,352,539,905,024. Digit i of C(b) is digit i−h of C(P^h(b)). So J(b) ≥ 34+h if and only if b, P(b), …, P^{h−1}(b) are even and J(P^h(b)) ≥ 34. This program works in 73 pieces, which it reaches through tiles of depth 24. The start states of the pieces after the first are guesses, taken from the output of `scan35`. The end state of each piece was then compared with the start state of the next. All agree, so by induction the walk is correct from cut 0 on, whatever the source of the guesses.
+
+Both programs find the same 108,498 cuts up to 901,999,951,872 with J ≥ 23, with the same values of min(J, 34), P(b) and K_b. For cuts with more zeros than a program has digits, the value of J comes from the images: J(b) = J(P(b)) + 1 if b is even. For item 2, `scan35` reads the digit 1 at P⁶(b), and `scan34` reads it at P⁷(b) = 1,352,539,905,024.
+
+**Proof of Theorem 4′.** The last statement is the scan result. For the others let j ≥ 36 and H_j < n ≤ H_{j+1}; since H₃₆ = 8,622,646, this covers all n > 8,622,646. If a_j = ∞, then R(n) = ∞. Otherwise let m = a_j. The first j+1 digits of C(m) are 1. As m is odd, run m has the letter 1, so K_{P(m)} = 1. Put b = P(m) − 1; then b ≥ 1, since m > 1. The column C(P(m)) = g₁C(b) begins with j ones. On the first j digits g₁ is a bijection, and it takes 0^j to 1^j, because C(0) = 0^∞ and C(1) = 1^∞. So C(b) begins with j zeros, and J(b) ≥ 36. By the scan
+
+b ≥ 79,161,021,730 > 72,214,051,912 = P^{60}(2).
+
+So P(m) = b+1 ≥ P^{60}(2)+1. As P is strictly increasing on the integers, Theorem 2 gives
+
+  R(n)+1 = P^{j+1}(m) = P^j(P(m)) ≥ P^{j+60}(2)+1 = P^{57}(P^{j+3}(2))+1.
+
+By (3.1), P^{j+3}(2) ≥ H_{j+1}+3 ≥ n+3. This is the first claim. For the second, the difference P^{j+3}(2) − H_{j+1} is 14,478,573 − 12,933,971 = 1,544,602 at j = 36, and it cannot decrease (see (4.1)). So R(n) ≥ P^{57}(n+400). As in Section 4.2, P^{k}(n+400) ≥ g^{k}n + 400 for every k, with g = 7499/5000. Hence R(n) ≥ g^{57}n + 400, and g^{57} = 10,811,872,312.04….
+
+For L/p(L) put C = 10,811,872,312 and repeat the end of Section 4.2. A border n > 8,622,646 gives L/p(L) ≤ 1 + n/R(n) < 1 + 1/C. A border n ≤ 8,622,646 and L ≥ (C+1)·8,622,646 = 93,226,947,552,200,198 give L/p(L) = 1 + n/(L−n) ≤ 1 + 1/C. And 1/C < 10^{−10}. ∎
+
+All claims of Theorem 4′ except the last use the scan only for the cuts up to P^{60}(2) = 72,214,051,912. Theorem 4 is still needed for 99,667 < n ≤ 8,622,646. By Proposition 3.1, R(n)/n stays bounded along some sequence if and only if some b ≥ 1 has J(b) = ∞. The scan shows that such a b is at least 99,012,092,370. No finite scan can show that there is none.
+
 **Remark (repetitions).** L/p(L) is the exponent of the prefix as a periodic word. If R(n) ≤ Cn for infinitely many n, then the prefixes of length n + R(n) have exponent at least 1 + 1/C. This does not directly give an overlap or a square; the repeated words are at a distance that grows with their length.
 
 ## 5. The initial critical exponent
 
-Let p(L) be the least period of the prefix of K of length L (p(L) = L allowed) and ice(K) = sup_{L≥1} L/p(L) (the initial critical exponent in the sense of Gabric–Rampersad–Shallit; the asymptotic version, with limsup, is bounded by Theorem 4).
+Let p(L) be the least period of the prefix of K of length L (p(L) = L allowed) and ice(K) = sup_{L≥1} L/p(L) (the initial critical exponent in the sense of Gabric–Rampersad–Shallit; the asymptotic version, with limsup, is bounded by Theorems 4 and 4′).
 
 **Proof of Theorem 5.** The first 44 letters give (R(1),…,R(8)) = (3,4,6,6,9,9,9,36). For j = 2, H₃ = 11 and R₂ = 36 ≥ P²(14) = 32. For every j ≥ 2, R_j ≥ P²(H_{j+1} + 3): indeed P(t+3) ≥ P(t) + 4 (K has no 111), so the inequality propagates from band to band: with x = H_{j+1}+3 and H_{j+2} = P(H_{j+1})+1 we get P(x) ≥ P(H_{j+1})+4 = H_{j+2}+3, hence R_{j+1} ≥ P(R_j) ≥ P³(x) ≥ P²(H_{j+2}+3). Also P(t) ≥ (4t − 2)/3 by grouping in threes. Hence R(n) ≥ P²(n+3) ≥ (16n+34)/9 for all n ≥ 8.
 If L = n + p with p the least period of the length-L prefix (n = L − p > 0 the border), then p ≥ R(n), so L/p ≤ 1 + n/R(n); for n ≥ 8 this is < 1 + 9/16. For 1 ≤ n ≤ 7, the maximum of 1 + n/R(n) is 1 + 7/9 = 16/9, attained for n = 7, R = 9. The prefix 1221121221221121 has period 9 (`code/proof_checks.py`). So the supremum is 16/9, attained only at L = 16. ∎

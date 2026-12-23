@@ -1,0 +1,7 @@
+2 pieces join, from cut 0 to X = 2,866,959,044;  P(X) = 4,300,436,470
+cuts m <= 2,866,959,044 with J >= 23: 354, digest 794c48c6a05055cb22079393ec0aeba2
+J is known for every cut m <= 1,911,307,903: no zero column there; the next cut has J >= 35
+cuts up to there with J >= 34: 
+first cut with J >= 36: none found
+column of cut 2: no cut 3 <= s < 1,274,206,352 has it; the next cut agrees on >= 35 bits
+  records of the agreement with C(2), from 23 bits on: 4,938,742: 23  17,699,842: 25  30,729,566: 27  499,713,312: 29  857,879,582: 33

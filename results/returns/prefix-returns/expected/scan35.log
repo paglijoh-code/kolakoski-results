@@ -1,0 +1,5 @@
+cuts m <= 2,866,959,044 with J >= 23: 354, digest 794c48c6a05055cb22079393ec0aeba2
+cuts m <= 99,012,092,369 with J >= 23: 11729, digest d7ff783caff1cc88eed79a0643b0dfff
+J is known for every cut m <= 79,161,021,729: no zero column there; the next cut has J >= 36
+cuts up to there with J >= 34: 1,911,307,904: 35  2,866,959,044: 34  39,034,493,544: 34  48,463,827,422: 35  71,489,661,974: 34  72,695,742,388: 34  74,395,517,068: 35
+first cut with J >= 36: 79,161,021,730
