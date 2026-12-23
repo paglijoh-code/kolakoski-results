@@ -1,0 +1,6 @@
+G. order of the group on columns of length 5: 256
+   N = 1: generators [27]; free 2/5, without i 4/5, half of it 2/5 = 0.40000
+   N = 2: generators [33, 30]; free 4/11, without i 9/11, half of it 9/22 = 0.40909
+   N = 3: generators [36, 33, 32]; free 6/17, without i 14/17, half of it 7/17 = 0.41176
+   N = 4: generators [41, 36, 33, 32]; free 8/23, without i 19/23, half of it 19/46 = 0.41304
+   N = 6: generators [42, 42, 41, 36, 33, 32]; free 12/35, without i 29/35, half of it 29/70 = 0.41429

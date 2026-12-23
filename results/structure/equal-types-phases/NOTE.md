@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.1 (23 December 2026): Section 6 added (Corollary 7, Lemmas 8 and 9). No earlier statement or proof has changed; the later sections have new numbers.*
+*Version 1.2 (23 December 2026). New: Theorem 10 and Proposition 11 in Section 6. If Dekking's law is not ergodic, the limit for the modulus 4 is less than 0.4174 (version 1.1: at most 0.4727). See `CHANGELOG.md`.*
 
-**Abstract.** A two-sided sequence over {1,2} is smooth if one can take its sequence of run lengths again and again without leaving this alphabet. Cut a large piece of such a sequence into small pieces of height n. How often is the number of runs between two small pieces of the same type not divisible by 4? Under Dekking's law, the mean share of such pairs in ever larger pieces stays bounded below as n grows if and only if the ergodic components symmetric under exchange of 1 and 2 have positive total mass; and it tends to 1/2, its largest possible value, if and only if the law is ergodic. Otherwise the limit is at most 0.4727. These exact criteria decide neither question, and a finite table of shares is no proof of ergodicity. For every shift-invariant law we compute the limit from eigenvalues. Nothing here concerns the Kolakoski sequence K.
+**Abstract.** A two-sided sequence over {1,2} is smooth if one can take its sequence of run lengths again and again without leaving this alphabet. Cut a large piece of such a sequence into small pieces of height n. How often is the number of runs between two small pieces of the same type not divisible by 4? Under Dekking's law, the mean share of such pairs in ever larger pieces stays bounded below as n grows if and only if the ergodic components symmetric under exchange of 1 and 2 have positive total mass; and it tends to 1/2, its largest possible value, if and only if the law is ergodic. Otherwise the limit is less than 0.4174. These exact criteria decide neither question, and a finite table of shares is no proof of ergodicity. For every shift-invariant law we compute the limit from eigenvalues. Nothing here concerns the Kolakoski sequence K.
 
-**Status.** Proved by hand, with results of our notes [OD], [SR] and [FL] where cited. Version 1, that is, everything except Section 6, was read in full by one independent blind AI referee, who rebuilt the proofs, compared the cited statements with their sources and tested the formulas with a separate program; no gap was found in the results. The repairs asked for, among them one wrong identity in the proof of Proposition 6, are applied and were not read again. Section 6, new in version 1.1, was read in a separate reading by one independent blind AI referee, who rebuilt the proofs of Lemmas 8 and 9 and of Corollary 7, compared the quotations from [FL], [SR] and [DB] with their sources and tested the finite steps with separate programs; no gap was found. The repairs asked for in Section 6 concern wording and citations; they are applied and were not read again. The second number in Corollary 7(c) is computer-assisted. Corollary 7 rests on our note [FL]. *Version 1:* Theorem 1 and Corollary 2 had been read before by one AI reader who was not blind; that reader found Lemma M and the formula of Lemma 4. The constant 1/256 in Proposition 6 is due to the blind referee. The tables are exact computations rerun by `check.sh`; no proof depends on them.
+**Status.** Proved by hand, with results of our notes [OD], [SR], [FL] and [UR] where cited. Only the number 0.41667 in Theorem 10(c) and the number 0.40001 quoted after that theorem are computer-assisted. Section 6 rests on our note [FL]. The tables are exact computations rerun by `check.sh`; no proof depends on them. *Version 1* (everything except Section 6) was read in full by one independent blind AI referee, who rebuilt the proofs, compared the cited statements with their sources and tested the formulas with a separate program; no gap was found in the results. The repairs asked for, among them one wrong identity in the proof of Proposition 6, are applied and were not read again. Theorem 1 and Corollary 2 had been read before by one AI reader who was not blind; that reader found Lemma M and the formula of Lemma 4. The constant 1/256 in Proposition 6 is due to the blind referee. *Version 1.1* (Corollary 7(a), (b), Lemmas 8 and 9) was read by one independent blind AI referee, who rebuilt the proofs, compared the quotations from [FL], [SR] and [DB] with their sources and tested the finite steps with separate programs; no gap was found. The repairs, on wording and citations, were not read again. *Version 1.2* (Theorem 10, Proposition 11, the constants of Corollary 7(b) and all other changes) was read by one independent blind AI referee, who rebuilt the proofs, compared the statements cited from [FL], [UR] and [DB] with their sources and tested Theorem 10 on short periodic sequences and Proposition 11 with separate programs; no gap was found. The referee's own changes, to this paragraph, to one sentence of "What (d) says" and to the paragraph before Proposition 11, were not read again. *Before that:* Theorem 10 was found by one AI research assistant, with the bounds 2β₂ ≤ 1 − a, 2β₂ < ½ + 𝔟 and β₂ < 67/160. A first AI reader confirmed this line by line and added the term g in (a), the lower bound in (b), the constants in (c), part (d) and Proposition 11. A second AI reader rebuilt all of this and tested Theorem 10 and Proposition 11 with separate programs; no gap was found. Neither of these two was blind, and both read working texts, not the text printed here.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -188,11 +188,11 @@ The constant is far from sharp; see the second table below.
 
 In this section q ≥ 2 is again the exponent of the modulus, and the alphabet is {1,2}. We use our note [FL], which studies ν under the assumption that it is not ergodic.
 
-**Notation.** Let Ξ be the ergodic component of a point drawn from ν, π its law, and e(ξ) the mean letter of a law ξ. By [FL, (M1), (M2)] D_*Ξ and D_*²Ξ have the law σ(dξ) = (2e(ξ)/3)·π(dξ), and π is invariant under C. **[law]** So σ and π have the same null sets, and by the definition of B_j
+**Notation.** Let Ξ be the ergodic component of a point drawn from ν, π its law, and e(ξ) the mean letter of a law ξ. By [FL, (M1), (M2)] D_*^iΞ has the law σ(dξ) = (2e(ξ)/3)·π(dξ) for every i ≥ 1, π is invariant under C, and e(C_*ξ) = 3 − e(ξ). **[law]** So σ and π have the same null sets, and by the definition of B_j
 
 B_j(ν) = σ{θ : θ lacks the eigenvalue e^{2πi/2^j}}.  (6.1)
 
-A function φ = ±1 on X is a *coboundary* for an ergodic law η if g∘S = φg η-almost everywhere for some measurable g = ±1. Let χ₁(y) = −1 if y₀ = 1 and χ₁(y) = 1 if y₀ = 2, and χ₂ = −χ₁. In Corollary 7, Lemma 8 and their proofs the word *type* is used for laws. In Lemma 9 and its proof it means the type of a cell, as in Section 1. A free law has type 0 if neither χ₁ nor χ₂ is a coboundary for it, type A1 if χ₁ is one, and type A2 if χ₂ is one. (Not both, since χ₁χ₂ = −1 is not one.) A locked law has type T if χ₁ and χ₂ are coboundaries for it, and type P otherwise. C exchanges A1 and A2. A lift of θ is an ergodic ξ with D_*ξ = θ; a free law has exactly one.
+A function φ = ±1 on X is a *coboundary* for an ergodic law η if g∘S = φg η-almost everywhere for some measurable g = ±1. Let χ₁(y) = −1 if y₀ = 1 and χ₁(y) = 1 if y₀ = 2, and χ₂ = −χ₁. In Corollary 7, Lemma 8, Theorem 10 and their proofs the word *type* is used for laws, and in Proposition 11 for groups. In Lemma 9 and its proof it means the type of a cell, as in Section 1. A free law has type 0 if neither χ₁ nor χ₂ is a coboundary for it, type A1 if χ₁ is one, and type A2 if χ₂ is one. (Not both, since χ₁χ₂ = −1 is not one.) A locked law has type T if χ₁ and χ₂ are coboundaries for it, and type P otherwise. C exchanges A1 and A2. A lift of θ is an ergodic ξ with D_*ξ = θ; a free law has exactly one.
 
 *If ν is not ergodic*, the following holds.
 
@@ -200,15 +200,15 @@ A function φ = ±1 on X is a *coboundary* for an ergodic law η if g∘S = φg 
 - (F2) For π-almost every η of type A1 the lift of η has type T [FL, Theorem A(a)].
 - (F3) π(free laws) = 𝔟 [FL, Section 4, proof of (b)]. By (F1) and the symmetry C, π(A1) = 𝔟/2.
 
-Moreover e(ξ) ∈ [13/9, 14/9] for every law ξ on X [FL, Lemma 4]. Put ε₀ = σ(A1) − 𝔟/2. As |2e/3 − 1| ≤ 1/27, we have |ε₀| ≤ 𝔟/54 and σ(A1) ≥ (13/27)𝔟.
+Moreover 1.4766 < e(ξ) < 1.5234 for every law ξ on X [FL, Lemma 4]. Put ε₀ = σ(A1) − 𝔟/2. As |2e/3 − 1| ≤ 0.0156, we have |ε₀| ≤ 0.0078·𝔟 and σ(A1) ≥ 0.4922·𝔟.
 
 > **Corollary 7.** (a) These are equivalent: ν is ergodic; β_q(ν) = 1 − 2^{1−q} for one q ≥ 2; β_q(ν) = 1 − 2^{1−q} for every q ≥ 2; φ_n(ν) = 1 − 2^{1−q} for one q ≥ 2 and all n ≥ 1. For q = 2 the number is 1/2.
 >
-> (b) If ν is not ergodic, then 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀, and β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}·(13/27)·𝔟 for every q ≥ 2.
+> (b) If ν is not ergodic, then 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀, and β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}·0.4922·𝔟 for every q ≥ 2.
 >
-> (c) If ν is not ergodic, then β₂(ν) ≤ 0.4727. (With a computer-assisted bound for letter frequencies: β₂(ν) ≤ 0.4717.)
+> (c) If ν is not ergodic, then β₂(ν) < 0.4174.
 
-The value 1 − 2^{1−q} is the largest possible one by (2.1). So β₂(ν) lies in [0, 0.4727] or is 1/2. In particular ν is ergodic if, for q = 2, φ_{n,H_n}(ν) ≥ 0.473 for infinitely many n and some heights H_n ≥ n; and ν is not ergodic if φ_n(ν) < 1/2 for a single n.
+The value 1 − 2^{1−q} is the largest possible one by (2.1). Part (c) is contained in Theorem 10 below. So β₂(ν) lies in [0, 0.4174) or is 1/2. In particular ν is ergodic if, for q = 2, φ_{n,H_n}(ν) ≥ 0.4174 for infinitely many n and some heights H_n ≥ n, since φ_{n,H_n}(ν) ≤ φ_n(ν) and φ_n(ν) → β₂(ν); and ν is not ergodic if φ_n(ν) < 1/2 for a single n.
 
 **What this gives, and what it does not.** The corollary puts ergodicity of Dekking's law into terms of finite counts: count the runs between equal pieces modulo 4. But it does not bring a proof by computer into reach. For fixed n the share φ_{n,H}(ν) does not decrease when H grows, so each computed value is a lower bound for φ_n(ν), for this one n. As n grows, φ_n(ν) can only fall, and the question is where it ends. A finite table bounds φ_n(ν) from below for finitely many n, and we know no lower bound for φ_{n+1}(ν) in terms of φ_n(ν). So a finite table is no proof of ergodicity, however close to 1/2 its entries are. Nor do such values disprove it: for that we would need an upper bound for φ_n(ν), that is, for all H at once.
 
@@ -264,11 +264,134 @@ Add this over the even n ≤ M and over the odd n ≤ M. K_n does not increase i
 
 1 − B₂(ν) ≥ Pr(D_*²Ξ has type A1) = σ(A1) = 𝔟/2 + ε₀.
 
-As B₂ = 2β₂, this is 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀. In β_q the number B₂ has the weight 2^{1−q}, all B_j are at most 1, and the weights add up to 1 − 2^{1−q}. So β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}σ(A1), and σ(A1) ≥ (13/27)𝔟.
+As B₂ = 2β₂, this is 𝔟 ≤ 2 − 4β₂(ν) − 2ε₀. In β_q the number B₂ has the weight 2^{1−q}, all B_j are at most 1, and the weights add up to 1 − 2^{1−q}. So β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}σ(A1), and σ(A1) ≥ 0.4922·𝔟.
 
-(c) By (b) with q = 2, β₂ ≤ ½ − (13/54)𝔟. By Lemma 9, 𝔟 ≥ β₂/(6 ln 2). Together β₂·(1 + 13/(324 ln 2)) ≤ ½, so β₂ ≤ 0.47265. By the computer-assisted bound [DB, Theorem C] every law on X has e(ξ) ≥ 1.49995 [FL, Section 4, proof of (c)]. Then σ(A1) ≥ (2·1.49995/3)·𝔟/2 = 0.499983…·𝔟, and in the same way β₂ ≤ 0.47165. ∎
+(c) This is part of Theorem 10(c). ∎
 
-*Remarks.* 1. For 0 < 𝔟 the bounds of (b) and Lemma 9 leave the range (1/2)·𝔟 ≤ β₂(ν) ≤ min{½ − (13/54)𝔟, 6 ln 2·𝔟} if ν is not ergodic. [FL, Theorem A(b)] gives 𝔟 ≤ 27/67 in this case.
+> **Theorem 10.** Suppose that ν is not ergodic. Let a = σ(A1). Let g be the σ-mass of the laws θ of type T whose lifts have type P and for which y₀ ≡ h(Sy) − h(y) mod 4 θ-almost everywhere, with a measurable h. Let τ be the probability that D_*Ξ and D_*²Ξ both have type T. Put R = 1.5234/1.4766 < 1.032.
+>
+> (a) 2β₂(ν) ≤ 1 − a − g, and 2β₂(ν) ≤ ½ + 𝔟 − (1 − R/2)·g. Moreover 2β₂(ν) < ½ + 𝔟.
+>
+> (b) 𝔟 − g/2 ≤ β₂(ν) ≤ 𝔟 + τ/2, and β₂(ν) ≥ 0.746·𝔟.
+>
+> (c) **β₂(ν) < 0.4174**, and β_q(ν) < 1 − 1.1652·2^{1−q} for every q ≥ 2; so β₃(ν) < 0.7087. With the computer-assisted bound [DB, Theorem C], β₂(ν) < 0.41667. If in ν-almost every sequence both letters have the frequency 1/2, then β₂(ν) < 5/12.
+>
+> (d) τ ≥ 10·(β₂(ν) − 81/202).
+
+**What (d) says.** A law has type T if two parities can be read off from a typical sequence: those of the number of 1s and of the number of 2s between two places. The number τ is the probability that this holds for both of the next two rows Δx and Δ²x. If type T never occurs in two consecutive rows, that is, if τ = 0, then β₂(ν) ≤ 𝔟 ≤ 81/202 = 0.4009… by (b) and [FL, Theorem A(b)] (0.40001 with [FL, Theorem A(c)], computer-assisted). So a value β₂(ν) > 81/202 would force type T in two consecutive rows with positive probability, if ν is not ergodic.
+
+*Proof. Conventions.* Statements on laws hold up to π-null sets. These are the σ-null sets, C preserves them, and by [FL, (M3)] we may also exclude a null set of lifts. By [FL, Theorem A(a)] the types of D_*^{i+1}Ξ and D_*^iΞ, i ≥ 1, are almost surely one of the pairs
+
+P → A1, P → A2, A2 → P, A1 → T, T → P, T → T,
+
+and by (F1) no lift has type 0. The two lifts of a law of type T have the same type, since C exchanges them and preserves the types P and T. We call a law of type T an *exit* if its lifts have type P, and a *nonexit* if they have type T.
+
+*Classes modulo 4.* Let θ be locked and p = ±1 with p(Sy) = −p(y). For f: X → ℤ/4 let [f] be its class modulo the functions h∘S − h with measurable h: X → ℤ/4. Then [p] = 0 (take h = (1 − p)/2) and [2] = 0 (take h = 1 − p). And [1] = 0 if and only if θ has the eigenvalue i. Put
+
+w = [y₀], d = [p·y₀], O = [1_{p=1}·y₀], E = [1_{p=−1}·y₀], so w = O + E and d = O − E.
+
+The class d is determined up to sign. A function 2f has the class 0 if and only if f mod 2 is of the form h∘S − h with h: X → ℤ/2. So θ has type T if and only if 2w = 0.
+
+*Classes of a lift.* A lift ξ of θ is seen from the run starts as θ with a letter c = a(y), and the two lifts have a = 1 on {p = 1} or on {p = −1}. Send a function F on X to its sum over the run that starts at (y, a(y)). As in [FL, Section 2], F has the class 0 for ξ if and only if this sum has the class 0 for θ. The function 1 goes to y₀. Hence
+
+(i) *a lift of a locked law θ has the eigenvalue i if and only if w = 0.*
+
+The function x₀ goes to a(y)y₀, so the classes "w" of the two lifts go to O + 2E and 2O + E. For the first lift the number of 1s in a run is y₀ on {p = 1} and 0 elsewhere. So χ₁ is a coboundary for this lift if and only if 2O = 0, and χ₂ is one if and only if 2E = 0; for the second lift O and E change places.
+
+If θ has type T, both lifts are locked. Let p̃ be the alternating sign of a lift and k(y) its value at the run start. Then k(Sy) = (−1)^{y₀}k(y), so k is the same for both lifts, up to a sign that we may choose. The sum of p̃·x₀ over a run is 0 if y₀ = 2 and a(y)k(y) if y₀ = 1. The two values of a add up to 3, and 1_{y₀=1}·k is the increment of (1 − k)/2. So the classes "d" of the two lifts go to D and −D for one class D.
+
+*Type P: d = ±w.* The lifts have the types A1 and A2. So 2O = 0 or 2E = 0. If 2E = 0, then d = O + E = w. If 2O = 0, then d = −O − E = −w.
+
+*Type T.* Here 2w = 0 and 2d = 2w − 4E = 0. A lift has type T if and only if 2O = 0, and then 2E = 0 as well. So
+
+(ii) *for a nonexit, d = w.*
+
+If θ is an exit, its lifts have type P. So D = ±(O + 2E) and −D = ±(2O + E), hence O + 2E = 2O + E or O + 2E = −(2O + E). In the first case d = 0, in the second 3w = 0 and w = 0. If both d and w were 0, then 2O = w + d = 0 and θ would be a nonexit. So
+
+(iii) *for an exit, exactly one of w and d is 0.*
+
+*Laws of type A2.* Let η have type A2. Its lift does not have the eigenvalue i. For otherwise F(Sy, c̄) = i^{y₀}F(y, c) with F ≠ 0. Write F = u₀(y) + u₁(y)·(−1)^c. Then u₀∘S = i^{y₀}u₀ and u₁∘S = −i^{y₀}u₁. One of them is not 0; let G be its square. Then G∘S = χ₁G, and G² is constant. So χ₁ is a coboundary for η, against type A2.
+
+*Masses.* All masses are taken under σ, the law of D_*^iΞ for every i ≥ 1. We have σ(free) = σ(P) = 𝔟 and σ(T) = 1 − 2𝔟 [FL, Section 4, proof of (b)]. D_*Ξ has type P if and only if D_*²Ξ has type A2 or is an exit. So the exits have the mass 𝔟 − σ(A2) = a. The nonexits have the mass τ, and σ(T) = a + τ. Let s and h be the masses of the laws of type T without and with the eigenvalue i; so s + h = 1 − 2𝔟.
+
+A free law does not have the eigenvalue i. A law of type P has it, by (i) and the paragraph on A2, exactly if it is a lift of an exit with w = 0; these have the mass g. So by (6.1)
+
+2β₂(ν) = B₂(ν) = 1 − h − g = 2𝔟 + s − g.  (6.3)
+
+By Lemma 8 the lifts of the laws of type A1 have type T and the eigenvalue i. So h ≥ a, which is the first bound in (a). They are not counted by s. So by (i) s is also the mass of the set M of nonexits with w ≠ 0, and s ≤ τ. With (6.3), s ≥ 0 and g ≤ a ≤ (1.5234/3)·𝔟 this gives (b).
+
+*The second bound in (a).* Let Z be the set of the laws in M without the eigenvalue i, and z = σ(Z). Let θ ∈ Z. C_*θ has type T, and its classes, carried back by C, are w′ = 3[1] − w and d′ = 3[p] − d = −d = d = w ≠ 0. If C_*θ were a nonexit, then w′ = d′ = w by (ii), so 3[1] = 2w = 0 and [1] = 0, a contradiction. So C_*θ is an exit, and w′ = 0 by (iii). It is counted by g. **[law]** π is invariant under C, so
+
+z = ∫_Z (2e/3) dπ and g ≥ σ(C_*Z) = ∫_Z (2(3 − e)/3) dπ, hence z ≤ R·g.
+
+The laws in M \ Z have type T and the eigenvalue i. So h ≥ s − z, and by (6.3)
+
+2·(½ + 𝔟 − 2β₂(ν)) = h − s + 2g ≥ 2g − z ≥ (2 − R)·g ≥ 0.
+
+*Equality is impossible.* Suppose 2β₂(ν) = ½ + 𝔟. Then g = z = 0 and h = s. So, up to null sets, the laws of type T with the eigenvalue i are exactly those in M. Call P and T with i *red*, and A1, A2 and T without i *blue*. One step from D_*^{i+1}Ξ to D_*^iΞ changes the colour: P goes to A1 or A2; T with i is in M and goes to T without i, by (i); A1 goes to T with i; A2 goes to P; and T without i goes to P, or it is a nonexit with w = 0 and goes to T with i. Now take the rows x^{(i)}, i ∈ ℤ, of [UR, Section 1], with Δx^{(i)} = x^{(i+1)}. They are functions of independent, identically distributed digits, and moving up one row is the shift of the digits. **[law]** Each of these rows has the density x₀/(3/2) with respect to ν, as Δx has if x is drawn from ν. So the component of each row has the law σ, and by [FL, (M1)] the component of x^{(i+1)} is the image under D_* of that of x^{(i)}. So the event "the component of x^{(0)} is red" and its image under the shift are complementary. Its probability is ½, and it is invariant under the square of the shift. But this square is ergodic, a contradiction.
+
+*Proof of (d) and (c).* Put e_j = e(D_*^jξ). In [FL, (6b)] the second term is not negative, by [FL, Lemma 4]. So (202/81)·𝔟 + τ − W/6 ≤ 1, where W is the integral of (2/3)·(1/e₁)·(1/e₂ − 2/3) with respect to π over the laws ξ such that ξ and D_*ξ have type T. This set has the π-mass τ. As e₁, e₂ > 1.4766, W ≤ 0.0048·τ. Hence
+
+(202/81)·𝔟 + 0.9992·τ ≤ 1.  (6.4)
+
+By (b) and (6.4), 2β₂(ν) ≤ 2𝔟 + τ ≤ 162/202 + (1 − 0.9992·162/202)·τ ≤ 162/202 + 0.2·τ. This is (d).
+
+As a = 1 − 2𝔟 − τ, (a) gives 2β₂(ν) ≤ 2𝔟 + τ and 2β₂(ν) < ½ + 𝔟. Let b* = 0.5004/(202/81 − 0.9992) = 0.33479…. If 𝔟 ≤ b*, then 2β₂(ν) < ½ + b*. If 𝔟 > b*, then by (6.4) 2β₂(ν) ≤ 2𝔟 + (1 − (202/81)·𝔟)/0.9992. This decreases in 𝔟, and at b* it is ½ + b*. So 2β₂(ν) < ½ + b* < 0.8348 and β₂(ν) < 0.4174.
+
+In β_q the number B₂ = 2β₂ has the weight 2^{1−q}, the other B_j are at most 1, and the weights add up to 1 − 2^{1−q}. So β_q(ν) ≤ 1 − 2^{1−q} − 2^{1−q}(1 − B₂), and 1 − B₂ > 0.1652.
+
+If a ≥ c𝔟, then (a) gives 2β₂(ν) ≤ 1 − c𝔟 and 2β₂(ν) < ½ + 𝔟, so β₂(ν) < ¼ + 1/(4 + 4c). By [DB, Theorem C], e(ξ) ≥ 1.49995 for every law ξ on X [FL, Section 4, proof of (c)], so c = 1.49995/3 is allowed, and β₂(ν) < 0.41667. If both letters have the frequency 1/2 almost surely, then c = 1/2 and β₂(ν) < 5/12. ∎
+
+*Remark (another route).* The bound β₂(ν) < 48/115 = 0.417391… was found independently by a second AI research assistant. It starts from the same averages as [FL, (6b)] and evaluates W by a comparison of the nonexits with the lifts of the laws of type A1. The second reader named in the status paragraph confirmed it; we do not give the proof here. It is better by 8·10⁻⁶ than the number that our proof gives. As Proposition 11 shows, further digits cannot lead below 5/12 = 0.41666….
+
+**The limit of the method.** The proof of Theorem 10 uses the types, classes modulo 4 of a law and of its lifts, and the independence of the digits. It uses the symmetry C in two places only: the types A1 and A2 have equal mass, and z ≤ R·g. With mean letter 3/2 it gives 5/12. These inputs alone give no better constant: in the examples below A1 and A2 have equal shares, and the counterparts of g and z are 0. (We do not construct a counterpart of C itself for these groups.) To state this we use the group P_∞ of the actions of words on columns, its elements s, its homomorphisms α, ω, p, d, the numbers D(h) and the types of its closed subgroups, all from [FL, Sections 6.1 and 6.6]. For the action of a word, ω is the sum of the letters. So the statement for groups that corresponds to (i) and Lemma 8 is this definition: a group of sections of H *has the eigenvalue i* if ω ≡ 0 mod 4 on the elements of H that keep the first bit.
+
+> **Proposition 11.** For every N ≥ 1 there are a stationary process (H_i)_{i∈ℤ} of closed subgroups of P_∞ with values in a finite list, and independent fair bits c_i, with c_i independent of (H_j)_{j>i}, such that H_i is the group of the sections after c_i of the elements of H_{i+1} that keep the first bit. There is no type 0, the types follow the pairs in the proof of Theorem 10, and
+>
+> Pr(H_i is free) = 2N/(6N − 1), Pr(H_i lacks the eigenvalue i) = (5N − 1)/(6N − 1).
+>
+> Half of the last number, the counterpart of β₂, is (5N − 1)/(12N − 2). It increases to 5/12.
+
+*Proof.* For N = 1 this is [FL, Proposition E]. The idea: from type P the process goes back to type P in 2 steps, P → A2 → P, or in 4, P → A1 → T → T → P; but at one of N visits to P the second way has only 3 steps.
+
+*Elements.* Let j run modulo N. Write h = h_{j+1} and t_r = (h^r, sh^rs), r ∈ ℤ₂, and put
+
+h_j = (u_j, v_j), v_j = s(sh⁵, h⁴s), u_j = s(a_j, a_j⁻¹), a_j = (t₋₉, 1) for j < N − 1, a_{N−1} = t₋₃.
+
+As in [FL, Propositions D and E] these equations have exactly one solution, and it lies in P_∞: the values (ω, d) = (1, 3) for h_j, (ω, D) = (0, 4) for u_j and (3, −1) for v_j are reproduced by [FL, (G1), (7)]. Here p(t_r) = 1, ω(t_r) = 2r/3, ω(a_j) = −2, and d(a_j) is 6 for j < N − 1 and 0 for j = N − 1. Also u_j² = 1 and v_j² = t₉.
+
+*Groups.* Let [Q, Q′] be the set of all (x, y) ∈ P_∞ with x ∈ Q, y ∈ Q′. Start with the closed groups P_j, V_j, U_j, T_j generated by h_j, by v_j, by u_j and by all t_r, and for j < N − 1 with T′_j generated by a_j. For j = N − 1 let T′_j always stand for T_j. Replace, again and again and all at once,
+
+- P_j by [U_j, V_j], T_j by [P_{j+1}, sP_{j+1}s], T′_j by [T_j, T_j] for j < N − 1,
+- V_j by T_j ∪ v_jT_j, U_j by K_j ∪ u_jK_j, where K_j = {x ∈ [T′_j, T′_j] : 8 | d(x)}.
+
+Conjugation by v_j or u_j exchanges the two sections and conjugates them by elements of P_{j+1} and s, or by a_j ∈ T′_j, and it changes d at most by the sign. So these are compact groups, and they increase. Take the closures of the unions and keep the names.
+
+*Values.* By [FL, (7)] and induction:
+
+| group | type | values |
+|---|---|---|
+| P_j | P | d ≡ 3ω mod 8 |
+| V_j | A2 | ω ≡ α mod 2, D ≡ −α mod 8 |
+| T_j | T | ω even, 8 \| d |
+| T′_j, j < N − 1 | T | ω and d even |
+| U_j | A1 | ω ≡ 0 mod 4, D ≡ 4α mod 8 |
+
+For (x, y) ∈ P_j, 3ω − d = 2ω(x) with x ∈ U_j. For (x, sx′s) ∈ T_j, d(x′) = d(x), so ω(x′) ≡ ω(x) mod 8. For (k, k′) ∈ K_j, ω(k) is even and ω(k′) ≡ ω(k) mod 8, so 3ω ≡ 2ω(k) ≡ 0 mod 4. The rest is clear.
+
+*Sections.* By definition the sections after 0 and after 1 of the elements that keep the first bit lie in U_j and V_j for P_j, in P_{j+1} and sP_{j+1}s for T_j and for V_j, in T_j for T′_j (j < N − 1), and in T′_j for U_j. For sP_js the two are exchanged. They fill these groups:
+
+- T_j, V_j: take (k, sks), k ∈ P_{j+1}. T′_j: take (k, k⁻¹) and (k⁻¹, k), k ∈ T_j.
+- U_j: for k ∈ T′_j take k′ = k⁻¹e with p(e) = 1 and ω(e) = 2ω(k), namely e = (t_r, t_r), r = 9ω(k)/2, for j < N − 1, and e = t_r, r = 3ω(k), for j = N − 1. Then (k, k′) and (k′, k) have d = 0 and lie in K_j.
+- P_j: by [FL, (G1)] x ∈ U_j and y ∈ V_j are partners if D(y) = 3 − D(x), or d(y) = −d(x) if they keep the first bit. So it is enough that d takes all values in 8ℤ₂ on K_j and on T_j. K_j contains (1, (t₂, t₂)) with d = 8/9, or (1, t₁₂) with d = 8 for j = N − 1. For T_j put m = j + 1, and b = ((t₂₇, 1), (1, t₂₇)) or, for m = N − 1, b = (t₉, t₉), with t_r formed for the index m. Then b ∈ K_m, d(b) = 0, ω(b) = 4. So z = (b, 1)·h_m^{4/3} ∈ P_m has d(z) = 0 and ω(z) = 8/3, and (z, 1) ∈ T_j has d = −8/3.
+
+*Shares.* With fair bits the sections define an irreducible Markov chain on the groups P_j, sP_js, U_j, V_j, T_j, T′_j. It is aperiodic, since a round through all j can have 2N or 2N + 1 steps. Take its stationary version. From type P with index j it returns to type P, with index j + 1, after 2 steps by V_j or, with the same probability, by U_j after 4 steps (3 if j = N − 1). So a round has the mean length 3(N − 1) + 5/2 = (6N − 1)/2 and contains N free groups and N of type P. The free groups lack the eigenvalue i, since ω is odd on some elements of the group P_j above them. T_j contains t₁ with ω ≡ 2 mod 4, so the groups of type P lack it. T′_j contains a_j with ω ≡ 2 mod 4, so T_j lacks it if it comes from T′_j, j < N − 1. This happens (N − 1)/2 times in a round, on average. The groups that come from U_j have it. Together this is (5N − 1)/2 of (6N − 1)/2. ∎
+
+So a bound below 5/12, or an explicit positive lower bound for ½ + 𝔟 − 2β₂(ν), needs more than these inputs. It has to use the smooth rows themselves. We do not construct a row here, and we do not claim that these groups belong to ν or to any other law on X.
+
+*Remarks.* 1. Lemma 9 is not used in Theorem 10. If ν is not ergodic, Theorem 10 and Lemma 9 leave the range
+
+0.746·𝔟 ≤ β₂(ν) ≤ min{½ − 0.246·𝔟, ¼ + 𝔟/2, 6 ln 2·𝔟}.
 
 2. Over {1,3} the criterion does not carry over: there no ergodic law is balanced, and β₂ > 0 (Section 5). For other alphabets with an odd sum we have not checked the facts from [FL].
 
@@ -310,15 +433,16 @@ Here the limit is positive by Proposition 6. The data suggest β₂(ν′) = 1/2
 
 **[OD].** Theorem 1 of [OD] is an alternative for all ergodic laws together: either a balanced ergodic law exists, or every ergodic law has all eigenvalues e^{2πi/2^k}. The present note turns the second case into a statement on finite tiles, for one given law. Remark 2 in Section 1 is this alternative again. In the second case β_q(λ) = 0 for every law λ and every q.
 
-**[FL].** If ν is not ergodic, [FL] describes the types of D_*Ξ and D_*²Ξ and proves 𝔟 ≤ 27/67. Lemma 8 adds the eigenvalue i above a law of type A1; its Step 2 is part of the proof of [FL, Lemma 2]. Lemma 9 uses the count A_n of [SR]; its key step, that exactly one of the two values of s_{n−1} makes L_{n+1}(U) odd, is [SR, (7.1)].
+**[FL].** If ν is not ergodic, [FL] describes the types of D_*Ξ and D_*²Ξ and proves 𝔟 ≤ 81/202. Lemma 8 adds the eigenvalue i above a law of type A1; its Step 2 is part of the proof of [FL, Lemma 2]. Lemma 9 uses the count A_n of [SR]; its key step, that exactly one of the two values of s_{n−1} makes L_{n+1}(U) odd, is [SR, (7.1)]. Theorem 10 combines Lemma 8 with the balance of masses (6b) of [FL]. Proposition 11 extends [FL, Proposition E], which is its case N = 1.
 
-**Where the law changes.** All shares are taken under the law of a site x drawn from λ. Changes of law, marked **[law]**, occur between ξ and D_*ξ (a typical site and a typical run start) and between π and the law of D_*ξ. Only null sets are carried over, except in Section 6: there the mass of the type A1 is computed under σ, with the density 2e(ξ)/3 with respect to π. Lemma 9 uses one law of a tile, a cell and its first letters for all heights; its first lines say why this is allowed.
+**Where the law changes.** All shares are taken under the law of a site x drawn from λ. Changes of law, marked **[law]**, occur between ξ and D_*ξ (a typical site and a typical run start) and between π and the law of D_*ξ. Only null sets are carried over, except in Section 6: there the mass of the type A1 is computed under σ, with the density 2e(ξ)/3 with respect to π, and in the proof of Theorem 10 a set of laws is compared with its image under C in the same way. Lemma 9 uses one law of a tile, a cell and its first letters for all heights; its first lines say why this is allowed.
 
 ## 9. Not claimed
 
 - *No decision.* The criterion is equivalent to the existence of balanced components of positive mass, 𝔟 > 0. It does not decide it, and we do not claim that it is easier.
 - *Nothing about K.* The Kolakoski sequence K need not be typical for ν or for any component of ν. Nothing follows for the frequency of 2 in K, for its recurrence, or for its being morphic.
 - *No ergodicity.* Corollary 7 is a criterion. We do not prove that ν is ergodic or that it is not, and we prove nothing about Dekking's conjecture that ν is the only law. A finite table is no proof of ergodicity (Section 6).
+- *5/12 is a limit of the method only.* Proposition 11 shows where the argument of Theorem 10 stops. It gives no sequence and no law on X, and we do not claim that β₂(ν) can be near 5/12.
 - *Means, not every tile.* φ is a mean over tiles. If 𝔟 > 0, nothing is said on tiles that come from other components; if 𝔟 = 0, tiles of small probability can behave differently.
 - *No rate.* For 𝔟 = 0 we give no speed at which φ_n(ν) tends to 0.
 - *Other alphabets.* Theorem 1(b) and Section 6 are stated and proved for {1,2} only.
@@ -331,13 +455,14 @@ We did not find Theorem 1, Corollary 2 or Lemma M in the literature or in our ea
 
 ## 11. Checks
 
-`check.sh` (about 60 to 75 seconds, Python 3, standard library, exact fractions) reruns `code/check.py` and compares the output with `expected/check.expected`.
+`check.sh` (about 60 to 90 seconds, Python 3, standard library, exact arithmetic) reruns `code/check.py` and `code/limit.py` and compares the output with `expected/`.
 
 - A. φ_{n,H} by two programs: from the definition, with every tile written out as a word and the runs counted between all pairs of copies; and by carrying the first letters along the upper word. They agree for q = 2, 3, 4 and all n ≤ H ≤ 8 over {1,2}, and all n ≤ H ≤ 6 over {1,3}. N is even in all cases.
 - B, C. The tables of Section 7, with a test of both inequalities of Lemma M on neighbouring entries and of the upper bound 1 − 2^{1−q}.
 - D. The word W, the claim in the proof of Proposition 6 for m ≤ 8, the value of Σ_s ℓ_n(1;s) for n ≤ 8, and the bound 1/256 for n ≤ 6.
 - E. The inequality 𝔼[K_{n+2} | 𝒢_n] ≤ K_n − V_n/3 of Lemma 9, exactly, for n = 2, 3, 4 and r ≤ 5, for every condition; the factor 1/3 is attained. Also 𝔼[V_n/K_n] = φ_{n,n+r}(ν), with φ from part A.
-- F. The numbers in Corollary 7(c).
+- F. The numbers in Theorem 10, in exact fractions.
+- G. (`code/limit.py`) Proposition 11 for N = 1, 2, 3, 4, 6, on columns of length 10, with ω and D modulo 2^40: the elements h_j, u_j, v_j have the stated values; the generators used lie, on columns of length 5, in the group generated by A and B; below each group of type P, along all columns down to the next type P, the types and the values of ω modulo 4 are as stated; the shares agree with the formulas.
 
 ## References
 
@@ -345,8 +470,9 @@ We did not find Theorem 1, Corollary 2 or Lemma M in the literature or in our ea
 - [BG] V. Berthé, H. Goulet-Ouellet, C.-F. Nyberg-Brodda, D. Perrin, K. Petersen, *Density of group languages in shift spaces*, arXiv:2403.17892.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125. (Quoted from [SR].)
 - [DFM] F. Durand, A. Frank, A. Maass, *Eigenvalues of minimal Cantor systems*, J. Eur. Math. Soc. 21 (2019); arXiv:1504.00067v2.
-- [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, version 2, in this repository, `results/density/density-bound`. (Theorem C, computer-assisted, is used through [FL, Theorem A(c)].)
-- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, in this repository, `results/structure/free-levels`.
+- [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, version 2, in this repository, `results/density/density-bound`. (Theorem C, computer-assisted, is used through [FL, Section 4, proof of (c)].)
+- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, in this repository, `results/structure/free-levels`, version 1.2. (The title keeps an older bound; Theorem A(b) there is 𝔟 ≤ 81/202.)
 - [Me] P. Mercat, *Coboundaries and eigenvalues of morphic subshifts*, arXiv:2404.13656.
 - [OD] J. Paglino, *Letter frequency exactly 1/2, or a 2-adic odometer under every ergodic law on smooth sequences*, in this repository, `results/structure/odometer-dichotomy`, version 1.1.
-- [SR] J. Paglino, *Without balanced ergodic laws, short words keep returning*, in this repository, `results/structure/short-returns`, version 1.1.
+- [SR] J. Paglino, *Without balanced ergodic laws, short words keep returning*, in this repository, `results/structure/short-returns`, version 1.2.
+- [UR] J. Paglino, *Unique or repeated? The full history of a typical place in iterated run-length expansions*, in this repository, `results/structure/unique-or-repeated`, version 1.

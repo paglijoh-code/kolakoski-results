@@ -29,5 +29,6 @@ C. phi(n,H), alphabet (1, 3)
      n = 4:     -     -   0.000 0.250 0.406 0.419 0.526 0.640 0.709
 D. {1,3}: upper word 111333111313111333111 ; two or four of the sums are 2 mod 4 for m <= 8; phi(n,n+3) >= 1/256 for n <= 6
 E. contraction, n = 2, 3, 4 and r <= 5: 5082 conditions, least (K_n - mean K_(n+2))/V_n = 1/3, at least 1/3
-F. beta_2 <= 0.472641 (by hand, e0 = 13/9)
-F. beta_2 <= 0.471649 (computer-assisted, e0 = 1.49995)
+F. by hand: b* = 0.334799, beta_2 < 0.4173996
+   computer-assisted, c = 1.49995/3: beta_2 < 0.4166685
+   c = 1/2: beta_2 < 0.4166667

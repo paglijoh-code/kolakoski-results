@@ -143,10 +143,21 @@ def partE():
     print('E. contraction, n = 2, 3, 4 and r <= 5: %d conditions, least (K_n - mean K_(n+2))/V_n = %s, at least 1/3' % (groups, least))
 
 def partF():
-    """upper bound for beta_2 if nu is not ergodic: beta <= 1/2 - k*b and beta <= 6 ln(2) b, with k = e0/6"""
-    from math import log
-    for name, e0 in (('by hand, e0 = 13/9', Fr(13, 9)), ('computer-assisted, e0 = 1.49995', Fr(149995, 100000))):
-        print('F. beta_2 <= %.6f (%s)' % (0.5/(1 + float(e0/6)/(6*log(2))), name))
+    """the numbers in Theorem 10, exact"""
+    e0, q, c = Fr(14766, 10000), Fr(3, 2), Fr(202, 81)
+    assert 3 - e0 == Fr(15234, 10000) and (3 - e0)/e0 < Fr(1032, 1000)
+    w = (1/q)*(1/e0)*(1/e0 - 1/q)                        # W <= w * tau
+    assert w < Fr(48, 10000) and 1 - Fr(48, 60000) == Fr(9992, 10000)
+    t = Fr(9992, 10000); b = (1 - t/2)/(c - t)           # crossing of tau = 1/2 - b with c*b + t*tau = 1
+    assert 2 - c/t < 0 and 2*b + (1 - c*b)/t == Fr(1, 2) + b
+    assert (Fr(1, 2) + b) < Fr(8348, 10000) and 1 - Fr(8348, 10000) == Fr(1652, 10000)
+    assert 1 - Fr(11652, 10000)/4 == Fr(7087, 10000)
+    assert 0 < 1 - t*2*Fr(81, 202) < Fr(1, 5)
+    assert 1 - (3 - e0)/6 > Fr(746, 1000) and e0/3 >= Fr(4922, 10000) and e0/6 > Fr(246, 1000)
+    print('F. by hand: b* = %.6f, beta_2 < %.7f' % (b, Fr(1, 4) + b/2))
+    for name, k, top in (('computer-assisted, c = 1.49995/3', Fr(149995, 300000), Fr(41667, 100000)), ('c = 1/2', Fr(1, 2), Fr(5, 12))):
+        v = Fr(1, 4) + 1/(4 + 4*k); assert v <= top
+        print('   %s: beta_2 < %.7f' % (name, v))
 
 if __name__ == '__main__':
     partA()
