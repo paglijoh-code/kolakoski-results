@@ -1,0 +1,4 @@
+D=5: 64 of 64 pairs (string of 5 bits, next letter) in 315 letters
+D=10: 2048 of 2048 pairs (string of 10 bits, next letter) in 15100 letters
+D=14: 32768 of 32768 pairs (string of 14 bits, next letter) in 403823 letters
+D=18: 524288 of 524288 pairs (string of 18 bits, next letter) in 7821267 letters

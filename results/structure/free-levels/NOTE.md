@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.1. The bound by hand is now 81/202 = 0.4009… (version 1: 27/67 = 0.4029…). The title keeps the older bound, which stays true. See `CHANGELOG.md`.*
+*Version 1.2. New: Section 6.6, on groups with more than one generator and on fields of groups with few values. Since version 1.1 the bound by hand is 81/202 = 0.4009… (version 1: 27/67 = 0.4029…). The title keeps the older bound, which stays true. See `CHANGELOG.md`.*
 
 **Abstract.** Dekking's law is a shift-invariant probability on the two-sided sequences of 1s and 2s whose run lengths can be taken again and again. Whether it is ergodic is open. Let 𝔟 be the mass of its ergodic components that are invariant under exchange of 1 and 2. If the law is ergodic, 𝔟 = 1. We prove that otherwise 𝔟 ≤ 81/202 = 0.4009…, by hand, and 𝔟 ≤ 0.40001 with a computer-assisted bound for letter frequencies. So any proof that 𝔟 > 81/202 would prove ergodicity; before, 1/2 was needed. This lowers the thresholds in several of our criteria. The method stops near 2/5: there are finite words whose repeated expansions, to any given depth, have all the properties used and the shares 1/3 or 2/5. A stationary process of groups driven by independent bits also has the share 2/5. We decide neither ergodicity nor whether 𝔟 > 0. Nothing follows for the Kolakoski sequence.
 
-**Status.** Theorem A(a), (b), (d), Theorem B and Propositions C and D are proved by hand, from the results of our earlier notes that are named where they are used. Theorem A(c), Remark 2 in Section 4 and the second numbers in Section 5 are computer-assisted, through [DB, Theorem C] and [DZ, Theorem 23]. *Reading.* One independent blind AI referee read the complete text (Section 6.5 and the passages on it in a second reading), rebuilt the proofs, compared the cited statements with their sources and tested the finite statements with separate programs; no gap was found in the proofs of the theorems, lemmas and propositions. These parts had no other independent reader: the former Lemma 4 for all laws on X and with it the step from 9/22 to 27/67 (version 1; replaced in version 1.1); Step 1 of the proof of Lemma 2; Remark 2 in Section 4; Theorem B in the form with types; the proof of Proposition C; the remark on the letters 1 and 8. The other parts of Theorem A, Theorem B for free and locked levels, and the construction of Proposition D had been checked before by other AI readers. That construction was found by a second AI research assistant. The last sentences of the remark in Section 6.5 were reworded after the second reading. *Version 1.1.* The proof of 𝔟 ≤ 81/202 was found by a further AI research assistant working in parallel (not the one of Proposition D). One other AI reader rebuilt each step, found no error and wrote the text of Lemma 4 and of the proof of (b) that is printed here, apart from changes of notation. The other changes of version 1.1 follow from this bound. An independent blind AI referee then read all changes of version 1.1 and what they rest on, rebuilt Lemma 4, (6a), (6b) and the numbers of Section 5 before comparing, and tested them with a separate program; no gap was found. This referee corrected the comparison with Chvátal's bounds in Section 9 and one reference in the proof of (b); these corrections were not read again.
+**Status.** Theorem A(a), (b), (d), Theorem B and Propositions C to F are proved by hand, from the results of our earlier notes that are named where they are used. Computer-assisted are Theorem A(c), Remark 2 in Section 4 and the second numbers in Section 5, through [DB, Theorem C] and [DZ, Theorem 23], and the number 24 after Proposition F, through `code/cover.cpp`. *Reading.* Independent blind AI referees read version 1 in full (Section 6.5 in a second reading) and then, for versions 1.1 and 1.2, all changes and what they rest on. They rebuilt the proofs, compared the cited statements with their sources and tested the finite statements with separate programs; no gap was found in the proofs. These parts had no other independent reader: Step 1 of the proof of Lemma 2; Remark 2 in Section 4; Theorem B in the form with types; the proof of Proposition C; the remark on the letters 1 and 8. The other parts of Theorem A, Theorem B for free and locked levels, the constructions of Propositions D and E, and Proposition F had also been checked by other AI readers. Not read again after the referees: the last sentences of the remark in Section 6.5, their corrections in Section 9 and in the proof of Theorem A(b), and their changes in Section 6.6 (a part of Proposition E removed, the paragraph "No single generator", the sentence on transitivity, wording in the proof of Proposition F). *Origin.* The groups of Propositions D and E were found by one AI research assistant, the proof of 𝔟 ≤ 81/202 by another; the idea of Proposition F comes from an AI assistant too.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -72,7 +72,7 @@ Repeated expansion of a finite word V acts on *columns*, the lists of first lett
 > **Theorem B.** (a) If g is drawn from Haar measure on P_∞, and the column is fair and independent of g, the sequence of types is the chain 𝓜(1/2), with a first type that is uniform on A1, A2, P, T. So the share of the free levels is 1/3 almost surely.
 > (b) There is an element g ∈ P_∞ such that for a fair column the sequence of types is the chain 𝓜(0), started from P. So the share of the free levels is 2/5 almost surely.
 
-So 2/5 is attained by the action of finite words, to any given depth. It is also attained by a stationary process of groups that is a function of independent bits (Proposition D in Section 6.5). Section 6.6 says what an improvement would have to use. A reader who wants only Theorem A can stop after Section 5.
+So 2/5 is attained by the action of finite words, to any given depth. It is also attained by a stationary process of groups that is a function of independent bits (Proposition D in Section 6.5). Section 6.7 says what an improvement would have to use. A reader who wants only Theorem A can stop after Section 5.
 
 ## 2. Types and lifts
 
@@ -376,9 +376,63 @@ In Theorem B(b) and Proposition C one element, or one word, is fixed at the top.
 
 No row and no sequence is constructed here. We do not claim that (H_i) belongs to Dekking's law or to any other law on X, nor that the shares of the remark occur for ν.
 
-### 6.6 What an improvement needs
+### 6.6 Other groups, and fields with few values
 
-In Theorem B(b) and Proposition C the element or the word at the top is chosen by hand. Proposition D shows that independence of fair labels, with groups that fit together at all levels, does not exclude the share 2/5 either. What is missing is the row: we do not claim that H_i describes the lifts of the component of a row Δⁱx of a smooth sequence. So an improvement of (d) has to use the smooth rows themselves, or a lower bound for the probability of T → T that comes from them. We have no such bound.
+*Conventions.* If p(h) = ρ^D or fρ^D we write D(h) = D. For sets Q, R of elements let [Q, R] be the set of all (u, v) ∈ P_∞ with u ∈ Q, v ∈ R. The *sections of a closed group H* after a bit are those of the elements of H that keep the first bit. H has type P if α = 0 on H and ω is odd somewhere on H, type T if α = 0 and ω is even on H, type A1 if α is not 0 on H and ω is even on H, and type A2 if α is not 0 on H and ω ≡ α mod 2 on H. For H = ⟨h⟩ this is the type of h.
+
+> **Proposition E** (construction by the contributor of Proposition D). *The free share 2/5 forces neither groups with one generator nor a value of ω modulo 4 on the groups of type A1.* On ⟨U⟩ in Proposition D, ω ≡ 2α mod 4. But there are closed subgroups P, U, V, T of P_∞ of the types P, A1, A2, T with ω ≡ 0 mod 4 on U and the sections
+>
+> | group | P | sPs | U | V | T |
+> |---|---|---|---|---|---|
+> | after 0 | U | V | T | P | P |
+> | after 1 | V | U | T | sPs | sPs |
+>
+> The bits 0, 1, 1, 0, 0 lead from each of the five to P. So Proposition D holds with these five groups in place of the six, except that none of them is generated by one element.
+
+*Proof.* *One element.* As in Proposition D there is one h ∈ P_∞ with ω(h) = 1, d(h) = 3 and
+
+h = (u, v), u = s(a, a⁻¹), v = s(sh⁵, h⁴s), a = t₋₃, where t_r = (h^r, sh^rs), r ∈ ℤ₂.
+
+By (7), ω(t_r) = 2r/3, d(t_r) = 0, ω(u) = 0, D(u) = 4, ω(v) = 3, D(v) = −1. Also u² = 1 and v² = t₉.
+
+*The groups.* Let P₀, V₀ be the closed groups generated by h and v, U₀ = {1, u}, T₀ = {t_r : r ∈ ℤ₂}, and
+
+P_{m+1} = [U_m, V_m], T_{m+1} = [P_m, sP_ms], V_{m+1} = T_m ∪ vT_m, U_{m+1} = K_m ∪ uK_m, K_m = {w ∈ [T_m, T_m] : 8 | d(w)}.
+
+Conjugation by v or u exchanges the two sections and conjugates them by elements of P₀ and s, or of T₀. It changes d at most by the sign, so the condition 8 | d is kept. So these are compact groups, and they increase with m. Let P, U, V, T be the closures of the unions. By (7) and induction: on P, d ≡ 3ω mod 8; on T, ω is even and 8 | d; on U, ω ≡ 0 mod 4 and D ≡ 4α mod 8; on V, ω ≡ α mod 2 and D ≡ −α mod 8. With h, u, v this gives the types.
+
+*The sections lie in the groups of the table.* The elements of U_{m+1} and V_{m+1} that keep the first bit are K_m and T_m. The sections of P_{m+1}, T_{m+1}, K_m lie in U_m and V_m, P_m and sP_ms, T_m and T_m by definition, and those of T₀ in P₀ and sP₀s. By compactness, the sections of the closure of an increasing union are the closure of the union of the sections.
+
+*They fill them.* By compactness it is enough to reach the elements of each stage.
+- T and V: take (k, sks), k ∈ P_m.
+- U: for k ∈ T_m the pair (k, k⁻¹t_r) with r = 3ω(k) has d = 0. So it and the reversed pair lie in K_m.
+- P: by (G1) each x in U needs a partner y in V with p(y) = ϑ(p(x)), and conversely. On the elements of U and of V that keep the first bit, d takes all values in 8ℤ₂. For U: (1, t₁₂) has d = 8. For V: let b = (t₉, t₉) and z = (b, 1)h^{4/3} ∈ P₂. Then d(z) = 0, ω(z) = 8/3, and (z, 1) ∈ T₃ has d = −8/3. So D takes all values in 4 + 8ℤ₂ on the other elements of U, and all values in −1 + 8ℤ₂ on those of V, and D ↦ 3 − D exchanges these two sets.
+
+*No single generator.* T contains t₁ with (ω, d) = (2/3, 0) and (z, 1) with (ω, d) = (8/9, −8/3). So T is not generated by one element. T is a subgroup of V, it is the group of the sections of U after 0, and U is that of P. A group with one generator has only subgroups and groups of sections with one generator. ∎
+
+**Rows.** Let y be typical for a component of ν, with its Mackey group H ⊂ P_∞ and the transfer φ [SH, Lemma A.4]. The type of H is the type of the component [SH, Lemma A.5]. The group M(y) = φ(y)Hφ(y)⁻¹ depends on y only: it is the left stabiliser of the fibres over y of the invariant sets. So, with the action g of words of Section 6.1,
+
+(R1) M(Sy) = g(y₀)M(y)g(y₀)⁻¹.
+
+(R2) If x starts a run of the letter c and Δx = y, then M(x) is the group of the sections of M(y) after c.
+
+For (R2) see the proof of [SH, Lemma 4.3]. If H moves the first bit, choose k ∈ H such that φ(y)k sends the bit 0 to c, use φ(y)k in place of φ(y), and pass to the elements of H that keep the first bit. For a string R of bits let M(y)|_R be the group of the sections at R of the elements of M(y) that fix R.
+
+*A row cannot carry the groups of Proposition D or E literally.* By (R1) passing one letter c sends an element with p = fρ^D to one with p = fρ^{2c−D}. In Proposition D the generators of ⟨U⟩ and ⟨V⟩ have D = 0 and D = 3, and no odd power changes this. In Proposition E, 4 + 8ℤ₂ goes to −2 + 8ℤ₂ or 8ℤ₂, and neither belongs to U or V.
+
+> **Proposition F.** Let a be a letter, R a finite string and e a bit. Let Y be the set of all y with y₀ = a for which M(y)|_R is *not* of type P with a section of type A1 after e. Let Va be a smooth word that begins with a, such that g(V) fixes R and its section at R moves the first bit. Then ν(Y) ≥ ½ν[Va] > 0.
+>
+> Suppose that ν is not ergodic, that 𝔟 > 0, and that M takes only finitely many values almost surely. Then there are a, R, e with ν(Y) = 0. So for these a and R there is no such V.
+
+*Proof.* Let y ∈ [Va] and y′ = S^{|V|}y. By (R1) M(y′)|_R is conjugate to M(y)|_R by the section of g(V) at R. This exchanges the two bits. So y or y′ is in Y, and ν[Va] ≤ 2ν(Y). Every smooth word has positive ν-mass [DL, (1.1)].
+
+*Second part.* Let x be the i-th derivative of a point drawn from ν, i ≥ 1; its law has the null sets of ν. Let F_n be generated by x₀ and, for the rows Δʲx with j < n, the place of site 0 in its run and the letter Δ^{j+1}x at site 0. These data are independent for different j. So given F_n, the law of the row y = Δⁿx depends on y₀ only. By (R1) and (R2), M(x) = k(M(y)|_R)k⁻¹, where R and k depend on F_n only. Let δ > 0 be the least positive probability of a value of M(y) given y₀, over both letters y₀. By Lévy's theorem there are n and values of the data F_n for which one value of M(x) has conditional probability above 1 − δ. So for this a = y₀ and R all values of M(y) with y₀ = a, up to a null set, give one group N = M(y)|_R. The shift of the independent data is ergodic and σ(P) = 𝔟 > 0. So, for i large, with positive probability the letter a and the string R occur and a row further down has a component of type P. Prolong R to this row; now N has type P. Its sections do not have type 0, by Lemma 3. So by Lemma 1 it has a section of type A1 after exactly one bit e. ∎
+
+For every a and every R of length at most 23 such a word V exists (computer-assisted: along one smooth word of 600 683 645 letters all strings of 24 bits occur, each with both next letters; see Section 10). **So if ν is not ergodic, 𝔟 > 0 and M has finitely many values, then R has length at least 24.** If X is topologically transitive, V exists for every a and R, and then M cannot have finitely many values; but the transitivity of X is open [OD]. Infinitely many values are not excluded, and so neither are rows whose groups are conjugate to those of Proposition D or E, with a conjugator that moves along the row.
+
+### 6.7 What an improvement needs
+
+In Theorem B(b) and Proposition C the element or the word at the top is chosen by hand. Propositions D and E show that independence of fair labels, with groups that fit together at all levels, does not exclude the share 2/5 either. What is missing is the row: we do not claim that the groups H_i describe the lifts of the component of a row Δⁱx of a smooth sequence. Proposition F uses rows, but it concerns only fields of groups with finitely many values. So an improvement of (d) has to use the smooth rows themselves, or a lower bound for the probability of T → T that comes from them. We have no such bound.
 
 ## 7. Laws
 
@@ -391,7 +445,8 @@ In Theorem B(b) and Proposition C the element or the word at the top is chosen b
 | (6a), (6b) | integrals against π; the masses of T and A1 in the last step against σ |
 | Theorem B(a) | Haar measure for g, an independent fair column |
 | Theorem B(b), Proposition C | one fixed element, a fair column |
-| Proposition D | independent fair bits, one for each level i ∈ ℤ |
+| Propositions D, E | independent fair bits, one for each level i ∈ ℤ |
+| Proposition F | ν for Y and [Va]; the law of Δⁱx, i ≥ 1, in the second part. Both have the same null sets |
 
 A fair column is not the column of a site drawn from ν. For a site the letter 2 has the probability 2/3 at each level i ≥ 1 of the labels, and the two lifts of a locked law have the weights e(ξ)/3 and 1 − e(ξ)/3. No almost sure statement is carried from fair columns or fair bits to ν.
 
@@ -405,13 +460,13 @@ A fair column is not the column of a site drawn from ν. For a site the letter 2
 
 ## 9. Earlier work
 
-*Our notes.* The types, Lemma 1 and the statements quoted in Section 3 are from [SH]. There A1 → T is proved for all laws on X under a hypothesis that is open [SH, Corollary 4.6]; Theorem A(a) says that it holds for almost every component of ν if ν is not ergodic. The laws π and σ and the bound 𝔟 < 1/2 are from [IG]. The letter band 13/9 in Remark 3 of Section 4 is from [LL]. The proof of Theorem A(b) in version 1.1, with the cancellation argument of Lemma 4, is by a further AI research assistant; see the status paragraph. The homomorphisms and the group of sections in Section 6.1 are from [RE]. The conditional laws in Section 6.2 are close to the type-conditioned law of [RE, Section 11].
+*Our notes.* The types, Lemma 1 and the statements quoted in Section 3 are from [SH]. There A1 → T is proved for all laws on X under a hypothesis that is open [SH, Corollary 4.6]; Theorem A(a) says that it holds for almost every component of ν if ν is not ergodic. The laws π and σ and the bound 𝔟 < 1/2 are from [IG]. The letter band 13/9 in Remark 3 of Section 4 is from [LL]. The proof of Theorem A(b) in version 1.1, with the cancellation argument of Lemma 4, is by a further AI research assistant; see the status paragraph. The groups of Propositions D and E were found by a different one. The group H and the transfer φ in Section 6.6 are from [SH]. The homomorphisms and the group of sections in Section 6.1 are from [RE]. The conditional laws in Section 6.2 are close to the type-conditioned law of [RE, Section 11].
 
 *Literature.* Dekking's law is from [De]. For the share of a letter in smooth words the bound 0.5234 of Lemma 4 is weaker than Chvátal's bounds [Ch]. They are the largest shares of a letter on a cycle of finite graphs and need a computation: 64/123 = 0.5203… at depth 8 (see [PC, Sections 1 and 5]), and 0.50084 at depth 22, his best value. [DB, Theorem C] is stronger still. We made no search for the inequality of Lemma 4 outside our own notes. Lifts of an ergodic law to a two-point extension, and coboundaries as the test for ergodicity, are standard. The groups G_n are MacAulay's [Mac]. A cycle of a tree automorphism whose length doubles at every further level is called stable in work on arboreal Galois groups that goes back to Boston and Jones, where the share of the vertices in stable cycles is studied; see the introduction of [EK]. Our free levels are the levels at which the length of a cycle doubles. By (8) no element of P_∞ has a stable cycle. We did not find Theorem A, Theorem B or a bound for the mass of invariant components of this kind. We searched our own notes, a bibliography of the Kolakoski literature and, briefly, the web; MathSciNet and zbMATH were not searched.
 
 ## 10. Checks
 
-`check.sh` runs `code/check.py` (Python 3, standard library, about a second) and compares the output with `expected/`. No proof depends on it. It tests, in exact arithmetic except for the logarithms in item 7:
+`check.sh` runs three programs (Python 3, standard library, about ten seconds) and compares the output with `expected/`. No proof depends on them. `code/check.py` tests, in exact arithmetic except for the logarithms in item 7:
 
 1. the types of the lifts of all cyclic words of length at most 9 over {1,2}, five levels down, with coboundaries solved on the cycle; also (Q), and {1,8} for short words;
 2. the inequality |I| ≤ |y|/2 − |v| + 7/2 for Lemma 4 on pieces of smooth words; |z| ≤ B, (6a) and the equations that lead to (6b), written level by level, on the lifts of five cyclic words;
@@ -422,7 +477,11 @@ A fair column is not the column of a site drawn from ν. For a site the letter 2
 7. the constants;
 8. Proposition D: membership in G_n for n ≤ 6, the table of sections as closed groups at depth 9, the reset string (no shorter string works), and the law of the types for 11 levels, also for n = 1, …, 4 in the remark.
 
-Periodic sequences are not smooth and never have type 0. So item 1 does not test Lemma 3.
+`code/groups.py` tests Proposition E at depth 7, with random elements of the groups, their orders, the congruences of the proof, the sections as groups at depth 6, and the string 01100.
+
+`code/cover.py` tests the statement after Proposition F for strings of 5, 10, 14 and 18 bits. The statement for 24 bits, which gives the number 24 in Section 6.6, needs `check-cover.sh` (C++, about two minutes, not part of `check.sh`).
+
+Periodic sequences are not smooth and never have type 0. So item 1 of `code/check.py` does not test Lemma 3.
 
 ## References
 
