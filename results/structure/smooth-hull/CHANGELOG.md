@@ -8,3 +8,5 @@ v1.2 (2026-12-22): corrections after an outside review. No statement or result h
 - Proof of Theorem 3.4, first paragraph: "Re g or Im g gives a ±1 solution" skipped a step; the step (take a nonzero one, divide by its constant modulus) is written out.
 - After Theorem 3.5: unique ergodicity of the hull was called "Dekking's conjecture", the name our other notes use for "K contains every smooth word". The two conjectures are now told apart, with the implication that is known.
 - README: "no type-0 mass" now excepts Dekking's measure itself, as the theorem does.
+
+v1.3 (2026-12-23): over the mixed alphabets {1,b}, b divisible by 8, the conjecture of Cassaigne and Henry quoted here is false (relatives/mixed-alphabets); the text now says so and that it is open for {1,2}. No mathematical change.

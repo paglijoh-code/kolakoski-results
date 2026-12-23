@@ -1,0 +1,17 @@
+table: 24 symbols, images of 8k or 1 symbols, one letter h(t) in each image
+Lemma 1: (i), (ii), (iii) hold; 37 pairs
+k 1 pairs seen in the first 465144 symbols of u: 37
+k 2 pairs seen in the first 1275136 symbols of u: 37
+k 1 first positive power of M: 11
+k 2 first positive power of M: 11
+M r <= l r for every k >= 1; strict in the rows ABDEFHIJ
+b 8: lambda in [4.254779958463299, 4.254779958463300], f in [0.464968565494757, 0.464968565494758]
+b 16: lambda in [8.133847189869076, 8.133847189869077], f in [0.475589812657938, 0.475589812657939]
+b 24: lambda in [12.088420054313041, 12.088420054313042], f in [0.482105219752740, 0.482105219752741]
+b 32: lambda in [16.065661487113347, 16.065661487113348], f in [0.485989080229462, 0.485989080229463]
+b 8: D(x) = y, D(y) = x and x = pi(u), y = pi(v) on 1000000 letters; share of b in x: 0.46486, in y: 0.46699
+x = 818181818888888818181818111111118181818188888888181818181111
+y = 111111118111111118111111118111111118111111118888888811111111
+b 16: D(x) = y, D(y) = x and x = pi(u), y = pi(v) on 300000 letters; share of b in x: 0.48803, in y: 0.48080
+b 24: D(x) = y, D(y) = x and x = pi(u), y = pi(v) on 300000 letters; share of b in x: 0.48484, in y: 0.48868
+b 8: 316 factors of length 30; mirror image not a factor: 118111111118181818188888888181 818111111118181818188888888188

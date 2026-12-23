@@ -21,3 +21,5 @@ v6.1 (2026-12-22): corrections after an outside review. No theorem or proof has 
 - §11.0 and Appendix E: the passage bound is used in Theorem 23, the upper bound of Theorem 24(b) and Theorem 24(d), not in Theorem 24(c); abstract item 17 names the input.
 - §10.9: a pointer to the converse of the uniform-balance statement, now proved in `measures/one-ray`.
 - The title of the omission-markers note is updated in the references.
+
+v6.2 (2026-12-23): over the mixed alphabets {1,b}, b divisible by 8, the conjecture of Cassaigne and Henry quoted here is false (relatives/mixed-alphabets); the text now says so and that it is open for {1,2}. No mathematical change.
