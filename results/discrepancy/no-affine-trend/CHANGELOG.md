@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.1 (2026-12-23)
+- Added: Theorem E and its Corollary, on all smooth sequences at slope 3/2 (Section 12), with `code/rows_check.py`. In every H ≥ H₀(B) consecutive derivative rows, the rows with |#2 − #1| > B on factors of a bounded length have total logarithm more than H/20. Checked by two AI referees who were not blind; the first of them proved the form stated. Then read blind by an AI reader, who found no gap.
+- Pointers to it in the abstract, the status, Section 0 and Section 1. No other statement is changed.
+
 ## v3 (2026-12-22)
 - Added, each checked by an independent referee whose repairs are built in; a further independent referee then checked the merged text.
   - Theorem A* and Corollary A*: Theorem A with explicit constants, B(M) = 2^2^2^2^(24600(M+2)) for every N ≥ 1 and every slope, and 2^2^(24600M) at slope 3/2 without imports (Section 8; the constants are in Appendix A).

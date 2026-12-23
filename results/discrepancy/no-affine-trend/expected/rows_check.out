@@ -1,0 +1,12 @@
+H0 <= 2^(3080 B) for B <= 3000: True
+B = 1: 8 I_Q = 2^(3072 B + 2) u_1: True
+words: 64 (3m)^5 <= m^9 at m = 16: True
+vectors: (16/15)^8 < 2: True ; exponent 9/32 + 3/8 + 1/4 = 29/32
+lengths: sum of the bad rows below 0.364 m: True ; with m/8 below m/2: True
+1 + 2 log_r(5 R/16) < 3.42 log2(1 + R) for R <= 10^6: True ; slope True
+allowed k: 1 - (4 + 3.42)/20 = 629/1000 >= 0.629; (0.629 - 1/8) 8 >= 4: True
+mean square: log2(1001 J) <= 3612 B^2 for B <= 2000: True ; largest quotient 3610.3
+random stack 0: different codes 1024 of 1024; bound for the lengths holds: True
+random stack 1: different codes 1024 of 1024; bound for the lengths holds: True
+random stack 2: different codes 1024 of 1024; bound for the lengths holds: True
+random stack 3: different codes 1024 of 1024; bound for the lengths holds: True

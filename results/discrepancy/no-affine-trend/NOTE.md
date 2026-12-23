@@ -4,9 +4,11 @@
 
 *Version 3 (22 December 2026). Added in this version: an explicit bound for all slopes (Theorem A*, Section 8, Appendix A), one logarithm for the run count and the word counts (Theorem C4, Section 9), the double pairs 1122 and 2211 (Theorems D1, D2, Section 10), and Appendix B. Everything proved in version 2 is kept.*
 
-**Abstract.** Let K = 1,2,2,1,1,2,… be the Kolakoski sequence and P(n) the sum of its first n terms. We show that K leaves every line locally: for each M there are a length L and a proportion δ > 0 such that, for every N and every real b, at least δN starts i < N have |P(i+l) − P(i) − bl| > M for some l ≤ L. The slope b may depend on N. In version 3 the constants are explicit: L = 1/δ = 2^2^2^2^(24600(M+2)) for integer M, and 2^2^(24600M) at the slope 3/2. Second, if i is drawn from {1,…,N} with probability proportional to 1/i and l uniformly from {1,…,L}, the mean of log(2 + |P(i+l) − P(i) − bl|) tends to infinity as min(N,L) → ∞, even with b refitted for every N and L. For b = 3/2 the first statement is due to C. Liu and C. Liu (preprint, 20 December 2026), who give explicit constants of tower type; they also prove the second at b = 3/2 for uniform starts, as an upper limit in N followed by the limit in L. Third, the counts of every word of length at most 3 have the same local excursions, and their best affine fits have errors that diverge in the maximum norm and in every mean of a power. In version 3 one logarithm already diverges, for these counts and for the number of runs, with the slope refitted for every N. Fourth, for the counts of 1122 and 2211, the sum of the two has the same divergence; a bounded cost for one of them alone would make the parity of the index readable from the letters in a limit law of K. The theorem of version 1, that P(n) − βn is unbounded for every real β, follows. For slopes other than 3/2 the proofs use Chvátal's computer-assisted density bound and the classical list of small Pisot numbers; Section 0 says which statements use them. Nothing is proved about the density of K.
+*Version 3.1 (23 December 2026) adds Theorem E, on all smooth sequences at slope 3/2 (Section 12). Nothing else is changed, apart from the pointers to it.*
 
-**Status.** Proved, given the imports listed in Section 0. Sections 3–7, the parts of Sections 0–2 not marked as added, and the old part of Section 11 are the text of version 2, which an independent referee checked step by step; in version 3 only the proof of Lemma 6.3 is replaced and cross-references are added. The parts added in version 3 were proved in separate source texts, each checked by an independent referee. The merged text of version 3, including Remark 9.5 and Appendix B, was then checked step by step by a further independent referee, who found no gap; the referee's repairs (one constant in Section 9.6, one cut-off in Section 10.6, wording and credits) are built in. The scripts illustrate; only the exact inequalities of Lemma 3.2 and Appendix A enter a proof.
+**Abstract.** Let K = 1,2,2,1,1,2,… be the Kolakoski sequence and P(n) the sum of its first n terms. We show that K leaves every line locally: for each M there are a length L and a proportion δ > 0 such that, for every N and every real b, at least δN starts i < N have |P(i+l) − P(i) − bl| > M for some l ≤ L. The slope b may depend on N. In version 3 the constants are explicit: L = 1/δ = 2^2^2^2^(24600(M+2)) for integer M, and 2^2^(24600M) at the slope 3/2. Second, if i is drawn from {1,…,N} with probability proportional to 1/i and l uniformly from {1,…,L}, the mean of log(2 + |P(i+l) − P(i) − bl|) tends to infinity as min(N,L) → ∞, even with b refitted for every N and L. For b = 3/2 the first statement is due to C. Liu and C. Liu (preprint, 20 December 2026), who give explicit constants of tower type; they also prove the second at b = 3/2 for uniform starts, as an upper limit in N followed by the limit in L. Third, the counts of every word of length at most 3 have the same local excursions, and their best affine fits have errors that diverge in the maximum norm and in every mean of a power. In version 3 one logarithm already diverges, for these counts and for the number of runs, with the slope refitted for every N. Fourth, for the counts of 1122 and 2211, the sum of the two has the same divergence; a bounded cost for one of them alone would make the parity of the index readable from the letters in a limit law of K. The theorem of version 1, that P(n) − βn is unbounded for every real β, follows. For slopes other than 3/2 the proofs use Chvátal's computer-assisted density bound and the classical list of small Pisot numbers; Section 0 says which statements use them. Version 3.1 adds a theorem on all smooth sequences, not only K: in a long stretch of derivative rows the exceptions to one bound for |#2 − #1| are either not rare or very large (Theorem E). Nothing is proved about the density of K.
+
+**Status.** Proved, given the imports listed in Section 0. Sections 3–7, the parts of Sections 0–2 not marked as added, and the old part of Section 11 are the text of version 2, which an independent referee checked step by step; in version 3 only the proof of Lemma 6.3 is replaced and cross-references are added. The parts added in version 3 were proved in separate source texts, each checked by an independent referee. The merged text of version 3, including Remark 9.5 and Appendix B, was then checked step by step by a further independent referee, who found no gap; the referee's repairs (one constant in Section 9.6, one cut-off in Section 10.6, wording and credits) are built in. The scripts illustrate; only the exact inequalities of Lemma 3.2 and Appendix A enter a proof. Section 12 is new in version 3.1. Its Corollary (a) was proved first, by an AI research assistant. An AI referee checked that proof and found and proved the stronger form, Theorem E. A second AI referee checked both, proved Theorem E again with its constants, and found no gap. Neither referee was blind. A blind AI reader then read the text of Section 12 as printed here line by line, rebuilt the proof with its constants, and found no gap. The repairs asked for by this reader concern wording only and are entered.
 
 **Removed from version 1.** Part II: its straight-line case is replaced by Theorem B, and its other statements, which had proofs that were sketched in part, are no longer claimed (see `CHANGELOG.md`; the text is in version 1 in the repository history).
 
@@ -47,6 +49,7 @@ Both [Ch] and the absence of Pisot numbers in [1.499, 1.501] were also recompute
 | Theorem C4 with the slope held at its central value (Remark 9.5) | no | no | — |
 | Theorem C2 | yes | yes | rate: [FE], [CH] |
 | Theorems D1, D2(ii); Corollary D3.1 | yes | yes | — |
+| Theorem E and its Corollary | no | no | — |
 
 ## 1. Results
 
@@ -131,6 +134,8 @@ For c ∈ {0,1} let F_c(j) = #{1 ≤ i < j : i ≡ c (mod 2), k_ik_{i+1} = 22}, 
 Whether V_X(C_w, L) → ∞ for one word alone is open; Theorem D2 reduces it to the readability of the parity in K's limit laws, which is also open (Section 10.7). The hypothesis of D3.1 is not neutral for Keane's question (Section 11).
 
 **Theorem 1** (version 1). For every real β, sup_n |P(n) − βn| = ∞.
+
+**Theorem E** (added in version 3.1; worst case; all smooth sequences, slope 3/2) is stated and proved in Section 12.
 
 ## 2. Comparison with earlier work
 
@@ -952,6 +957,58 @@ In Sections 5.5 and 9.6 the same step gives E_j = 0, hence 2^I | D₀, and the c
 - *Typical behaviour.* The length l in Theorems A and A* depends on i and b. The averages in Theorems B, C4, D1 may come from a small share of large increments. That inf_b U_N(b,L) is large for every large N is not proved.
 - *Double pairs.* Divergence for one of the words 1122, 2211 alone, and any statement for words of length 4 or more other than this sum, are open. A failure could occur for one word only, or for different words at different (X, L).
 
+## 12. All smooth sequences at slope 3/2: the exceptional rows (added in version 3.1)
+
+*In plain words.* Take a two-sided sequence of 1s and 2s whose run lengths are again 1s and 2s, and so on for ever, and write its sequences of run lengths below each other as rows. Call a row balanced up to B if in each of its pieces, up to a certain fixed length, the numbers of 1s and of 2s differ by at most B. In a long enough stretch of rows not all rows can be balanced up to B; this was known. The new statement is about the exceptions: they are not rare, or some of them are very far from balanced. If each exceptional row is charged the logarithm of its largest difference, the total charge is more than 1/20 per row.
+
+**Setting.** Δx is the sequence of run lengths of x. A two-sided x over {1,2} is *smooth* if Δⁱx is over {1,2} for all i ≥ 0. For a two-sided y over {1,2} and L ≥ 1 let R(y;L) be the largest value of |#2(u) − #1(u)| over the factors u of y of length at most L, and R(y) = sup_L R(y;L) ≤ ∞ the *range* of y. Logarithms have base 2, and r = 3/2.
+
+**Theorem E** (worst case). Let B ≥ 1 be an integer. There are H₀ = H₀(B) ≤ 2^{3080B} and L = 2^{H₀/4} such that for every smooth x, all a ≥ 0 and all H ≥ H₀,
+
+  Σ log(1 + R(Δⁱx; L)) > H/20,
+
+where the sum is over those i with a ≤ i < a+H for which R(Δⁱx; L) > B.
+
+**Corollary.** (a) For the same x, a, H: Σ log(1 + R(Δⁱx)) > H/20 over the i in [a, a+H) with R(Δⁱx) > B, since R(y;L) ≤ R(y).
+(b) Let C ≥ 1 and ε = 1/(20 log(1 + C(1 + H₀/4))). It is impossible that at most εH of these rows have R(Δⁱx;L) > B and that all of those satisfy R(Δⁱx;ℓ) ≤ C log(2+ℓ) for every ℓ, since each would add at most 1/(20ε).
+
+### 12.1 Proof
+
+*Constants.* m₁ = max(8B, 16), and for q ≥ 1: u_q = ⌈log m_q⌉, I_q = 32u_q, T_q = 2^{I_q}, m_{q+1} = T_q². So u_{q+1} = 64u_q. Put Q = 512B, H₀ = 8I_Q = 2^{3072B+2}u₁ and M = m_{Q+1} = 2^{2I_Q} = 2^{H₀/4} = L. As 2 + log u₁ ≤ 8B, H₀ ≤ 2^{3080B}.
+
+*Rows.* Put xʲ = Δ^{a+H−1−j}x for 0 ≤ j < H. With a suitable cut 0 in each row this is a finite stack as in Section 1. We use P_j, σ_{k,i} and the integers g_j(u) = 2P_j(u) − 3u of Section 4, for all cuts u ∈ ℤ; g_j(v) − g_j(u) is #2 − #1 between the cuts u < v. Let ρ_j = R(xʲ; M). Row j is *good* if ρ_j ≤ B and *bad* otherwise. Suppose that the sum of log(1+ρ_j) over the bad rows is at most H/20.
+
+Fix q ≤ Q and write m, u, I, T for m_q, u_q, I_q, T_q. For 0 ≤ k ≤ H − I put σ_j = σ_{k,k+j} and
+
+  β_k = Σ_{j<I, k+j bad} log(1+ρ_{k+j}), W_k = ½Σ_{j<I} r^{−j−1}ρ_{k+j}.
+
+*Step 1: the code.* Let c be a cut of row k and let Λ_j, Ω_j(x), δ_j(x) be as in Section 4.3, for these m, I, T. Lemma 4.3 and its proof hold for these values too, and use no bound for the rows. So the T starts x in [c, c+T) have different codes. *If β_k ≤ I/4, more than T/2 of them satisfy Σ_{j good} δ_j(x) > I/16,* where "j good" means that row k+j is good. To see this, count the codes that do not. (i) The proof of (F3) in Section 8.1 uses only that no row contains 111 and that there are enough rows of run lengths. So it holds for the rows of smooth sequences, and there are at most 64(3m)⁵ ≤ m⁹ ≤ 2^{9I/32} words. (ii) There are at most 2^{I/4}(16/15)^I < 2^{3I/8} vectors for the good rows, as in Lemma 4.4. (iii) Λ_j has length at most 2^{I−1}(T+3m) ≤ T² ≤ M, so 0 ≤ δ_j ≤ ρ_{k+j}. So the bad rows allow at most 2^{β_k} ≤ 2^{I/4} vectors. The product is below 2^{29I/32} < T/2, since I ≥ 128.
+
+*Step 2: lengths.* Let u < v be cuts of row k with v − u = m, and D_j = σ_j(v) − σ_j(u). For j < I the interval in row k+j has length at most 2ʲm ≤ M, so |D_{j+1} − rD_j| ≤ ½ρ_{k+j}. Hence |D_j − rʲm| ≤ rʲW_k. *If W_k ≤ m/2, then ½rʲm ≤ D_j ≤ (3/2)rʲm.* A longer interval of length n ≥ 3m is covered by at most n/m + 1 intervals of length m. So its image under σ_j has length at most (n/m + 1)(3/2)rʲm ≤ 2rʲn.
+
+*Step 3: transfer to all places.* Fix N ≥ 4m_Q + 2T_Q, the same for all q, and put n_i = σ_{0,i}(N) ≥ N. Let avg_i be the mean over the cuts y in [0, n_i) of row i, and G_i(y) = top[y−m_{q+1}, y+m_{q+1}] − top[y−m, y+m] ≥ 0. *If β_k ≤ I/4 and W_k ≤ m/2, then Σ_{j good} avg_{k+j}G_{k+j} > I/256.* Let y be in Y_j(x) = [σ_j(x+m), σ_j(x+2m)). Intervals do not shrink, so [y−m, y+m] ⊂ Ω_j(x); and Λ_j ⊂ [y−T², y+T²]. So G_{k+j}(y) ≥ δ_j(x). By Step 2, Y_j(x) has at least ½rʲm elements, and each y lies in Y_j(x) for at most m values of x. Use the chunks c = 0, T, …, (A−1)T with A = ⌊(n_k−2m)/T⌋. Then AT ≥ n_k/2, and Y_j(x) ⊂ [0, n_{k+j}) for x < AT. So
+
+  ½rʲm Σ_{x<AT} δ_j(x) ≤ m Σ_{y<n_{k+j}} G_{k+j}(y) ≤ 2m rʲ n_k avg_{k+j}G_{k+j}.
+
+Sum over the good j. By Step 1 the sum of all these δ_j(x) is more than (AT/2)(I/16) ≥ n_kI/64.
+
+*Step 4: most k are allowed.* Each row lies in at most I groups k, …, k+I−1. So Σ_kβ_k ≤ I·H/20, and β_k > I/4 for fewer than 4H/20 values of k. In W_k the good rows add at most B ≤ m/8. If ρ_{k+j} ≤ (m/5)r^{j/2} for every bad row k+j, the bad rows add at most (m/10)Σ_j r^{−j/2−1} < 0.364m, and W_k < m/2. So W_k > m/2 needs a bad row k+j with j < 2log_r(5ρ_{k+j}/m). For one bad row with ρ = ρ_{k+j} this holds for at most 1 + 2log_r(5ρ/16) < 3.42 log(1+ρ) values of j (and for none if 5ρ ≤ m), so W_k > m/2 for at most 3.42H/20 values of k. So more than 0.629H − I values of k satisfy both conditions of Step 3. Choose from them, always the least possible one, disjoint groups. Each choice excludes at most I values, so there are at least (0.629H − I)/I ≥ H/(2I) groups, as H ≥ 8I. By Step 3, for each q ≤ Q,
+
+  Σ_{i good} avg_i G_i^{(q)} > (H/(2I_q))·(I_q/256) = H/512.
+
+*Step 5: sum over the scales.* For a good row i and each y the sum over q telescopes: Σ_{q≤Q}G_i^{(q)}(y) = top[y−M, y+M] − top[y−m₁, y+m₁] ≤ g_i(y′) − g_i(y) for some y′ with |y′−y| ≤ M. So it is at most ρ_i ≤ B. The means do not depend on q. So QH/512 < BH, against Q = 512B. ∎
+
+### 12.2 What is old, what is new, and what is not said
+
+- *Old.* That not all rows of a smooth sequence have range at most B is contained in Theorem A′. A bound for the number of rows follows from [MS, Theorem 4], although it is not stated there: if H consecutive rows have range at most B, their variances are at most B²/4, and the theorem gives H < 2^{3612B²}. The method is that of [RT] and of Section 4.3.
+- *New.* (1) Exceptional rows are allowed and paid for by their logarithm, also rows of infinite range. (2) Only factors of the bounded length L are used. (3) If no row is exceptional, the number of rows is at most 2^{3080B} in place of 2^{3612B²}. [MS, Theorem 4] in turn concerns averages over the places of a row, about which Theorem E says nothing. Neither theorem contains the other. We made no search of the literature for this statement.
+- *Slope.* Theorem A′ covers every slope; Theorem E is for 3/2 only.
+- *Small B.* By the computation in [RT, Section 9] every row of a smooth sequence has range at least 41, already on factors of length at most 2⁵⁴, which is far below L. So Theorem E has content only for B ≥ 41.
+- *Not said.* One row of bounded range is not excluded, nor are rows of bounded range that are rare. Whether a smooth sequence can have bounded range is open.
+- *About K nothing is new.* Each row of K is K, and the range of K is infinite by [RT]. That large differences occur within a bounded length is Corollary A*, which gives them at a positive proportion of starts. Nothing follows for the density of 2s.
+
+`code/rows_check.py` checks the constants, and tests the code of Step 1 and the lengths of Step 2 on random stacks with small parameters; no step of the proof rests on the tests.
+
 ## Appendix A. Constants of Section 8 (added in version 3)
 
 The inequalities below are elementary. Those marked [C] are also checked by `code/explicit_check.py`, part A, in integers or fractions, except that the comparisons with logarithms (Steps 3 and 5 and the final height) use floating point; there the text gives the argument by hand, and in Step 3 the two logarithms differ by more than 10⁴.
@@ -1011,6 +1068,6 @@ These computations were made by the referee of the explicit bound, to see whethe
 - [HM] K. G. Hare, M. J. Mossinghoff, *Negative Pisot and Salem numbers as roots of Newman polynomials*, Rocky Mountain J. Math. 44 (2014), 113–138. https://doi.org/10.1216/RMJ-2014-44-1-113
 - [LL] Chunqing Liu, Chuyu Liu, *Local discrepancy and divergent interval moments in the classical Kolakoski sequence*, preprint 2612.05053v1 on hexagonmath.org (not an arXiv number), 20 December 2026. https://hexagonmath.org/pdf/2612.05053
 - [MS] J. Paglino, *The mean square of the Kolakoski discrepancy is unbounded*, `../mean-square`.
-- [RT] J. Paglino, *The 1s–2s discrepancy of the Kolakoski sequence is unbounded*, `../range-theorem`.
+- [RT] J. Paglino, *The 1s–2s discrepancy of the Kolakoski sequence is unbounded*, version 1.2, `../range-theorem`.
 - [Sc] K. Schmidt, *Cocycles on ergodic transformation groups*, 1977. Known to us only from quotations.
 - [SH] J. Paglino, *Invariant measures of the smooth Kolakoski hull*, `../../structure/smooth-hull` (types of ergodic laws).

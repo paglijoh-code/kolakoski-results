@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
 fail=0
-for f in pisot_check window_check excursions_check logarithm_check patterns_check explicit_check runs_check pairs_check; do
+for f in pisot_check window_check excursions_check logarithm_check patterns_check explicit_check runs_check pairs_check rows_check; do
   if python3 -I code/$f.py > "$B/$f.out" && diff -u "expected/$f.out" "$B/$f.out"; then echo "ok  $f"; else echo "FAIL $f"; fail=1; fi
 done
 if [ "${1:-}" = "--inputs" ]; then

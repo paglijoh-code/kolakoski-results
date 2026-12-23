@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and is its own run-length sequence). Let h(n) = #{i ≤ n : k_i = 2} − #{i ≤ n : k_i = 1}. We prove that h is unbounded: the range W(N) = max_{n≤N} h(n) − min_{n≤N} h(n) satisfies W(N) > log₂log₂N / 6150 for all N ≥ 2. To our knowledge this is the first unconditional growth result for the discrepancy of K; earlier work gives upper bounds on the density of 1s and numerical evidence only. The proof is elementary. It combines the exact identity "run-end position = (3n + h(n))/2", an injective code for positions built from the heights, a counting bound, and an averaging argument over scales. The only external fact needed for the rate is a polynomial bound on the factor complexity of K, which is proved here. Without it the same argument still gives sup|h| = ∞.
+**Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence (the sequence over {1,2} that begins with 1 and is its own run-length sequence). Let h(n) = #{i ≤ n : k_i = 2} − #{i ≤ n : k_i = 1}. We prove that h is unbounded: the range W(N) = max_{n≤N} h(n) − min_{n≤N} h(n) satisfies W(N) > log₂log₂N / 6150 for all N ≥ 2. To our knowledge this is the first unconditional growth result for the discrepancy of K; earlier work gives upper bounds on the density of 1s and numerical evidence only. The proof is elementary. It combines the exact identity "run-end position = (3n + h(n))/2", an injective code for positions built from the heights, a counting bound, and an averaging argument over scales. The only external fact needed for the rate is a polynomial bound on the factor complexity of K, which is proved here. Without it the same argument still gives sup|h| = ∞. Version 1.2 adds a computation on all sequences of this kind, not only K: every two-sided sequence over {1,2} whose first 24 sequences of run lengths are also over {1,2} contains a factor in which the numbers of 1s and 2s differ by at least 41.
 
-**Status:** Proved; independently refereed (blind, twice); computations rerun. Version 1.1 (2026-12-22) makes small corrections after an outside review; the theorems and their constants are unchanged.
+**Status:** Proved; independently refereed (blind, twice); computations rerun. Version 1.1 (2026-12-22) makes small corrections after an outside review; the theorems and their constants are unchanged. Version 1.2 (2026-12-23) adds Section 9 and changes nothing else. Section 9 is computer-assisted. Its values come from two programs that use different methods and were written by different AI research assistants; the second of these is an AI referee, not blind, who also checked the proof that the method is sound. The first program was rewritten for this release, to use less memory. A blind AI reader then checked the method and both programs, reran them for all values of Section 9, and confirmed the values at r = 33, 34, 40 and 41 with a third program, which also gave explicit periodic sequences of range 34 and 41. The repairs asked for by this reader are entered: one wrong growth factor, one reason in the method, and wording.
 
 **Disclosure:** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -204,9 +204,35 @@ Nothing else is used: no recurrence, no frequencies, no gluing, no measure.
 - `code/consts.py` — exact arithmetic for every numerical constant in F3, F4, Lemma 6, Lemma 7, the §5 recursion and the rate.
 - `code/code.c`, `code/seq.h` — numerical test of Lemma 5 and Remark 5′ (injectivity of the code on K).
 - `code/avg.c` — numerical test of the pointwise transfer in Lemma 7.
-- `check.sh` — rebuilds and reruns them on a fast subset and diffs against `expected/`.
+- `code/band_graph.c`, `code/columns.c` — the two programs of Section 9 (added in version 1.2).
+- `check.sh` — rebuilds and reruns them on a fast subset and diffs against `expected/`; `check.sh --full` also reruns the large values of Section 9.
 
-These computations test the proof's intermediate identities on the actual sequence (0 violations); they are not part of the proof.
+The first three programs test the proof's intermediate identities on the actual sequence (0 violations); they are not part of the proof of Theorem 1. The two programs of Section 9 are part of the proof of Proposition 8.
+
+## 9. A computation for all smooth sequences (added in version 1.2; computer-assisted)
+
+Theorem 1 is about K. Here x is any two-sided sequence over {1,2}. Its first derivative Δx is its sequence of run lengths, and so on. The *range* of x is the largest value of |#2(u) − #1(u)| over the factors u of x.
+
+**Proposition 8.** (a) If x, Δx, …, Δ²³x are over {1,2}, then x has range at least 34. (b) If x, Δx, …, Δ²⁴x are over {1,2}, then x has range at least 41, already on every factor of length 2⁵⁴. Both numbers are best possible: there are such x of range 34 in (a) and of range 41 in (b). This concerns sequences with 23 or 24 derivatives over {1,2}. For sequences with more derivatives, and for smooth sequences, larger values are not excluded.
+
+In particular every smooth sequence (all derivatives over {1,2}), and so each of its derivatives, has range at least 41. The same holds for one-sided sequences, since their shifts have two-sided limits and every factor of a limit is a factor of the sequence. For K this is weaker than Theorem 1.
+
+*Method.* Fix r. The sequences x of range at most r are the label sequences of the two-sided paths in a graph A₀ with the states 0, …, r (the height), where 2 goes up by one and 1 goes down by one. Let A_{k+1} have the states (q, c), with q a state of A_k and c a letter, and an edge with label l ∈ {1,2} from (q, c) to (q′, 3−c) whenever A_k can read l letters c from q to q′. A two-sided path of A_k whose labels have only runs of length 1 and 2 can be cut at the ends of its runs, and is then a path of A_{k+1}; conversely each path of A_{k+1} comes from such a path. So, by induction, the label sequences of A_k are the sequences Δᵏx, where x has range at most r and x, …, Δᵏx are over {1,2}. (An infinite run does not have length 1 or 2, so it is excluded with the other forbidden runs.) States on no two-sided path can be removed. *So A_k is empty after this if and only if there is no such x.* If A_k is not empty, it has a two-sided path, and such an x exists.
+
+- `code/band_graph.c` builds these graphs. After each step it also identifies states from which the same labels can be read in the same way (forward bisimulation). This keeps the set of label sequences: a path of the smaller graph can be lifted forward from any state of its first class, and compactness gives a two-sided lift.
+- `code/columns.c` works without graphs. Its states are the pairs of a height and a column of k letters, the letters of the current runs in the rows below row k. A letter of row k acts on the columns by a permutation, with a known change, minimum and maximum of the height. States without a successor or a predecessor are removed until nothing changes.
+
+*Results.* The first k for which A_k is empty is, for r = 1, …, 29:
+
+2, 4, 6, 10, 10, 12, 13, 15, 15, 16, 17, 18, 18, 18, 19, 19, 20, 20, 20, 21, 21, 21, 21, 22, 22, 22, 22, 22, 23.
+
+For r = 33 it is 23, and for r = 34 and r = 40 it is 24. For r = 41, A₂₄ is not empty. Both programs give all these values. This proves the Proposition except for the length in (b). For that, take a factor of length 2⁵⁴ of an x as in (b), and suppose that its range is at most 40. It contains the expansions of more than 2²⁴·41 consecutive letters of Δ²⁴x, each of length at most 2²⁴. So one of the at most 2²⁴·41 pairs (column, height) occurs twice, and the piece between them can be repeated for ever. This gives a sequence of range at most 40 against r = 40. ∎
+
+*Least ranges.* The least range of an x for which x, …, Δⁿx are over {1,2} is, for n = 1, …, 24:
+
+1, 2, 2, 3, 3, 4, 4, 4, 4, 6, 6, 7, 8, 8, 10, 11, 12, 15, 17, 20, 24, 29, 34, 41.
+
+In the last five steps of the list it grows by factors between 1.17 and 1.21. This is an observation. Whether these numbers tend to infinity is open; by compactness this is the same as the question whether every smooth sequence has infinite range. We made no search of the literature for this computation.
 
 ## References
 
