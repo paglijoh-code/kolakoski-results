@@ -5,6 +5,7 @@
 - **Theorem 1.** Exactly one of two statements holds. (i) Some ergodic shift-invariant measure is invariant under exchange of the letters; then smooth sequences with letter frequency exactly 1/2 exist. (ii) Every ergodic measure has all eigenvalues exp(2πi/2^k), so it has the 2-adic odometer as a measurable factor.
 - **Corollary 2.** One ergodic measure without one of these eigenvalues gives (i). In case (ii) there are uncountably many ergodic measures.
 - **Propositions 10 and 11.** Over {1,b}, b = 8, 24, 40, …, case (i) holds. An explicit morphic smooth sequence has the uniform frequency exactly 1/2, and its set of words is invariant under exchange of the letters.
+- **Proposition 12** (version 1.1). For an ergodic measure the share of sites whose piece of depth k has no partner of the exchanged type is 0 at all depths or tends to 1. So, for a + b odd, a paired share of at least a fixed θ > 0 at infinitely many depths gives case (i).
 - **Controls.** For a + b even (i) is false (Proposition 8). Proposition 9 is a topological companion.
 
 **Not claimed:** which case holds for {1,2} or for any other pair with a + b odd; anything about the Kolakoski sequence K. In case (ii) the frequency 1/2 is not excluded.
