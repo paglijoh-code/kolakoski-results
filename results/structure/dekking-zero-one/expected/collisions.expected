@@ -1,0 +1,8 @@
+h = 1: every tile W_H(2; b) has a collision for H = 4 and H = 5, hence for all H >= 4; at H = 3 there are 4 tiles without one
+h = 2: every tile W_H(2; b) has a collision for H = 7 and H = 8, hence for all H >= 7; at H = 6 there are 16 tiles without one
+h = 3: every tile W_H(2; b) has a collision for H = 10 and H = 11, hence for all H >= 10; at H = 9 there are 32 tiles without one
+h = 4: every tile W_H(2; b) has a collision for H = 13 and H = 14, hence for all H >= 13; at H = 12 there are 32 tiles without one
+h = 5: every tile W_H(2; b) has a collision for H = 16 and H = 17, hence for all H >= 16; at H = 15 there are 16 tiles without one
+h = 6: every tile W_H(2; b) has a collision for H = 18 and H = 19, hence for all H >= 18; at H = 17 there are 80 tiles without one
+h = 7: every tile W_H(2; b) has a collision for H = 20 and H = 21, hence for all H >= 20; at H = 19 there are 192 tiles without one
+h = 8: every tile W_H(2; b) has a collision for H = 22 and H = 23, hence for all H >= 22; at H = 21 there are 976 tiles without one

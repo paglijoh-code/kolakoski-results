@@ -1,0 +1,10 @@
+N = 18  bounds for S at height 31: 963931 1310621
+order of consecutive generations for k = 0..30: yes
+strips in 15 rows: P = 6740   sums: 2896197 3911871
+15 rows, 50 ppm: order for all k <= 2977
+one row, 100 ppm: order for all k <= 1429
+N = 22  bounds for S at height 31: 987313 1287107
+order of consecutive generations for k = 0..30: yes
+strips in 15 rows: P = 5044   sums: 2963926 3843743
+15 rows, 50 ppm: order for all k <= 4229
+one row, 100 ppm: order for all k <= 2060
