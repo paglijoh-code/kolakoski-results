@@ -20,5 +20,5 @@ comparison 2^-t Z <= Y <= 2^(4t+5) Z: ok for t=1,2,3, 1<=k<=11
 E log L_h - E log L_(h-1), h=16,17,18: 0.40546825 0.40546689 0.40546615; log(3/2)=0.40546511
 log 3 / increment at h=18 above 2.7095: True ; log 3/log(3/2) = 2.70951
 lower bound log 3/log(79/50) = 2.40173; log 3/log 1.50008 = 2.70915
-half of h2(4/9): 0.34348079 nats; (log 3 - it)/log(3/2) = 1.862383
+half of h2(4/9): 0.34348079 nats
 Lemma 6.2: 1334 windows (5<=n<=10, h<=3) with three tiles on each side have one address

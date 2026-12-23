@@ -267,7 +267,7 @@ print("E log L_h - E log L_(h-1), h=16,17,18: %.8f %.8f %.8f; log(3/2)=%.8f" % (
 print("log 3 / increment at h=18 above 2.7095:", log(3)/(inc[-1]+1e-9) > 2.7095, "; log 3/log(3/2) = %.5f" % (log(3)/log(1.5)))
 print("lower bound log 3/log(79/50) = %.5f; log 3/log 1.50008 = %.5f" % (log(3)/log(1.58), log(3)/log(1.50008)))
 hb = -(4/9*log(4/9)+5/9*log(5/9))/2
-print("half of h2(4/9): %.8f nats; (log 3 - it)/log(3/2) = %.6f" % (hb, (log(3)-hb)/log(1.5)))
+print("half of h2(4/9): %.8f nats" % hb)
 
 # Lemma 6.2: windows [-n,n] of one h-address if at least three tiles lie strictly between 0 and each end
 H = 9; ok = 0

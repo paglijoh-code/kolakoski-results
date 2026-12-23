@@ -2,11 +2,13 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** A two-sided sequence over {1,2} is smooth if its sequence of run lengths, the run lengths of that, and so on, are all sequences over {1,2}. Dekking's law μ is a shift-invariant probability on the smooth sequences, conjectured by Dekking to be the only one. We compute how the μ-probability of the window x_{−n}…x_n decays. For a typical x it is n^{−e+o(1)} with one constant e, 2.7095 < e < 2.7096. Inside an ergodic component of μ the exponent is again one constant, the same for almost all components; it equals e if μ is ergodic and is below 1.8624 if it is not. The probability that independent samples from μ agree on n sites has an exact finite formula and decays like a power of n, whose exponent is given by the moments of tile lengths. Two further results accompany this: the number of minimal forbidden words is counted exactly by evenly split forks, and the probability of a word under μ is compared, with an exact formula, with its probability under the walk that chooses each free letter by a fair coin. Nothing here decides whether μ is ergodic, and nothing is proved about the Kolakoski sequence K.
+*Version 1.1. New: Corollary 7.5 (the exponent inside a component is 1 + 𝔟 log 2/γ) and Section 8 (return times, and different words in a block). The old Sections 8 and 9 are now 9 and 10. See `CHANGELOG.md`.*
 
-**Status.** Proved, with the cited inputs; checked by independent referees part by part and once as a whole, and all their repairs are applied; no database of mathematical reviews was searched, and Weakley (1989) was not read. Some passages were supplied by a referee or written for this note; a further referee has checked them. `check.sh` tests the finite statements; one numerical bound (2.7095) uses a floating-point sum, or alternatively a cited computer-assisted theorem.
+**Abstract.** A two-sided sequence over {1,2} is smooth if its sequence of run lengths, the run lengths of that, and so on, are all sequences over {1,2}. Dekking's law μ is a shift-invariant probability on the smooth sequences, conjectured by Dekking to be the only one. We compute how the μ-probability of the window x_{−n}…x_n decays. For a typical x it is n^{−e+o(1)} with one constant e, 2.7095 < e < 2.7096. Inside an ergodic component of μ the exponent is again one constant, the same for almost all components; it equals e if μ is ergodic and is below 1.8548 if it is not. It is 1 + 𝔟 log 2/γ, where 𝔟 is the probability that the component is invariant under the exchange of 1 and 2, and γ is the growth rate of the pieces of x around a typical site. The same number bounds the exponent of the time after which a typical window returns. So if typical windows of length n return later than n^{1+ε} infinitely often, for some ε > 0, then an ergodic law invariant under the exchange exists. It is enough to count words: such a law also exists if, for some ε > 0 and infinitely many n, a block of about n^{1+ε} consecutive places in a sequence drawn from μ contains on average at least a fixed positive share of different words of length n, that is, the mean number of different n-letter words that start there is at least a fixed fraction of the number of places. With ε = 0.855 this would even make μ ergodic. It is not proved that this happens for any ε. The probability that independent samples from μ agree on n sites has an exact finite formula and decays like a power of n, whose exponent is given by the moments of tile lengths. Two further results accompany this: the number of minimal forbidden words is counted exactly by evenly split forks, and the probability of a word under μ is compared, with an exact formula, with its probability under the walk that chooses each free letter by a fair coin. Nothing here decides whether μ is ergodic or whether such a law exists, and nothing is proved about the Kolakoski sequence K.
 
-**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees.
+**Status.** Proved, with the cited inputs. The parts of version 1 were checked by independent referees part by part and once as a whole. Corollary 7.5 and Section 8, new in version 1.1, were read line by line by a further independent blind AI reader. All repairs are applied. Corollary 8.6, the short proof of unique ergodicity in Proposition 8.5, the strict inequality in Corollary 7.5(b) with Theorem 8.1(d), the case of U(h,r) after Theorem 8.4 and the last lines on {1,3} were supplied by this reader and checked by another AI reader who was not blind. No database of mathematical reviews was searched, and Weakley (1989) was not read. `check.sh` tests the finite statements; one numerical bound (2.7095) uses a floating-point sum, or alternatively a cited computer-assisted theorem.
+
+**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by independent AI referees, as described under Status.
 
 **Conventions.** Logarithms are natural and entropies are in nats. (Our note [IG] uses bits; its constant h_back must be multiplied by log 2.) x̄ is the complement of a word x (1 ↔ 2), C the complement map, S the shift.
 
@@ -14,19 +16,20 @@
 
 ## 1. Results
 
-*Why this law.* Dekking conjectured that μ is the only shift-invariant probability on X, the set of two-sided smooth sequences. If so, every word w has frequency μ[w] in every smooth sequence, in particular in K. So the masses of μ are the expected frequencies, and Theorem A says how rare a typical long window is. It also puts the weaker question, whether μ is ergodic, in the form of a gap: if, with positive μ-probability, the window x_{−n}…x_n occurs in x with frequency at most n^{−1.8624} for infinitely many n, then μ is ergodic.
+*Why this law.* Dekking conjectured that μ is the only shift-invariant probability on X, the set of two-sided smooth sequences. If so, every word w has frequency μ[w] in every smooth sequence, in particular in K. So the masses of μ are the expected frequencies, and Theorem A says how rare a typical long window is. It also puts the weaker question, whether μ is ergodic, in the form of a gap: if, with positive μ-probability, the window x_{−n}…x_n occurs in x with frequency at most n^{−1.8548} for infinitely many n, then μ is ergodic.
 
-*Either, or.* Draw x from μ and ask how often its own window x_{−n}…x_n occurs in x. For μ-almost every x this frequency is n^{−κ+o(1)}, and there are two cases. If μ is ergodic, then κ > 2.7095. If μ is not ergodic, then κ < 1.8624. Nothing in between is possible. Which case holds is open. These are limits without a rate, so no finite sample decides between them, and they say nothing about a single given sequence such as K.
+*Either, or.* Draw x from μ and ask how often its own window x_{−n}…x_n occurs in x. For μ-almost every x this frequency is n^{−κ+o(1)}, and there are two cases. If μ is ergodic, then κ > 2.7095. If μ is not ergodic, then κ < 1.8548. Nothing in between is possible. Which case holds is open. These are limits without a rate, so no finite sample decides between them, and they say nothing about a single given sequence such as K.
 
 *Definitions.* Δx is the sequence of run lengths of x, the run through site 0 getting index 0. For a finite word w with all runs of length ≤ 2, w′ is the word of its run lengths with the first and the last letter deleted if they are 1. A word is *smooth* if it can be differentiated in this way down to the empty word ε. For a smooth w ≠ ε let D(w) be the largest D with w^{(D)} ≠ ε. Dekking's law [De] is given by
 
 μ[w] = 1/((1+|w^{(D)}|)·3^D), D = D(w), for smooth w ≠ ε, and μ[w] = 0 otherwise.  (1.1)
 
-Two constants occur. d(ν) ≤ log 2 is the dimension of the orientation law ν of §6, and γ = log 3 − d(ν) ≥ log(3/2). It is open whether d(ν) = log 2. h_back ≥ 0 is the information about the ergodic component of x that its address gives per level (§7).
+Two constants occur. d(ν) ≤ log 2 is the dimension of the orientation law ν of §6, and γ = log 3 − d(ν) ≥ log(3/2). It is open whether d(ν) = log 2. h_back ≥ 0 is the information about the ergodic component of x that its address gives per level (§7). 𝔟 ∈ [0,1] is the probability, for x ∼ μ, that the ergodic component of x is invariant under C. Whether 𝔟 > 0 is open; if μ is ergodic, then 𝔟 = 1.
 
 **Theorem A (typical windows).** Let x have law μ (site 0 is a typical site).
 - (i) Almost surely D(x_{−n}…x_n)/log n → 1/γ and −log μ[x_{−n}…x_n]/log n → log 3/γ, and 2.7095 < log 3/γ ≤ log 3/log(3/2) = 2.70951….
-- (ii) Let ξ be the ergodic component of μ that contains x. Almost surely −log ξ[x_{−n}…x_n]/log n → (log 3 − h_back)/γ. If μ is ergodic, then ξ = μ and h_back = 0. If μ is not ergodic, this exponent is less than 1.8624. (ξ[x_{−n}…x_n] is the frequency of the window in x itself.)
+- (ii) Let ξ be the ergodic component of μ that contains x. Almost surely −log ξ[x_{−n}…x_n]/log n → (log 3 − h_back)/γ = 1 + 𝔟 log 2/γ. This exponent is 1 if and only if 𝔟 = 0. If μ is ergodic, then ξ = μ, h_back = 0 and 𝔟 = 1. If μ is not ergodic, the exponent is less than 1.8548. (ξ[x_{−n}…x_n] is the frequency of the window in x itself.)
+- (iii) Let t_n(x) ≥ 1 be the least t with x_{t+i} = x_i for all |i| ≤ n. Almost surely limsup log t_n(x)/log n = χ₊, a constant with 1 ≤ χ₊ ≤ 1 + 𝔟 log 2/γ. So if χ₊ > 1, then 𝔟 > 0, and an ergodic law on X invariant under C exists. It is not proved that χ₊ > 1. It would follow if, for some ε > 0 and infinitely many n, a block of ⌈n^{1+ε}⌉ consecutive starting places contained on average a fixed positive share of different words of length n (Corollary 8.6). (Section 8.)
 
 **Theorem B (matches).** For real r > 1 put S_r(n) = Σ_{|w|=n} μ[w]^r. For integer r this is the probability that r independent samples from μ agree at sites 1, …, n. Then S_r(n) has the exact finite formula (5.3); for r = 2 and n = 1, …, 6 its values are 1/2, 5/18, 1/6, 19/162, 13/162, 1/18. Let L_k be the length of the k-tile of site 0 (§2). The limit Λ(s) = lim (1/k) log E_μ[L_k^s] exists for s ≥ 0, and
 
@@ -261,20 +264,166 @@ The first average tends to E V_N by Birkhoff's theorem for θ, and the second to
 
 *L^p.* E[μ(W_n)/Ξ(W_n)] ≤ 1, so −log Ξ(W_n) exceeds −log μ(W_n) by more than t with probability at most e^{−t}. With the tails from §6 all powers of −log Ξ(W_n)/log n are uniformly integrable, and the one-sided quantities are smaller. ∎
 
-**Corollary 7.4.** (a) (site law) The mutual information of x_{−n}…x_n and Ξ, divided by log n, tends to h_back/γ. (b) (component law) If B_h(x) is the set of points with the same pair (U_h,l₀) as x, then −(1/h) log Ξ[B_h(x)] → d(ν) − h_back almost surely. So h_back ≤ d(ν), and the exponent in Theorem 7.2 is at least 1. (c) Suppose μ is not ergodic (this is open). Then h_back ≥ ½h₂(4/9) log 2 = 0.34348… nats, h₂ the binary entropy in bits, and the exponent in Theorem 7.2 is less than 1.8624.
+**Corollary 7.4.** (a) (site law) The mutual information of x_{−n}…x_n and Ξ, divided by log n, tends to h_back/γ. (b) (component law) If B_h(x) is the set of points with the same pair (U_h,l₀) as x, then −(1/h) log Ξ[B_h(x)] → d(ν) − h_back almost surely. So h_back ≤ d(ν), and the exponent in Theorem 7.2 is at least 1. (c) Suppose μ is not ergodic (this is open). Then h_back ≥ ½h₂(4/9) log 2 = 0.34348… nats, h₂ the binary entropy in bits.
 
-*Proof.* (a) It is E[log Ξ(W_n) − log μ(W_n)], and both logarithms converge in L¹ after division by log n. (b) By Lemma 2.1(a), B_h(x) consists of L_h(x) address sets, one for each offset, and they are shifts of each other. So Ξ[B_h(x)] = L_h(x)·Ξ[A_h(x)]. By Theorems 6.1(a) and 7.1 the limit is log 3 − h_back − γ = d(ν) − h_back. It is ≥ 0, since probabilities are at most 1; hence log 3 − h_back ≥ γ. (c) By [IG, Lemma 3.3 and Theorem B], at least half of the components (for π) are not C-invariant, and h_back ≥ ½h₂(4/9) log 2. This uses no computation. As γ ≥ log(3/2), the exponent is at most (log 3 − 0.34348)/log(3/2) < 1.8624. ∎
+*Proof.* (a) It is E[log Ξ(W_n) − log μ(W_n)], and both logarithms converge in L¹ after division by log n. (b) By Lemma 2.1(a), B_h(x) consists of L_h(x) address sets, one for each offset, and they are shifts of each other. So Ξ[B_h(x)] = L_h(x)·Ξ[A_h(x)]. By Theorems 6.1(a) and 7.1 the limit is log 3 − h_back − γ = d(ν) − h_back. It is ≥ 0, since probabilities are at most 1; hence log 3 − h_back ≥ γ. (c) By [IG, Lemma 3.3 and Theorem B], at least half of the components (for π) are not C-invariant, and h_back ≥ ½h₂(4/9) log 2. This uses no computation. ∎
 
-Theorem A(ii) is Theorem 7.2 with Corollary 7.4(c). If μ is ergodic, then π is a point mass at μ = Cμ, so Φ(Ξ₁) = 0 and h_back = 0.
+**Corollary 7.5 (what the exponent measures).** Let 𝔟 = π{ξ : Cξ = ξ}. Then
 
-## 8. What is not proved
+d(ν) = h_back + 𝔟 log 2,  (7.2)
 
+so the exponent in Theorem 7.2 is 1 + 𝔟 log 2/γ.
+- (a) It is 1 if and only if 𝔟 = 0, that is, if and only if h_back = d(ν).
+- (b) If μ is not ergodic, then 𝔟 < ½, and the exponent is less than 1 + log 2/(2 log(3/2)) < 1.8548. So 𝔟 ≥ ½ forces μ to be ergodic.
+- (c) (component law) Put δ = log 2 − d(ν) ≥ 0. Then δ = (1 − 𝔟) log 2 − h_back, and the mean of (2ξ[2] − 1)² over the law π of ξ is at most 18δ.
+
+By [DZ, Theorem 23], which is computer-assisted, δ < 3.48·10⁻¹⁰, so the mean in (c) is less than 6.3·10⁻⁹. If μ is ergodic, then 𝔟 = 1 and h_back = 0, so d(ν) = log 2 and the exponent is log 3/log(3/2); this case is known from [OR, Theorem 6(b)] with [DZ, Theorem 25].
+
+*Proof.* Put q = 3/2, and let m̄(ξ) = 1 + ξ[2] be the mean letter of ξ. So m̄(ξ) + m̄(Cξ) = 2q, and m̄(ξ) = q if Cξ = ξ. *Change of law:* for i ≥ 1 the law of Ξ_i is not π but σ = (m̄(ξ)/q)·π (proof of Lemma 7.3(c)). As π is C-invariant, σ{Cξ = ξ} = 𝔟 too. E_σ and E_π are means over a component ξ with law σ or π.
+
+*Step 1: γ = E_σ log m̄(ξ).* Let ϱ_j(x) ∈ [1,2] be the mean letter of the j-tile Q_j of x (ϱ₀(x) = x₀). The h-tile of x consists of the runs of x that belong to the (h−1)-tile of x^{(1)}, and the letters of this tile are their lengths. So L_h(x) = L_{h−1}(x^{(1)})·ϱ_{h−1}(x^{(1)}), and with L₀ = 1
+
+log L_h(x) = Σ_{i=1}^{h} log ϱ_{h−i}(x^{(i)}).  (7.3)
+
+Both ends of Q_j recede from site 0 μ-almost surely (Lemma 2.1(c)). So by Birkhoff's theorem inside the component, to the left and to the right, ϱ_j(x) → m̄(e(x)) for μ-almost every x, hence also for μ′-almost every x. Let v_N(x) = sup_{j≥N}|log ϱ_j(x) − log m̄(e(x))| ≤ log 2, so v_N → 0 almost surely. For i ≥ 1, x^{(i)} is one fixed function of (Z_i,Z_{i+1},…), so x^{(1)}, x^{(2)}, … is an orbit of a factor of the shift θ of independent labels, with marginal law μ′. By Birkhoff's theorem for θ, (1/h)Σ_{i≤h} log m̄(Ξ_i) → E_σ log m̄(ξ) almost surely. By (7.3), (1/h) log L_h differs from this average by at most (1/h)Σ_{i≤h}v_N(x^{(i)}) + N log 2/h, which tends to E v_N(x^{(1)}). Let N → ∞, and compare with Theorem 6.1(a).
+
+*Step 2.* If Cξ ≠ ξ, then Φ(ξ) = log(3/m̄(ξ)) = log 2 − log(m̄(ξ)/q). If Cξ = ξ, then Φ(ξ) = 0 = log(m̄(ξ)/q). As Ξ₁ has law σ,
+
+h_back = E_σΦ(ξ) = (1 − 𝔟) log 2 − E_σ log(m̄(ξ)/q) = (1 − 𝔟) log 2 − γ + log q,
+
+by Step 1. Since γ = log 3 − d(ν) and log q = log 3 − log 2, this is (7.2). So (log 3 − h_back)/γ = (γ + 𝔟 log 2)/γ, and (a) follows. (b) By [IG, Remark 5.3 (strict inequality)], if μ is not ergodic, then 1 − 𝔟 > ½. ([IG, Lemma 3.3] has 1 − 𝔟 ≥ ½.) Use γ ≥ log(3/2) and 1 + log 2/(2 log(3/2)) = 1.85475…. (c) The first claim is (7.2). Put u = (2ξ[2] − 1)/3, so m̄(ξ)/q = 1 + u and u changes its sign under C. By Steps 1 and 2 and the C-invariance of π,
+
+δ = γ − log q = E_π[(1 + u) log(1 + u)] = E_πφ(|u|), φ(z) = ½[(1+z) log(1+z) + (1−z) log(1−z)] ≥ z²/2.  (7.4)
+
+So E_π(2ξ[2] − 1)² = 9E_πu² ≤ 18δ. ∎
+
+*A second proof of Step 1.* Let β_h(x) be the number of 2s minus the number of 1s in Q_h, divided by L_h. By [DZ, Lemma 11.2], δ is the limit of the averages over j ≤ n of the means of φ(|β|/3), where β is this number for the j-fold expansion of a 2, chosen with probability proportional to its length. Under μ let a_h be the mean of φ(|β_h|/3), and a′_h its mean given c_h = 2. With probability ⅓, c_h = 1; then Q_h = Q_{h−1}, and the type of Q_{h−1} is independent of c_h. So a_h = ⅔a′_h + ⅓a_{h−1}, and δ is the limit of the averages of the a′_h. By the proof of [OR, Theorem 6(b)], β_h(x) → 2Ξ[2] − 1 almost surely. So a_h → E_πφ(|u|) by bounded convergence, and a′_h = (3a_h − a_{h−1})/2 has the same limit. This limit is δ. With δ = γ − log q and (1 + u) log(1 + u) as in (7.4), read backwards, this is Step 1.
+
+*Where this was before.* Step 2 is contained in the proof of [SR, Corollary R], version 1.1. Step 1 and (7.2) are not stated there.
+
+Theorem A(ii) is Theorem 7.2 with Corollary 7.5. If μ is ergodic, then π is a point mass at μ = Cμ, so Φ(Ξ₁) = 0, h_back = 0 and 𝔟 = 1.
+
+## 8. Return times
+
+How long does it take until the window around a typical site comes back? Everything in this section is under the site law μ, except Proposition 8.5 and the remark on {1,3}, which are about other systems. For x ∈ X let
+
+t_n(x) = min{t ≥ 1 : S^tx ∈ W_n(x)}, T_h(x) = min{t ≥ 1 : S^tx ∈ A_h(x)}.
+
+So t_n is the first return time of the window x_{−n}…x_n, counted in sites, and T_h that of the h-address. Both are finite almost surely, by Poincaré's recurrence theorem. (T_h is not the table T_v of §2.) Let χ₊(x) and χ₋(x) be the limsup and the liminf of log t_n(x)/log n.
+
+**Theorem 8.1** (site law).
+- (a) χ₊ and χ₋ are μ-almost surely constant, and limsup (1/h) log T_h = γχ₊, liminf (1/h) log T_h = γχ₋ almost surely.
+- (b) 1 ≤ χ₋ ≤ χ₊ ≤ (log 3 − h_back)/γ = 1 + 𝔟 log 2/γ. So 𝔟 log 2 ≥ γ(χ₊ − 1).
+- (c) Suppose that for some ε > 0 the set of x with t_n(x) > n^{1+ε} for infinitely many n has positive μ-probability. Then χ₊ ≥ 1 + ε, and 𝔟 ≥ εγ/log 2 > 0. So there is an ergodic law on X that is invariant under C, and in almost every sequence drawn from such a law both letters have frequency ½.
+- (d) If χ₊ − 1 ≥ log 2/(2γ), then μ is ergodic. For this χ₊ ≥ 1.8548 is enough.
+
+It is not proved that χ₊ > 1. Ergodicity of μ is not assumed in (a) and (b), and we do not know whether it implies χ₊ > 1.
+
+**Lemma 8.2** (every x for which the times are finite). (a) T_h(x) ≥ L_h(x). (b) T_{h+r}(x) ≥ T_h(x^{(r)}) for h, r ≥ 0.
+
+*Proof.* (a) If S^tx ∈ A_h(x), t ≥ 1, then the h-tiles of the sites 0 and t have the same length L_h(x), and the two sites have the same offset in them (Lemma 2.1(a)). In one tile this would give t = 0. So the tiles are different and their left ends are t apart. (b) Let S^tx ∈ A_{h+r}(x), t ≥ 1. As in (a), the site t lies in a later r-tile than site 0, say m ≥ 1 tiles further on, and m ≤ t. Then (S^tx)^{(r)} = S^m x^{(r)}, and this point has the h-address of x^{(r)}, because the (h+r)-address of x contains that h-address. So T_h(x^{(r)}) ≤ m ≤ t. ∎
+
+*Proof of Theorem 8.1.* (a) *Windows and addresses.* By Theorem 6.1(b) and since smaller sets have later returns, T_{h₋}(x) ≤ t_n(x) ≤ T_{h₊}(x) for n ≥ n₀(x,ε). As n grows, h₋ and h₊ take every large integer value. Let ε → 0. *Constancy.* Write x^{(i)} = G(θ^{i−1}Z) for i ≥ 1, Z = (Z₁,Z₂,…), and f(z) = limsup (1/h) log T_h(G(z)). By Lemma 8.2(b) with r = 1, f(θz) ≤ f(z). So θ^{−1}{f ≥ c} ⊆ {f ≥ c}, and both sets have the same probability. Hence {f ≥ c} is θ-invariant up to a null set, and has probability 0 or 1, for every rational c. So f is constant almost surely. G(Z) has law μ′, which has the same null sets as μ. The proof for the liminf is the same. The shift S need not be ergodic for this.
+
+(b) The lower bound is Lemma 8.2(a) with Theorem 6.1(a). For the upper bound, x has law ξ given Ξ = ξ, and ξ is ergodic. So by Kac's lemma [Kac] the mean of T_h, given Ξ and the address A_h(x), is 1/Ξ[A_h(x)]. By Markov's inequality T_h > h²/Ξ[A_h(x)] has probability at most h^{−2}. By Borel–Cantelli and Theorem 7.1, limsup (1/h) log T_h ≤ log 3 − h_back almost surely. Use Corollary 7.5.
+
+(c) On this set χ₊(x) ≥ 1 + ε, so χ₊ ≥ 1 + ε by (a), and (b) gives the bound for 𝔟. If 𝔟 > 0, then some component of μ is invariant under C. (d) By (b), 𝔟 ≥ ½, so μ is ergodic by Corollary 7.5(b). As γ ≥ log(3/2), log 2/(2γ) < 0.8548. ∎
+
+**Theorem 8.3 (a test shell by shell; site law).** For c > 0 and l ≥ 1 let E_l(c) be the event that T_h > e^{ch} for some h with 2^l ≤ h < 2^{l+1}. Then
+
+γχ₊ = sup{c ∈ (0, log 3] : Σ_l μ(E_l(c)) = ∞}.
+
+So if for some c with γ < c ≤ log 3 and some a > 0 each shell [2^l, 2^{l+1}) with l large contains one h with μ(T_h > e^{ch}) ≥ a/l, then χ₊ ≥ c/γ > 1 and 𝔟 log 2 ≥ c − γ.
+
+*Proof.* *≤.* Let 0 < c < γχ₊; then c < log 3 by Theorem 8.1(b). Almost surely infinitely many E_l(c) occur, so the sum diverges by the first Borel–Cantelli lemma.
+
+*≥.* Let 0 < c ≤ log 3 with a divergent sum. Put N = 2^l, M = ⌊e^{2cN}⌋ and Ẽ_l = E_l(c) ∩ {Q_{6N} ⊇ [−M,M]}. By Lemma 2.1(b), μ(E_l(c) ∖ Ẽ_l) ≤ 2M(2/3)^{6N} ≤ 2e^{−0.23N}, since 2 log 3 − 6 log(3/2) < −0.23. This is summable, so Σμ(Ẽ_l) = ∞. For h < 2N the event T_h > e^{ch} depends on the h-addresses of the sites 0, …, ⌊e^{ch}⌋ ≤ M only. If Q_{6N} contains these sites, the addresses are read inside it. So Ẽ_l is determined by (c₀; Z₁,…,Z_{6N}).
+
+Fix 0 < η < 1 and put r_l = ⌈ηN⌉, F_l = {x^{(r_l)} ∈ Ẽ_l}. The address of x^{(r)} is (c_r; Z_{r+1},…), and c_r is a coordinate of Z_r. So F_l depends on Z_{r_l}, …, Z_{r_l+6N} only. *Change of law:* x^{(r_l)} has law μ′ ≥ ⅔μ, so μ(F_l) ≥ ⅔μ(Ẽ_l). Choose an integer k with (2^k − 1)η ≥ 8. Then r_{l+k} ≥ ηN + 8N > r_l + 6N. So for l in one residue class mod k the F_l depend on disjoint sets of labels and are independent. In some class the sum of their probabilities diverges, so by the second Borel–Cantelli lemma infinitely many F_l occur almost surely. On F_l there is h ∈ [N,2N) with T_{h+r_l}(x) ≥ T_h(x^{(r_l)}) > e^{ch} by Lemma 8.2(b), and h + r_l ≤ (1+η)h + 1. So γχ₊ ≥ c/(1+η). Let η → 0. The last claim follows with Theorem 8.1(b). ∎
+
+**Theorem 8.4 (late returns of types; site law).** Number the h-tiles of x from left to right, Q_h having the number 0, and let τ_h(x) ≥ 1 be the least number of an h-tile to the right of Q_h with the same type and the same first letter, that is, the same pair (U_h,l₀). Suppose that for some α > 0 and a > 0, μ(τ_h > e^{αh}) ≥ a for infinitely many h. Then χ₊ ≥ 1 + α/γ, and so 𝔟 ≥ α/log 2.
+
+The hypothesis is not proved. The bound for 𝔟 alone is [SR, Corollary R(c)]; the bound for χ₊ is new.
+
+*Proof.* Let D_h be the set of points at whose site 0 an h-tile starts. An (i+1)-tile starts at one in m̄(Ξ_{i+1}) of the i-tiles of x, in the mean along x (compare the proof of Lemma 7.3(a)). So Ξ[D_h] = Π_{i=1}^{h} 1/m̄(Ξ_i), and by Birkhoff's theorem for θ and Step 1 of Corollary 7.5, −(1/h) log Ξ[D_h] → γ almost surely. *This rate belongs to the component; the mean μ[D_h] = (2/3)^h has the rate log(3/2) ≤ γ.*
+
+Let 0 < ε < α/2 and T = e^{(γ+α−2ε)h}. The first return to the h-address takes place in the tile number τ_h, so τ_h tiles start in (0,T_h]. Given Ξ, the mean number of h-tiles that start in (0,T] is at most T·Ξ[D_h]. If Ξ[D_h] ≤ e^{−(γ−ε)h}, then by Markov's inequality the conditional probability of {T_h ≤ T, τ_h > e^{αh}} is at most T·Ξ[D_h]·e^{−αh} ≤ e^{−εh}. So μ(T_h > T) ≥ a − o(1) along the given h. Hence with probability at least a, T_h > e^{(γ+α−2ε)h} for infinitely many h. By Theorem 8.1(a), γχ₊ ≥ γ + α − 2ε. Let ε → 0 and use Theorem 8.1(b). ∎
+
+*Order of the conditions.* The hypothesis of Theorem 8.4 is the condition in [SR, Theorem R(b)], and by [SR, Section 7] the conditions in Corollary U(a), in (2.1) and in Corollary 9(c) of that note imply it. So each of them gives χ₊ > 1, and χ₊ > 1 gives 𝔟 > 0. One case has a number. Let U(h,r) be the probability that the pair (U_h,l₀) occurs only once in Q_{h+r}. If for some θ > 0 the numbers U(h,⌈θh⌉) do not tend to 0, then χ₊ ≥ 1 + θ, by [SR, Theorem R(c)] and Theorem 8.4 for every α < θγ. For θ = 1 this exceeds the bound in Theorem 8.1(d), so μ is ergodic, as in [SR, Corollary R(d)]. We do not know whether either implication can be reversed.
+
+**What cannot prove χ₊ > 1.** In the upper bound of Theorem 8.1(b) we used only Kac's lemma. Could equal masses, equal scaling at all levels and Kac's lemma also give a lower bound above 1? The next example says no.
+
+**Proposition 8.5 (a control; its own invariant law m).** There are a uniquely ergodic system (Ω,S,m), finite partitions 𝒫₁, 𝒫₂, … of Ω, each finer than the one before, and tilings of every orbit by h-tiles of length exactly 4^h, such that every atom of 𝒫_h has mass 1/(2·12^h), the first return map to the starts of 1-tiles is isomorphic to (Ω,S,m), and for m-almost every ω the first return time T_h(ω) to the atom of 𝒫_h that contains ω satisfies (1/h) log T_h → log 4.
+
+So the return exponent, in the scale of the tile lengths, is 1, while the exponent of the masses is log 12/log 4 = 1.7925 (rounded). The system does not come from words, and we do not claim a version with windows in place of the atoms.
+
+*Proof.* *The system.* Let Y be the two-sided shift space of the substitution + ↦ +++−, − ↦ −−−+, which is primitive, with its only invariant law m_Y. Let ℤ₃ be the 3-adic integers with Haar measure, Ω = Y × ℤ₃, m the product, and S(y,s) = (Sy, s + y₀), y₀ = ±1.
+
+*Unique tiling.* Every y is cut into blocks eeeē, e = ±. In such a block the letters in places 2 and 3 differ and those in places 0, 1, 2 agree. A second cutting, shifted by 1 or 2 places, would force the letters in places 2 and 3 to agree. One shifted by 3 places would force those in places 1 and 2 of the next block to differ. So the cutting is unique, and the four sets of y given by the place of site 0 in its block have mass ¼ each, because S permutes them. The row y^{(1)} of the letters e has an invariant law on Y, that is m_Y, and is independent of the place d₀ of site 0. Iterate. So y is tiled by h-tiles of length 4^h with letters y^{(h)}. The digits d_i ∈ {0,1,2,3}, the place of the i-tile of site 0 in its (i+1)-tile, are independent and uniform. By the symmetry e ↦ −e, y^{(h)}₀ is ± with probability ½, independently of d₀, …, d_{h−1}. Let 𝒫_h be given by (d₀,…,d_{h−1}; y^{(h)}₀; s mod 3^h). As eeeē has sum 2e, an h-tile with letter e has sum 2^he.
+
+*The first level.* If s₀ is the value of s at the start of the 1-tile of site 0, put s₁ = s₀/2. From one start to the next s₀ grows by 2y^{(1)}₀. So on the starts of 1-tiles (y,s) ↦ (y^{(1)},s₁) carries the first return map to S and the conditioned law to m.
+
+*Unique ergodicity.* It is enough that S is ergodic for m (Furstenberg's theorem on group extensions [Fu]). The reason is short. Let S be ergodic for m, and let G be the set of points generic for m, so m(G) = 1. The maps (y,s) ↦ (y,s+a), a ∈ ℤ₃, are continuous, commute with S and preserve m, so they preserve G. Hence G = Y₀ × ℤ₃ with m_Y(Y₀) = 1. An ergodic S-invariant law on Ω projects to m_Y, the only invariant law of Y, so it gives G the mass 1 and is equal to m.
+
+Now suppose that S is not ergodic for m. Expand a nonconstant invariant function in characters of ℤ₃. The coefficient of some nontrivial character is not 0, since Y is ergodic; its absolute value is invariant, hence constant, and we may take it to be 1. So for some k ≥ 1 and some integer c not divisible by 3 there is a measurable f: Y → ℂ, |f| = 1, with f(Sy)/f(y) = exp(2πi·c·y₀/3^k) almost everywhere. Let B_h = {d_h ≤ 1}, of mass ½. On B_h the next h-tile has the same letter as that of site 0. So S^{4^h}y has the same h-tile and offset as y, and the letters y_i, 0 ≤ i < 4^h, have the sum ±2^h. Let f_h be the conditional mean of f given (d₀,…,d_{h−1}; y^{(h)}₀). Both ends of the h-tile of site 0 recede almost surely, so f_h → f in L¹. And f_h(S^{4^h}y) = f_h(y) on B_h, so ∫_{B_h}|f(S^{4^h}y) − f(y)| ≤ 2‖f − f_h‖₁ → 0. But on B_h the integrand is |exp(±2πi·c·2^h/3^k) − 1| ≥ 2 sin(π/3^k), a contradiction.
+
+*Returns.* Let j(y) be the least j ≥ 1 with y_j = y₀ and y₀ + … + y_{j−1} = 0. If j has these properties for y^{(h)}, then S^{4^hj}(y,s) lies in the atom of (y,s): the tile letter and the offset are the same, and s has changed by 2^h·0. So 4^h ≤ T_h(y,s) ≤ 4^h·j(y^{(h)}), the lower bound as in Lemma 8.2(a). For the same reason j(y) ≤ 4^i·j(y^{(i)}). If d_i = 2 and d_{i+1} = 0, then y^{(i)} continues from site 0 with e, ē, e, so j(y^{(i)}) = 2. These events have probability 1/16 and are independent for i = 0, 2, 4, …. So m_Y(j > 2·4^k) ≤ (15/16)^{⌊k/2⌋+1}. As y^{(h)} has law m_Y, the same bound holds for j(y^{(h)}). With k = ⌊εh⌋ it is summable in h, so by Borel–Cantelli (1/h) log j(y^{(h)}) → 0 almost surely. ∎
+
+*Remark (the alphabet {1,3}; law μ₁₃ of §4).* There the returns are as early as possible. All letters are odd, so row i of an h-tile, i < h, has an odd number of runs, and all first letters change from each h-tile to the next. So the type and the first letter of Q_h return at the h-tile with number j, the least even j ≥ 2 with x^{(h)}_j = x^{(h)}₀. For h ≥ 1 the law of j does not depend on h, and by Kac's lemma for X × {0,1} it has a finite mean. So, counted in h-tiles, returns stay bounded in probability. Counted in sites, (1/h) log T_h has the same almost sure limit as (1/h) log L_h. Indeed the latter has an almost sure limit γ₁₃ by Steps 1 and 2 of the proof of Theorem 6.1(a), which use only independent labels, and γ₁₃ > 0, since of four consecutive letters of a row at least one is a 3. Almost surely j ≤ h² for large h, by Borel–Cantelli. Lemma 6.3 holds for every shift-invariant law, and with the factor 2h² for the number of neighbours it bounds the lengths of these tiles by e^{(γ₁₃+ε)h}. And T_h ≥ L_h as in Lemma 8.2(a). The left inclusion in Theorem 6.1(b) holds with the same proof, so almost surely t_n(x) ≤ n^{1+ε} for every ε > 0 and all large n. (We do not claim a lower bound for t_n over {1,3}.) So a proof of χ₊ > 1 over {1,2} has to use something that fails over {1,3}, for instance that 2 is even.
+
+**Different words in a block (site law).** For ε > 0 and n ≥ 1 put M = ⌈n^{1+ε}⌉, and let V_n(ε) be the mean, for x ∼ μ, of the number of different words among x_i…x_{i+n−1}, 0 ≤ i < M, divided by M.
+
+**Corollary 8.6.**
+- (a) Suppose that for some ε > 0 and η > 0, V_n(ε) ≥ η for infinitely many n. Then χ₊ ≥ 1 + ε and 𝔟 ≥ εγ/log 2, so an ergodic law on X invariant under C exists. If moreover ε ≥ log 2/(2γ), for which ε = 0.855 suffices, then μ is ergodic, and in almost every sequence drawn from μ both letters have frequency ½.
+- (b) V_n(ε) → 0 for every ε > χ₊ − 1. So if 𝔟 = 0, then V_n(ε) → 0 for every ε > 0. In any case V_n(ε) → 0 for ε ≥ 1.7096.
+- (c) Let ε₁, ε₂ and ε₃ be the suprema of the ε > 0 for which, respectively, limsup_n V_n(ε) > 0, limsup_n μ(t_n > n^{1+ε}) > 0, and limsup_h μ(τ_h > e^{εγh}) > 0 (0 if there is no such ε). Then ε₁ = ε₂ = ε₃ ≤ χ₊ − 1.
+
+It is not proved that the hypothesis of (a) holds for any ε. By (c) it holds for some ε, η > 0 if and only if the hypothesis of Theorem 8.4 holds for some α, a > 0. We do not know whether ε₁ = χ₊ − 1: if 0 < ε < χ₊ − 1, then almost surely t_n > n^{1+ε} for infinitely many n, but the probability for a single n may still tend to 0. V_n(ε) is a mean over x ∼ μ; nothing follows for K.
+
+*Proof.* Let r_n(x) ≥ 1 be the least t with x_{t+i} = x_i for 0 ≤ i < n. *These windows are one-sided, those of t_n are centred.* Two facts connect them: r_n(x) ≤ t_n(x), since x_{−n}…x_n contains x₀…x_{n−1}; and by invariance t_n has the same law under μ as r_{2n+1}. Count each word of the block at its last starting place. The place i is the last one of its word if and only if r_n(S^ix) > M − 1 − i. So by invariance
+
+V_n(ε) = (1/M)·Σ_{0≤k<M} μ(r_n > k).  (8.1)
+
+(a) The terms in (8.1) do not increase with k, and at most ηM/2 + 1 of the k are ≤ ηM/2. So V_n(ε) ≥ η gives η ≤ η/2 + 1/M + μ(r_n > ηM/2), and for large n
+
+μ(t_n > (η/2)n^{1+ε}) ≥ μ(r_n > (η/2)n^{1+ε}) ≥ η/3.  (8.2)
+
+As this holds for infinitely many n, with probability at least η/3 the event t_n > (η/2)n^{1+ε} occurs for infinitely many n. By Theorem 8.1(a), χ₊ ≥ 1 + ε. The rest is Theorem 8.1(b), (d), the invariance of μ under C, and log 2/(2γ) < 0.8548.
+
+(b) The first claim is (a) read backwards. If 𝔟 = 0, then χ₊ = 1. Always χ₊ − 1 ≤ log 2/log(3/2) < 1.7096.
+
+(c) *ε₁ ≤ χ₊ − 1* is (a). *ε₁ = ε₂.* If k < M, then k < n^{1+ε}, so V_n(ε) ≥ μ(r_n > n^{1+ε}) by (8.1). With (8.2), ε₁ does not change if V_n(ε) is replaced by μ(r_n > n^{1+ε}). Now r_n does not decrease in n. So μ(t_n > n^{1+ε}) = μ(r_{2n+1} > n^{1+ε}) gives ε₂ ≤ ε₁, and with m = ⌊n/2⌋, μ(t_m > m^{1+ε}) ≥ μ(r_n > n^{1+ε}) gives ε₁ ≤ ε₂.
+
+*ε₃ ≤ ε₂.* Let μ(τ_h > e^{αh}) ≥ a > 0 for infinitely many h, 0 < ε < α/γ, and let ε′ > 0 be small. By the proof of Theorem 8.4, μ(T_h > e^{(γ+α−2ε′)h}) ≥ a − o(1) along these h. Let n be the least number with h₋ = h in Theorem 6.1(b), taken with ε′. So (1 − ε′) log n < γ(h+1), and t_n ≥ T_h except with probability o(1). If ε′ is small enough, then n^{1+ε} ≤ e^{(γ+α−2ε′)h} for large h, so μ(t_n > n^{1+ε}) ≥ a − o(1).
+
+*ε₂ ≤ ε₃.* We first show that for i ≥ 1 and A > 0 the mean of |Q_h^{[i]}|, taken over the event L_h ≤ A only, is at most A. Let every x with L_h ≤ A send mass 1 from site 0 to each site of Q_h^{[i]}. The mean mass sent is this mean. By invariance it is the mean mass received at site 0, which comes from the sites of the single tile Q_h^{[−i]}, and only if there are at most A of them. Now let μ(t_n > n^{1+ε}) ≥ a > 0 for infinitely many n, let 0 < α < εγ, and let ε′ > 0 be small. Take h = h₊ in Theorem 6.1(b) with ε′. So T_h ≥ t_n except with probability o(1), and (1 + ε′) log n > γ(h − 1). If ε′ is small enough, then n^{1+ε} ≥ e^{(γ+α+3ε′)h} for large h. Put A = e^{(γ+ε′)h} and k = ⌊e^{αh}⌋; so L_h ≤ A except with probability o(1). If τ_h ≤ k and L_h ≤ A, then the sites 0, …, T_h lie in the tiles with the numbers 0, …, k, and T_h ≤ L_h + Σ_{1≤i≤k}|Q_h^{[i]}|, which over the event L_h ≤ A has mean at most (k+1)A ≤ 2e^{(γ+α+ε′)h}. So by Markov's inequality the probability of {L_h ≤ A, τ_h ≤ k, T_h > e^{(γ+α+3ε′)h}} is at most 2e^{−2ε′h}. Hence μ(τ_h > e^{αh}) ≥ a − o(1) for infinitely many h. ∎
+
+**Dictionary to [SR].** That note uses other letters.
+
+| here | in [SR] |
+|---|---|
+| μ, Dekking's law on sites | ν |
+| ν, the law of orientations of §6, dimension d(ν) | ω, dimension d |
+| type and first letter, (U_h,l₀) | type T_h |
+| h-tile Q_h | h-cell |
+| Cξ = ξ; Cξ ≠ ξ | ξ is balanced (D_*ξ is free); D_*ξ is locked |
+| 𝔟, δ | the same numbers 𝔟, δ |
+| τ_h, counted in tiles | τ_h |
+| T_h(x), t_n(x), counted in sites; χ₊, χ₋ | not used |
+| γ | α ln 2; the letter γ is a free parameter there |
+| entropies in nats, log = natural logarithm | entropies in bits, log = log₂ |
+
+The constant λ₊ of Theorem B is a growth rate of lengths and has nothing to do with χ₊.
+
+## 9. What is not proved
+
+- Whether 𝔟 > 0, whether χ₊ > 1, and whether the hypothesis of Theorem 8.3, of Theorem 8.4 or of Corollary 8.6(a) holds for {1,2}. Section 8 gives sufficient conditions only.
 - Whether μ is ergodic. The two cases of Theorem A(ii) are both consistent with everything proved here, and the theorem is not a numerical test.
 - Whether d(ν) = log 2, λ₊ = 3/2, or either exponent equals log 3/log(3/2). The exponents s(r) are not known in closed form. No rate of convergence is given.
 - Nothing about exceptional points or exceptional components. In particular nothing about K: neither the density of 1s in K, nor Dekking's conjecture that every smooth word occurs in K. If that conjecture holds, Theorem 3.1 applies to the factors of K; otherwise we claim nothing there.
 - The sharp exponent of A_n in §4, and the limit of E(n)/s(n) in §3.
 
-## 9. Credits
+## 10. Credits
 
 We searched our own public notes, a bibliography of the Kolakoski literature and, briefly, the web. "We did not find" refers to this.
 
@@ -283,7 +432,8 @@ We searched our own public notes, a bibliography of the Kolakoski literature and
 - **§4.** The fork walk is the random walk on the prefix tree of a factorial language studied by Petrova and Shur [PS] (abstract and introduction read), applied to 𝓛; their examples are regular and power-free languages. The singularity of two product laws is classical (Kakutani). We did not find the exact stopped sum, the coding of the fork walk, or the identity μ₁₃ = λ₁₃.
 - **§5.** Proposition 5.1 is the power-sum form of known second-difference identities, for complexity (Cassaigne) and for block entropy (Crutchfield and Feldman [CF]); B_r ≥ 0 is the subadditivity of Tsallis entropy. The method for the exponent (pressure and tilting) is standard. Both embeddings of Step 1, for the tree of ε, are in [DZ, Remark 10.2]. The complexity bound of [CH] and the inequality of power means already give an upper bound for −log S_r(n)/log n close to (r−1) log 3/log(3/2). We did not find (5.1), (5.3), or an exponent for power sums of μ. The novelty is small.
 - **§6.** The convergence in probability in Theorem 6.1 follows from [DZ, Theorem 22(b)] and Lemmas 2.1, 6.2 and 6.3. The formula for E log L_h is (9) of [OR], and Step 2 uses the method of [DZ, Theorem 21(a)], which is Breiman's argument with a maximal inequality. New, as far as we found, are the almost sure statement along the ancestors of one site, the passage to a fixed spatial radius, and the enclosure (b).
-- **§7.** [IG, Theorem B] has the mean rate; Theorem 7.1 sharpens it to an almost sure limit. The inequality h_back ≤ d(ν) also follows in mean from [IG, Theorem B]. The zero–one law that makes the constant the same for almost all components is contained in [KC, Theorem 6]. The limit is not the Shannon–McMillan–Breiman theorem: S has zero entropy on X. We did not find Theorem 7.2.
+- **§7.** [IG, Theorem B] has the mean rate; Theorem 7.1 sharpens it to an almost sure limit. The inequality h_back ≤ d(ν) also follows in mean from [IG, Theorem B]. The zero–one law that makes the constant the same for almost all components is contained in [KC, Theorem 6]. The limit is not the Shannon–McMillan–Breiman theorem: S has zero entropy on X. We did not find Theorem 7.2. For Corollary 7.5 see the remarks after its proof.
+- **§8.** That a return time is at most the inverse of the mass, on the exponential scale, is the standard consequence of Kac's lemma. That it can be much smaller is also known: Galatolo, Rousseau and Saussol [GRS, Theorem 23 and the remark after its proof] have skew products (toral extensions of expanding maps) whose lower recurrence exponent is smaller than the dimension of the measure. We did not find return exponents for Dekking's law, Corollary 8.6 (counting words at their last occurrence is standard), or an example like Proposition 8.5 with equal masses and exact self-similarity. This rests on two short web searches.
 
 ## References
 
@@ -291,8 +441,11 @@ We searched our own public notes, a bibliography of the Kolakoski literature and
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733v6.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in *The Mathematics of Long-Range Aperiodic Order*, NATO ASI Ser. C 489, Kluwer, 1997, 115–125 (read in the preprint version, Report 95-100, Delft University of Technology, 1995).
 - [FF] J.-M. Fédou, G. Fici, *Automata and differentiable words*, Theoret. Comput. Sci. 443 (2012), 46–62; arXiv:1102.0913.
+- [Fu] H. Furstenberg, *Strict ergodicity and transformation of the torus*, Amer. J. Math. 83 (1961), 573–601.
+- [GRS] S. Galatolo, J. Rousseau, B. Saussol, *Skew products, quantitative recurrence, shrinking targets and decay of correlations*, arXiv:1109.1912.
+- [Kac] M. Kac, *On the notion of recurrence in discrete stochastic processes*, Bull. Amer. Math. Soc. 53 (1947), 1002–1010.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, preprint, arXiv:2611.06878.
 - [PS] E. A. Petrova, A. M. Shur, *Branching frequency and Markov entropy of repetition-free languages*, arXiv:2105.02750.
 - [S] B. Sing, *More Kolakoski sequences*, Integers 11B (2011), A14; arXiv:1009.4061.
 - [W] W. D. Weakley, *On the number of C^∞-words of each length*, J. Combin. Theory Ser. A 51 (1989), 55–62. Not read; cited through [CH].
-- Our public notes: [DZ] `structure/dekking-zero-one`, [IG] `entropy/information-gap`, [KC] `measures/keane-criteria`, [OR] `measures/one-ray`, [SH] `structure/smooth-hull`.
+- Our public notes: [DZ] `structure/dekking-zero-one`, [IG] `entropy/information-gap`, [KC] `measures/keane-criteria`, [OR] `measures/one-ray`, [SH] `structure/smooth-hull`, [SR] `structure/short-returns` (version 1.1).
