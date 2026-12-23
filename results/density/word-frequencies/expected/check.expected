@@ -1,0 +1,43 @@
+letter bound, totals published in density-bound (d = 20, 10 rows, 900 ppm; d = 24, 12 rows, 400 ppm)
+live=2524368 longest=47 max=102370500 CERTIFIED
+live=2370881 longest=45 max=100963100 CERTIFIED
+live=35773115 longest=60 max=264952800 CERTIFIED
+live=34121738 longest=50 max=319266800 CERTIFIED
+100 literal comparisons: lengths equal; largest |count - direct count| per row 2.0; largest count 52
+74 of 74 certificates reproduced: live words, longest, maximum
+13610 smooth words of length <= 38; by depth [2, 12, 54, 242, 1092, 4914, 7294]
+classes: every word of depth 1..6 is one class of host letters; 362 classes
+phases: levels 1, 2, 3 relabel the signed class sums exactly; levels 4, 5 do not
+hand: depth 0, last derivative letter: K 25.000 ppm, every long smooth word 75.000 ppm
+hand: depth 1, last derivative 2: K 30.556 ppm, every long smooth word 75.000 ppm
+hand: depth 1, last derivative empty: K 5.556 ppm, every long smooth word 16.668 ppm
+hand: depth 1, last derivative 1: K 36.111 ppm, every long smooth word 75.000 ppm
+hand: depth 2, last derivative empty: K 101.863 ppm, every long smooth word 155.567 ppm
+hand: depth 2, last derivative 2: K 76.863 ppm, every long smooth word 80.567 ppm
+hand: depth 2, last derivative 1: K 37.963 ppm, every long smooth word 86.112 ppm
+parity: identity between odd and even places and the next row, K(0,20000], for 3364 words of length <= 25: largest error 1
+== list with 20 levels
+coverage: one row, 13542 words of depth 3 to 6, 30 orbits, 30 certificates, 0 words missing
+coverage: several rows, 1334 words of depth 3, 4, 22 classes, 44 certificates, 0 words missing
+table: all 38 lines recomputed and equal (rounded up)
+classes: both intervals of 364 classes recomputed and equal (rounded outwards)
+least lower bound / value: K 0.5416, every long smooth word 0.4955
+parity: 51 lines recomputed and equal (rounded up)
+parity: largest bound for |#odd - #even| per letter, depth <= 5: K 0.001107, every long smooth word 0.001537
+== list with 24 levels
+coverage: one row, 13542 words of depth 3 to 6, 30 orbits, 30 certificates, 0 words missing
+coverage: several rows, 1334 words of depth 3, 4, 22 classes, 44 certificates, 0 words missing
+table: all 38 lines recomputed and equal (rounded up)
+classes: both intervals of 364 classes recomputed and equal (rounded outwards)
+least lower bound / value: K 0.8528, every long smooth word 0.8405
+parity: 51 lines recomputed and equal (rounded up)
+parity: largest bound for |#odd - #even| per letter, depth <= 5: K 0.000351, every long smooth word 0.000486
+parity: 1 digit(s), windows of 4 letters, first 1000000 places of K: best share 0.500617, bound 0.5012
+parity: 1 digit(s), windows of 6 letters, first 1000000 places of K: best share 0.500737, bound 0.5021
+parity: 1 digit(s), windows of 8 letters, first 1000000 places of K: best share 0.500983, bound 0.5043
+parity: 1 digit(s), windows of 10 letters, first 1000000 places of K: best share 0.501301, bound 0.5064
+parity: 1 digit(s), windows of 12 letters, first 1000000 places of K: best share 0.501966, bound 0.5109
+parity: 1 digit(s), windows of 16 letters, first 1000000 places of K: best share 0.503372, bound 0.5188
+parity: 1 digit(s), windows of 25 letters, first 1000000 places of K: best share 0.506452, bound 0.5345
+parity: 2 digit(s), windows of 16 letters, first 1000000 places of K: best share 0.255028, bound 0.2771
+parity: 3 digit(s), windows of 10 letters, first 500000 places of K: best share 0.129884, bound 0.1406
