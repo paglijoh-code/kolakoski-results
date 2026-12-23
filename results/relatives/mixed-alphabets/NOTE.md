@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** A sequence over two positive integers {a,b} is smooth if one can pass to its sequence of run lengths again and again without leaving the alphabet. For a+b odd, Cassaigne and Henry conjecture that the set of smooth words is uniformly recurrent and uniquely ergodic, and that no smooth sequence is morphic. This fails over {1,b} for every b divisible by 8. Let x start with b, let its run-length sequence start with 1, and let x equal its second run-length sequence. Then x is morphic and linearly recurrent, and the letter b has in x a uniform frequency below 1/2 (0.46496… for b = 8). Exchanging the letters gives the complementary frequency. The proof is a table of 24 symbols that can be checked by hand. **Nothing follows for {1,2}**, where the conjectures stand, nor for the sequences over {1,b} that equal their own run-length sequence.
+**Abstract.** A sequence over two positive integers {a,b} is smooth if one can pass to its sequence of run lengths again and again without leaving the alphabet. For a+b odd, Cassaigne and Henry conjecture that the set of smooth words is uniformly recurrent and uniquely ergodic, and that no smooth sequence is morphic. This fails over {1,b} for every b divisible by 8. Let x start with b, let its run-length sequence start with 1, and let x equal its second run-length sequence. Then x is morphic and linearly recurrent, and the letter b has in x a uniform frequency below 1/2 (0.46496… for b = 8). This frequency is irrational. Exchanging the letters gives the complementary frequency. The proof is a table of 24 symbols that can be checked by hand. **Nothing follows for {1,2}**, where the conjectures stand, nor for the sequences over {1,b} that equal their own run-length sequence.
 
-**Status.** Proved here. The proof of Theorems 1 and 2 is by hand, except the decimals in Theorem 1(d) and part (v) in §3, which are exact finite computations. An earlier proof of Theorem 1, with 48 symbols and a characteristic polynomial, was checked by an independent AI reader, who also extended it from b = 8 to all multiples of 8. The present text was then read by a blind AI reader, who had only the text, its code and the two preprints. This reader checked the proof by hand, and the table and the numbers with a separate program, and found no error in the mathematics. The repairs of wording that the reader asked for are applied.
+**Status.** Proved here. The proof of Theorems 1 and 2 is by hand, except the decimals in Theorem 1(d) and part (v) in §3, which are exact finite computations. An earlier proof of Theorem 1, with 48 symbols and a characteristic polynomial, was checked by an independent AI reader, who also extended it from b = 8 to all multiples of 8. The present text was then read by a blind AI reader, who had only the text, its code and the two preprints. This reader checked the proof by hand, and the table and the numbers with a separate program, and found no error in the mathematics. The repairs of wording that the reader asked for are applied. The lower bound and the irrationality in Theorem 1(c) were added in version 1.3; their short proof was written by one AI reader and checked by another.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. For the checking of the proofs see the status.
 
@@ -20,7 +20,7 @@ Let b = 8k, k ≥ 1.
 >
 > - (a) x is morphic;
 > - (b) x is linearly recurrent, so its number of factors of length n is O(n);
-> - (c) the letter b has a uniform frequency f_b in x, and f_b < 1/2;
+> - (c) the letter b has a uniform frequency f_b in x; it is irrational, and (4k−1)/(8k−1) < f_b < 1/2;
 > - (d) for b = 8, 16, 24, 32 the first decimals of f_b are 0.464968565494…, 0.475589812657…, 0.482105219752…, 0.485989080229….
 
 For b = 8, x = 8 1 8 1 8 1 8 1 8⁸ 1 8 1 8 1 8 1 8 1⁸ 8 1 … and 𝒟(x) = 1⁸ 8 1⁸ 8 1⁸ 8 1⁸ 8 1⁸ 8⁸ …. In the notation of [CH2, §2.1], x = ℰ((b1)^ω) and 𝒟(x) = ℰ((1b)^ω).
@@ -93,6 +93,8 @@ and r(t) = r(σ(t))/ℓ for the small letters t. We claim that (Mr)(t) ≤ ℓ·
 - *D, H, E, F:* the entries of σ(t) are half of one kind and half of another. The sums are 4k(8k+3), 4k(8k+3), 4k(8k+6), 4k(8k+4), that is 4k·r(t) < ℓ·r(t).
 - *A, J:* r(a) = 1/ℓ, r(b) = r(e)/ℓ = 8k/ℓ², r(c) = 3/ℓ, r(d) = r(a)/ℓ = 1/ℓ². As 8k+1 = 2ℓ, the sum of the four is 4/ℓ + 2/ℓ = 6/ℓ. So (Mr)(t) = 12k/ℓ < 3 < ℓ.
 - *B, I:* r(e), r(g), r(i), r(k) are 1/ℓ times 8k, 8k+3, 8k+6, 8k+4. Further r(f) = r(d)/ℓ = 1/ℓ³, r(l) = r(f)/ℓ = 1/ℓ⁴, r(j) = r(c)/ℓ² = 3/ℓ³ and r(h) = r(b)/ℓ² = 8k/ℓ⁴. The sum of the eight is (32k+13)/ℓ + 4/ℓ³ + (8k+1)/ℓ⁴ = 8 + 9/ℓ + 6/ℓ³. As k/ℓ < 1/4 and ℓ > 4, (Mr)(t) < 8k + 9/4 + 1/8 < 12k + 3/2 = 3ℓ. ∎
+
+*Lower bound and irrationality.* M is primitive, so Mg = λg for some column vector g with positive entries. As σ(C) = (CACACACA)^k, row C of this equation reads λg(C) = 4k·g(C) + 4k·g(A). Hence λ > 4k, and by (1) f_b > (4k−1)/(8k−1). Together with the upper bound, 4k < λ < 4k + ½, so λ is not an integer. But λ is a root of the characteristic polynomial of M, which has integer coefficients and leading coefficient 1, and a rational root of such a polynomial is an integer. So λ is irrational, and by (1) f_b is irrational too.
 
 **(d)** For a positive vector q the largest eigenvalue λ lies between the least and the greatest of the quotients (Mq)(t)/q(t). The program takes the integer vector q = M⁴⁰⁰(1,…,1)ᵀ and computes the quotients as exact fractions. For b = 8 this gives 4.254779958463… for λ; then use (1). ∎
 
