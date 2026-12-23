@@ -1,0 +1,8 @@
+A. group of order 8, not commutative: True; 64 positions; (first digit, product) exactly uniform: True ; the step depends on the height only: True
+B. one word per height, for three starts: True ; reset at each carry: True ; lengths [17, 66, 258]
+   runs of at least two letters 1 give back the heights: True
+   words of length n in a text of 5518 letters: at most 4.70 n for the tested n (bound 32 n)
+C. the action of an expansion is a section of the action: failures 0
+   words of length at most 13 after 9 lifts that are not smooth: 0
+D. first level moved by h, t, k, (k,1), ((k,1),1): 2 3 4 5 6
+E. cyclic words of length 12: failures of the maximal inequality and of the threshold: 0 (1639 words with mean zero)
