@@ -1,0 +1,10 @@
+1. certificate
+   rows 1488 ; objects 41951 ; smallest price minus weighted sum: 0 (6, 282) and 0 (5, 216)
+2. comparison of the levels k and k+1
+   subadditive, edge weights <= 0, largest cost of one split end 16 ; 282 + 4*16 = 346
+3. closed words of K, one expansion: 10688 ; with a full column 5798 ; with a weak edge 7337 ; equality in the certificate 202
+4. windows of smooth words that contain all columns of k digits, from every start column
+   k = 1: at most 1 letters
+   k = 2: at most 7 letters
+   k = 3: at most 19 letters
+   k = 4: at most 59 letters

@@ -1,0 +1,5 @@
+1. integers d with 1.499975^p <= d <= 1.500025^p
+   p <= 20: [(15, 438), (16, 657), (17, 985), (18, 1478), (19, 2217), (20, 3325)]
+2. control: the word over {2,4} that starts with 2 and equals its own run-length word
+   first letters 2244222244442244 ; |P(n) - 3n| <= 4 for n < 400001 ; (D.2) holds with p = 1, d = 3, h = 2 for n < 14816
+   radius 11 ; D(3n+r) is a function of D(n) and r for n < 4933 ; values of D: 59
