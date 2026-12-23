@@ -2,11 +2,13 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** Let p(n) be the number of smooth words of length n over {1,2}, and ρ = log 3/log(3/2) = 2.7095…. Dekking conjectured that p(n) has exact order n^ρ. Repeated run-length expansion of a letter gives two permutations A and B of the 2ⁿ strings of n starting letters. Let κ_n be the spectral gap of the simple random walk by A, A⁻¹, B, B⁻¹ on the functions that change sign with the last starting letter. We prove: if the average of κ₁, …, κ_N is at least 1/14000 for N → ∞ (lower limit), then two things follow. First, for fair starting letters the imbalance between 2s and 1s after n expansions is exponentially small compared with the mean length. Second, an inverse moment of the lengths is bounded, and p(n) = Θ(n^ρ). **The hypothesis is not proved,** and no positive lower bound for the average of the κ_n is known to us. The theorem concerns fair choices of the starting letters and the set of all smooth words. For the Kolakoski sequence K itself we get only the trivial consequence that K has at most p(n) factors of length n. Nothing follows for Dekking's conjecture that every smooth word occurs in K, or for the density of 2s in K. The proof is computer-assisted: it uses a finite table over 2²⁴ strings, checked in exact integers by two programs, and two entropy constants that one of them encloses with directed rounding; and for the second conclusion also a published computer-assisted balance bound.
+*Version 2 (23 December 2026). New: Section 8, on what follows if only the sum of the gaps diverges. The old Sections 8 and 9 are now 9 and 10. Theorem 1 and its proof are unchanged. See `CHANGELOG.md`.*
 
-**Status.** Proved, with the inputs named in §1.4; computer-assisted. One blind referee checked the proof and rebuilt the computation with a separate program, on an earlier write-up. A second blind referee then read the present text line by line, including the new passages, rebuilt every proof, ran both check scripts and recomputed the table with a third program. This reading found no gap and asked for small repairs, which are applied. The passages that were not in the earlier write-up are listed at the end of §1.4. `check.sh` reruns both programs at the full depth 23.
+**Abstract.** Let p(n) be the number of smooth words of length n over {1,2}, and ρ = log 3/log(3/2) = 2.7095…. Dekking conjectured that p(n) has exact order n^ρ. Repeated run-length expansion of a letter gives two permutations A and B of the 2ⁿ strings of n starting letters. Let κ_n be the spectral gap of the simple random walk by A, A⁻¹, B, B⁻¹ on the functions that change sign with the last starting letter. We prove: if the average of κ₁, …, κ_N is at least 1/14000 for N → ∞ (lower limit), then two things follow. First, for fair starting letters the imbalance between 2s and 1s after n expansions is exponentially small compared with the mean length. Second, an inverse moment of the lengths is bounded, and p(n) = Θ(n^ρ). **The hypothesis is not proved,** and no positive lower bound for the average of the κ_n is known to us. The theorem concerns fair choices of the starting letters and the set of all smooth words. For the Kolakoski sequence K itself we get only the trivial consequence that K has at most p(n) factors of length n. Nothing follows for Dekking's conjecture that every smooth word occurs in K, or for the density of 2s in K. The proof is computer-assisted: it uses a finite table over 2²⁴ strings, checked in exact integers by two programs, and two entropy constants that one of them encloses with directed rounding; and for the second conclusion also a published computer-assisted balance bound. A new section shows by hand: if only Σκ_n = ∞, then some right-infinite smooth sequence has equally many 1s and 2s in infinitely many of its beginnings. That the sum diverges is open too, and this sequence need not be K.
 
-**Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent AI referee.
+**Status.** Proved, with the inputs named in §1.4; computer-assisted. One blind referee checked the proof and rebuilt the computation with a separate program, on an earlier write-up. A second blind referee then read the text of version 1 line by line, including the new passages, rebuilt every proof, ran both check scripts and recomputed the table with a third program. This reading found no gap and asked for small repairs, which are applied. The passages that were not in the earlier write-up are listed at the end of §1.4. `check.sh` reruns both programs at the full depth 23. Section 8 is new in version 2 and is proved by hand. It was read by the author and by two AI readers, who worked independently of each other but were not blind. A further blind AI referee then read the whole section line by line, rebuilt every proof, compared the cited statements of our own notes with their sources, tested the counting steps with a separate program and ran `check.sh`. No gap was found, and the repairs are entered. This referee did not open [At] or [De] and did not repeat the computation of [FL].
+
+**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs were checked by AI referees, as described under Status.
 
 ---
 
@@ -80,6 +82,7 @@ For part 2 it is enough that the lower limit in (Gap) is larger than 6.467·10�
 - *Seed 2 with fair colours:* §5. **[Change of law]** from U_n, at a cost of a factor 2.
 - *Fair pads:* the moment E X_k^{−D}. We pass to it by a coupling (Lemma 8), **[change of law]**, and from it to the count p(n) by the exact identity (1.3).
 - *Worst case:* the balance bound (5.2) holds for every key, and its consequence for η_n for every key with seed 2.
+- *Section 8:* counting measure on the strings of colours, for κ_n, ψ_n and h_n. The theorem itself contains no probability. Only the comparison in §8.3 uses laws of sites, and they are named there.
 
 Nothing is said about a site, a cut or an ancestor in K.
 
@@ -387,6 +390,7 @@ This proves Theorem 1.
 | `code/certificate.py` | the finite conditions on the certificate in exact fractions: end points and weights of the paths, resistances, shares against caps, mass |
 | `code/closing.py` | Lemmas 4, 5, 7, 9 and the final inequalities, in exact fractions with rational bounds for roots and logarithms |
 | `code/small_cases.py` | tests of the identities on small cases; no proof depends on it |
+| `code/divergent_sum.py` | tests of the counting steps of Section 8 for n ≤ 10, in exact integers; no proof depends on it |
 
 `words.cpp` was written by the referee, independently of `table.cpp`. The two programs share only the certificate. All 160 caps, all 128 ratios and M ≤ 2.32 hold in both. The smallest slack is 5·10⁻⁷. This is only the rounding slack of the certificate. The enclosures are
 
@@ -465,20 +469,97 @@ A lower bound w_J(2v) ≥ c > 0 for all J and all colours says that the shortest
 
 For 13 ≤ n ≤ 23 the computed values lie between 0.0940 and 0.0958; the last one is 0.0951. This is more than 1300 times the number needed in (Gap). **These numbers prove nothing about the limit.** (Gap) concerns n → ∞, and no finite list of values can decide it. The values come from an iteration in floating point, which estimates the gap from above, so they are not lower bounds. For n ≤ 17 the lower bound κ_n ≥ 0.094 is certified in exact integers in [GS, §5.0, (E3)]. For the loss, κ_n/δ_n is between 1.84 and 2.56 for 5 ≤ n ≤ 9 when J is an odd number from 3 to n, and it is 1.73 for J = n = 14. So the constant 30.15 of Lemma 5 is far from optimal. (`code/gaps.cpp`)
 
-## 8. What is not proved
+## 8. If only the sum of the gaps diverges
 
-- **The hypothesis.** We have no positive lower bound for the average of κ_n, and not even a proof that κ_n does not tend to 0.
+(Gap) asks for a numerical threshold. Here the same numbers κ_n are used without one: it is enough that their sum diverges. The conclusion is much weaker and concerns one sequence.
+
+### 8.1 The statement
+
+X is the set of two-sided sequences over {1,2} all of whose finite factors are smooth [DZ, §0.1], and X⁺ is the set of the right halves x₀x₁x₂… of its elements. We call the elements of X⁺ *right-infinite smooth sequences*. Such a sequence may begin inside a run, and the same holds in every row above it. Let z_N(x) be the number of 2s minus the number of 1s among the first N letters of x. For a string v of n colours let v\* be v with the last colour changed. Let ψ_n be the share of the strings v (each counted once) for which some smooth word w, crossed letter by letter, leads from v to v\*.
+
+**Theorem 12.** *Suppose that no x ∈ X⁺ has z_N(x) = 0 for infinitely many N. Then there is n₀ such that for all N > n₀*
+
+2^{−n₀}·∏_{n=n₀}^{N−1}(1 + κ_n) ≤ (1 − ψ_N)/2.  (8.1)
+
+*So ∏_{n≥n₀}(1 + κ_n) ≤ 2^{n₀−1}, Σκ_n < ∞, and ψ_N ≤ 1 − 2^{1−n₀} for all N > n₀.*
+
+**Corollary 13.** *If Σκ_n = ∞, then some right-infinite smooth sequence has equally many 1s and 2s in infinitely many of its beginnings.* It is enough that κ_n ≥ c/n for some c > 0 and all large n, or that limsup κ_n > 0, or that limsup N⁻¹Σ_{n≤N}κ_n > 0. The same conclusion holds if limsup ψ_n = 1.
+
+**Corollary 14.** *For each n join every string v of n colours to v\* by a path with steps A^{±1}, B^{±1}, and let m_n be the largest number of these paths through one edge (v,c), which joins v to g_c(v). If Σ1/m_n = ∞, the conclusion of Corollary 13 holds. In particular it holds if v ↦ v\* is a product of ℓ_n factors A^{±1}, B^{±1} and Σ1/ℓ_n = ∞.*
+
+**None of these hypotheses is proved.** That Σκ_n = ∞ is open. The only lower bounds for κ_n that we can prove for all n are exponentially small: κ₁ = 2 and κ_{n+1} ≥ κ_n/4, so κ_n ≥ 2·4^{1−n} (§8.3). The values of §7, near 0.095 for 13 ≤ n ≤ 23, prove nothing about the sum. As n₀ is not known, finitely many values give no contradiction either.
+
+**Nothing follows for K.** The sequence in Corollary 13 is not constructed, it need not be K, and nothing is said about the density of its 2s. The proof cannot be run inside the set of sequences whose factors all occur in K. It needs a set that is closed under the exchange of 1 and 2, as X⁺ is, and for K this closure is equivalent to Dekking's conjecture that every smooth word occurs in K [De].
+
+### 8.2 The proof
+
+Suppose that no x ∈ X⁺ has z_N(x) = 0 for infinitely many N. For a string v = v₁⋯v_n and x ∈ X⁺ let E_v(x) = R_{v_n}(⋯R_{v₁}(x)⋯). Expanding the two-sided sequence, with a run that starts at place 0, shows E_v(x) ∈ X⁺ [DZ, Lemma 0.1]. As in Lemma 1, for a word w = w₁⋯w_l
+
+E_v(wx) = E_v(w)·E_{g_w(v)}(x), g_w = g_{w_l}∘⋯∘g_{w₁}.  (8.2)
+
+E_{v\*}(x) is E_v(x) with 1 and 2 exchanged. By (1.1) the map v ↦ v\* commutes with A and B.
+
+**Lemma 15 (signs).** *Every x ∈ X⁺ has a sign: z_N(x) → +∞ or z_N(x) → −∞. Removing or adding finitely many letters at the beginning does not change it, as long as we stay in X⁺. Exchanging 1 and 2 reverses it.*
+
+*Proof.* If |z_N(x)| does not tend to ∞, some value is taken for infinitely many N. Remove the letters up to the first such N. The rest is in X⁺ and has z = 0 infinitely often, which is excluded. Since z_N changes by ±1, the sign is constant from some place on. The other claims are clear. ∎
+
+Let 𝒫_n be the set of the strings v of n colours such that E_v(x) has the sign + for *every* x ∈ X⁺, let ℳ_n be the same set for the sign −, and 𝒰_n the set of the other strings. Then ℳ_n = {v\* : v ∈ 𝒫_n}.
+
+**Lemma 16 (start).** *𝒫_{n₀} is not empty for some n₀.*
+
+*Proof.* X⁺ is compact. It is the union of the closed sets {x : z_N(x) ≥ −k for all N} and {x : z_N(x) ≤ k for all N}, k ≥ 0, by Lemma 15. By Baire's theorem one of them contains all x ∈ X⁺ that begin with a certain smooth word u. Exchange 1 and 2 if necessary; then all these x have the sign +. By Lemma 15 every sequence in X⁺ that contains u anywhere has the sign +. By [DZ, Corollary 0.4(b)] every smooth word lies in an expansion of the letter 2, so u is a factor of W_m(2v) for some m and v. By (2.1) this is W_{m+1}(12v). Put n₀ = m+1 and v′ = 2v. For every x ∈ X⁺ the sequence E_{v′}(x) begins with W_{n₀}(1v′) or W_{n₀}(2v′), and by (2.1) the first is a beginning of the second. So E_{v′}(x) contains u, and v′ ∈ 𝒫_{n₀}. ∎
+
+**Lemma 17.** *(a) No smooth word leads from 𝒫_n to ℳ_n or from ℳ_n to 𝒫_n. In particular A^{±1} and B^{±1} do not. (b) If v ∈ 𝒫_n or g_c(v) ∈ 𝒫_n, then cv ∈ 𝒫_{n+1}; the same holds for ℳ.*
+
+*Proof.* (a) Let w be smooth. It occurs in an element of X [DZ, §0.1], so there is x with wx ∈ X⁺ and x ∈ X⁺. By (8.2) and Lemma 15, E_v(wx) and E_{g_w(v)}(x) have the same sign. (b) E_{cv}(x) = E_v(R_c(x)), and R_c(x) = cx′ with x′ ∈ X⁺. So the sign is that of E_v(cx′), and by (8.2) also that of E_{g_c(v)}(x′). ∎
+
+*End of the proof.* Let ∂_n = |A𝒫_n∖𝒫_n| + |B𝒫_n∖𝒫_n| and h_n = |𝒫_n|/2ⁿ.
+
+*Going up.* By Lemma 17(b), cv ∈ 𝒰_{n+1} only if v and g_c(v) are in 𝒰_n. So |𝒰_{n+1}| ≤ 2|𝒰_n| − |A𝒰_n∖𝒰_n| − |B𝒰_n∖𝒰_n|. Let g be A or B, and 𝒬 = 𝒫_n ∪ ℳ_n the complement of 𝒰_n. Then |g𝒰_n∖𝒰_n| = |g𝒬∖𝒬|, and by Lemma 17(a) and the symmetry v ↦ v\* this is 2|g𝒫_n∖𝒫_n|. Hence
+
+|𝒰_{n+1}| ≤ 2|𝒰_n| − 2∂_n.  (8.3)
+
+*The gap.* Let f be 1 on 𝒫_n, −1 on ℳ_n and 0 on 𝒰_n. It is odd. By Lemma 17(a), (f(v) − f(gv))² is 1 if exactly one of v, gv lies in 𝒬, and 0 otherwise. The value 1 occurs for 2|g𝒬∖𝒬| = 4|g𝒫_n∖𝒫_n| strings. So P(f) = 4∂_n, while Σf² = 2|𝒫_n|, and the definition of κ_n gives
+
+∂_n ≥ 2κ_n·|𝒫_n|.  (8.4)
+
+*Together.* |𝒰_n|/2ⁿ = 1 − 2h_n. So (8.3) and (8.4) give 1 − 2h_{n+1} ≤ 1 − 2h_n − 2κ_nh_n, that is, **h_{n+1} ≥ (1 + κ_n)·h_n**. As h_{n₀} ≥ 2^{−n₀}, the left side of (8.1) is at most h_N. By Lemma 17(a) no string of 𝒫_N ∪ ℳ_N is counted in ψ_N, so 2h_N ≤ 1 − ψ_N. This is (8.1). The left side of (8.1) is therefore at most ½, which gives the other claims. ∎
+
+Corollary 13 follows, since each of its hypotheses contradicts the last line of Theorem 12.
+
+*Proof of Corollary 14.* For v ∈ 𝒫_n the path to v\* ∈ ℳ_n leaves 𝒫_n through one of the 2∂_n edges (v,c) with exactly one end in 𝒫_n. So |𝒫_n| ≤ 2∂_nm_n, and (8.3) gives h_{n+1} ≥ (1 + 1/(4m_n))·h_n. Now argue as before. If one product of ℓ_n factors is used for all v, then at each step the paths are at different strings, so each edge is used at most ℓ_n times. ∎
+
+*The unknown level.* If one smooth word, crossed letter by letter, visits all strings of n colours, then it leads from v to v\* or from v\* to v for each v, so 𝒫_n is empty. There is such a word of 600 683 645 letters for n = 24 [FL, §6.6 and §10], computer-assisted, and a nonempty 𝒫_n makes all later ones nonempty by Lemma 17(b). So n₀ ≥ 25. The theorem does not use this.
+
+### 8.3 Comparison
+
+**The exponential lower bound.** Let u be odd on strings of n+1 colours, u₁(v) = u(1v) and u₂(v) = u(2v). By (1.2), P(u) is the sum of the squared norms of u₁ − u₂∘A, u₂ − u₁∘B, u₁ − u₂∘A² and u₂ − u₁∘B². Now u₁ − u₁∘A = (u₁ − u₂∘A²) − (u₁ − u₂∘A)∘A, and u₁∘B − u₁∘B² = (u₂ − u₁∘B²) − (u₂ − u₁∘B); similarly for u₂. With (s+t)² ≤ 2s² + 2t² this gives P(u₁) + P(u₂) ≤ 4P(u), so κ_{n+1} ≥ κ_n/4.
+
+**(Gap) gives more.** Under (Gap) the sum diverges, so Corollary 13 applies. But then Theorem 1 gives density 1/2 for almost every sequence under Dekking's law, because s_n is the mean of |d_n|/L_n over the tile of height n around a typical site [DL, Lemma 2.1(a)], and it tends to 0. (The frequency of the 2s exists almost surely by the ergodic theorem, and the tiles grow on both sides of the site.) **[Law: a typical site under Dekking's law.]** From a positive average of the κ_n below the threshold we had only the statement on amenability in §3.3.
+
+**Other ways to the same conclusion.** Σκ_n = ∞ is weaker than the other conditions on the κ_n that we use, but it is not the only way to a sequence as in Corollary 13. A balanced ergodic law gives one too. The following is a case of Atkinson's theorem on recurrence [At].
+
+**Lemma 18.** *Let λ be an ergodic shift-invariant probability on X with λ{x₀ = 2} = 1/2. Then λ-almost every x has a shift whose right half has z_N = 0 for infinitely many N.* **[Law: λ, seen from site 0.]**
+
+*Proof.* Otherwise, by ergodicity, |z_N| → ∞ almost surely, and with one sign, say +. Let F be the event that z_M ≥ 1 for all M ≥ 1. The minimum min_{M≥N} z_M grows by 1 from N to N+1 if the sequence shifted by N is in F, and it stays constant otherwise. It tends to ∞, so λ(F) > 0, and by the ergodic theorem it grows like λ(F)·N. But it is at most z_N = o(N), a contradiction. ∎
+
+So the conclusion of Corollary 13 also holds if Dekking's law is ergodic, or if a set of positive mass of its ergodic components is invariant under the exchange of 1 and 2. Both are open [DL].
+
+## 9. What is not proved
+
+- **The hypothesis.** We have no positive lower bound for the average of κ_n, and not even a proof that κ_n does not tend to 0, or that Σκ_n = ∞.
 - **The upper bound for p(n).** The order n^ρ stays a conjecture.
 - **A converse.** We do not know whether part 1 or part 2 implies anything about κ_n.
-- **Any unconditional statement on K itself.** The theorem does not say that every smooth word occurs in K (Dekking's conjecture), and it does not say that the 2s in K have density 1/2 (Keane's question). We cannot derive either of them from (Gap). The colours are fair or free here, and p(n) counts all smooth words.
+- **Any unconditional statement on K itself.** The theorem does not say that every smooth word occurs in K (Dekking's conjecture), and it does not say that the 2s in K have density 1/2 (Keane's question). We cannot derive either of them from (Gap). The colours are fair or free here, and p(n) counts all smooth words. Section 8 speaks of some sequence in the set of all smooth sequences, not of K.
 
-## 9. Credits and earlier work
+## 10. Credits and earlier work
 
 "We did not find" refers to our own notes, a bibliography of the Kolakoski literature and a few short web searches. No database of mathematical reviews was searched.
 
 - **The order of p(n).** The conjecture is due to Dekking, and in general to Sing; see [CH, §1.2.4 and Conjecture 1.19]. The lower bound and the tree of records are from [CH], who extend work of Weakley [W]. That the critical inverse moment decides the order of p(n) is from our note [OA, Theorem 4]; §5.5 gives a short proof of the direction that we need. The idea of using negative powers of the lengths is also in Correia's preprint [Co]. Other sufficient conditions for the order n^ρ are known: Weakley's conjecture on the lengths of bispecial words [CH, Theorem 1.23 and Conjecture 1.24], and sufficiently fast convergence of the letter frequencies to 1/2, uniformly in all smooth words [CH, Theorem 1.35(iii)], [Co, Theorem 2]. None of them is known to hold. We do not know how they are related to (Gap).
 - **The gaps κ_n** and the group generated by A and B are studied in [GS].
 - **Tools.** The comparison of energies by weighted paths is a standard method; see Diaconis and Saloff-Coste [DS]. Kesten's theorem, the entropy inequality in step (d) of Lemma 6, and the bound of the Hellinger distance by relative entropy are classical. So are changes of measure for random walks, which prove Proposition 10.
+- **Section 8.** Baire's theorem and the easy direction of Cheeger's inequality are standard tools, and Lemma 18 is a case of a theorem of Atkinson. We found the statement of Theorem 12 nowhere in our notes; the literature was not searched for it.
 - **New here, as far as we found:** the passage from an average of the κ_n to the decay of the imbalance and to the order of p(n), the exact form of the two-step loss and its certificate, and Propositions 10 and 11. We did not find a spectral or entropy criterion for the order of p(n).
 
 ## References
@@ -487,10 +568,15 @@ For 13 ≤ n ≤ 23 the computed values lie between 0.0940 and 0.0958; the last 
 - [CO] *Smooth words over {1,2}: when the count and the entropy have exactly the critical order*, [results/entropy/critical-order](../critical-order/NOTE.md). Theorem 2.
 - [CS] *The contact set of the minimal tile-length problem*, [results/returns/contact-set](../../returns/contact-set/NOTE.md).
 - [DB] *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, [results/density/density-bound](../../density/density-bound/NOTE.md), version 1.2. §1, Lemmas 1 and 2, Theorem A, status paragraph.
+- [DL] *The size of windows under Dekking's law on smooth words*, [results/measures/dekking-law](../../measures/dekking-law/NOTE.md), version 1.2. Lemma 2.1(a), §1.
+- [DZ] The note [results/structure/dekking-zero-one](../../structure/dekking-zero-one/NOTE.md), version 6.4. §0.1, Lemma 0.1, Corollary 0.4(b).
+- [FL] *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, [results/structure/free-levels](../../structure/free-levels/NOTE.md), version 1.2. §6.6, §10.
 - [GS] *The Kolakoski run-length decoding group*, [results/structure/group-structure](../../structure/group-structure/NOTE.md). Remark 4.2, §5, in particular §5.0.
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md), version 2. Theorem 4.
+- [At] G. Atkinson, *Recurrence of co-cycles and random walks*, J. London Math. Soc. (2) 13 (1976), 486–488. Not opened; the case that we use is proved in §8.3.
 - [CH] J. Cassaigne, R. Henry, *The complexity of smooth words over binary alphabets*, preprint, arXiv:2603.10733v6. Theorem 1.31, Corollary 1.38, Conjecture 1.19, §3.
 - [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
+- [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125. The chapter was not opened. The equivalence is on p. 7 of the report with the same title, Report 95-100, Delft University of Technology, 1995; see also the paragraph on prior art of our note [results/structure/self-reader-barrier](../../structure/self-reader-barrier/NOTE.md).
 - [DS] P. Diaconis, L. Saloff-Coste, *Comparison theorems for reversible Markov chains*, Ann. Appl. Probab. 3 (1993), 696–730.
 - [K] H. Kesten, *Symmetric random walks on groups*, Trans. Amer. Math. Soc. 92 (1959), 336–354.
 - [K2] H. Kesten, *Full Banach mean values on countable groups*, Math. Scand. 7 (1959), 146–156.

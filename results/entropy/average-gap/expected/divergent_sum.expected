@@ -1,0 +1,4 @@
+(8.2) for n <= 7 and the symmetry v -> v* for n <= 10: ok
+(8.3), with equality for the forced sets, and P(f) = 4*boundary: ok for 320 sets, 2 <= n <= 9
+P(u_1) + P(u_2) <= 4 P(u) for random odd u, n <= 9: ok
+psi_n = 1 for n <= 10, by factors of K among its first 151 letters: ok
