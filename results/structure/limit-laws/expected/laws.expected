@@ -1,9 +1,12 @@
 1. words at run starts of rows and prefixes: True
-2. by hand: prefixes 0.4000000, rows 1/9, period 2 0.625000
-2. computer: prefixes 0.3333667, rows 1/20000, period 2 0.600012
-2. log 1.499975/log 1.5 = 0.9999589, log 1.42/log 1.5 = 0.86483
+2. 18 smooth words of six run lengths; totals of one letter: [4, 5]
+2. by hand: prefixes 0.3571429, rows 1/27, period 2 0.608696, R(u) 0.696750
+2. computer: prefixes 0.3333667, rows 1/20000, period 2 0.600012, R(u) 0.500250
+2. by hand 1-1/b = 5/14, period 2 14/23, R(13/14) = 42979/61685
+2. log 1.499975/log 1.5 = 0.9999589, log(13/9)/log 1.5 = 0.90692, log(13/9)/log(14/9) = 0.83227
 3. word 2: h = 6, 9, 12: 0.5000 0.5000 0.5000; mass under Dekking's measure 1/2
 3. word 11: h = 6, 9, 12: 0.1667 0.1667 0.1667; mass under Dekking's measure 1/6
 3. word 1212: h = 6, 9, 12: 0.0343 0.0491 0.0536; mass under Dekking's measure 1/18
 4. radius 1, 6 windows: rows agree up to k = 5: True; first positive power 2; largest eigenvalue 3.000000
 4. radius 2, 14 windows: rows agree up to k = 4: True; first positive power 3; largest eigenvalue 3.000000
+5. Theorem 10 holds in 20000 random models with u = 13/14; largest quotient 0.629, bound 0.697

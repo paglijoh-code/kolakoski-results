@@ -1,0 +1,4 @@
+1. (2.2), (3.1) and n-starts: exact in 7429 cases, 5345 with free and locked steps
+2. 1/2^l from 3^n/2^l and 1, and 1/3^n from 2^n/3^n and 1: n <= 40
+3. d = 3, towers (height, sum): [(32, 12), (64, 20)]; masses of the pieces: 0.33332 0.33332 0.33335
+4. one letter at the centre fixes the expansion of the common block: True

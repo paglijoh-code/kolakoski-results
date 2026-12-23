@@ -41,11 +41,14 @@ for l in (1, 2, 3, 4):
         ok &= r == Counter(tuple(K[s:s+l]) for s in range(lo2, hi2))
 print("1. words at run starts of rows and prefixes:", ok)
 
-# 2. Constants of Theorem 1
-for name, lo, hi in (("by hand", F(4, 3), F(5, 3)), ("computer", F(1499925, 10**6), F(1500075, 10**6))):
-    print("2. %s: prefixes %.7f, rows %s, period 2 %.6f" % (name, 1-1/hi, (hi-lo)/(hi+lo), (1-1/hi)/(1-hi**-2)))
-
-print("2. log 1.499975/log 1.5 = %.7f, log 1.42/log 1.5 = %.5f" % (log(1.499975)/log(1.5), log(1.42)/log(1.5)))
+# 2. The letter band (1.4) and the constants
+six = [r for r in product((1, 2), repeat=6) if smooth(r)]
+print("2. %d smooth words of six run lengths; totals of one letter: %s" % (len(six), sorted({sum(r[k::2]) for r in six for k in (0, 1)})))
+R = lambda u: u**-2-1+1/(1+u*u)
+for name, lo, hi in (("by hand", F(13, 9), F(14, 9)), ("computer", F(1499925, 10**6), F(1500075, 10**6))):
+    print("2. %s: prefixes %.7f, rows %s, period 2 %.6f, R(u) %.6f" % (name, 1-1/hi, (hi-lo)/(hi+lo), (1-1/hi)/(1-hi**-2), R(lo/hi)))
+print("2. by hand 1-1/b = %s, period 2 %s, R(13/14) = %s" % (1-F(9, 14), F(5, 14)/(1-F(81, 196)), R(F(13, 14))))
+print("2. log 1.499975/log 1.5 = %.7f, log(13/9)/log 1.5 = %.5f, log(13/9)/log(14/9) = %.5f" % (log(1.499975)/log(1.5), log(13/9)/log(1.5), log(13/9)/log(14/9)))
 
 # 3. Formula (3.2): (2/3)^h * sum over the 2^(h+1) tiles of 2^(-h-1) * (number of occurrences)
 for u, val in (((2,), F(1, 2)), ((1, 1), F(1, 6)), ((1, 2, 1, 2), F(1, 18))):
@@ -84,3 +87,21 @@ for r, kk in ((1, 5), (2, 4)):
     for _ in range(200):
         v = [sum(v[i]*T[i][j] for i in range(len(W))) for j in range(len(W))]; s = sum(v); v = [x/s for x in v]
     print("4. radius %d, %d windows: rows agree up to k = %d: %s; first positive power %d; largest eigenvalue %.6f" % (r, len(W), kk, ok, pos, s))
+
+# 5. Theorem 10 on models of (6.1). Laws are labels on a cycle x_0 -> x_1 -> ... of the map T, of type S (fixed by C) or N (not
+#    fixed), two S never adjacent. A label of type N may have a twin Cx of mass t with the same image. By (6.1) the twin
+#    then has preimages of masses at least u*t, u^2*t, ...; we take these numbers, with laws of type N.
+from random import Random
+rng = Random(5); u = 13/14; best = 0; models = tries = 0
+while models < 20000:
+    tries += 1
+    n = rng.randint(1, 5); ty = [rng.choice("SN") for _ in range(n)]
+    if any(ty[k] == ty[(k+1) % n] == "S" for k in range(n)): continue
+    a = [rng.uniform(.85, 1.15) for _ in range(n)]
+    t = [rng.uniform(0, .3)*rng.randint(0, 1) if x == "N" else 0 for x in ty]
+    if not all(u*a[k] <= a[k-1]+t[k-1] <= a[k]/u for k in range(n)): continue     # (6.1); k-1 = -1 is the last label
+    models += 1
+    same = sum(x*x for x in a)+sum(x*x for x in t)/(1-u*u)
+    refl = sum(x*x for x, y in zip(a, ty) if y == "S")+2*sum(x*y for x, y in zip(a, t))
+    assert refl <= R(u)*same; best = max(best, refl/same)
+print("5. Theorem 10 holds in %d random models with u = 13/14; largest quotient %.3f, bound %.3f" % (models, best, R(u)))
