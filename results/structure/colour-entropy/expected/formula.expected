@@ -1,0 +1,8 @@
+1. e_m for m <= 12: 2.0000 0.0000 0.3333 0.6111 0.4308 0.3611 0.2968 0.2217 0.1379 0.1437 0.1176 0.0890 0.0737
+   largest ratio R_n of the two sides at a cut, below its bound: True  R_12 = 3.788
+   mass of a waiting letter against its sibling, (9.5): True  largest used share 0.668
+   difference of the two biases, (9.4): largest used share 0.333
+2. nested means on 60 expansions of a 2, height 13: the energies of the levels add up to 1 - M^2 and obey (9.6): True  largest used share 0.769
+   U = F + G and (7.4), depth 5: True  equality for the weights, and 32 strings for s = 0: True  A_k/(10^s Z_k) <= 1.000
+3. kernel Q_k on mixtures of closed words: largest error in (7.6) below 1e-12: True  U does not decrease: True
+4. stationary law on mixtures of 5 labels: largest error in (7.6) and (7.7) below 1e-12: True  Delta_1..Delta_5 = 0.00322 0.00644 0.00650 0.00325 0.00000
