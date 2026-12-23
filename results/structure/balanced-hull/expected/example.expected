@@ -1,0 +1,9 @@
+Claims 1 and 2: n <= 6, all letters
+n = 1: (a), (c), (e) for all letters; radius seen 6 to 6, bound 2
+n = 2: (a), (c), (e) for all letters; radius seen 16 to 16, bound 5
+n = 3: (a), (c), (e) for all letters; radius seen 45 to 46, bound 14
+n = 4: (a), (c), (e) for all letters
+J = 0: least periods [2] and [4]
+J = 1: least periods [4, 6] and [8, 12]
+J = 2: least periods [8, 12, 18] and [32, 48, 72]
+J = 3: least periods [16, 24, 36, 54] and [64, 96, 144, 216]
