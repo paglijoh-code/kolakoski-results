@@ -125,7 +125,7 @@ and r(t) = r(σ(t))/ℓ for the small letters t. We claim that (Mr)(t) ≤ ℓ·
 
 - **Nothing about {1,2}.** All conjectures above are untouched for the alphabet {1,2}, and so is Keane's question whether 2 has density 1/2 in the Kolakoski sequence. The example matters there as a test. Over {1,8} the same local rules hold as over {1,2}: runs alternate, one letter is odd and one is even, and exchange of letters and reversal respect the derivative. So a proof that long smooth words over {1,2} are balanced must use a property of {1,2} that {1,8} lacks.
 - **Nothing about the Kolakoski sequences over {1,8k},** the two sequences with 𝒟(κ) = κ; x is not one of them. We do not know their frequencies, nor whether they contain all smooth words, as Sing conjectured for mixed alphabets [S]. If one does, it is not uniformly recurrent and has no uniform letter frequencies, by Theorem 2.
-- **Other mixed alphabets are open,** among them {1,b} for even b not divisible by 8. We know no such table for {1,4}, and none for {1,2}.
+- **Other mixed alphabets are open,** among them {1,b} for even b not divisible by 8. We know no such table for {1,4}, and none for {1,2}. A table in which every run of length b returns to its column exists only if 8 divides b ([relatives/two-adic](../two-adic/NOTE.md)); other tables are not excluded.
 
 ## 5. Prior work
 
