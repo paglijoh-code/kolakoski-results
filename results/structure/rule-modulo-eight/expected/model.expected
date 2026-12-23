@@ -1,0 +1,18 @@
+Proposition 6, depth 8
+   omega and D of h, a, u, v as in the proof: True;  u^2 = 1: True
+   all drawn elements in the group on 8 bits (order 2^47): True  and with the stated omega and D: True
+   control, one exchange of two strings is in the group: False
+   d(h, h^-1) = -2
+   P: log2 of the order 12
+   T: log2 of the order 11
+   U: log2 of the order 8
+   V: log2 of the order 12
+   sections of P: U after 0, V after 1: True
+   sections of U: T after 0, aTa^-1 after 1: True
+   sections of V: P after 0, sPs after 1: True
+   sections of T: P after 0, P after 1: True
+   free levels along all columns below P as in the chain of types: True
+   free levels along all columns below U as in the chain of types: True
+   free levels along all columns below V as in the chain of types: True
+   free levels along all columns below T as in the chain of types: True
+   masses: balanced 2/5, p = a = g = 1/5; beta_2 = 3/10, beta_3 = 9/20, lower bound for beta_3 at tau = 0: 9/20

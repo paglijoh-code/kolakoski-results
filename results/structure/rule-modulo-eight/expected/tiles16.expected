@@ -1,0 +1,4 @@
+height 16, letter 2: 65536 tiles, lengths 331 to 1338, least visits 28
+height 16, letter 1: 65536 tiles, lengths 1 to 891, least visits 0
+least whole N for which the three inequalities hold: 17; X, Y = (142, -65); for N - 1: (114, -70)
+each residue of the right parity has mass at least 1/17

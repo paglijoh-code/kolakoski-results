@@ -1,0 +1,4 @@
+height 12, letter 2: 4096 tiles, lengths 66 to 263, least visits 2
+height 12, letter 1: 4096 tiles, lengths 1 to 174, least visits 0
+least whole N for which the three inequalities hold: 88; X, Y = (95, -47); for N - 1: (93, -47)
+each residue of the right parity has mass at least 1/88

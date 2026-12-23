@@ -1,0 +1,11 @@
+A. identities for the sections of words of even length: 1364 words, failures 0
+B. periodic sequences of type P: with eigenvalue i 11009, without 13851, failures 0
+C. depth 3: 3751 groups of type A2 with two generators; exact power of 2 in d on the part that keeps the first bit: 2^1: 430, 2^2: 389, 2^3: 321, 16 | d: 2611
+C. depth 4: 2879 groups of type A2 with two generators; exact power of 2 in d on the part that keeps the first bit: 2^2: 242, 2^3: 322, 16 | d: 2315
+C. depth 5: 2895 groups of type A2 with two generators; exact power of 2 in d on the part that keeps the first bit: 2^2: 228, 2^3: 308, 16 | d: 2359
+C. depth 6: 1623 groups of type A2 with two generators; exact power of 2 in d on the part that keeps the first bit: 2^3: 215, 16 | d: 1408
+C. depth 7: 1401 groups of type A2 with two generators; exact power of 2 in d on the part that keeps the first bit: 2^3: 185, 16 | d: 1216
+D. after 2j runs K has -D_j more letters 2 than 1 (j <= 5000): True
+   expansions of a prefix with first letter 1 are prefixes: True
+   least L for the modulus 2^k: 2: 0, 4: 1, 8: 11, 16: 157, 32: 518, 64: 13068
+E. relations of Proposition 5 on ten examples, all with p = 0: failures 0
