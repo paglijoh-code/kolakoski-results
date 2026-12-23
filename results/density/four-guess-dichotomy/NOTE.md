@@ -101,7 +101,7 @@ So h is a lock of μ₁, a contradiction. ∎
 
 The only arithmetic input is that the run lengths 1 and 2 have odd sum. Consequently, **if ξ ≠ Cξ then Dξ is locked (Lemma 1.3), and at least one of D²ξ, D³ξ is locked (Lemma 1.4 applied to Dξ).**
 
-**Lemma 1.5 (symmetric at every level ⇒ ν).** Let ξ be an ergodic invariant smooth law such that D^jξ is complement-invariant for every j ≥ 0. Then ξ = ν. In particular ν is ergodic.
+**Lemma 1.5 (symmetric at every level ⇒ ν).** Let ξ be an ergodic invariant smooth law such that D^jξ is complement-invariant for every j ≥ 0. Then ξ = ν. In particular, if such a law exists, ν is ergodic.
 
 *Proof.* Fix j and put η = D^jξ. C-invariance of η makes its base law invariant under q ↦ 3 − q; since this holds on every event in y, the colour at a run start of η is a fair bit given the entire derived point: P(q | y) = 1/2 almost surely, not merely on average.
 Now fix n and condition ξ on an n-tile start at the origin. Being at an n-start is an event in the first derived point x₁ = Dx, and the Palm law of x₁ restricted to (n−1)-starts is the (n−1)-start Palm law of Dξ. The last phase b_n is the colour of the run start at the origin, fair and independent of x₁, which contains the seed and b₁, …, b_{n−1}. By induction on n (applied to Dξ, D²ξ, …), b₁, …, b_n are independent fair bits independent of the n-th derived point x_n. The seed is x_n(0) under the n-start Palm law of ξ, whose image is D^nξ; it is fair by C-invariance of D^nξ. So every n-key has mass 2^{−n−1} at n-starts. Weighting by length (the site law of the key is the start law times L_n, normalised) gives H_n, with uniform offsets by Lemma 1.1(a). The records determine the law (Lemma 1.1(b)), so ξ = ν. ∎

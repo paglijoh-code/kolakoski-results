@@ -2,7 +2,7 @@
 
 Author: Johnny Paglino
 
-Version v1.1. Date: 2026-12-22.
+Version v1.2. Date: 2026-12-22.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author. The proof was checked by an independent blind AI referee and all computations were rerun.
 
@@ -95,7 +95,7 @@ For a type e and a label f of 18 phase bits (resp. 21 for the unweighted stateme
 
  Σ_f m_e(f)³ V(f) ≤ 3650 · V(e)  (18-bit labels).  (4b)
 
-The constant 5926 is attained: for the double e whose first 18 phase bits, packed least significant first, are 99293, and whose next 21 phase bits are 896, the 18-tile has 2770 positions, 1718 labels occurring once and 526 occurring twice, so Σm³ = 1718 + 8·526 = 5926. (This is reproduced by literal expansion in `code/constants_and_witness.py`.) The constant 3650 is a *pruning constant* of the search, not the extremum: the true supremum of Σm³V/V(e) at 18 bits lies in [3280, 3650] (a double with h = 13 phases has ratio 16403/5 = 3280.6).
+The constant 5926 is attained: for the double e whose first 18 phase bits, packed least significant first, are 99293, and whose next 21 phase bits are 896, the 18-tile has 2770 positions, 1718 labels occurring once and 526 occurring twice, so Σm³ = 1718 + 8·526 = 5926. (This is reproduced by literal expansion in `code/constants_and_witness.py`.) The constant 3650 is a *pruning constant* of the search, not the extremum: the true supremum of Σm³V/V(e) at 18 bits lies in [3609.5, 3650] (a double with h = 14 phases has ratio 25267/7 ≈ 3609.6).
 
 The floor 5 in V is needed: with floor 4 the corresponding statement with 3650 is false (an exploratory run of the same program).
 
@@ -113,7 +113,7 @@ The floor 5 in V is needed: with floor 4 the corresponding statement with 3650 i
 
 Programs: `code/unweighted_search.cpp` (4a), `code/weighted_search.cpp` (4b), and two independent re-checks `code/unweighted_recheck.cpp`, `code/weighted_recheck.cpp`, which share the mathematical argument (c)–(d) but use a different implementation (the weighted re-check builds V by literal expansion and uses no reflection). `code/literal_check.cpp` expands everything literally (no tables, no gap truncation, no reflection) on small cases and compares with the table method. The correctness of (c) and (d) is the part of the verification that rests on a written argument rather than on running code; it should be checked by hand.
 
-Remark (selection effect). In the weighted output at h = 17, 18 the printed maximum 3650.000 is a feature of the pruning at d = 12 (the largest passing coarse node lies exactly at the threshold). For the reported nodes the true maxima over all columns at 18 bits are 2316 (h = 17) and 1727, 1878 (h = 18). The exact weighted constant at 18 bits is unknown; it is ≥ 3280 and ≤ 3650. Replacing 3650 by 3280 would change 9.87 by less than 0.08 bit.
+Remark (selection effect). In the weighted output at h = 17, 18 the printed maximum 3650.000 is a feature of the pruning at d = 12 (the largest passing coarse node lies exactly at the threshold). For the reported nodes the true maxima over all columns at 18 bits are 2316 (h = 17) and 1727, 1878 (h = 18). The exact weighted constant at 18 bits is unknown; it is ≥ 3609.5 and ≤ 3650. Replacing 3650 by 3609.5 would change 9.87 by less than 0.08 bit.
 
 ### 4.2 From Lemma 1 to a bound on path sums
 
