@@ -1,0 +1,15 @@
+truncated system with 8 digits: tau^n(s) = K_2 ... K_(P^n(2)) for n <= 8
+r = 3: U = F*U + 1 and N = U*B hold for n <= 150; F_1, ..., F_12 = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+       lambda 1.5701473, N_n/lambda^n at 75 and 150: 1.48310 1.48310, U_150/lambda^150 0.51658, 1/sum k f_k 0.51658, share of 2s 0.5701473
+r = 5: U = F*U + 1 and N = U*B hold for n <= 150; F_1, ..., F_12 = [1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+       lambda 1.5701473, N_n/lambda^n at 75 and 150: 1.48310 1.48310, U_150/lambda^150 0.51658, 1/sum k f_k 0.51658, share of 2s 0.5701473
+r = 7: U = F*U + 1 and N = U*B hold for n <= 150; F_1, ..., F_12 = [1, 0, 0, 0, 0, 0, 1, 0, 1, 2, 1, 2]
+       lambda 1.5255713, N_n/lambda^n at 75 and 150: 1.68503 1.68510, U_150/lambda^150 0.13589, 1/sum k f_k 0.13589, share of 2s 0.5255722
+isolation step: 4963 cuts, E from 1 to 11
+N_10, N_20, N_30, N_40 = 112 6525 376630 21717701
+lambda 1.499975: N_40/lambda^40 = 1.9654, p <= 0.04839, sum of b_m >= 27.335 (m <= 40), 39.764 (m <= 59), frequency of the seed <= 0.02515
+lambda 1.500000: N_40/lambda^40 = 1.9641, p <= 0.04839, sum of b_m >= 27.326 (m <= 40), 39.745 (m <= 59), frequency of the seed <= 0.02516
+lambda 1.500025: N_40/lambda^40 = 1.9628, p <= 0.04839, sum of b_m >= 27.317 (m <= 40), 39.726 (m <= 59), frequency of the seed <= 0.02517
+bands: H_1, ..., H_8 = [4, 7, 11, 18, 28, 43, 65, 99]  H_38 = 19400955
+letters 1 and 3: F_1 = 2, F_3 = 1, all others 0; lambda 2.205569, N_n/lambda^n 2.032299; frequencies: seed 0.414742, letter 3 0.602785, (lambda - 1)/2 = 0.602785, key (1, even) 0.311957
+all assertions hold
