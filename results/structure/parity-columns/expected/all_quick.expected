@@ -1,0 +1,20 @@
+q=12 p=12 f=26 l=28 steps n=26, cuts 150, 6-digit elements 16384
+target 2896: after 9 cuts 11109831, not reached from 1 strings
+target 2897: after 9 cuts 11109831, not reached from 1 strings
+target 2898: after 9 cuts 11109831, not reached from 1 strings
+target 2899: after 9 cuts 11109831, not reached from 1 strings
+target 2900: after 9 cuts 11109831, not reached from 1 strings
+target 2901: after 9 cuts 11109831, not reached from 1 strings
+target 2902: after 9 cuts 11109831, not reached from 1 strings
+target 2903: after 9 cuts 11109831, not reached from 1 strings
+targets 2896..2903: 8 not always reached, 8 strings
+MISS n=26 prefix 1558 y 3088: 2896
+MISS n=26 prefix 1558 y 3089: 2897
+MISS n=26 prefix 1558 y 3090: 2898
+MISS n=26 prefix 1558 y 3091: 2899
+MISS n=26 prefix 1558 y 3092: 2900
+MISS n=26 prefix 1558 y 3093: 2901
+MISS n=26 prefix 1558 y 3094: 2902
+MISS n=26 prefix 1558 y 3095: 2903
+n=26 prefixes 1558..1558: cuts 99692..99692; strings that miss a target: 8; all targets met after at most 61440 cuts
+n=27 prefixes 0..63: cuts 149482..149753; strings that miss a target: 0; all targets met after at most 77824 cuts
