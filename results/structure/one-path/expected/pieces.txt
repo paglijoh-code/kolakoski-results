@@ -1,0 +1,24 @@
+levels: 31  N_j of the last: 376631  divisions seen: 5  splits: 88873
+largest finite wait of the 1 of a shed seen: 8
+(5.2), drift of M_h, against x_h                   largest quotient 0.500
+Lemma 12, a shed, against its bound                largest quotient 0.797
+Lemma 6, telescoping, against the sum of x         largest quotient 0.733
+Lemma 7, change of the share                       largest quotient 0.727
+t     x_t     b_t    c*_t
+ 1  2.0000  2.0000  1.0000
+ 2  0.5000  0.0000  0.3333
+ 3  0.8333  0.3333  0.8333
+ 4  0.7727  0.6111  0.6429
+ 5  0.5000  0.4308  0.5000
+ 6  0.4727  0.3611  0.4727
+ 7  0.3034  0.2968  0.3034
+ 8  0.2217  0.2217  0.1902
+ 9  0.1641  0.1379  0.1641
+10  0.1456  0.1437  0.1456
+11  0.1079  0.1081  0.1079
+12  0.0908  0.0867  0.0908
+13  0.0624  0.0648  0.0624
+14  0.0343  0.0350  0.0312
+15  0.0271  0.0271  0.0248
+b_h = e_{h-1} (to 1e-9) for h = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+Lemma 13: x_h <= 13(e_{h-1}+e_h+e_{h+1}) for h <= 13, largest quotient 0.066
