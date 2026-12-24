@@ -6,9 +6,11 @@
 
 *Version 3.1 (23 December 2026) adds Theorem E, on all smooth sequences at slope 3/2 (Section 12). Nothing else is changed, apart from the pointers to it.*
 
-**Abstract.** Let K = 1,2,2,1,1,2,… be the Kolakoski sequence and P(n) the sum of its first n terms. We show that K leaves every line locally: for each M there are a length L and a proportion δ > 0 such that, for every N and every real b, at least δN starts i < N have |P(i+l) − P(i) − bl| > M for some l ≤ L. The slope b may depend on N. In version 3 the constants are explicit: L = 1/δ = 2^2^2^2^(24600(M+2)) for integer M, and 2^2^(24600M) at the slope 3/2. Second, if i is drawn from {1,…,N} with probability proportional to 1/i and l uniformly from {1,…,L}, the mean of log(2 + |P(i+l) − P(i) − bl|) tends to infinity as min(N,L) → ∞, even with b refitted for every N and L. For b = 3/2 the first statement is due to C. Liu and C. Liu (preprint, 20 December 2026), who give explicit constants of tower type; they also prove the second at b = 3/2 for uniform starts, as an upper limit in N followed by the limit in L. Third, the counts of every word of length at most 3 have the same local excursions, and their best affine fits have errors that diverge in the maximum norm and in every mean of a power. In version 3 one logarithm already diverges, for these counts and for the number of runs, with the slope refitted for every N. Fourth, for the counts of 1122 and 2211, the sum of the two has the same divergence; a bounded cost for one of them alone would make the parity of the index readable from the letters in a limit law of K. The theorem of version 1, that P(n) − βn is unbounded for every real β, follows. For slopes other than 3/2 the proofs use Chvátal's computer-assisted density bound and the classical list of small Pisot numbers; Section 0 says which statements use them. Version 3.1 adds a theorem on all smooth sequences, not only K: in a long stretch of derivative rows the exceptions to one bound for |#2 − #1| are either not rare or very large (Theorem E). Nothing is proved about the density of K.
+*Version 4 (24 December 2026) adds Theorems D4 and D5 on the words 1122 and 2211 one at a time (Section 10A), with pointers to them. No earlier statement is changed.*
 
-**Status.** Proved, given the imports listed in Section 0. Sections 3–7, the parts of Sections 0–2 not marked as added, and the old part of Section 11 are the text of version 2, which an independent referee checked step by step; in version 3 only the proof of Lemma 6.3 is replaced and cross-references are added. The parts added in version 3 were proved in separate source texts, each checked by an independent referee. The merged text of version 3, including Remark 9.5 and Appendix B, was then checked step by step by a further independent referee, who found no gap; the referee's repairs (one constant in Section 9.6, one cut-off in Section 10.6, wording and credits) are built in. The scripts illustrate; only the exact inequalities of Lemma 3.2 and Appendix A enter a proof. Section 12 is new in version 3.1. Its Corollary (a) was proved first, by an AI research assistant. An AI referee checked that proof and found and proved the stronger form, Theorem E. A second AI referee checked both, proved Theorem E again with its constants, and found no gap. Neither referee was blind. A blind AI reader then read the text of Section 12 as printed here line by line, rebuilt the proof with its constants, and found no gap. The repairs asked for by this reader concern wording only and are entered.
+**Abstract.** Let K = 1,2,2,1,1,2,… be the Kolakoski sequence and P(n) the sum of its first n terms. We show that K leaves every line locally: for each M there are a length L and a proportion δ > 0 such that, for every N and every real b, at least δN starts i < N have |P(i+l) − P(i) − bl| > M for some l ≤ L. The slope b may depend on N. In version 3 the constants are explicit: L = 1/δ = 2^2^2^2^(24600(M+2)) for integer M, and 2^2^(24600M) at the slope 3/2. Second, if i is drawn from {1,…,N} with probability proportional to 1/i and l uniformly from {1,…,L}, the mean of log(2 + |P(i+l) − P(i) − bl|) tends to infinity as min(N,L) → ∞, even with b refitted for every N and L. For b = 3/2 the first statement is due to C. Liu and C. Liu (preprint, 20 December 2026), who give explicit constants of tower type; they also prove the second at b = 3/2 for uniform starts, as an upper limit in N followed by the limit in L. Third, the counts of every word of length at most 3 have the same local excursions, and their best affine fits have errors that diverge in the maximum norm and in every mean of a power. In version 3 one logarithm already diverges, for these counts and for the number of runs, with the slope refitted for every N. Fourth, for the counts of 1122 and 2211, the sum of the two has the same divergence; a bounded cost for one of them alone would make the parity of the index readable from the letters in a limit law of K. Version 4 adds two conditional results for one word alone: in such a limit law the letters read backwards have a law that is not equivalent to the law read forwards; and the cost diverges for each word alone if K is recurrent and some smooth word does not occur in K. The theorem of version 1, that P(n) − βn is unbounded for every real β, follows. For slopes other than 3/2 the proofs use Chvátal's computer-assisted density bound and the classical list of small Pisot numbers; Section 0 says which statements use them. Version 3.1 adds a theorem on all smooth sequences, not only K: in a long stretch of derivative rows the exceptions to one bound for |#2 − #1| are either not rare or very large (Theorem E). Nothing is proved about the density of K.
+
+**Status.** Proved, given the imports listed in Section 0. Sections 3–7, the parts of Sections 0–2 not marked as added, and the old part of Section 11 are the text of version 2, which an independent referee checked step by step; in version 3 only the proof of Lemma 6.3 is replaced and cross-references are added. The parts added in version 3 were proved in separate source texts, each checked by an independent referee. The merged text of version 3, including Remark 9.5 and Appendix B, was then checked step by step by a further independent referee, who found no gap; the referee's repairs (one constant in Section 9.6, one cut-off in Section 10.6, wording and credits) are built in. The scripts illustrate; only the exact inequalities of Lemma 3.2 and Appendix A enter a proof. Section 12 is new in version 3.1. Its Corollary (a) was proved first, by an AI research assistant. An AI referee checked that proof and found and proved the stronger form, Theorem E. A second AI referee checked both, proved Theorem E again with its constants, and found no gap. Neither referee was blind. A blind AI reader then read the text of Section 12 as printed here line by line, rebuilt the proof with its constants, and found no gap. The repairs asked for by this reader concern wording only and are entered. *New in version 4:* Section 10A. Theorem D4 and Theorem D5 were each proved in an earlier write-up and rebuilt by an AI reader who was not blind and found no gap. The last part of Proposition 10.7 repairs a gap in its source. A blind AI reader then read all new parts in the present text, rebuilt Theorem D4 and Proposition 10.7 before seeing the sources, checked every step of the proof of Theorem D5, and found no gap. The repairs asked for are clarifications and are entered. The theorems, and parts (a) and (b) of the proposition, are computer-assisted, through Proposition 9.2. Proposition 9.2 and its imports were not read again in this round, and of [OM] only the statement used was opened, not its proof.
 
 **Removed from version 1.** Part II: its straight-line case is replaced by Theorem B, and its other statements, which had proofs that were sketched in part, are no longer claimed (see `CHANGELOG.md`; the text is in version 1 in the repository history).
 
@@ -49,6 +51,9 @@ Both [Ch] and the absence of Pisot numbers in [1.499, 1.501] were also recompute
 | Theorem C4 with the slope held at its central value (Remark 9.5) | no | no | — |
 | Theorem C2 | yes | yes | rate: [FE], [CH] |
 | Theorems D1, D2(ii); Corollary D3.1 | yes | yes | — |
+| Theorem D4; Proposition 10.7(a), (b) | yes | yes | [OM], by hand, only for the example in 10.7(a) |
+| Theorem D5 | yes | yes | through Theorem D1; [TP, Proposition D1], by hand |
+| Proposition 10.7(c) | no | no | — |
 | Theorem E and its Corollary | no | no | — |
 
 ## 1. Results
@@ -131,7 +136,19 @@ For c ∈ {0,1} let F_c(j) = #{1 ≤ i < j : i ≡ c (mod 2), k_ik_{i+1} = 22}, 
 1. If ess sup_ν |2q − 1| < 1 for every K-law ν̃, then V_X(C_w, L) → ∞ as min(X,L) → ∞. It is enough that no K-law has a locked part of positive mass.
 2. (No import.) With the slope held at 1/18 for all N, V_X(C_w, L) → ∞ unless some K-law ν is locked and of type T on almost every ergodic component. So it is enough that in every K-law a positive mass of ergodic components does not have −1 as an eigenvalue.
 
-Whether V_X(C_w, L) → ∞ for one word alone is open; Theorem D2 reduces it to the readability of the parity in K's limit laws, which is also open (Section 10.7). The hypothesis of D3.1 is not neutral for Keane's question (Section 11).
+**Theorem D4** (added in version 4; three-stage law, then the K-law; computer-assisted through Proposition 9.2). Let w ∈ {1122, 2211}, X_k, L_k → ∞ and sup_k V_{X_k}(C_w, L_k) < ∞. Let ν be the letter law of a K-law obtained as in Theorem D2, and Rν its image under reversal.
+- **(i)** ν and Rν are not equivalent, that is, they do not have the same null sets.
+- **(ii)** If the letter means of neighbouring rows are a.s. equal in the limit tower (μ₁ = μ₀, Section 10A), then ν and Rν are mutually singular. This holds in particular if the mean letter is ν-a.e. constant.
+
+So V_X(C_w, L) → ∞ for both words if every K-law satisfies the open hypothesis (S) of Section 10.7 or has ν equivalent to Rν. We call this condition (S″).
+
+The *column* of a cut n is the sequence (n, P(n), P²(n), …) mod 2. A word is *smooth* if its run lengths, the run lengths of those, and so on, are again words over {1,2} [TP].
+
+**Theorem D5** (added in version 4; three-stage law, slopes fitted for each N; computer-assisted through Theorem D1). Suppose that some cut M ≥ 3 has the same column as cut 2. Then V_X(C_1122, L) → ∞ and V_X(C_2211, L) → ∞ as min(X,L) → ∞. There is such a cut if K is recurrent and some smooth word does not occur in K [TP, Corollary C1 and Theorem D].
+
+No cut as in Theorem D5 is known, and neither (S″) nor the recurrence of K is proved. Under the same hypothesis the natural frequency of 1122 alone, if it exists, decides the density of 2 [TP, version 5, Theorem D3].
+
+Without a hypothesis it is open whether V_X(C_w, L) → ∞ for one word alone. Theorem D2 reduces it to the readability of the parity in K's limit laws, which is also open (Section 10.7). The hypothesis of D3.1 is not neutral for Keane's question (Section 11).
 
 **Theorem 1** (version 1). For every real β, sup_n |P(n) − βn| = ∞.
 
@@ -938,9 +955,106 @@ and ∫ log(2+|Σ|) dν ≤ δ^{−1} 𝔼 log(2+|G(ω₀)|) < ∞. The density 
 
 In Sections 5.5 and 9.6 the same step gives E_j = 0, hence 2^I | D₀, and the count of starts ends the proof. Here equal codes give equal words and, if the parity of the first cut is also put in the class label (a factor 2), equal parities in all rows; but nothing bounds D₀ from below in terms of I. E_j is the missing term of Lemma 10.1(d): one needs E_j = 0, or an exponential lower bound for the gap D₀ of two cuts with equal parities in I rows. The second is a return-time question under a readable parity; the first is what the other word would give.
 
-**Open hypothesis (S).** *For every K-law ν̃ there is δ > 0 with δ ≤ ν̃(ε = 0 | W) ≤ 1 − δ for ν-a.e. W.* By Corollary D3 it implies V_X(C_w, L) → ∞ for both words. For the slope held at 1/18 the weaker (S′) suffices: *no K-law ν is of type T on ν-almost every ergodic component*. We do not know whether (S) holds for K, or whether the conclusion could hold with (S) false.
+**Open hypothesis (S).** *For every K-law ν̃ there is δ > 0 with δ ≤ ν̃(ε = 0 | W) ≤ 1 − δ for ν-a.e. W.* By Corollary D3 it implies V_X(C_w, L) → ∞ for both words. For the slope held at 1/18 the weaker (S′) suffices: *no K-law ν is of type T on ν-almost every ergodic component*. We do not know whether (S) holds for K, or whether the conclusion could hold with (S) false. Theorem D4 weakens (S) to (S″) (Section 10A.4, added in version 4).
 
 *Controls.* (1) The run list (2211)^∞: all its double pairs start at odd indices, its expansion is (112212)^∞, so C_1122 = n/6 + O(1), C_2211 = 0, and both fitted errors are bounded, as is their sum. Lemma 10.1(a), (b) hold with this list in place of K. The parity is readable from the list and only one phase occurs, as Theorem D2 (ii) demands, with slope α = 1/6, and e(−1/6) is an eigenvalue of the output, which has period 6. It is not one of the list, which has period 4; in a K-law the two rows have the same law. The line that fails is (L3): the output is not the list, so there is no single law for all rows, and Proposition 10.2 cannot start. (2) If the parity were an independent fair coin given the letters, q = 1/2 and Theorem D2 (ii) would exclude a failure; the obstruction concerns K's own choice of phase. (3) Sampled costs on K grow at similar rates for both words and their sum (`code/pairs_check.py`, part 4); this supports the open statement and proves nothing.
+
+## 10A. Reversal, and a returning column: proofs of Theorems D4 and D5 (added in version 4)
+
+Notation of Section 10.3. For W ∈ X₀ let μ(W) = lim (1/n)Σ_{r≤n}W(r) (it exists ν-a.e. and is σ-invariant), and μ_j = μ(W_j). For π(W) = (W′,ε′) we call W′ the derivative of W. R is the reversal about site 1, (RW)(i) = W(2−i), and R̃(W,ε) = (RW,ε). Since ν is σ-invariant, the choice of the centre does not change Rν. "Equivalent" means: with the same null sets.
+
+### 10A.1 The change of scale
+
+**Lemma 10.4.** If μ₁ = μ₀ a.s., then ϱ_j = μ₀^j a.s. for every j.
+
+*Proof.* (L3) with m = 1 and Φ = μ(W₀) gives 𝔼μ₀ = 𝔼[W₀(1)μ₁/ϱ₁]. By (L1), μ₁ and ϱ₁ do not change under S. So W₀(1) may be replaced by its mean μ₀ along S, and 𝔼[μ₀²/ϱ₁] = 𝔼μ₀. Next, 𝔼ϱ₁ = 𝔼μ₀. (**Law:** i log-distributed on [1,X].) Before normalisation 𝔼ϱ₁ is Σ_{i≤X}P(i)/i² = Σ_{r≤X}k_r Σ_{i=r}^{X}1/i², and the inner sum is 1/r − 1/X + O(1/r²). So it differs from Σ_{r≤X}k_r/r by O(1), and division by H_X gives 𝔼W₀(1) = 𝔼μ₀ in the limit. Together 𝔼[(μ₀−ϱ₁)²/ϱ₁] = 0. By (L3), applied to the events {μ₁ ≠ μ₀} and {ϱ₁ ≠ μ(W₀)}, also μ_j = μ₀ and ϱ_{j+1}/ϱ_j = μ_j a.s. for all j. ∎
+
+### 10A.2 Two equivalent laws give a cocycle of the letters alone
+
+**Lemma 10.5.** Consider a tower limit for one word (Section 10.3), or its restriction to an event {W₀ ∈ A} that holds or fails in all rows and at all shifts at once, with A = RA. Suppose that ν and Rν are equivalent. Then there are a σ-invariant κ : X₀ → [0,1/5], constant along a.e. tower, and a Borel Σ : X₀ → ℝ with (10.1), and all rows have the mean letter β(κ), the fixed point of T_κ in Proposition 10.2. If the density of ν with respect to Rν lies between 1/C and C, then ∫log(2+|Σ|)dν < ∞.
+
+*Proof.* A property that holds ν-a.e. now holds at RW for ν-a.e. W.
+
+*The lifted laws.* By (L2) and (L3) with m = 1, the image π_*ν has the density 𝔼[W₀(1)/ϱ₁ | ω₀] ∈ [1/2, 2] with respect to ν̃. (**Change of law** with the exact weight.) The run of RW at site 1 is the reflected run of W at site 1, with the same letter. So π(W) = (W′,ε′) gives π(RW) = (RW′,ε′), and π_*(Rν) = R̃_*π_*ν. Hence ν̃ and R̃_*ν̃ are equivalent. Put B = σ̃R̃, that is B(W,ε) = ((W(1−i))_i, 1−ε). As ν̃ is σ̃-invariant, ν̃ and B_*ν̃ are equivalent, and a density in [1/C, C] below gives one in [1/(4C), 4C] here. (The parity must be compared one row up, where it is the letter of a run.)
+
+*The reflected slope.* Put δ(W) = α(RW), with α from (L6). It is σ-invariant. By (L6), α(W) = α(W′) for ν-a.e. W. At RW this reads δ(W) = δ(W′), and by (L3) δ is constant along the tower.
+
+*The sum.* By (L4) to (L6), G(σ̃ω) − G(ω) = [ε=c][W(0)W(1)=22] − α(W)W(1). Put G*(ω) = −G(Bσ̃^{−1}ω) − δ(W)W(0). As Bσ̃ = σ̃^{−1}B and Bσ̃^{−1} = σ̃B,
+
+  G*(σ̃ω) − G*(ω) = G(σ̃Bω) − G(Bω) − δ(W)(W(1) − W(0)) = [ε≠c][W(0)W(1)=22] − δ(W)W(1).
+
+So G + G* has the increment [W(0)W(1)=22] − κ(W)W(1) with κ = α + δ. It does not depend on ε. The conditional law of ε given σW is that of 1−ε given W. So the lower median Σ(W) of G + G* given W satisfies (10.1). If the densities are bounded, G* has a finite log moment like G, and so has Σ.
+
+*Range and means.* By stationarity Σ(σⁿW)/n → 0 in probability. So κ is the number of 22 per unit of letter sum, and κ ∈ [0,1/5] as in (L5). Step 1 of Proposition 10.2 uses only (10.1), (L2), (L3) and that κ is constant along the tower; it uses neither the log moment nor the function k(a). It gives μ_j = β(κ) for all j. ∎
+
+### 10A.3 Overlap of ν and Rν when neighbouring means agree
+
+**Lemma 10.6.** Consider a tower as in Lemma 10.5, and suppose μ₁ = μ₀ = ϱ₁ a.s. Put ξ = (ν+Rν)/2 and p = dν/dξ. Then p(W′) = p(W) for ν-a.e. W, and p is constant along a.e. tower.
+
+*Proof.* p is σ-invariant, 0 ≤ p ≤ 2, and p∘R = 2 − p. Let 𝒮 = {W(0) ≠ W(1)}: site 1 starts a run. For ζ = ν and ζ = Rν and bounded Borel F
+
+  ∫ μ(W)1_𝒮(W)F(W′) dζ(W) = ∫ F dζ.  (10.2)
+
+For ν take Φ = μ(W₀)1_𝒮(W₀)F(W₀′) in (L3), m = 1. Only the offset 0 starts a run, and the derivative of W₁ is W₀. So the left side is 𝔼[ϱ₁^{−1}μ₁F(W₀)] = ∫F dν. For Rν reflect about site 1: "starts a run" becomes "ends a run". Keep the last offset in place of the first, and use (RW)′ = R(W′).
+
+By (L3) and reflection μ(W′) = μ(W) for both laws. The density of run starts in W is 1/μ(W′) = 1/μ(W). So dm = μ1_𝒮dξ is a probability, and ∫h dm = ∫h dξ for σ-invariant h. By (10.2) for ν and for ξ, ∫p(W)F(W′)dm = ∫F dν = ∫Fp dξ = ∫p(W′)F(W′)dm. With F = p, and as p is invariant, the integrals of p(W)², p(W)p(W′) and p(W′)² under m are all equal to ∫p²dξ. So p(W) = p(W′) for ξ-a.e. W ∈ 𝒮. All sites of a run give the same W′, and p is σ-invariant, so this holds ξ-a.e. By (L3) p(W_{j+1}) = p(W_j) a.s. ∎
+
+### 10A.4 Proofs of Theorem D4 and of the criterion (S″)
+
+*(ii)* Let μ₁ = μ₀ a.s. By Lemma 10.4, ϱ_j = μ₀^j. Suppose that ν and Rν are not mutually singular. Then for some η > 0 the set A = {η ≤ p ≤ 2−η} has positive ξ-mass, and ν(A) = ∫_A p dξ > 0. A is invariant under σ and R, and by Lemma 10.6 {W₀ ∈ A} = {W_j ∈ A} a.s. for all j. So the tower conditioned on this event still satisfies (L1)–(L3), and it keeps G with its log moment. On A the conditioned law and its reversal have the density ratio p/(2−p), which is bounded above and below. Lemma 10.5 gives Σ with (10.1), a finite log moment, and μ_j = β(κ), so ϱ_j = β(κ)^j. This replaces Step 2 of Proposition 10.2, the only step that needs κ = k(a). Condition on κ, which is fixed by S and constant along the tower. Steps 3 and 4 there then give a (β,b)-tower with b = −1/(2(1−κ)) for almost every value of κ, against Proposition 9.2. If the mean letter is ν-a.e. constant, then μ₁ = μ₀ by (L3).
+
+*(i)* If ν and Rν were equivalent, Lemma 10.5 would give μ₁ = μ₀ a.s., and (ii) would make them mutually singular.
+
+*The criterion.* If V_X(C_w,L) is bounded along a sequence, the K-law of Theorem D2 violates (S) by Theorem D2(ii), and its ν is not equivalent to Rν by (i). ∎
+
+**The condition (S″).** *For every K-law ν̃, (S) holds, or ν is equivalent to Rν.* It is implied by (S). As a condition on a σ̃-invariant law it is strictly weaker: on the orbit of (1122)^∞ let ε be the parity of the phase; the parity is a function of the letters, so (S) fails, but the letter law equals its reversal. (This is not a K-law.) We do not know whether (S″) holds for K. That the set of factors of K is closed under reversal would not be enough: it need not fix a single K-law.
+
+*Where the argument stops.* In a general tower the ratio ϱ₁ = P(i)/i need not be the mean letter of the row around i. So (ii) needs the hypothesis on the means, and a partial overlap of ν and Rν is not excluded without it. Proposition 10.7(b) says what a common part must look like if ϱ₁ is constant.
+
+### 10A.5 The common part of ν and Rν
+
+**Proposition 10.7.** Consider a tower limit of Section 10.3 for one word w with bounded cost, with ν, ξ and p as in Lemma 10.6. Let W^{(j)} be the j-th derivative of W.
+- (a) Suppose that for every weak limit of the uniform laws on the cuts of [1,M], M → ∞, the mean letter is a.s. constant; the constant may depend on the limit. Then μ₁ = μ₀ = ϱ₁ a.s., and ν ⟂ Rν. The hypothesis holds if Σe_m² < ∞ for the numbers e_m of [OM, §1.2], by [OM, Theorem 2(a)]; this is not proved.
+- (b) Suppose that ϱ₁ is a.s. a constant θ, for example that P(n)/n → θ along a set of n of logarithmic density one. Let A = {0 < p < 2} be the common part of ν and Rν. For ν-a.e. W ∈ A the words 1122 and 2211 have the same frequency α(W) in W, and all the rows W′, W″, … have the mean letter β(2α(W)) > θ. The probability that W₀, …, W_n all lie in A is ∫_A (θ/β(2α))ⁿ dν, so almost every tower leaves A.
+- (c) In particular let the slope be held at 1/18 for every N, let the cost with this slope be bounded, and let θ ≥ 3/2 in (b). Then ν ⟂ Rν. This needs no import.
+
+Parts (a) and (b) use Proposition 9.2 and so are computer-assisted.
+
+*Proof.* (a) (**Law:** i uniform on [1,M].) Let the uniform laws on [1,M] tend to λ along a sequence, and let b(λ) be the constant mean. Then P(M)/M → b(λ). If cM ≤ M* ≤ M with a fixed c > 0, a limit λ* of the uniform laws on [1,M*] satisfies λ* ≤ λ/c. (**Change of law**, factor 1/c.) So its mean letter is a.s. b(λ), and P(M*)/M* → b(λ). By compactness P(M*)/M* − P(M)/M → 0 uniformly in such M*. For M inside [1,P(M)], P(M) ≤ 2M, this gives P²(M)/P(M) − P(M)/M → 0. For i uniform on [1,M] it gives P(i)/i − P(M)/M → 0 in probability. In the tower limit pass to a subsequence along which the random uniform law on [1,M] converges in law, jointly with the tower, to a random λ. Given λ, W₀ has the law λ. So μ₀ = b(λ) = ϱ₁. Given M, the law of W₁ is at most 2 times the uniform law on [1,P(M)], since i ↦ P(i) is injective. So μ₁ = lim P²(M)/P(M) = b(λ). Now use Theorem D4(ii).
+
+(b) By (L3) ϱ_j = θ^j. Let δ(W) = α(RW) and κ = α + δ. On A the laws ν and Rν are equivalent.
+
+*Ancestors.* W ↦ W′ takes the restrictions of ν and Rν to A to equivalent laws, each absolutely continuous with respect to ν and Rν. So W ∈ A implies W′ ∈ A. By (L6), applied to W and to RW, α, δ and κ are the same for W and W′. Here α(W) and δ(W) are the numbers of w and of w^R in W per letter of W, and κ ≤ 1/5 as in (L5). Counting pairs in W by the places of 22 in W′ gives μ(W′) = T_κ(μ(W″)). Repeat this for W′, W″, …: since T_κ is a contraction, μ(W^{(j)}) = β(κ) for all j ≥ 1. Put β = β(κ(W)). (Nothing is claimed for μ(W) itself.)
+
+*Loss.* Let I be a Borel set. If W₁ ∈ A, then W₀ ∈ A with the same β, and μ₀ = β. By (L3) and (L1), ν(A, β∈I) = 𝔼[β/θ; W₁ ∈ A, β∈I]. So β ≥ θ a.e. on A. On F = A ∩ {β = θ} nothing is lost: the events W₀ ∈ F and W₁ ∈ F agree a.s. By (L3) the same holds for all rows. So if ν(F) > 0, the tower conditioned on F satisfies (L1)–(L3), and F = RF. As W₀ = W₁′ and W₁ = W₂′ with W₁, W₂ ∈ F, also μ₁ = μ₀ = β = θ = ϱ₁. Lemma 10.6 and the proof of Theorem D4(ii) apply and give a contradiction. So β > θ on A. In the same way, with m = n in (L3) and the test function (θ/β)ⁿ, Pr(W_n ∈ A) = ∫_A (θ/β)ⁿ dν, and W_n ∈ A implies W_j ∈ A for j < n.
+
+*Equal frequencies.* Let B = A ∩ {α ≠ δ} and W₀ = y ∈ B. In the tower of ν the row W₁ is an expansion of y in which w has the frequency α(y). In the reflected tower it is an expansion in which the reversed word w^R has the frequency δ(y). The two expansions of y are exchanged by 1 ↔ 2, and so are w and w^R. If the two towers used different expansions, α(y) = δ(y) would follow. So both use the same one. By (L3) and its reflection, the rows over y ∈ B then have the same null sets under ν and Rν. So W₁ ∈ A, and W₁ ∈ B. So nothing is lost on B, and β = θ there. This contradicts β > θ unless ν(B) = 0.
+
+(c) Here α = δ = 1/18 on A, so β = 3/2 ≤ θ, and (b) gives ν(A) = 0. For θ > 3/2 the formula for the loss is enough. For θ = 3/2 only the case β = 3/2 of Proposition 9.2 is used. ∎
+
+### 10A.6 Proof of Theorem D5
+
+Let M ≥ 3 be a cut with the column of cut 2, and put k⁺ = k₃k₄k₅…. By [TP, Proposition D1(a)] there is an integer A such that for every n ≥ 1 the reversal of the first n letters of k⁺ stands inside k₁…k_{An}. Let w be one of the two words. The other one is its reversal w^R. Put D = 3A+5 and h = ⌊L/2⌋, L ≥ 2.
+
+*Reflection.* Let 1 ≤ t ≤ l ≤ min(N,h) and 1 ≤ i ≤ N. Moving (i,i+t] two sites to the right changes C_{w^R}(i+t) − C_{w^R}(i) by O(1). The new interval consists of the sites i+1, …, i+t of k⁺, inside its first 2N+1 letters. In the reversed copy of these letters it becomes K(j,j+t] with j ≥ 1 and j+t ≤ A(2N+1) ≤ DN. So
+
+  C_{w^R}(i+t) − C_{w^R}(i) = C_w(j+t) − C_w(j) + O(1),
+
+and for fixed t different i give different j.
+
+*The far end.* For a slope a let e(j,t) = C_w(j+t) − C_w(j) − at. Then e(j,t) = e(j,t+u) − e(j+t,u) for 1 ≤ u ≤ h. Fix t, and average over N different starts j with j+t ≤ DN and over u. The pairs (j,t+u), and also the pairs (j+t,u), are different and lie in [1,DN]×[1,L]. As log(2+|x−y|) ≤ log(2+|x|) + log(2+|y|) and L/h ≤ 3, the mean of log(2+|e(j,t)|) is at most 6D times the mean of log(2+|e|) over this box. (**Change of law**: uniform on [1,N] to uniform on [1,DN], factor D.) Use this for the starts i and for the starts j, take the slope 2a for the sum of the two counts, and then the infimum over a:
+
+  U_N(C_1122 + C_2211, l) ≤ O(1) + 12D·U_{DN}(C_w, L).  (10.3)
+
+*Summation over N.* Put Y = ⌊X/D⌋ and l = min(h, ⌊exp((log Y)^{1/3})⌋). For N < l the slope 0 gives U_N ≤ log(2+l), and these N contribute O(log²(2+l)/H_Y) = o(1) to V_Y. For l ≤ N ≤ Y use (10.3) and 1/N = D/(DN). The numbers DN ≤ X are different, so
+
+  V_Y(C_1122 + C_2211, l) ≤ O(1) + 12D²(H_X/H_Y)·V_X(C_w, L).
+
+As min(X,L) → ∞, Y and l tend to infinity and H_X/H_Y → 1. By Theorem D1 the left side tends to infinity. ∎
+
+The constants depend on the cut M. The proof uses nothing else about it: reversed copies of all beginnings of k⁺ at linear distance are enough. That the factors of K are closed under reversal, without a bound for the distance, is not enough for this proof. We made no outside search for Theorems D4 and D5.
+
+(`code/reversal_check.py` tests on K the identities of Lemma 10.5, the estimate for 𝔼ϱ₁ in Lemma 10.4 and the two counting steps before (10.3).)
 
 ## 11. Scope
 
@@ -955,7 +1069,7 @@ In Sections 5.5 and 9.6 the same step gives E_j = 0, hence 2^I | D₀, and the c
 - *Recurrence.* None is proved or assumed. The images P^j(i) leave short windows, so the count of Theorems A and A* for starts in short windows [N, N+H) is not obtained.
 - *Rates.* Theorems A, B, C1, C3, C4, D1 and D2 rest on compactness and give no rate. Theorem A* gives explicit constants, a fourfold exponential in M; for M = 2 the value 59 passes every test in the range N ≥ B (Section 1). The rate in C2 is imported, not effective.
 - *Typical behaviour.* The length l in Theorems A and A* depends on i and b. The averages in Theorems B, C4, D1 may come from a small share of large increments. That inf_b U_N(b,L) is large for every large N is not proved.
-- *Double pairs.* Divergence for one of the words 1122, 2211 alone, and any statement for words of length 4 or more other than this sum, are open. A failure could occur for one word only, or for different words at different (X, L).
+- *Double pairs.* Divergence for one of the words 1122, 2211 alone (without the hypotheses of Corollary D3, Theorem D4 or Theorem D5), and any statement for words of length 4 or more other than this sum, are open. A failure could occur for one word only, or for different words at different (X, L).
 
 ## 12. All smooth sequences at slope 3/2: the exceptional rows (added in version 3.1)
 
@@ -1068,6 +1182,8 @@ These computations were made by the referee of the explicit bound, to see whethe
 - [HM] K. G. Hare, M. J. Mossinghoff, *Negative Pisot and Salem numbers as roots of Newman polynomials*, Rocky Mountain J. Math. 44 (2014), 113–138. https://doi.org/10.1216/RMJ-2014-44-1-113
 - [LL] Chunqing Liu, Chuyu Liu, *Local discrepancy and divergent interval moments in the classical Kolakoski sequence*, preprint 2612.05053v1 on hexagonmath.org (not an arXiv number), 20 December 2026. https://hexagonmath.org/pdf/2612.05053
 - [MS] J. Paglino, *The mean square of the Kolakoski discrepancy is unbounded*, `../mean-square`.
+- [OM] J. Paglino, *One mean letter in every limit law of the Kolakoski sequence, under a condition on cancellation*, version 2, `../../structure/one-mean`.
 - [RT] J. Paglino, *The 1s–2s discrepancy of the Kolakoski sequence is unbounded*, version 1.2, `../range-theorem`.
 - [Sc] K. Schmidt, *Cocycles on ergodic transformation groups*, 1977. Known to us only from quotations.
 - [SH] J. Paglino, *Invariant measures of the smooth Kolakoski hull*, `../../structure/smooth-hull` (types of ergodic laws).
+- [TP] J. Paglino, *Reading the Kolakoski sequence from right to left: forced letters, and at most three predecessors*, `../../structure/three-predecessors`. Proposition D1, Theorem D and Corollary C1 are in version 4; Theorem D3 is in version 5.

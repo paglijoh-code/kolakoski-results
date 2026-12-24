@@ -1,0 +1,4 @@
+pi(RW) = (RW', eps'); B with the shift; increment of G*; increment of the sum: [3000, 3000, 3000, 3000] of 3000
+sum of P(i)/i^2 minus sum of k_i/i up to 10^3, 10^4, 10^5, 4*10^5: -0.237 -0.239 -0.239 -0.239
+reflection: starts different and in range: True  largest difference of the two increments: 1
+lengths t+u stay within L, and L <= 3 floor(L/2): True

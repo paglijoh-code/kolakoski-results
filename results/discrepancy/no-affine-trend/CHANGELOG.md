@@ -1,5 +1,13 @@
 # Changelog
 
+## v4 (2026-12-24)
+- Added: Section 10A, on the words 1122 and 2211 one at a time. Both theorems are conditional, and computer-assisted through Proposition 9.2.
+  - Theorem D4: if the fitted logarithmic cost of one word stays bounded along a sequence, the limiting letter law is not equivalent to its reversal; if neighbouring rows of the limit tower have the same letter mean, the two laws are mutually singular. The sufficient hypothesis (S) is weakened to (S″): every K-law satisfies (S) or is equivalent to its reversal.
+  - Theorem D5: if some cut M ≥ 3 has the column of cut 2, the cost diverges for 1122 alone and for 2211 alone. There is such a cut if K is recurrent and some smooth word does not occur in K.
+  - Proposition 10.7: the two laws are mutually singular if the mean letter is constant in every limit of the uniform laws on beginnings of K; if P(n)/n has a limit θ in logarithmic density, their common part is lost along the tower at an explicit exponential rate; with the slope held at 1/18 and θ ≥ 3/2 there is no common part (no import).
+- The new parts were read by a blind reader, who found no gap; three clarifications in Proposition 10.7 are entered.
+- Pointers in the abstract, the status, Sections 0, 1, 10.7 and 11; references [OM] and [TP]; `code/reversal_check.py`. No earlier statement or proof is changed.
+
 ## v3.1 (2026-12-23)
 - Added: Theorem E and its Corollary, on all smooth sequences at slope 3/2 (Section 12), with `code/rows_check.py`. In every H ≥ H₀(B) consecutive derivative rows, the rows with |#2 − #1| > B on factors of a bounded length have total logarithm more than H/20. Checked by two AI referees who were not blind; the first of them proved the form stated. Then read blind by an AI reader, who found no gap.
 - Pointers to it in the abstract, the status, Section 0 and Section 1. No other statement is changed.
