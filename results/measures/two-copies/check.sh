@@ -10,6 +10,7 @@ trap 'rm -r "$tmp"' EXIT
 "${CXX:-c++}" -O2 -o "$tmp/sample" code/sample.cpp
 run() { local name="$1"; shift; nice -n 10 "$@" | diff "expected/$name.expected" -; echo "$name: ok"; }
 run exact python3 -I -B code/exact.py
+run count python3 -I -B code/count.py
 run letters-12 "$tmp/sample" rows 1 2 0 36 4 20000 7 512
 run periodic "$tmp/sample" rows 1 2 1 34 2 20000 7 512
 run letters-13 "$tmp/sample" rows 1 3 0 20 2 20000 7 512

@@ -1,0 +1,5 @@
+B=2 N=14 j=0: 2 rows of 1500 letters, 80456 witnesses, 6425 with a copy strictly inside, 3032 charged to a later gap, at most 9 presentations of one word (bound 4^(B+8)), at most 9 charges of one site and length; all checks hold
+B=2 N=14 j=1: 2 rows of 1200 letters, 66861 witnesses, 8989 with a copy strictly inside, 4320 charged to a later gap, at most 12 presentations of one word (bound 4^(B+8)), at most 8 charges of one site and length; all checks hold
+B=2 N=14 j=2: 2 rows of 1000 letters, 46790 witnesses, 2688 with a copy strictly inside, 1760 charged to a later gap, at most 12 presentations of one word (bound 4^(B+8)), at most 8 charges of one site and length; all checks hold
+B=2 N=14 j=3: 2 rows of 800 letters, 32922 witnesses, 1922 with a copy strictly inside, 832 charged to a later gap, at most 4 presentations of one word (bound 4^(B+8)), at most 4 charges of one site and length; all checks hold
+B=3 N=14 j=2: 2 rows of 1000 letters, 105003 witnesses, 14106 with a copy strictly inside, 6493 charged to a later gap, at most 25 presentations of one word (bound 4^(B+8)), at most 15 charges of one site and length; all checks hold
