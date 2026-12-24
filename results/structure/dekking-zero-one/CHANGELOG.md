@@ -37,3 +37,11 @@ v6.5 (2026-12-24): Theorem 26(d) and Remark 11.2(d) with 4096 in place of 1267. 
 - A third proof of Theorem 26(d) is added in §11.8. It uses Lemma 2(c) of `structure/parity-columns`, version 1.1, which is computer-assisted and is not rerun here. It gives more: each of the 4096 words of 12 letters begins a member of every nonempty set of rays closed under σ and Υ. One AI reader who had not written the proof read it and found no error.
 - The first proof (for 25) and the second (for 1267) are kept, with their programs.
 - Abstract item 18, the introduction of §11, Appendix E, a status paragraph, the reference [parity-columns] and the README follow this change.
+
+v6.6 (2026-12-24): one addition, Remark 8.2 after Corollary 8.1. No earlier statement or proof has changed.
+- For t ≥ 1 let D(t) be the least depth from which every tile over 2, for all first letters and all phases at the left end, has two cuts whose phases agree in exactly t bits. D(t) < ∞ for infinitely many t iff for every t iff X is minimal. This follows from Corollary 8.1 and two inequalities between D(t) and the least heights there.
+- Computer-assisted: D(t) = 2, 5, 6, 9, 11, 12, 13, 15, 16, 16, 17, 18, 19 for t = 1, …, 13 by two programs that share the crossing maps and a scan of each tile, and 20, 21 for t = 14, 15 by the second one only. So statement (3) of Corollary 8.1 holds for single depths h ≤ 13 (h ≤ 15 with one program) in place of h ≤ 8. A finite table proves nothing for all depths.
+- `code/exact_forks.cpp` is the first program; `check.sh` runs it for t ≤ 9. `code/exact_forks_reversal.cpp` is the second one; `check.sh` runs it for t = 5, …, 9. The recorded outputs are in `expected/` (t ≤ 13 and t = 5, …, 15).
+- Lemma G.1 in Appendix G proves the reversal symmetry that the second program uses.
+- An AI reader who had written neither the remark nor the programs rebuilt the remark and the proof of the symmetry by hand and read both programs. The repairs of wording are applied.
+- Abstract item 9, a status paragraph, the disclosure, Appendix G, the README and `check.sh` follow this change.

@@ -14,6 +14,7 @@
 #   graph_encoding.py        Lemma 9.9: prefix isometries and the prefix-tree encoding (Appendix F; not a proof step)
 #   reflection_filter.py     the reflection-shift table of Theorem 31(c), m <= 8 (Appendix F; not a proof step)
 #   collisions.cpp, collisions_18k.py       the remarks after Corollary 8.1 (Appendix G)
+#   exact_forks.cpp, exact_forks_reversal.cpp   the table of Remark 8.2, here for t <= 9 and t = 5..9 (Appendix G; t = 10..15 is not rerun, also not with --full)
 #   bispecial_tree.c, bispecial_range.py    Proposition 10.3; lists of 18 generations here, arithmetic also with 22 (Appendix G)
 #   closed_ray_sets.cpp, closed_ray_sets.py Theorem 26(d), second proof, and Remark 11.2(d), here with bounds 400 and 100 (Appendix G)
 #   adjacent_rows.cpp, adjacent_rows_hash.cpp   Remark 13.2, here with word length 100 (Appendix G)
@@ -35,6 +36,8 @@ echo "172a9ebbfd2b2c37f5c51cdd67daf0ac15833883509d7e3b5f14aa2da0fb75d8  code/gra
 echo "562b1ebc5eae01ff86c30681a689b05c74c4130a3fbf13161a02ada46ff0e9d5  code/reflection_filter.py" | sha256sum -c -
 echo "9d7f1c05c1ee49205ef153b79f1f6e2d3d4322b1abbe6d6f662ab91b772f12c7  code/collisions.cpp" | sha256sum -c -
 echo "4fdaf3ce4915217fb3440c7d06575350eb5b54dd25247eae21790c4b9064c285  code/collisions_18k.py" | sha256sum -c -
+echo "4de51037d17f352da6e6c6cfa7c24224f39b3c161315ebdf2ded2e3fe65aca96  code/exact_forks.cpp" | sha256sum -c -
+echo "0eb9e2c9246ffca94be91f0a119998bc5e69f8522882418fd05c96d6b4ef9967  code/exact_forks_reversal.cpp" | sha256sum -c -
 echo "13004cfaeb59cc3e753f6bed3488436bec7d285a2418ba39ff74e28b955f00cf  code/bispecial_tree.c" | sha256sum -c -
 echo "13a6866c645f9c2f7d21673df49f75c682c9d805067d0ff656d17d483805999d  code/bispecial_range.py" | sha256sum -c -
 echo "e523a397dbd2b381f98946cf02e511c8286d6cb322bad7a166bd6c1864d1ad9c  code/closed_ray_sets.cpp" | sha256sum -c -
@@ -58,6 +61,13 @@ gcc -O2 code/orbitbound.c -o "$tmp/orbitbound" 2>/dev/null || g++ -O2 -x c code/
 g++ -O2 code/collisions.cpp -o "$tmp/collisions"
 "$tmp/collisions" 8 | diff expected/collisions.expected -
 python3 -I code/collisions_18k.py | diff expected/collisions_18k.expected -
+g++ -O3 -std=c++17 code/exact_forks.cpp -o "$tmp/exact_forks"
+awk '$2 <= 9' expected/exact_forks.expected > "$tmp/exact_forks_9"
+for t in 1 2 3 4 5 6 7 8 9; do "$tmp/exact_forks" "$t" 2>/dev/null; done | diff "$tmp/exact_forks_9" -
+g++ -O3 -std=c++17 code/exact_forks_reversal.cpp -o "$tmp/exact_forks_reversal"
+for t in 5 6 7 8 9; do "$tmp/exact_forks_reversal" "$t" 2>/dev/null; done > "$tmp/exact_forks_reversal_9"
+awk '$2 <= 9' expected/exact_forks_reversal.expected | diff - "$tmp/exact_forks_reversal_9"
+awk '$2 >= 5' "$tmp/exact_forks_9" | diff - "$tmp/exact_forks_reversal_9"
 gcc -O2 code/bispecial_tree.c -o "$tmp/bispecial_tree" 2>/dev/null || g++ -O2 -fpermissive -w -x c++ code/bispecial_tree.c -o "$tmp/bispecial_tree"
 "$tmp/bispecial_tree" 18 | diff expected/bispecial_tree_18.expected -
 { python3 -I code/bispecial_range.py < expected/bispecial_tree_18.expected; python3 -I code/bispecial_range.py < expected/bispecial_tree_22.expected; } | diff expected/bispecial_range.expected -
