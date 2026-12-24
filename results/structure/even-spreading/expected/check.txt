@@ -43,4 +43,7 @@ ok     P and Q: sum rules, and colour changes given by the parities
        R = 1, |x| = 13: the lengths of the two sides of (12) differ for a share 0.9971 of x
        sampled, R = 1, depth 60, 6000 fair paths: odd share of P 0.494, of Q 0.492, of D 0.560
        (bounds and means in the note: 24/49 = 0.490, 4/7 = 0.571)
+6. An odd length within depth 2|u| below u
+ok     real lengths, |u| <= 6
+ok     first imitation, |u| <= 4
 all checks passed

@@ -436,4 +436,22 @@ for _ in range(tot):
 print("       sampled, R = 1, depth 60, %d fair paths: odd share of P %.3f, of Q %.3f, of D %.3f"
       % (tot, cP / tot, cQ / tot, cD / tot))
 print("       (bounds and means in the note: 24/49 = %.3f, 4/7 = %.3f)" % (24 / 49, 4 / 7))
+
+# ---------- 6. Proposition 11 ----------
+print("6. An odd length within depth 2|u| below u")
+
+
+def odd_below(s, u, n):
+    """least depth of an odd length below the string number u of length n"""
+    d = 0
+    while not (s[n + d][u << d:(u + 1) << d] & 1).any():
+        d += 1
+    return d
+
+
+ok("real lengths, |u| <= 6",
+   all(odd_below(Ss, u, n) <= 2 * n for n in range(7) for u in range(2 ** n)))
+sH = {i: np.array([x[1] for x in LH[i]]) for i in range(n1 + 1)}
+ok("first imitation, |u| <= 4",
+   all(odd_below(sH, u, n) <= 2 * n for n in range(5) for u in range(2 ** n)))
 print("all checks passed")

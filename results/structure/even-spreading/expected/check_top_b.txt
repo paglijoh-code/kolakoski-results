@@ -1,0 +1,16 @@
+(a) 979 states, each with one output bit in {0,1} and two successors in range: deterministic and complete
+(b) O_0, O_1, O_2 = [[''], ['1', '2'], ['12', '21']]
+    direct check of both identities for 2<=|z|<=14: failures 0
+(c) reachable tuples 39791; identity failures 0
+(d) absorbing zero states: [50]
+    states reaching it: 979 of 979; longest shortest path 10
+    states reachable from state 0: 979
+    w_100(0) = 233457846267960029845627247990
+(e) entrywise 2*lo*w100 <= 1e12*w101 <= 2*hi*w100: True
+    x_101/x_100 = 0.988831159681496
+    x_111/x_110 = 0.988831159681486
+    x_130/x_129 = 0.988831159681486
+    entrywise bounds also at n=110, 129: [True, True]
+    first n with entrywise bounds: 91
+    share of O_n at n = 10, 20, 31, 50, 100: [0.505859, 0.451841, 0.399731, 0.322925, 0.184166]
+(f) tops with f=0 at lengths 0-2 (t(e);t1,t2;t11,t12,t21,t22): [(0, 0, 0, 0, 0, 0, 0), (1, 1, 0, 1, 0, 0, 0)]

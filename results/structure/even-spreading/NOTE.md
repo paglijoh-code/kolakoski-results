@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1 (24 December 2026).*
+*Version 1.1 (24 December 2026). It adds Section 10 to version 1 of the same day.*
 
 **Abstract.** *In plain words.* Start with the letter 1. Replace each letter of a row by a run of that length, with 1s and 2s in turn, and do this again and again. The first letter of each row is chosen by a fair coin. Is the length of the n-th row odd about half of the time? This is open. We study a stronger statement, *even spreading*: the maps that describe how one row changes the next ones, seen at any fixed depth, are evenly spread over a finite group.
 
@@ -11,12 +11,13 @@
 3. In the long run a share of at most 11/18 of the rows has odd length.
 4. **The group law, the two rules and stationarity of the limit laws do not suffice to prove even spreading.** The limit laws of the maps obey the group law, the two rules that define the maps, and a stationarity. We describe laws that obey all of these exactly, among them laws with any given mass at the identity map. Under such a law odd lengths can even die out.
 5. We build two imitations of the pair of maps. They agree with the real pair to any prescribed depth and have positive lengths of the right size. Each obeys one of the two rules at every depth, and the other only down to the prescribed depth. For the first one odd lengths die out; for the second one the odd share stays, in the limit, at most 24/49.
+6. The two rules together give a rule for the parities of the lengths alone. Used only below a finite top of the tree, this rule does not exclude that odd lengths die out: we give a top with an odd root below which they do (computer-assisted). That top is not the real one, and it violates the first sum rule.
 
-So a proof of even spreading needs more than these three relations between the limit laws. It also needs some fact about the two maps that does not follow from one of the rules together with the other rule down to a fixed depth.
+So a proof of even spreading needs more than the three relations of item 4 between the limit laws. It also needs some fact about the two maps that does not follow from one of the rules together with the other rule down to a fixed depth.
 
 **What this note does not give.** It does not prove even spreading, not even that the odd share does not tend to 0. The imitations are not counterexamples to it. All rows here have random first letters. Nothing follows for the Kolakoski sequence, which belongs to one single choice of these letters, nor for its density of 1s.
 
-**Status.** The theorems are proved by hand, from results of our earlier notes that are named where they are used. *Reading.* The proofs follow source texts that a second AI reader has read, except for the case of odd lengths in the proof of Theorem 1, which was rewritten for this note, and the remark after Theorem 5 on lengths. The repairs asked for, in the proofs of Theorems 2, 3, 6 and 7, are applied; the elements y_k in the proof of Theorem 2, which replace a false step, come from that reader. The present text was then read in full by a blind AI referee, who rebuilt every proof, including the case of odd lengths in Theorem 1, the elements y_k in Theorem 2 and the remark after Theorem 5 on lengths, compared the cited statements with their sources, and tested some formulas with a separate program. No false step was found. The referee's repairs concern what the results say about a possible proof, one added choice in Section 9.8, and wording. The repairs and cuts made after this reading have not been read again. The numbers in `expected/check.txt` are computed; no proof depends on them.
+**Status.** Theorem 9 is proved with a computer check of a table with 979 states. All other statements are proved by hand, from results of our earlier notes that are named where they are used. *Reading.* *Sections 1 to 9:* the proofs follow source texts that a second AI reader has read, except for the case of odd lengths in the proof of Theorem 1, which was rewritten for this note, and the remark after Theorem 5 on lengths. The repairs asked for, in the proofs of Theorems 2, 3, 6 and 7, are applied; the elements y_k in the proof of Theorem 2, which replace a false step, come from that reader. The text of these sections was then read in full by a blind AI referee, who rebuilt every proof, including the case of odd lengths in Theorem 1, the elements y_k in Theorem 2 and the remark after Theorem 5 on lengths, compared the cited statements with their sources, and tested some formulas with a separate program. No false step was found. The referee's repairs concern what the results say about a possible proof, one added choice in Section 9.8, and wording. The same referee then read these repairs and cuts, and found them as asked. *Section 10:* a second AI reader checked Theorem 9, with a separate program written from the statement alone, and rebuilt the proof of Proposition 10. The referee then read the whole section, rebuilt the proofs of Theorem 9 and of Propositions 10 and 11, and checked the table for Theorem 9 with another program, also written from the statement. No false step was found. The small changes of wording made after this last reading have not been read again. The numbers in `expected/check.txt` are computed; no proof depends on them.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -308,11 +309,59 @@ Now take P₀ in place of A₀, and a fair x = d(w) of length n. As P₀ = (dHd�
 
 **Proposition 8.** The rules give P = σ(P, Q) and Q = σ(P², Q²). So the actions of P and Q on strings of length n determine those on strings of length n + 1, and for n = 1 both change the colour. A and B satisfy the same rules. ∎
 
-## 10. Earlier work
+## 10. The parity rules below a finite top
 
-The groups, the character, the two sum rules and the limit group defined by them are MacAulay's [Mac]. Fariña-Asategui [FA] studies the sections of Haar-random elements of self-similar profinite groups. Here the element is fixed and the vertex is random. We did not find Theorems 2, 4, 6 and 7 in a short search on arXiv and in our own notes on 24 December 2026; no database was used. Theorem 5 is a construction of a familiar kind, a cocycle over a measure-preserving map composed with the length homomorphism χ; we did not search for it. The identity (12) is the two rules written for sections and is elementary.
+Sums of parities are taken modulo 2.
 
-`check.sh` tests the statements for small depths, with exact arithmetic except where the output says "sampled"; no proof depends on it.
+For a function t from the strings to {0, 1} let A_t be the map that keeps the first colour of a string z and changes its colour at place j ≥ 2 if and only if t(z₁…z_{j−2}) = 1. For r ≥ 0 consider the rules
+
+t(1z) = t(z),  t(2z) = t(z) + t(A_t z)  for all |z| ≥ r.  (13)
+
+The values at the strings of length at most r are the *top*. They are free, and they determine all other values. Let O_n be the set of strings z of length n with t(z) = 1.
+
+*The real lengths.* Let t(z) be the parity of s_z(A). Then A_t = A₀ by Theorem 1. By (3) and (4), s_{1z}(A) = s_z(A) and s_{2z}(A) = s_z(B) = s_{A₀z}(A) + s_z(A). So (13) holds with r = 0 and t(∅) = 1. In particular O₁ = {1} and O₂ = {11}.
+
+> **Theorem 9 (a top below which odd values die out).** Let t satisfy (13) with r = 2 and the top t(∅) = 1, O₁ = {1, 2}, O₂ = {12, 21}. Then the share |O_n|/2ⁿ tends to 0 exponentially. For n ≥ 100 the quotient of the shares at n + 1 and at n lies between 0.988831159681 and 0.988831159682.
+
+So the parity rules below a finite top, even with an odd root, do not exclude that odd lengths die out. The same holds for positive integers with these parities at the top, if (13) is read with sums of integers.
+
+*Proof (computer-assisted).* The file `code/top-table.txt` is an automaton with 979 states: for each state an output bit and the next states after 1 and after 2. Let t′(z) be the output after reading z from state 0. Two independent programs check exactly:
+
+(i) t′ has the given top.
+
+(ii) t′ satisfies (13) for all |z| ≥ 2. Read z colour by colour, and keep the states after z, 1z, 2z and A_{t′}z, the bit that says whether A_{t′} changes the next colour, and min(|z|, 2). The next bit is the output at the present z, since A_{t′} looks back two places. So the next tuple depends only on the tuple and the next colour. By induction on |z|, every string z leads to one of the tuples that can be reached from the start. So a check of these finitely many tuples proves (13) for all lengths. The tuple shows whether (13) holds. Only 39,791 tuples can be reached; (13) holds in all with |z| ≥ 2. As the top and (13) determine all values, t′ = t.
+
+(iii) One state has the output 0 and leads only to itself. From every state a string of length at most 10 leads to it. So |O_n|/2ⁿ ≤ (1 − 2^{−10})^{⌊n/10⌋}.
+
+(iv) Let w_n(i) be the number of strings of length n that lead from state i to the output 1. Then w₁₀₀(0) > 0, and for every i
+
+2·988831159681·w₁₀₀(i) ≤ 10¹²·w₁₀₁(i) ≤ 2·988831159682·w₁₀₀(i).
+
+As w_{n+1}(i) is the sum of w_n over the two next states, these inequalities pass to all n ≥ 100. Take i = 0. ∎
+
+> **Proposition 10 (only two tops obey the first sum rule).** Let t satisfy (13) with r = 2; the seven values at the lengths 0, 1 and 2 are free. Put f(v) = t(v1) + t(v2) + t(v). Then f(1v) = f(v) and f(2v) = f(v) + f(A_t v) for |v| ≥ 2. So f = 0 everywhere if f = 0 at the strings of length at most 2. This holds for exactly two of the 2⁷ tops: the zero top and the real one.
+
+*Proof.* A_t maps the two children of v to the two children of A_t v. So (13), at v, v1 and v2, gives the rule for f. Now let f = 0 at the strings of length at most 2. For a colour c, (13) gives t(1c) = t(1c1) + t(1c2) = t(c1) + t(c2) = t(c). As A_t permutes c1 and c2, also t(2c) = t(2c1) + t(2c2) = 0. Then f(1) = 0 gives t(2) = 0, and f(∅) = 0 gives t(1) = t(∅). So t(1) = t(11) = t(∅), and the other four values are 0. For t(∅) = 1 this is the real top, where f = 0 by (S1). ∎
+
+The top of Theorem 9 has f(∅) = 1. So by (S1) no element of Ḡ has lengths with these parities.
+
+> **Proposition 11 (no subtree with only even lengths).** For every string u there is a string w of length at most 2|u| such that s_{uw}(A) is odd.
+
+*Proof.* Let s_{uw}(g) be even for all |w| ≤ D, with g ∈ Ḡ. We show that 2^{1+⌊D/2⌋} divides s_u(g). For D ≤ 1 this is clear. For D ≥ 2, (S1) and (S2) give
+
+s_{u11} + s_{u21} = (3s_{u1} − a_{u1} + 3s_{u2} − a_{u2})/2 = 9s_u/2,
+
+as s_u is even. All lengths down to depth D − 2 below u11 and below u21 are even. So by induction on D, for all strings u at once, 2^{⌊D/2⌋} divides both terms on the left, and the claim follows. (Divisibility is meant in ℤ₂.) Now 1 ≤ s_u(A) ≤ 2^{|u|}. So D = 2|u| is impossible. ∎
+
+The proof uses only (S1), (S2), s_∅ = 1 and s_v ≤ s_{vc} ≤ 2s_v. So Proposition 11 also holds for the first imitation H, whose odd lengths die out. So this property does not exclude that odd lengths die out.
+
+**What this section does not give.** Theorem 9 is not about the real lengths, and Propositions 10 and 11 give no positive lower limit for their odd share. Whether this share tends to 0 stays open, and so does (E).
+
+## 11. Earlier work
+
+The groups, the character, the two sum rules and the limit group defined by them are MacAulay's [Mac]. Fariña-Asategui [FA] studies the sections of Haar-random elements of self-similar profinite groups. Here the element is fixed and the vertex is random. We did not find Theorems 2, 4, 6 and 7 in a short search on arXiv and in our own notes on 24 December 2026; no database was used. Theorem 5 is a construction of a familiar kind, a cocycle over a measure-preserving map composed with the length homomorphism χ; we did not search for it. The identity (12) is the two rules written for sections and is elementary. For Section 10 we made no search.
+
+`check.sh` tests the statements for small depths, with exact arithmetic except where the output says "sampled". Only the proof of Theorem 9 depends on it, through `code/check_top_a.py` and `code/check_top_b.py`.
 
 ## References
 

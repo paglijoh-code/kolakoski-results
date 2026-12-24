@@ -6,10 +6,11 @@
 - **what even spreading gives:** the parities of the row lengths are fair and independent in the limit, and almost every row with fair first letters contains every smooth word;
 - **at most 11/18** of the row lengths are odd, on average over the height;
 - **three relations are not enough:** there are laws that obey the group law, both rules that define the maps, and the stationarity of the real limit laws, with any mass at the identity;
-- **two imitations** of the pair of maps, each obeying one of the two rules at all depths and agreeing with the real pair to any prescribed depth, for which even spreading fails.
+- **two imitations** of the pair of maps, each obeying one of the two rules at all depths and agreeing with the real pair to any prescribed depth, for which even spreading fails;
+- **the parity rules below a finite top** (added in version 1.1) do not exclude that odd lengths die out: a top with an odd root is given for which they do. This is computer-assisted. That top violates the first sum rule, and among the tops up to length 2 only the real one and the zero top obey it. No subtree of the real lengths has only even lengths, but an imitation has this property too.
 
 Even spreading itself is open, already at depth 1. Nothing is said about the Kolakoski sequence or its density.
 
-`check.sh` reruns small exact checks of the formulas, the counts, the relations behind 11/18 and both imitations to moderate depth, with a few sampled numbers at fixed seeds (about 10 seconds). The program needs Python 3 with numpy. No proof depends on them.
+`check.sh` runs three programs (about 15 seconds in all). `code/check.py` makes small exact checks of the formulas, the counts, the relations behind 11/18 and both imitations to moderate depth, with a few sampled numbers at fixed seeds; it needs Python 3 with numpy, and no proof depends on it. `code/check_top_a.py` and `code/check_top_b.py` are two independent checks of `code/top-table.txt`, an automaton with 979 states; the proof of Theorem 9 depends on them. They need only the standard library.
 
 Prior art: MacAulay (arXiv:2605.14234) for the groups and the sum rules; Fariña-Asategui (arXiv:2411.11806) for Haar measure under sections.

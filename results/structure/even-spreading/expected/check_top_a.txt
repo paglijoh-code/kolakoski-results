@@ -1,0 +1,3 @@
+states 979 product sizes 39791 39791
+even sinks [50] maximum distance 10
+odd count at 100 233457846267960029845627247990 ratio bounds OK
