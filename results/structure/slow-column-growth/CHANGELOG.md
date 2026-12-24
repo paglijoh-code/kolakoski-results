@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2 (2026-12-24)
+- 4096 in place of 2873, from version 1.1 of `structure/parity-columns`, Lemma 2(c), and what follows from this number by the same proofs: Lemma 4, Corollary 2 (c₀ − 4095), Corollary 4 (c₀/4096), Corollary 5 (c₀ < 8192) and Theorem 8(b) (B/4096). Nothing else has changed.
+
 ## v2.1 (2026-12-23)
 - Section 8 names work on recognizability as related to Theorem 2, after a literature search. Two references are added. No mathematical change.
 

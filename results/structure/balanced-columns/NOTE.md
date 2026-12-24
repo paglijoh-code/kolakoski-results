@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1 (23 December 2026).*
+*Version 1.1 (24 December 2026). It has 4096 in place of 2873 from an earlier note, in three places (Sections 1.2, 1.3 and 6). No theorem or proof has changed.*
 
 **Abstract.** Take a sequence of 1s and 2s and read it as a walk: one step up for a 2, one step down for a 1. The Kolakoski sequence K = 1,2,2,1,1,2,1,2,2,1,… equals the sequence of its own run lengths. A two-sided sequence is smooth if run lengths can be taken again and again without leaving the letters 1 and 2. Take its k-th sequence of run lengths. Each place there has a column of k digits, which says which letters are met on the way down from this place to the given sequence. We prove without any hypothesis: if only n different columns of k digits occur, then in one of its first k sequences of run lengths the walk has a range of at least 2^{k/n}/(6n²) − 1. So few columns force long walks. The same holds over every alphabet of two letters with an odd sum, with another constant.
 
@@ -13,6 +13,8 @@ For K itself we get conditional results. Let v(k) be the number of strings of k 
 **Status.** Theorem 1 with the constants 1.505 and 1.255, and Theorems 2 and 3 with Corollaries 2 and 3, are proved by hand. The constant 1.504 in Theorem 1(b) rests on a computation, made for an earlier note. *Theorems 1 and 2, Corollary 1 and Sections 2 to 6.* A blind AI reader rebuilt every proof of these parts, among them the parts that nobody but their finder had read before: Theorem 1(c), the constant 1.504, the explicit form (4) and Section 6. The reader found no gap and asked for corrections of quotations, credit and wording, which are made here. The computation behind 1.504 was not repeated. Before that, two AI readers had rebuilt Theorem 1(a) and (b) with 1.255 independently of each other, and one AI reader Theorem 2.
 
 *Theorem 3 with Corollaries 2 and 3 (Section 7)* was added after this reading. An AI worker found it for the alphabet {1,2} with a weaker constant. An AI reader rebuilt it, improved the constant and proved it for all alphabets in question. A second AI reader first wrote an own proof from the statement and then confirmed the first one and the two corollaries. The text given here, with the title and the abstract, was then read line by line by the blind reader of the other parts, who had not seen the earlier proofs. This reader found no gap and asked for corrections, which are made here: the comparison with [NA], the definition of the digits, the remark on {2,4}, and wording.
+
+*Version 1.1:* only the number 4096 in place of 2873, from [PC] version 1.1, and the range of k that follows from it in Section 1.3. An AI reader who had not written these changes checked them against [PC], and did not repeat the complete computations behind 4096.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -54,7 +56,7 @@ A place in y ∈ X_K is an *h-start* if it is reached from the h-fold run-length
 
 The first case is [FS, Theorem 8(a)]. In the second case K is not morphic by [PL, Appendix A(iii)].
 
-**The size of the bound.** The true size of v(k) is probably 2^k: all 2^k strings occur at least once for k ≤ 23, and a conjecture of Shen would give 2^k for all k; see [PC]. Without a hypothesis on frequencies it is known that v(k+1) − v(k) ≥ 2873 for all k ≥ 12 if K is not morphic (computer-assisted) [PC, Theorem 1 and the first remark after it], but not that the differences tend to infinity.
+**The size of the bound.** The true size of v(k) is probably 2^k: all 2^k strings occur at least once for k ≤ 23, and a conjecture of Shen would give 2^k for all k; see [PC]. Without a hypothesis on frequencies it is known that v(k+1) − v(k) ≥ 4096 for all k ≥ 12 if K is not morphic (computer-assisted) [PC, Theorem 1 and the first remark after it], but not that the differences tend to infinity.
 
 ### 1.3 Few phases force long walks
 
@@ -66,7 +68,7 @@ The next theorem has no open hypothesis. Let a < b be positive whole numbers. A 
 >
 > For {1,2} this says R ≥ 2^{k/n}/(6n²) − 1.
 
-So a smooth sequence over such an alphabet cannot have both boundedly many phases and bounded walks at all levels. Over {1,2} the walks alone cannot be bounded by one number at all levels, whatever the number of phases: this follows from [NA, Theorem A′] by passing to a limit of the levels. There Theorem 3 adds a rate, for the case that n is small against k. For comparison, the lower bound known for the range of the walk on the first M letters of K is log log M/6150 [RT, Theorem 1]. The condition that a + b is odd is needed. Over {2,4} every smooth sequence has n = 2 for every k, and ranges of at most 4 at all levels (Section 7). The theorem is a statement for large k. Over {1,2} one has n ≥ 2873 for k ≥ 12 (computer-assisted) [PC, Lemma 2(b)], so it says nothing for k ≤ 73,000.
+So a smooth sequence over such an alphabet cannot have both boundedly many phases and bounded walks at all levels. Over {1,2} the walks alone cannot be bounded by one number at all levels, whatever the number of phases: this follows from [NA, Theorem A′] by passing to a limit of the levels. There Theorem 3 adds a rate, for the case that n is small against k. For comparison, the lower bound known for the range of the walk on the first M letters of K is log log M/6150 [RT, Theorem 1]. The condition that a + b is odd is needed. Over {2,4} every smooth sequence has n = 2 for every k, and ranges of at most 4 at all levels (Section 7). The theorem is a statement for large k. Over {1,2} one has n ≥ 4096 for k ≥ 12 (computer-assisted) [PC, Lemma 2(c)], so it says nothing for k ≤ 108,000.
 
 For K the theorem has two consequences. Put f_k = v(k+1) − v(k).
 
@@ -185,7 +187,7 @@ Suppose now only that the 2s have frequency 1/2 along the beginnings of K, as in
 
 *A small consequence.* **The 2s then have frequency 1/2 among the even places and among the odd places of K.** For the 2s before the cut P(N) are the letters of the runs with odd number n < N. So their number is the sum of K_n over the odd n < N. It is also P(N)/2 + o(N) = 3N/4 + o(N). There are N/2 + O(1) odd numbers n < N, so K_n = 2 for N/4 + o(N) of them. As there are N/2 + o(N) letters 2 before the cut N, the same number is left for the even n. This also follows from the known formula N₁(n) = P(P(n)) − P(n) − ⌊n/2⌋ for the number of 2s at the odd places before n; see [IR, Sections 8.1 and 9], where its origin is given.
 
-*Why Theorem 1 is not reached.* **[Law:** a uniform cut n < N of K, for a sequence of numbers N → ∞ along which the frequencies of all words converge.**]** This gives a law on X_K. The h-starts correspond to the cuts P^h(n), and P(n)/n → 3/2. So the h-starts have the probability (2/3)^h. Hence Proposition 3 holds for Y = X_K, and gives many phases over X_K. But we know only for the phases over Z that they are forks, not for all phases over X_K. The law obtained in this way may give Z the probability 0. What is missing is a law on Z with the right probabilities for the h-starts. If one exists, Theorem 1(b) applies. As it is, we get for v(k+1) − v(k) only what already follows from "K is not morphic", the bound 2873.
+*Why Theorem 1 is not reached.* **[Law:** a uniform cut n < N of K, for a sequence of numbers N → ∞ along which the frequencies of all words converge.**]** This gives a law on X_K. The h-starts correspond to the cuts P^h(n), and P(n)/n → 3/2. So the h-starts have the probability (2/3)^h. Hence Proposition 3 holds for Y = X_K, and gives many phases over X_K. But we know only for the phases over Z that they are forks, not for all phases over X_K. The law obtained in this way may give Z the probability 0. What is missing is a law on Z with the right probabilities for the h-starts. If one exists, Theorem 1(b) applies. As it is, we get for v(k+1) − v(k) only what already follows from "K is not morphic", the bound 4096.
 
 Nothing in this note decides whether K is morphic, whether the 2s have a frequency, or whether it is uniform.
 
@@ -237,7 +239,7 @@ The sum of 1/β, 1/β², … is 2/(N−2), and b − a ≤ N − 2. So |ℓ_j �
 
 [PC], [PL], [FS], [DB], [IR], [NA] and [RT] are in this repository.
 
-- [PC] J. Paglino, *The first 340 letters of the Kolakoski sequence occur in every long smooth word, and the number of its parity columns*, version 1, [structure/parity-columns](../parity-columns/NOTE.md).
+- [PC] J. Paglino, *The first 340 letters of the Kolakoski sequence occur in every long smooth word, and the number of its parity columns*, version 1.1, [structure/parity-columns](../parity-columns/NOTE.md).
 - [PL] J. Paglino, *Parity lock is equivalent to morphicity for the Kolakoski word*, version 7, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md).
 - [FS] J. Paglino, *What follows if the Kolakoski sequence has finitely many minimal subsystems*, [structure/finitely-many-subsystems](../finitely-many-subsystems/NOTE.md).
 - [DB] J. Paglino, *The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]*, [density/density-bound](../../density/density-bound/NOTE.md).

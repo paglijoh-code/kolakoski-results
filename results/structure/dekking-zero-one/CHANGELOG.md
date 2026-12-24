@@ -32,3 +32,8 @@ v6.4 (2026-12-23): four additions and one improved number. No earlier proof has 
 - Theorem 26(d): a finite nonempty set of rays closed under σ and Υ has at least 1267 elements (before: 25). A second proof is added in §11.8 (`code/closed_ray_sets.cpp`); it was refereed blind once. The first proof, for 25, is kept. Remark 11.2(d) gives the same number for sets closed under σ and the map R(cy) = g_c(y).
 - Remark 13.2, after Theorem 39: every 26-fold expansion of a 2 has two adjacent stages with a common word of length 300, so every subshift Y ⊆ X with ΔY = Y has a point that shares such a word with its derivative (`code/adjacent_rows.cpp`, `code/adjacent_rows_hash.cpp`; exact search).
 - Abstract items 9, 18, 27 and 28, a status paragraph, Appendix G, the reference [TT], the README and `check.sh` follow these changes.
+
+v6.5 (2026-12-24): Theorem 26(d) and Remark 11.2(d) with 4096 in place of 1267. No earlier proof has changed.
+- A third proof of Theorem 26(d) is added in §11.8. It uses Lemma 2(c) of `structure/parity-columns`, version 1.1, which is computer-assisted and is not rerun here. It gives more: each of the 4096 words of 12 letters begins a member of every nonempty set of rays closed under σ and Υ. One AI reader who had not written the proof read it and found no error.
+- The first proof (for 25) and the second (for 1267) are kept, with their programs.
+- Abstract item 18, the introduction of §11, Appendix E, a status paragraph, the reference [parity-columns] and the README follow this change.
