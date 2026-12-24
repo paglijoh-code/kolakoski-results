@@ -9,15 +9,15 @@
 3. on every minimal subsystem A of X_K, either A or its derivative DA carries a *continuous* parity lock;
 4. if X_K has a unique minimal subsystem, then K has a parity lock of finite length (condition (II) below).
 
-Version 4 adds a companion to the last item, with no missing key assumed: if X_K has at most two minimal subsystems, then K has a parity lock of finite length, and so is morphic, or K contains every smooth word (Corollary 4.2). Version 5 extends this to at most five minimal subsystems if K is recurrent (Corollary 4.3); it is not known whether X_K has only finitely many minimal subsystems.
+Version 4 adds a companion to the last item, with no missing key assumed: if X_K has at most two minimal subsystems, then K has a parity lock of finite length, and so is morphic, or K contains every smooth word (Corollary 4.2). Version 5 extends this to at most five minimal subsystems if K is recurrent (Corollary 4.3); it is not known whether X_K has only finitely many minimal subsystems. Version 6 adds Section 8, on reversal: if K is recurrent and omits a smooth word, then the dimension d₂ of the space of continuous functions X_K → F₂ modulo coboundaries u + u∘S is even or infinite, while for a K that is also not morphic every reversal-invariant minimal subsystem has an odd or infinite d₂. All three hypotheses are open, and no case is excluded.
 
 Section 7, new in version 3, asks what a missing word would cost in complexity. Let p_K(n) be the number of factors of K of length n and ρ = log 3/log(3/2) = 2.7095…; there are at least c·n^ρ smooth words of length n. If K omits a smooth word, then p_K(n) ≤ n^{ρ−ε} for some ε > 0 and all large n, provided that one of three open statements holds: the frequency of 2 converges uniformly over the factors of K, or the number of smooth words has order n^ρ, or the extreme expansions of a 2 grow at equal rates. Without any hypothesis, either this loss occurs or K contains arbitrarily long complementary pairs of words with a fixed imbalance of letters. The loss is unconditional (computer-assisted) if the missing word has height at most 32; by a computation, every smooth word of height at most 26 occurs in K. Nobody knows whether any smooth word is missing from K.
 
-*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept. Version 4 (22 December 2026) adds Corollary 4.2; nothing else is changed. Version 5 (22 December 2026) adds the end of Section 4, from Corollary 4.3 on; earlier statements and proofs are unchanged.*
+*Version 3 (22 December 2026) adds Section 7. Everything in version 2.1 is kept. Version 4 (22 December 2026) adds Corollary 4.2; nothing else is changed. Version 5 (22 December 2026) adds the end of Section 4, from Corollary 4.3 on; earlier statements and proofs are unchanged. Version 6 (24 December 2026) adds Section 8; earlier statements and proofs are unchanged.*
 
-**Status.** Every result is proved here, with these quoted inputs: Lemma 1, Theorem A and the end of §3 of [PL] in Section 4; Theorem 3 of [DCo] for the case of a recurrent K in Corollary 4.3; and the inputs named in §7. The proofs of version 1 were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 5:* Corollary 4.3, Proposition 4.6, and Lemmas 4.4, 4.5 and 4.7. A blind reader checked these additions line by line, rebuilt all proofs from the definitions and ran through the case lists by a separate program; no gap was found. The reader asked for repairs to two sentences of the prior art, to the description of [FM] and to one reference, which are applied. *Added in version 4:* Corollary 4.2; it was found by an independent reader of a later study; the proof printed here was written afterwards and checked line by line by that reader. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
+**Status.** Every result is proved here, with these quoted inputs: Lemma 1, Theorem A and the end of §3 of [PL] in Section 4; Theorem 3 of [DCo] for the case of a recurrent K in Corollary 4.3; and the inputs named in §7. The proofs of version 1 were refereed blind twice (the rank bound by one referee, the theorem by two); no step was found wrong, and the referees' presentation repairs are applied: the transitivity of supp Dξ and the support identity supp Dξ = D(supp ξ ∩ B) are stated and used explicitly, the input constant S₀ = 2^h − 2 is named, and the uses of the colour argument and of compactness are made precise. Version 2 adds a proof of the tile-embedding lemma (Lemma 0.2), which version 1 used as an unproved input to pass from "K omits a smooth word" to "K misses a typed key". That proof was written and checked by an independent blind referee (of a different note that uses the same lemma), including by computer on all smooth words of length at most 40; it is marked in §0 as not in the refereed version of this note. The results are now unconditional in that step. *Added in version 6:* Section 8. It is proved by hand; its quoted inputs are Theorem A of [PL] and Theorem 3 of [DCo]. The case f = 0 of Theorem 8.1 and Lemma 8.9 were found by a second AI tool that worked in parallel, and an AI reader rebuilt them. The case f ≥ 1, Lemma 8.6, Theorem 8.2 and Theorem 8.3(a), (c) were found by an AI reader with a topological proof of the formula; another AI reader checked them and gave the elementary proof that is printed here. Proposition 8.4, Corollary 8.5 and the exact hypotheses of Theorem 8.3(b) come from one AI reader; the blind referee named below was their second reader. The proofs of Lemma 8.7, Theorem 8.3(a) and Lemma 8.10 as printed were written for this version. Section 8 was then read blind by a separate AI referee, who rebuilt every proof in it and found no gap. That referee opened [OS] and read the quoted parts of [PL], [DZ] and [SCG], but did not open [DCo, Theorem 3] and [De]. [DCo, Theorem 3] had been opened and checked for version 5; [De] was not opened again for Section 8. The repairs from this reading, which concern one reference inside the proof of Theorem 8.2, wording and the status, are applied and were not read again. *Added in version 5:* Corollary 4.3, Proposition 4.6, and Lemmas 4.4, 4.5 and 4.7. A blind reader checked these additions line by line, rebuilt all proofs from the definitions and ran through the case lists by a separate program; no gap was found. The reader asked for repairs to two sentences of the prior art, to the description of [FM] and to one reference, which are applied. *Added in version 4:* Corollary 4.2; it was found by an independent reader of a later study; the proof printed here was written afterwards and checked line by line by that reader. *Added in version 3:* Section 7. Its proofs were checked by independent readers, and the text was then read blind by another referee, who found no wrong conclusion; the repairs are applied. Theorem 7.1(a) and the first statement of Corollary 7.3 are computer-assisted, with three inputs named in §7.5; Theorem 7.1(b)–(d) and Theorem 7.2 use no computation.
 
-**Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun; for the parts added in version 5 see the status above.
+**Disclosure.** Developed with the assistance of AI research tools; all proofs were checked by independent blind review and all computations rerun; for the parts added in versions 5 and 6 see the status above.
 
 **Prior art.**
 - **Measurable versus continuous eigenvalues.** A parity lock is an eigenfunction for the eigenvalue −1. For linearly recurrent and finite-rank Cantor systems, Bressaud, Durand and Maass characterise measurable and continuous eigenvalues by summability conditions on return times, and give systems with measurable eigenvalues that are not continuous [BDM1, Theorem 1 and Proposition 12], [BDM2, Theorem 3 and §5]. Theorem C is of a different kind: a combinatorial hypothesis on K (a missing key) forces, for every ergodic shift-invariant law ξ on X_K, a *finite* marker on supp ξ or on supp Dξ, and the minimal case upgrades it to a continuous lock. K is not known to be linearly recurrent or of finite rank.
@@ -28,7 +28,8 @@ Section 7, new in version 3, asks what a missing word would cost in complexity. 
 - **At most two minimal subsystems (Corollary 4.2).** If K is uniformly recurrent, so that X_K is minimal, the conclusion is a theorem of Cassaigne and Henry [CH, Theorem 1.40(ii)].
 - **More minimal subsystems (from Corollary 4.3 on).** Recurrence enters only through Della Corte's theorem that recurrence of K implies closure of its factors under reversal [DCo, Theorem 3]. The parity column is his "history of parity" [DCo, Definition 7]. If K is recurrent and omits a smooth word, then two cuts with equal columns exist by his Theorem 2, for any number of minimal subsystems: otherwise the factors of K would be closed under the exchange of letters, and then K contains every smooth word, by the induction in the proof of Lemma 4.4(a). Proposition 4.6 concerns a K that is not recurrent. The selectors used in Lemma 4.5 are those of [DZ, Lemma 9.4].
 - **Complexity and missing words (Section 7).** Credits are given in §7.1, in particular to Theorem 1 of our note [DC] for the exponential loss of tile mass caused by a missing key.
-- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, Corollaries 4.2 and 4.3, Proposition 4.6, and Theorems 7.1 and 7.2. For the additions of version 5 the search was short: our notes and a few web searches.
+- **Reversal and coinvariants (Section 8).** Credits are given in §8.1. Theorem 8.1 is close to a theorem of Ortega and Scarparo [OS, Theorem 3.6(iii)] on the homology of actions of ℤ ⋊ ℤ₂, and we claim no novelty for it.
+- **New, to our knowledge:** the two-return rank and its cap (Lemma 2.1), Theorem C, Corollaries 4.2 and 4.3, Proposition 4.6, Theorems 7.1 and 7.2, and Theorems 8.2 and 8.3 with Proposition 8.4. For the additions of versions 5 and 6 the search was short: our notes and a few web searches.
 
 ---
 
@@ -458,13 +459,186 @@ If λ₋ = λ₊, both are 3/2 [DZ, Theorem 11(b)]. By Lemma 7.5(a) and Lemma 7.
 
 `check.sh` runs `code/cover.c` for J = 4 (letter by letter), J = 5 and J = 6, and `code/check.py`. The latter evaluates the criterion and tests Lemmas 7.4 and 7.5, hypothesis (i) and the bound E τ ≤ T on small cases; these tests are not used in proofs. `long.sh` runs the case J = 7 and `code/keys.c`.
 
+## 8. Reversal and coinvariants
+
+*[New in version 6. See the status for who has read what.]*
+
+This section attaches a finite or infinite number d₂ to a subsystem of the hull and shows what reversal says about its parity. **Everything about K is conditional**: that K omits a smooth word, that K is recurrent, and that K is not morphic are all open, and no case is excluded here. There is no hypothesis on the number of minimal subsystems. All statements are exact; no probability is used.
+
+### 8.1 Statements
+
+*Reversal.* R₀ is the reflection about the site 0, (R₀x)_i = x_{−i}, and R₁ = SR₀ is the reflection about the cut before the site 0, (R₁x)_i = x_{−1−i}. So S = R₁R₀. (R₀ is the map R of Section 4.)
+
+*Coinvariants.* For a subshift Y let C(Y) be the space of continuous functions Y → F₂, that is, of functions that read a finite window, and
+
+  H₂(Y) = C(Y)/{u + u∘S : u ∈ C(Y)}, d₂(Y) = dim H₂(Y) ≤ ∞.
+
+[f] is the class of f, and [1] the class of the constant 1. [1] = 0 means that Y has a continuous lock: 1 = u + u∘S says that u changes at every step. Let R₀Y = Y. Since R₀S = S^{−1}R₀, both reflections act on H₂(Y), and in the same way. Call this involution J, and put N = 1 + J. Then N² = 0, so im N ⊆ ker N. Let F_i be the set of points of Y fixed by R_i, and f = |F₀| + |F₁| ≤ ∞ the number of *reflected points*.
+
+**Theorem 8.1 (formula).** *Let Y be a subshift with R₀Y = Y on which every continuous shift-invariant function is constant. Then*
+
+  dim(ker N/im N) = 1 if f = 0, and = f − 1 if f ≥ 1.
+
+*So, if d₂(Y) is finite, it is odd for f = 0, and d₂(Y) ≡ f − 1 (mod 2) for f ≥ 1. If f = 0 and Y has no continuous lock, then d₂(Y) ≥ 3.*
+
+The hypothesis holds if Y is minimal, and also for the hull of a recurrent K.
+
+**Theorem 8.2 (the hull).** *Let K be recurrent. Then R₀X_K = X_K, and on H₂(X_K)*
+
+  dim(ker N/im N) = 0 if K omits a smooth word, and = 3 if K contains every smooth word.
+
+*So if K is recurrent and omits a smooth word, d₂(X_K) = 2·rank N is even or infinite; it is at least 2 if K is not morphic.*
+
+**Theorem 8.3 (minimal subsystems).** *Suppose that K omits a smooth word and is not morphic, and let M ∈ 𝓜 with R₀M = M.*
+- *(a) d₂(M) is odd or infinite, and at least 3 if M has no continuous lock.*
+- *(b) If A ∈ 𝓜 with CA = A and R₀A = A, then d₂(DA) is infinite or odd and at least 3, and d₂(A) = 2d₂(DA) − 1 ≥ 5.*
+- *(c) If K is recurrent, then d₂(X_K) ≥ d₂(M) + 1. With A as in (b), d₂(X_K) ≥ 6.*
+
+If K is recurrent, reversal permutes 𝓜, but it need not fix a member. So R₀A = A is a real hypothesis in (b). It holds if K is recurrent and 𝓜 has exactly one member with CA = A.
+
+**Bounds by the number of columns.** Let b_h be the number of strings φ of h digits such that both φ0 and φ1 begin the columns of infinitely many cuts of K. This is the difference v(h+1) − v(h) of our note [SCG], where v(h) counts the strings of h digits that begin the columns of infinitely many cuts. Put c₀ = liminf b_h ≤ ∞. Whether c₀ is finite is open; a finite c₀ is not expected: all 2^h strings occur for h ≤ 23 [PL, §6].
+
+**Proposition 8.4.** *Let Z be the set of all y ∈ X_K such that both expansions E₁(y), E₂(y) lie in X_K. Then d₂(M) ≤ c₀ for every nonempty closed shift-invariant M ⊆ Z. In particular d₂(DA) ≤ c₀ for every A ∈ 𝓜 with CA = A.*
+
+**Corollary 8.5.** *Suppose that K omits a smooth word and that c₀ is finite. Let Y₀, Y₁, …, Y_m ∈ 𝓜 with DY_j = Y_{j−1}, and let k ≥ 1 of the indices j = 1, …, m satisfy CY_j = Y_j. If Y_j is invariant under reversal for the first of these k indices, then k ≤ log₂(c₀ − 1).*
+
+**What this is good for, and what not.** Theorem 8.2 can be read as a criterion: a recurrent K contains every smooth word if and only if ker N ≠ im N on H₂(X_K). But the proof shows that this is the known criterion "the exchanged prefixes of K are factors of K" in other words. So it is no new way to Dekking's conjecture. Theorems 8.2 and 8.3 together say that, for a recurrent K that is not morphic and omits a word, the hull has an even or infinite d₂ and all its reversal-invariant minimal members have odd or infinite ones. This is a restriction on a hypothetical object. It is not a contradiction.
+
+**Credits.** The relation in Theorem 8.1 is close to a theorem of Ortega and Scarparo [OS, Theorem 3.6(iii)]: for a minimal action of ℤ ⋊ ℤ₂ on a Cantor set that is not free, with ℤ generated by ϕ and ℤ₂ by σ, the homology groups H_{2n−1}(ℤ ⋊ ℤ₂, C(X, ℤ)), n ≥ 1, are isomorphic to C(Fix σ ⊔ Fix ϕσ, ℤ₂). Their proof uses an exact sequence for free products [OS, Theorem 3.1] and the computation for one involution [OS, Lemma 3.3]; the latter is step 2 in the case f ≥ 1 below. We claim no novelty for Theorem 8.1. We did not find the statement on ker N/im N itself there; the direct proof is given because it is short and does not need minimality. That a recurrent K has a language closed under reversal is [DCo, Theorem 3]. That exchange invariance of the language gives every smooth word is Dekking's [De]. The two-sided sequence z_K is studied in [DZ, §§10, 13]. We found no earlier use of coinvariants for K; the search was short.
+
+### 8.2 Proof of Theorem 8.1
+
+V_i is the space of all v ∈ C(Y) with v∘R_i = v. A *norm* for R_i is a function g + g∘R_i. For every u, since S = R₁R₀,
+
+  u + u∘S = (u + u∘R₁) + (u∘R₁ + u∘R₁∘R₀).  (8.1)
+
+So every coboundary is a norm for R₁ plus a norm for R₀. Norms for R₀ and R₁ both have classes in im N, and each element of im N is the class of a norm for R₀, and also of one for R₁. If h ∈ V₀ ∩ V₁, then h is shift-invariant, so constant.
+
+*An observation on ker N.* Let N[g] = 0, so g + g∘R₀ = u + u∘S for some u. In (8.1) the left side and the last bracket are invariant under R₀. So u + u∘R₁ is invariant under R₀ and R₁, and is a constant c. Hence
+
+  (g + u∘R₁) + (g + u∘R₁)∘R₀ = c, u∘R₁ + (u∘R₁)∘R₁ = c.  (8.2)
+
+For the first equation add u∘R₁ + u∘R₁∘R₀ to both sides of g + g∘R₀ = u + u∘S and use (8.1).
+
+**The case f = 0.** *Selectors.* R_i has no fixed point. So each point has a clopen neighbourhood U with U ∩ R_iU = ∅. Finitely many U_1, …, U_n have the property that the sets U_j ∪ R_iU_j cover Y. For x ∈ Y take the first j with x ∈ U_j ∪ R_iU_j and put s(x) = 1 if x ∈ U_j, and s(x) = 0 otherwise. Then s is continuous and s∘R_i = s + 1. Let a be such a selector for R₀, and b one for R₁.
+
+If v ∈ V₀, then v = av + (av)∘R₀ is a norm. The same holds for V₁ with b. So the classes of V₀ and of V₁ lie in im N.
+
+N[a] = N[b] = [1], so [a + b] ∈ ker N. Suppose [a + b] ∈ im N. Then a + b is a norm plus a coboundary, so by (8.1) a + b = v₀ + v₁ with v_i ∈ V_i. The function a + v₀ = b + v₁ changes by 1 under R₀ and under R₁. So it is shift-invariant, hence constant, a contradiction. So [a + b] ∉ im N.
+
+Conversely let N[g] = 0. By (8.2) g + u∘R₁ + ca ∈ V₀ and u∘R₁ + cb ∈ V₁. Add these two functions: [g] ≡ c[a + b] modulo im N. So ker N/im N has dimension 1.
+
+**The case f ≥ 1.** *Step 1: ker N is the set of classes [p + q], p ∈ V₀, q ∈ V₁.* These classes lie in ker N. Conversely let N[g] = 0, and evaluate the first equation in (8.2) at a point of F₀, or the second at a point of F₁. This gives c = 0. So g + u∘R₁ ∈ V₀ and u∘R₁ ∈ V₁, and g is their sum.
+
+*Step 2: h ∈ V_i is a norm for R_i if and only if h = 0 on F_i.* "Only if" is clear. If h = 0 on F_i, the support of h is clopen, invariant under R_i, and contains no fixed point. As above it has a selector s, a continuous function on the support with s∘R_i = s + 1. Then h = hs + (hs)∘R_i.
+
+*Step 3.* Let p ∈ V₀ and q ∈ V₁. We claim that [p + q] ∈ im N if and only if there is a constant c with p = c on F₀ and q = c on F₁. Let [p + q] ∈ im N. As before p + q = p′ + q′ with a norm p′ for R₀ and a norm q′ for R₁. Then p + p′ = q + q′ lies in V₀ ∩ V₁ and is a constant c. By step 2, p = c on F₀ and q = c on F₁. Conversely, if there is such a c, then p + c and q + c are norms by step 2, and p + q is their sum.
+
+*Step 4.* Every continuous function on F_i is the restriction of some h ∈ V_i: F_i is closed; cover it by finitely many clopen sets of Y on which the function is constant on F_i; make them disjoint, and replace each set U by U ∩ R_iU, which contains the same points of F_i.
+
+So (p, q) ↦ [p + q] induces an isomorphism from (C(F₀) ⊕ C(F₁))/{(0, 0), (1, 1)} onto ker N/im N. (By steps 1 and 3 it is well defined, onto and injective on restrictions.) The dimension is f − 1.
+
+*Conclusion.* If d₂(Y) < ∞, then d₂(Y) = dim ker N + rank N = 2·rank N + dim(ker N/im N). If f = 0 and Y has no continuous lock, then N[a] = [1] ≠ 0, so rank N ≥ 1 and d₂(Y) ≥ 3. ∎
+
+### 8.3 The reflected points of the smooth sequences
+
+Let X be the set of all two-sided sequences over {1, 2} all of whose factors are smooth. The derivative D is defined on the run starts in X, as in Section 0. X_K ⊆ X. Let
+
+  z_K = … K₄K₃K₂.K₁K₂K₃K₄ …, (z_K)_{−j} = (z_K)_j = K_{j+1} for j ≥ 0.
+
+Its run lengths, read from the run at the origin, are z_K again: K₁ = 1 is a run of length 1, and the runs to the right of it have the lengths K₂, K₃, …. So Dz_K = z_K and D(Cz_K) = z_K.
+
+**Lemma 8.6.** *The points of X fixed by R₀ are z_K and Cz_K. The points of X fixed by R₁ are the two expansions of Cz_K, placed so that the run belonging to the central 2 occupies the sites −1 and 0. So X has exactly four reflected points.*
+
+*Proof.* Let R₀x = x. The run of x that contains the site 0 is symmetric about 0. So its length is odd, hence 1. Therefore Dx, with the central run at the site 0, has the letter 1 there, and R₀Dx = Dx. Repeat this: y = Dx and all Dʲy, j ≥ 0, are fixed by R₀ and have the letter 1 at 0. This determines y. Indeed, if we know the sites −r, …, r of Dʲ⁺¹y, r ≥ 0, we know the runs of Dʲy with these numbers, since the central one consists of a 1; also the first letters of the next runs on both sides. So we know at least the sites −r − 1, …, r + 1 of Dʲy. Starting from the central 1 of Dⁿy, we get at least the sites −n, …, n of y. The sequence z_K has the same property, so y = z_K. (This is [DZ, Lemma 10.3(a)].) So x is one of the two expansions of z_K, that is, z_K or Cz_K. Both are fixed by R₀.
+
+Let R₁x = x. Then x_{−1} = x₀, so the sites −1 and 0 form a run of length 2. So Dx, with this run at the site 0, is fixed by R₀ and has the letter 2 there. Hence Dx = Cz_K. Conversely, both expansions of Cz_K, placed as stated, are fixed by R₁. ∎
+
+**Lemma 8.7.** *If K is recurrent, then z_K ∈ X_K.*
+
+*Proof.* Fix n. Let the prefix K₁…K_L occur again, at a cut m₀ ≥ 1, with a large L. If K_{m₀} = 1, then K has three consecutive runs 11, 22, 11 there, because K starts with 122112, and so K contains 222. This is impossible. So K_{m₀} = 2, and m₀ is the start of a run of 1s. So m₀ = P(m₁) with m₁ ≥ 1 even, and the complete runs of the prefix show that a prefix of K occurs at m₁. Its length tends to infinity with L. Repeat this n times, and get m₀ = Pⁿ(m_n) with m_n, m_{n−1}, …, m₁ ≥ 1 all even. So the letter after each cut m_j, j < n, is a 1 and the letter before it is a 2. Going from m_{j+1} to m_j, known letters on both sides expand to known letters: if r letters to the left of m_{j+1} are known, then the r runs before m_j are known, and one more letter. The cut before the site 0 of z_K and all its images under expansion have the same colours, and Dz_K = z_K. So at least n letters on each side of m₀ in K agree with z_K. As n was arbitrary, z_K ∈ X_K (the places m₀ can be chosen arbitrarily far to the right, since prefixes of K occur infinitely often). ∎
+
+### 8.4 Proof of Theorem 8.2
+
+Let K be recurrent. By [DCo, Theorem 3] the set of factors of K is closed under reversal, so R₀X_K = X_K. Every factor of K occurs infinitely often, so X_K has the same factors as K. Let g be a continuous shift-invariant function on X_K. It reads windows of some length, and it has the same value on two consecutive windows of K. So it is constant on the windows of K, hence on X_K. Theorem 8.1 applies, and f is the number of the four points of Lemma 8.6 that lie in X_K. By Lemma 8.7 one of them, z_K, does.
+
+*K contains every smooth word.* Then X_K = X and f = 4. The dimension is 3.
+
+*K omits a smooth word.* Suppose Cz_K ∈ X_K. Then all exchanged prefixes of K are factors of K. Every factor of K lies in a prefix, so the set of factors of K is closed under exchange. Let v be a factor of X_K. It occurs infinitely often in K, and K is its own run-length sequence. So the runs of K whose lengths are the letters of v, with one letter before and one after them, form a factor of K. This is a framed expansion of v, as in the proof of Corollary 4.2. By closure under exchange K contains both. They are factors of X_K again, since K is recurrent. As in the proof of Lemma 4.4(a), K contains all tile words, and by Lemma 0.2 every smooth word, a contradiction. So Cz_K ∉ X_K. The two points fixed by R₁ are not in X_K either, because their derivative is Cz_K and D maps run starts of X_K into X_K (Lemma 3.1(a); a shift of a point brings a run start to the origin). So f = 1, and ker N = im N.
+
+Then d₂(X_K) = 2·rank N if it is finite. Suppose finally that K is not morphic, and [1] = 0. Then 1 = u + u∘S on X_K, and u reads windows of some length l. Along K the value of u changes at every step. So every factor of K of length l occurs only at places of one parity. This is (II), and K is morphic by [PL, Theorem A], a contradiction. So [1] ≠ 0. It lies in ker N = im N, and rank N ≥ 1. ∎
+
+### 8.5 Lifting, and the proof of Theorem 8.3
+
+**Lemma 8.8 (inducing).** *Let U be a clopen subset of a subshift Y such that every orbit visits U with bounded gaps, in both directions. Let T be the return map of U. Then f ↦ f_U, f_U(x) = f(x) + f(Sx) + … up to but excluding the next visit, induces an isomorphism from H₂(Y) onto C(U)/{u + u∘T}.*
+
+*Proof.* The sums of u + u∘S telescope to u + u∘T, so the map is defined. It is onto: extend a function on U by 0. It is injective: let f_U = u + u∘T. Define v(Sʲx) = u(x) + f(x) + … + f(S^{j−1}x) for x ∈ U and 0 ≤ j < the return time. Then v is continuous and f = v + v∘S. ∎
+
+**Lemma 8.9 (change of d₂ under a lift).** *Let A ∈ 𝓜 and Y = DA. If CA ≠ A, then d₂(A) = d₂(Y). If CA = A, then Y has no continuous lock, and d₂(A) = 2d₂(Y) − 1. (Infinite values are allowed.)*
+
+*Proof.* Induce on the run starts A ∩ B. The map x ↦ (Dx, x₀) is a homeomorphism from A ∩ B onto the set of pairs (y, a) with y ∈ Y and E_a(y) ∈ A. The return map becomes (y, a) ↦ (Sy, 3 − a).
+
+If CA ≠ A, then A and CA are disjoint, so for each y there is exactly one a. The system is conjugate to (Y, S), and Lemma 8.8 gives the first formula.
+
+Let CA = A. Then all pairs (y, a) occur. If Y had a function ε with ε∘S = ε + 1, then ε(y) + a (mod 2) would be a continuous invariant function on the induced system that is not constant. But the induced system is minimal (Lemma 3.1(b)). So Y has no continuous lock. Induce once more, on the pairs with a = 1. The result is (Y, S²). So d₂(A) is the dimension of C(Y)/{u + u∘S²}. Write Uu = u + u∘S; then U²u = u + u∘S². With 𝒞 = C(Y),
+
+  dim 𝒞/U²𝒞 = dim 𝒞/U𝒞 + dim U𝒞/U²𝒞.
+
+U maps 𝒞/U𝒞 onto U𝒞/U²𝒞. If Ug = U²u, then g + Uu is invariant, so constant, because Y is minimal. So the kernel of this map consists of 0 and [1], and [1] ≠ 0. The second dimension is d₂(Y) − 1. ∎
+
+*Proof of Theorem 8.3.* (a) M is minimal, so Theorem 8.1 applies. We show f = 0. Suppose that M has a reflected point. By Lemma 8.6 its second derivative is a shift of z_K, so z_K ∈ D²M. D²M is a minimal subsystem of X_K. It contains all words of K, and all words of X_K occur in K. So D²M = X_K, and X_K has a unique minimal subsystem. K misses a typed key (Corollary 0.3). By Corollary 4.1, (II) holds, and K is morphic by [PL, Theorem A], a contradiction.
+
+(b) R₀ commutes with D and C up to shifts, as in the proof of Lemma 4.5. So Y = DA satisfies R₀Y = Y. By Lemma 8.9 it has no continuous lock. By (a) d₂(Y) is infinite or odd and at least 3. Lemma 8.9 gives d₂(A).
+
+(c) Every continuous function on M is the restriction of one on X_K. So H₂(X_K) → H₂(M) is onto, and d₂(X_K) ≥ d₂(M). If d₂(X_K) is finite, it is even and d₂(M) is odd, so they differ. With (b) this gives 6. ∎
+
+### 8.6 Proof of Proposition 8.4 and of Corollary 8.5
+
+*Phases.* Let M ⊆ X_K be nonempty, closed and shift-invariant, and h ≥ 1. Call the origin of x ∈ M a *cut of level h* if it is a run start of x, the origin is a run start of Dx, and so on up to D^{h−1}x. Its *phase* is the string φ = (φ₀, …, φ_{h−1}) such that D^{h−1−j}x has the letter 1 + φ_j at the origin. The cuts of level h have gaps of at most 2^h. From a cut of level h to the next one, x reads the tile word W_h(a; φ₀…φ_{h−1}), where a is the letter of D^hx at the origin, and the phase at the next cut is g_aφ, with g_a from Section 1. Let Φ_h(M) be the set of all phases that occur in M, and r = |Φ_h(M)|.
+
+**Lemma 8.10.** *d₂(M) ≤ liminf_h |Φ_h(M)|.*
+
+*Proof.* The phase φ at a cut of level h determines h letters of x on each side of the cut. For φ₀ gives the letters of D^{h−1}x on both sides of the cut, since they are different. If j letters on each side are known in one row, the next digit gives the runs belonging to them in the next row, and one more letter on each side.
+
+Let f ∈ C(M) read a window that reaches at most h letters to the left and to the right. Then the sum of f from one cut of level h to the next is a function of the pair (a, φ). These pairs are the edges of a finite graph Γ with the vertex set Φ_h(M): (a, φ) leads from φ to g_aφ. Let e be the number of edges and c the number of connected components. A weight of the form u(φ) + u(g_aφ) is a coboundary of the induced system. By Lemma 8.8 the classes of all these f span a space of dimension at most e − (r − c).
+
+At most two edges leave a vertex. If r < 2^h, then each component has a vertex that only one edge leaves. Otherwise the set of vertices of this component would be mapped into itself by g₁ and by g₂, so it would be invariant under G_h, and by Lemma 1.1 it would have 2^h elements. So e ≤ 2r − c, and the dimension is at most r.
+
+If the liminf is finite, r < 2^h holds and r equals the liminf for infinitely many h. The classes of functions with windows as above, for these h, exhaust H₂(M). ∎
+
+*Proof of Proposition 8.4.* Let M ⊆ Z and φ ∈ Φ_h(M), at the origin of x ∈ M. Let w be a long word of x around the origin. Both expansions of x lie in X_K, so for each letter a the word w occurs in K arbitrarily far to the right as a list of run lengths in such a way that the run belonging to the origin consists of the letter a. The origin then becomes a cut m of K with m ≡ a − 1 (mod 2). If w is long enough, it shows that m = P^h(i) for a cut i whose column begins with φ. So the column of i begins with φ followed by the digit a − 1. Both digits occur, for infinitely many i. So |Φ_h(M)| ≤ b_h, and Lemma 8.10 gives d₂(M) ≤ c₀. If CA = A ∈ 𝓜, then DA ⊆ Z. ∎
+
+*Proof of Corollary 8.5.* Let i be the smallest and l the largest of the k indices. The word lists of DY_i occur in K with both colours, so (I) holds, and K is not morphic by [PL, Theorem A]. By Theorem 8.3(b), d₂(Y_{i−1}) ≥ 3. By Lemma 8.9, d₂ − 1 is doubled at each of the k indices, and unchanged at the other steps. (An infinite value would stay infinite.) From Y_{i−1} to Y_{l−1} there are k − 1 of them. So d₂(Y_{l−1}) − 1 ≥ 2·2^{k−1} = 2^k. By Proposition 8.4, d₂(Y_{l−1}) ≤ c₀. So 2^k ≤ c₀ − 1. ∎
+
+### 8.7 Examples and limits
+
+`code/coinvariants.py`, run by `check.sh`, tests Theorem 8.1 on seven minimal sequences. It computes d₂ and N from finite windows and f from long palindromes. This is a test on finite tables and is not used in a proof.
+
+| | d₂ | rank N | dim(ker N/im N) | f |
+|---|---|---|---|---|
+| Fibonacci | 2 | 0 | 2 | 3 |
+| Tribonacci | 3 | 0 | 3 | 4 |
+| Thue–Morse | 1 | 0 | 1 | 2 |
+| period doubling | 1 | 0 | 1 | 2 |
+| the sequence over {1, 3} that equals its own run lengths | 3 | 0 | 3 | 4 |
+| limit of W → W·ab·W^R, from W = aab | 1 | 0 | 1 | 0 |
+| limit of W → W·ab·W^R·ba·W, from W = aab | 3 | 1 | 1 | 0 |
+
+(W^R is the reversal of W.) The last two rows show that d₂ = 1 and d₂ = 3 both occur without reflected points.
+
+- *Not claimed.* Nothing here shows that K is recurrent, that K is not morphic, or that K contains every smooth word.
+- *Without reversal nothing remains.* If R₀A = A is dropped in Theorem 8.3(b), Lemma 8.9 gives only d₂(DA) ≥ 1, and 1 is the fixed value of d ↦ 2d − 1. So Corollary 8.5 needs its hypothesis on reversal.
+- *Proposition 8.4 is for subsets of Z only.* It gives no upper bound for d₂(X_K).
+- *Other alphabets.* Theorem 8.1 is general. Lemma 8.6 and Theorem 8.2 are for {1, 2}: the proof uses that a run of odd length has length 1.
+
 ## References
 
 Our notes (Johnny Paglino, this collection):
 - [BD] *Block discrepancy of the Kolakoski sequence*, [results/density/block-discrepancy](../../density/block-discrepancy/NOTE.md). Lemma 3.
 - [DC] *Does the Kolakoski sequence contain every smooth word? A chain of reductions to opposite-seed counts*, [results/structure/dekking-chain](../dekking-chain/NOTE.md). Theorem 1.
-- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Lemma 9.4, Theorems 11, 29(e).
+- [DZ] *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, [results/structure/dekking-zero-one](../dekking-zero-one/NOTE.md). Lemmas 9.4 and 10.3, Theorems 11, 29(e), §§10, 13.
 - [FM] *What follows if the Kolakoski sequence has finitely many minimal subsystems*, [results/structure/finitely-many-subsystems](../finitely-many-subsystems/NOTE.md). Theorems 2 and 3.
+- [SCG] *What slow growth of the number of parity columns of the Kolakoski sequence would force*, this collection, [structure/slow-column-growth](../slow-column-growth/NOTE.md). Definition (1).
 - [OA] *Smooth words over two letters: the growth exponent exists, and over two odd letters it is larger than conjectured*, [results/relatives/odd-alphabet-complexity](../../relatives/odd-alphabet-complexity/NOTE.md). Theorem 4.
 
 Literature:
@@ -474,8 +648,9 @@ Literature:
 - [Co] T. Correia, *An upper factor-complexity exponent within 0.00000002 of log(3)/log(3/2) for smooth binary words*, preprint, not peer reviewed, 8 December 2026, doi:10.5281/zenodo.24974212.
 - [DCo] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306. Theorems 2 and 3, Definition 7, Conjecture 1; numbers are those of the arXiv version.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, Report 95-100, TU Delft, 1995; published in *The Mathematics of Long-Range Aperiodic Order* (R. V. Moody, ed.), NATO ASI Ser. C 489, Kluwer, 1997, 115–125.
-- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, this collection, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A, §3.
+- [PL] *Parity lock is equivalent to morphicity for the Kolakoski word*, this collection, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md). Lemma 1, Theorem A, §§3, 6.
 - [He] R. Henry, *Complexité et minimalité pour les substitutions et les mots lisses*, PhD thesis, Aix-Marseille Université, 2026; HAL tel-05785290. Lemma 8.2.2 (p. 111).
+- [OS] E. Ortega, E. Scarparo, *Almost finiteness and homology of certain non-free actions*, arXiv:2007.02329 (version 2). Theorems 3.1 and 3.6(iii), Lemma 3.3.
 - [Ko] W. Kolakoski, Problem 5304, Amer. Math. Monthly 72 (1965), 674.
 - [MWW] A. C. Mitchell, J. J. Walton, M. F. Whittaker, *Self-similarity and chain mixing of the full Kolakoski shift*, arXiv:2611.06878 (preprint, v2). Lemma 2.3.
 

@@ -1,3 +1,11 @@
+v6 (2026-12-24): adds Section 8, on reversal and coinvariants. Earlier statements and proofs are unchanged. All statements on K are conditional; no case is excluded.
+- Theorem 8.1: for a reversal-invariant subshift on which continuous invariant functions are constant, the quotient ker N/im N on the F₂-coinvariants has dimension 1 without reflected points and f − 1 with f of them. Elementary proof; close to a theorem of Ortega and Scarparo (arXiv:2007.02329), no novelty claimed.
+- Theorem 8.2: for a recurrent K the quotient on the hull has dimension 0 if K omits a smooth word and 3 if it does not.
+- Theorem 8.3: if K omits a smooth word and is not morphic, each reversal-invariant minimal subsystem has an odd or infinite d₂. If it is also invariant under exchange, d₂ is at least 5.
+- Proposition 8.4 and Corollary 8.5: d₂ of the derivative of an exchange-invariant minimal subsystem is at most the lower limit of the differences v(h+1) − v(h) of the number of column beginnings, and what this gives for towers.
+- Section 8 was read blind by a separate AI referee, who found no gap. The repairs (a reference in the proof of Theorem 8.2, now written out; wording; status) were made after that reading and not read again.
+- New test `code/coinvariants.py`. The abstract, the status, the disclosure, the prior art and the references are extended.
+
 v5 (2026-12-22): adds the end of Section 4, from Corollary 4.3 on. Earlier statements and proofs are unchanged. The additions assume that the hull of K has few minimal subsystems. It is not known whether there are even only finitely many.
 - Corollary 4.3: at most five minimal subsystems, permuted by reversal (for instance if K is recurrent), give K morphic or every smooth word. The same holds for any finite number if each is invariant under reversal.
 - Proposition 4.6: with at most four, a nonmorphic K that omits a smooth word has infinitely many cuts with one and the same parity column, against a conjecture of Della Corte.
