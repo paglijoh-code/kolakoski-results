@@ -1,0 +1,6 @@
+K, cut 7, k=0: ancestor 7, d there 10, e = 10
+K, cut 7, k=1: ancestor 5, d there 2, e = 3
+K, cut 7, k=2: ancestor 3, d there 6, e = 14
+K, cut 7, k=3: ancestor 2, d there 2, e = 7
+{1,3}: S(P(P(r))) and the cuts p(r) agree with Lemma 3 and Proposition 4 for r < 61670 ; odd r tested: 30835
+{1,3}: chain of cuts without balanced blocks: [7, 33, 161, 783, 3809, 18529, 90135]

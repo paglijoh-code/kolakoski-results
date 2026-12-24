@@ -1,0 +1,15 @@
+{1,2} N=100000 k=1: largest finite min(d,e) = 4 at p = 1; places with neither block inside: 0
+{1,2} N=100000 k=2: largest finite min(d,e) = 10 at p = 7; places with neither block inside: 0
+{1,2} N=100000 k=3: largest finite min(d,e) = 82 at p = 3374; places with neither block inside: 0
+{1,2} N=100000 k=4: largest finite min(d,e) = 1124 at p = 39950; places with neither block inside: 0
+{1,2} N=1000000 k=1: largest finite min(d,e) = 4 at p = 1; places with neither block inside: 0
+{1,2} N=1000000 k=2: largest finite min(d,e) = 10 at p = 7; places with neither block inside: 0
+{1,2} N=1000000 k=3: largest finite min(d,e) = 82 at p = 3374; places with neither block inside: 0
+{1,2} N=1000000 k=4: largest finite min(d,e) = 26696 at p = 230923; places with neither block inside: 0
+{1,2} N=10000000 k=1: largest finite min(d,e) = 4 at p = 1; places with neither block inside: 0
+{1,2} N=10000000 k=2: largest finite min(d,e) = 10 at p = 7; places with neither block inside: 0
+{1,2} N=10000000 k=3: largest finite min(d,e) = 82 at p = 3374; places with neither block inside: 0
+{1,2} N=10000000 k=4: largest finite min(d,e) = 76262 at p = 1406689; places with neither block inside: 0
+{1,8} N=10000000 k=1: largest finite min(d,e) = 16 at p = 1; places with neither block inside: 0
+{1,8} N=10000000 k=2: largest finite min(d,e) = 584 at p = 1261; places with neither block inside: 0
+{1,8} N=10000000 k=3: largest finite min(d,e) = 1424280 at p = 766502; places with neither block inside: 0

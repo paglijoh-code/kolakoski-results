@@ -1,0 +1,6 @@
+{1,2} k=1 l=10: words 50, cases 150, unresolved 0, largest min(d,e) = 4
+    first attained at t = 2211211212, first letters 1, cut p = 0
+{1,2} k=2 l=14: words 110, cases 990, unresolved 0, largest min(d,e) = 10
+    first attained at t = 11211212211211, first letters 2,1, cut p = 0
+{1,2} k=3 l=28: words 534, cases 14418, unresolved 0, largest min(d,e) = 82
+    first attained at t = 2212212112212211211212212112, first letters 1,2,1, cut p = 0

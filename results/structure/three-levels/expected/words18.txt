@@ -1,0 +1,4 @@
+{1,8} k=1 l=20: words 162, cases 1458, unresolved 0, largest min(d,e) = 16
+    first attained at t = 88111111118111111118, first letters 1, cut p = 0
+{1,8} k=2 l=30: words 318, cases 25758, unresolved 0, largest min(d,e) = 584
+    first attained at t = 111111118181818188888888111111, first letters 8,1, cut p = 0

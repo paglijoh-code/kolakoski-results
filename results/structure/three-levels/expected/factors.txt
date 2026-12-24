@@ -1,0 +1,3 @@
+k=1 l=10: factors of K 50, cases 150, unresolved 0, largest min(d,e) = 4
+k=2 l=14: factors of K 110, cases 990, unresolved 0, largest min(d,e) = 10
+k=3 l=28: factors of K 534, cases 14418, unresolved 0, largest min(d,e) = 82
