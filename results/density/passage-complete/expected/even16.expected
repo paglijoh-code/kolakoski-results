@@ -1,0 +1,17 @@
+{1,12} d=16: (#12 - #1)/length <= 28/100000 on every cycle; C is about 8.111e+13
+{1,14} d=16: (#14 - #1)/length <= 24/10000000 on every cycle; C is about 7.406e+14
+{1,16} d=16: (#16 - #1)/length <= 49/1000 on every cycle; C is about 7.056e+15
+{1,18} d=16: (#18 - #1)/length <= 118/100000000 on every cycle; C is about 3.317e+16
+{1,20} d=16: (#20 - #1)/length <= 52/100000 on every cycle; C is about 1.774e+17
+{1,24} d=16: (#24 - #1)/length <= 36/1000 on every cycle; C is about 3.137e+18
+{1,26} d=16: (#26 - #1)/length <= 80/1000000000 on every cycle; C is about 9.349e+18
+{1,28} d=16: (#28 - #1)/length <= 98/1000000 on every cycle; C is about 3.116e+19
+{1,30} d=16: (#30 - #1)/length <= 46/100000000 on every cycle; C is about 8.576e+19
+{1,32} d=16: (#32 - #1)/length <= 282/10000 on every cycle; C is about 2.792e+20
+{1,34} d=16: (#34 - #1)/length <= 66/1000000000 on every cycle; C is about 6.004e+20
+{1,36} d=16: (#36 - #1)/length <= 116/1000000 on every cycle; C is about 1.534e+21
+{1,38} d=16: (#38 - #1)/length <= 54/100000000 on every cycle; C is about 3.403e+21
+{1,40} d=16: (#40 - #1)/length <= 23/1000 on every cycle; C is about 8.379e+21
+{1,42} d=16: (#42 - #1)/length <= 110/10000000000 on every cycle; C is about 1.627e+22
+{1,44} d=16: (#44 - #1)/length <= 102/1000000 on every cycle; C is about 3.513e+22
+{1,46} d=16: (#46 - #1)/length <= 34/100000000 on every cycle; C is about 6.768e+22

@@ -2,9 +2,11 @@
 
 **Author:** Johnny Paglino
 
-**Abstract.** A word over two positive integers a < b is smooth if its run lengths, their run lengths, and so on, stay in {a,b}. Let β\* be the largest value that |#b − #a|/length keeps in long smooth words (the limsup). Two methods bound β\* from above. One is the maximal cycle ratio of a finite graph (Chvátal, Nilsson). The other is the *passage test*, the exhaustive search behind our density bound for the Kolakoski sequence K. We show that both have the exact limit β\*, over every alphabet. At every fixed number of levels the passage test closes for every β > β\* and for no β < β\*. The cycle ratios decrease to β\* as the number of levels grows. So the smooth words are uniformly balanced (β\* = 0) if and only if the test at one level closes for every β > 0, and if and only if the cycle ratios tend to 0. The same holds if several rows are counted together, with a constant that can depend on the sign. Over {1,3} we find β\* = (3−√5)/2. **No bound for K is improved, and we do not know whether β\* = 0 over {1,2}.** The proofs are short compactness arguments. They give no rate.
+*Version 1.1 (24 December 2026). New: Proposition 5 and the remarks after it in Section 5, on the letter shares over {1,b} with b even, and a paragraph on earlier bounds of this kind in Section 7. In Section 6 the bound for β\* over {1,2} is brought up to date. The rest is unchanged.*
 
-**Status.** All theorems are proved by hand. A second AI reader rebuilt the proof of Theorem 1(b) from an earlier write-up, corrected its treatment of the sign, and supplied a proof of Theorem 1(c) for several rows. For one row over {1,2}, an earlier and different proof of (c) was refereed. The writer of this note rebuilt all proofs, simplified that of (c), and added Lemma 1 for all alphabets, Proposition 3 and Proposition 4. A blind AI referee then read the whole text line by line, rebuilt the proofs, and recomputed small cases and a part of the table in §5 with a separate program. The referee found a gap in Proposition 3(a) for more levels than counted rows, and a missing credit for the frequency over {1,3}. Both are repaired here. The repairs were proposed by the referee, and the repaired passages have not been read again. The numbers in §5 and §6 are finite computations; no theorem depends on them. The counts in §6 come from one program only.
+**Abstract.** A word over two positive integers a < b is smooth if its run lengths, their run lengths, and so on, stay in {a,b}. Let β\* be the largest value that |#b − #a|/length keeps in long smooth words (the limsup). Two methods bound β\* from above. One is the maximal cycle ratio of a finite graph (Chvátal, Nilsson). The other is the *passage test*, the exhaustive search behind our density bound for the Kolakoski sequence K. We show that both have the exact limit β\*, over every alphabet. At every fixed number of levels the passage test closes for every β > β\* and for no β < β\*. The cycle ratios decrease to β\* as the number of levels grows. So the smooth words are uniformly balanced (β\* = 0) if and only if the test at one level closes for every β > 0, and if and only if the cycle ratios tend to 0. The same holds if several rows are counted together, with a constant that can depend on the sign. Over {1,3} we find β\* = (3−√5)/2. For even b ≤ 46 the cycle ratios give explicit bounds over {1,b} (computer-assisted): over {1,6}, for example, the share of each letter in a smooth word of length n is within 3.3·10⁻⁶ + 2.5·10¹¹/n of 1/2. So this says something only about extremely long words. **No bound for K is improved, and we do not know whether β\* = 0 over {1,2}.** The proofs are short compactness arguments. They give no rate.
+
+**Status.** Theorem 1, Corollary 2 and Propositions 3 and 4 are proved by hand. Proposition 5 is computer-assisted; its status is at the end of this paragraph. A second AI reader rebuilt the proof of Theorem 1(b) from an earlier write-up, corrected its treatment of the sign, and supplied a proof of Theorem 1(c) for several rows. For one row over {1,2}, an earlier and different proof of (c) was refereed. The writer of this note rebuilt all proofs, simplified that of (c), and added Lemma 1 for all alphabets, Proposition 3 and Proposition 4. A blind AI referee then read the whole text of version 1 line by line, rebuilt the proofs, and recomputed small cases and a part of the table in §5 with a separate program. The referee found a gap in Proposition 3(a) for more levels than counted rows, and a missing credit for the frequency over {1,3}. Both are repaired here. The repairs were proposed by the referee, and the repaired passages have not been read again. The numbers in the first table of §5 and in §6 are finite computations; no theorem depends on them. The counts in §6 come from one program only. *Proposition 5* is new in version 1.1. Two AI readers computed the cycle ratios for its table with two programs that share no code. The second one first derived the graph from Theorem 1 and wrote its program without having seen the first one. The largest ratios found agree for all 23 alphabets, up to rounding, and both programs certify their bounds in whole numbers. The second program is included here. Its values for {1,4} and {1,6} at d = 5 and for {1,2} at d = 21 are exactly those printed in [S, §4]. The means in the last remark of §5 were also computed by two programs, one of them in floating point. A blind AI referee then read version 1.1. The referee rebuilt the proof of Theorem 1(c) for all a < b, the proof of Proposition 5 and the bound for the means, read the second program line by line, reran all its certificates and means, and certified the bounds for b = 12, 24 and 42 with a further program. The unchanged parts were read, but their proofs, except that of Theorem 1(c), were not rebuilt again. The values of [S] and [Ch] were compared only with our reading notes, not with the papers. The referee's corrections of wording, among them the lengths in the paragraph on “long” and the updated bound in §6, have had no second reader.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. For the checking see the status.
 
@@ -163,6 +165,50 @@ The upper bound β\* ≤ 1/φ² is contained in the proof of [OF, Theorem 5]. In
 - Over {1,8} we have β\* ≥ 1 − 2·0.464969 > 0.0700, by the explicit sequence of [MA, Theorem 1]. So the test closes for no β ≤ 0.07, at any number of levels.
 - Over an alphabet of two even letters β\* = 0, by the proof of Proposition 3(d).
 
+### The alphabets {1,b}, b even
+
+Theorem 1(c) holds for all alphabets. Over {1,b} with b even the cycle ratios can be computed for many levels, since the graph with d levels has only 2^d states.
+
+> **Proposition 5 (computer-assisted).** For b and δ_b as in the table there is a constant C_b such that every smooth word w over {1,b} satisfies
+>
+>   | |w|_b/|w| − 1/2 | ≤ δ_b + C_b/(2|w|).
+>
+> So in every smooth sequence over {1,b} all long factors have a share of each letter within δ_b of 1/2, up to an error that tends to 0 with the length.
+
+| b | levels d | δ_b | b | levels d | δ_b |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 21 | 8.4·10⁻⁴ | 24 | 16 | 0.0180 |
+| 4 | 20 | 4.1·10⁻⁴ | 26 | 16 | 4.0·10⁻⁸ |
+| 6 | 20 | 3.3·10⁻⁶ | 28 | 16 | 4.9·10⁻⁵ |
+| 8 | 20 | 0.0356 | 30 | 16 | 2.3·10⁻⁷ |
+| 10 | 20 | 6.5·10⁻⁸ | 32 | 16 | 0.0141 |
+| 12 | 16 | 1.4·10⁻⁴ | 34 | 16 | 3.3·10⁻⁸ |
+| 14 | 16 | 1.2·10⁻⁶ | 36 | 16 | 5.8·10⁻⁵ |
+| 16 | 16 | 0.0245 | 38 | 16 | 2.7·10⁻⁷ |
+| 18 | 16 | 5.9·10⁻⁷ | 40 | 16 | 0.0115 |
+| 20 | 16 | 2.6·10⁻⁴ | 42 | 16 | 5.5·10⁻⁹ |
+| 22 | 20 | 1.8·10⁻⁸ | 44 | 16 | 5.1·10⁻⁵ |
+|  |  |  | 46 | 16 | 1.7·10⁻⁷ |
+
+*Proof.* Call the word that the d levels write in row 1 for one input letter, from some state, a *block*. Put 2δ_b = p/q. The program `code/potentials.cpp` finds whole numbers V(s) ≥ 0, one for each state, with
+
+  q·D(t) − p·|t| + V(s) ≤ V(s′)  (4)
+
+for every block t that leads from a state s to a state s′, and checks (4) for all 2^{d+1} blocks in exact arithmetic. (So ρ_{d,1,+} ≤ p/q.) Let M be the largest V(s), and ℓ the length of the longest block.
+
+Every smooth word w is a factor of row 1 of a tower of d levels over some word x, smooth or not. For the end runs of w that w′ deletes have length 1, and those that w′ writes as b have length at most b. So w is a factor of E_c(y), where y is w′ with any one letter added at each end. By induction, w′ lies in row 2 of such a tower, and if x is long enough, not at an end of that row.
+
+So w consists of complete blocks, one after the other, and at most one incomplete block at each end. Add up (4) over the complete ones. This gives D(w) ≤ (p/q)|w| + C_b with C_b = M/q + 2ℓ. Exchanging the letter c₁ in all states exchanges the letters of row 1, so the same holds for −D(w). ∎
+
+**What “long” means.** Our constants C_b are large: about 2.0·10⁴ for b = 2, 5.8·10⁸ for b = 4, 5·10¹¹ for b = 6, 4.6·10¹⁵ for b = 10 and 1.2·10²² for b = 22. The error term C_b/(2|w|) is as small as δ_b only for lengths from C_b/(2δ_b) on. This is about 1.2·10⁷ for b = 2, 7·10¹¹ for b = 4, 7.5·10¹⁶ for b = 6, 3.5·10²² for b = 10 and 3.5·10²⁹ for b = 22. So for b ≥ 6 the values δ_b say nothing about words that can be written down. For example, among the first 3·10⁸ letters of the sequence over {1,22} that starts with 1 and equals its own sequence of run lengths, the share of the letter 1 is 0.50032. This is far outside 1/2 ± δ₂₂, and there is no contradiction.
+
+**Remarks.**
+
+- *The multiples of 8.* If 8 divides b, δ_b cannot tend to 0 as d grows: by [MA, Theorem 1] there is a smooth sequence in which the letter b has a uniform frequency below 1/2. It differs from 1/2 by more than 0.0350 for b = 8, 0.0244 for b = 16, 0.0178 for b = 24 and 0.0140 for b = 32. So for these four b the table is close to the truth. For the b that 8 does not divide we do not know whether β\* = 0.
+- *b ≡ 2 mod 4.* For 6 ≤ b ≤ 46 all these values are at most 3.3·10⁻⁶. We have no explanation for the difference between the classes of b, and no rate.
+- *The alphabet {1,2}.* The value for b = 2 is Chvátal's u₂₂ = 616904/1231743 [S, §4]. The bound 5·10⁻⁵ of [DB, Theorem C] is better.
+- *Typical sequences for b = 8 and b = 24.* Let ν be Dekking's law over {1,b}, the shift-invariant law on the two-sided smooth sequences whose word masses are given in [S, Theorem 3.1]. For every d, the block of height d around place 0 and the position of place 0 in it are uniform on all pairs of a block and a place in it. Almost every sequence x drawn from ν has a frequency f(x) of the letter b, by Birkhoff's theorem. Under ν the mean of |f − 1/2| is at most m_d/2 for every d, where m_d = Σ_t|D(t)| / Σ_t|t|, summed over all 2^{d+1} blocks t of height d. For cut x into its blocks t of height d. Along x, |2f − 1| is at most the limit of Σ|D(t)|/Σ|t|, and this is the mean, along x, of the function |D(t)|/|t| of the block t around a place. Under ν this function has the mean m_d, since a block has probability |t|/Σ|t|. For d = 22 the computation gives a mean of |f − 1/2| of at most 0.0031 for b = 8, and at most 0.0012 for b = 24. So for most sequences the frequency is much closer to 1/2 than in the worst case. This is a mean over sequences. It gives no bound for a single one, and it does not say that ν is ergodic.
+
 ## 6. What this means for K
 
 Let κ be the limsup of |#2 − #1|/N over the prefixes of K of length N. All prefixes of K are smooth.
@@ -171,7 +217,7 @@ Let κ be the limsup of |#2 − #1|/N over the prefixes of K of length N. All pr
 
 **What it does not mean.**
 
-- Nothing new is proved about K. The best bound remains κ ≤ 50·10⁻⁶ [DB]. For all long smooth words the same search gives β\* ≤ 150·10⁻⁶: this is [BD, Lemma 3], stated there for factors of K, but the proof uses only that the words are smooth.
+- Nothing new is proved about K. The best bound remains κ ≤ 50·10⁻⁶ [DB]. For all long smooth words a second search gives β\* ≤ 100·10⁻⁶ [DB, Theorem C]. The first search alone gives β\* ≤ 150·10⁻⁶: this is [BD, Lemma 3(b)], stated there for factors of K, but the proof uses only that the words are smooth.
 - The test bounds a constant of all smooth words. This may be larger than κ. If K has density 1/2 but β_{r,σ} > 0, then the test with these parameters cannot show it. With several rows the constant β_{r,σ} may be smaller than β\*, by a factor of at most S_r.
 - Theorem 1 gives no speed. It bounds neither the size of a search that closes, nor the distance of ρ_{d,r,σ} from β_{r,σ}. A test that has not closed after any given time shows nothing.
 - The number of levels does not change the constant. It changes the amount of work.
@@ -188,6 +234,8 @@ All six searches close. In the three pairs, halving β multiplies the number of 
 ## 7. Earlier work
 
 The graph method is due to Chvátal [Ch] and was carried further by Nilsson [N]. The passage test is from [DB]. The arguments used here are standard. (b) is König's lemma. (c) is the usual compactness argument for the largest average along a decreasing sequence of shift spaces of finite type, together with the choice of the best starting point on a cycle. We did not find Theorem 1, Corollary 2, or the equivalence of u_d → 1/2 with uniform balance in the literature on the Kolakoski sequence. For {1,2}, [OH] has another sequence of constants δ_m, from the expansions of a single letter, with limsup δ_m = β\* and β\* ≤ (7/3)δ_m for m ≥ 3.
+
+*Bounds over {1,b}.* The method behind Proposition 5 is that of Chvátal and Sing. For alphabets other than {1,2} with a + b odd we found only the two tables of Sing [S, §§3, 4], for a + b ≤ 7. The better values there are 1/2 ± 0.0457 over {1,4} and 1/2 ± 0.0240 over {1,6}, both from the graph G₆, that is d = 5 here. For b ≥ 8 we found no published values. Cassaigne and Henry [CH, Remark 1.37] state as a conjecture that the letters are balanced over all alphabets with a + b odd; for 8 | b this fails over {1,b} [MA]. We searched arXiv, the OEIS and the web, but not MathSciNet or zbMATH. We could not open Rao's web page on bounds for {1,2}, which may contain more.
 
 ## References
 

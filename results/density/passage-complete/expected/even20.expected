@@ -1,0 +1,10 @@
+{1,2} d=21: (#2 - #1)/length <= 168/100000 on every cycle; C is about 2.048e+04
+{1,4} d=20: (#4 - #1)/length <= 82/100000 on every cycle; C is about 5.784e+08
+{1,6} d=20: (#6 - #1)/length <= 66/10000000 on every cycle; C is about 4.955e+11
+{1,8} d=20: (#8 - #1)/length <= 712/10000 on every cycle; C is about 1.028e+14
+{1,10} d=20: (#10 - #1)/length <= 130/1000000000 on every cycle; C is about 4.580e+15
+{1,22} d=20: (#22 - #1)/length <= 36/1000000000 on every cycle; C is about 1.248e+22
+{1,8} d=20: mean of |#8 - #1|/length over tiles weighted by length = 274182518759005218/24315330918113857602 = 1.127612e-02
+{1,24} d=20: mean of |#24 - #1|/length over tiles weighted by length = 89558614994027825319691530/18189894035458564758300781250 = 4.923537e-03
+{1,8} d=22: mean of |#8 - #1|/length over tiles weighted by length = 11985380190806926762/1969541804367222465762 = 6.085365e-03
+{1,24} d=22: mean of |#24 - #1|/length over tiles weighted by length = 25672163704975518008452213266/11368683772161602973937988281250 = 2.258147e-03
