@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.1 (23 December 2026). New in version 1.1: a report on a literature search in Section 7. The mathematics is unchanged.*
+*Version 1.2 (24 December 2026). New in version 1.2: a better bound by hand for the constant D in (1.1). So the rates 0.402 and 0.598 in Theorems 1 and 2 are now proved by hand (before: 0.554 and 0.446 by hand). New in version 1.1: a report on a literature search in Section 7.*
 
-**Abstract.** Expand a letter 1 or 2 again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. After d steps this gives a *tile* of height d. Choose a random tile, with probability proportional to its length, and two random letters in it. Take the stretch between them and expand it n − 1 times with fair first letters. This gives n words, the stretch itself being the first. Let F(n,d) be the probability that the two letters are equal and that all n words have even length. Dekking's law is a natural shift-invariant probability on the smooth sequences, and it is open whether it is ergodic. We prove: **if F(n,n) ≤ 2^{−0.402n} for infinitely many n, then Dekking's law is ergodic**, and then almost every sequence drawn from it has equally many 1s and 2s in the limit. A much weaker bound, F(n,n) ≤ 2^{−cn} for infinitely many n with one c > 5.03·10⁻¹⁰, would give smooth sequences in which both letters have frequency exactly 1/2. Both numbers are computer-assisted through one constant; by hand they are 0.554 and 0.1521. A signed form of the count needs less. If the height d may be chosen freely for each n, the condition is equivalent to ergodicity, so the content is a rate. **No such bound is proved here.** For n ≤ 12 the count is close to its trivial part (2/3)ⁿ = 2^{−0.585n}, which proves nothing about large n. Nothing follows for the Kolakoski sequence itself.
+**Abstract.** Expand a letter 1 or 2 again and again: each letter becomes a run of that length, runs alternate, and the first letter of each new row is free. After d steps this gives a *tile* of height d. Choose a random tile, with probability proportional to its length, and two random letters in it. Take the stretch between them and expand it n − 1 times with fair first letters. This gives n words, the stretch itself being the first. Let F(n,d) be the probability that the two letters are equal and that all n words have even length. Dekking's law is a natural shift-invariant probability on the smooth sequences, and it is open whether it is ergodic. We prove: **if F(n,n) ≤ 2^{−0.402n} for infinitely many n, then Dekking's law is ergodic**, and then almost every sequence drawn from it has equally many 1s and 2s in the limit. A much weaker bound, F(n,n) ≤ 2^{−cn} for infinitely many n with one c > 5.03·10⁻¹⁰, would give smooth sequences in which both letters have frequency exactly 1/2. The rate 0.402 is proved by hand. The number 5.03·10⁻¹⁰ is computer-assisted; by hand it is 1.76·10⁻⁴. A signed form of the count needs less. If the height d may be chosen freely for each n, the condition is equivalent to ergodicity, so the content is a rate. **No such bound is proved here.** For n ≤ 12 the count is close to its trivial part (2/3)ⁿ = 2^{−0.585n}, which proves nothing about large n. Nothing follows for the Kolakoski sequence itself.
 
-**Status.** Theorems 1, 2, 3 and Proposition 4 are proved by hand from results of our earlier notes, which are named where they are used. The exception is the value 5.03·10⁻¹⁰, and through it the thresholds 0.402 and 0.598: it is [DZ, Theorem 23], which is computer-assisted. The criterion in both forms (Theorems 1 and 2) was found by a second AI tool that worked in parallel. One AI reader checked that write-up, repaired the proof of (2.2) and added Theorem 3. An independent blind AI referee then read the present text line by line, including (2.2), (3.2), Theorem 3 and the model of Section 5. It compared the cited statements with the public versions of [SR], [FL], [OD], [DL], [DZ] and [AG], recomputed the counts for n ≤ 8 with a separate program, and ran `check.sh`. It found no gap, and its repairs are applied. This referee did not repeat the proofs of the cited notes and did not open [De]. The comparison with [EP] and with [SR, Corollary 7] in Section 7 was added after this reading. The same referee then read it against both notes and corrected it; these corrections have had no second reader. A literature search made in December 2026, after this reading, is reported in Section 7.
+**Status.** Theorems 1, 2, 3 and Proposition 4 are proved by hand from results of our earlier notes, which are named where they are used. The exception is the value 5.03·10⁻¹⁰ in (1.1) and in Theorem 1(b): it is [DZ, Theorem 23], which is computer-assisted. The thresholds 0.402 and 0.598 do not use it. *The bound D < 1.76·10⁻⁴ by hand* is new in version 1.2. One AI reader proved it, and a second one rebuilt the proof. The wording of the changes in version 1.2 has been read by nobody else. *The other parts.* The criterion in both forms (Theorems 1 and 2) was found by a second AI tool that worked in parallel. One AI reader checked that write-up, repaired the proof of (2.2) and added Theorem 3. An independent blind AI referee then read the text of version 1 line by line, including (2.2), (3.2), Theorem 3 and the model of Section 5. It compared the cited statements with the public versions of [SR], [FL], [OD], [DL], [DZ] and [AG], recomputed the counts for n ≤ 8 with a separate program, and ran `check.sh`. It found no gap, and its repairs are applied. This referee did not repeat the proofs of the cited notes and did not open [De]. The comparison with [EP] and with [SR, Corollary 7] in Section 7 was added after this reading. The same referee then read it against both notes and corrected it; these corrections have had no second reader. A literature search made in December 2026, after this reading, is reported in Section 7.
 
 **Disclosure.** This result was discovered with AI research tools, directed by the author.
 
@@ -38,17 +38,17 @@ By (2.1) below 0 ≤ Z(n,d) ≤ 2ⁿF(n,d).
 
 All logarithms have base 2. Let ℓ_h be the mean of log(length of the tile of height h around place 0) under ν. By [DL, Theorem 6.1(a)] ℓ_h/h has a limit g ≥ log(3/2). Put D = g − log(3/2). Then
 
-0 ≤ D < 5.03·10⁻¹⁰ (computer-assisted), and D ≤ log(10/9) < 0.1521 by hand.  (1.1)
+0 ≤ D < 5.03·10⁻¹⁰ (computer-assisted), and D < 1.76·10⁻⁴ by hand.  (1.1)
 
-The first bound is δ/ln 2 with δ = ln 2 − d₀ < 3.48·10⁻¹⁰ [DZ, Theorem 23, (11.9)]. Here d₀ ≤ ln 2 is the dimension, in natural units, of the orientation law of [DL, Section 6]. It is not Dekking's law, although [DL] calls it ν; the law ν of [DZ] is its image under a reflection and has the same dimension. By [DL, Section 6 and Theorem 6.1(a)], g = (ln 3 − d₀)/ln 2, so D = (ln 2 − d₀)/ln 2. The second bound in (1.1) follows from the bound 4·(5/3)^h for the length of a tile of height h [SR, (1.4)].
+The first bound is δ/ln 2 with δ = ln 2 − d₀ < 3.48·10⁻¹⁰ [DZ, Theorem 23, (11.9)]. Here d₀ ≤ ln 2 is the dimension, in natural units, of the orientation law of [DL, Section 6]. It is not Dekking's law, although [DL] calls it ν; the law ν of [DZ] is its image under a reflection and has the same dimension. By [DL, Section 6 and Theorem 6.1(a)], g = (ln 3 − d₀)/ln 2, so D = (ln 2 − d₀)/ln 2.
+
+*Proof of the second bound in (1.1).* Let ξ be the ergodic component of a sequence drawn from ν, e(ξ) its mean letter, and u = (2e(ξ) − 3)/3. By [DL, (7.4)], δ is the mean of φ(|u|) over ξ, where φ(z) = ½[(1+z)·ln(1+z) + (1−z)·ln(1−z)]. By [FL, Lemma 4], which is proved by hand, |2e(ξ) − 3| < 0.0468 for every ergodic law ξ on the smooth sequences. So |u| < 0.0156. The power series φ(z) = Σ_{k≥1} z^{2k}/(2k(2k−1)) gives φ(z) ≤ z²/(2(1−z²)) for 0 ≤ z < 1. So δ < 1.2172·10⁻⁴, and D = δ/ln 2 < 1.76·10⁻⁴. ∎
 
 > **Theorem 1.** F(n,d) ≥ 2^{−(𝔟+D+o(1))n} as n → ∞, uniformly in d ≥ 0. Hence:
 > (a) If for infinitely many n there is a d with F(n,d) ≤ 2^{−0.402n}, then ν is ergodic, and in ν-almost every sequence both letters have frequency 1/2.
-> (b) If for some c and infinitely many n there is a d with F(n,d) ≤ 2^{−cn}, then 𝔟 ≥ c − D. So any c > 5.03·10⁻¹⁰ gives smooth sequences with frequency exactly 1/2; by hand, any c ≥ 0.1521.
+> (b) If for some c and infinitely many n there is a d with F(n,d) ≤ 2^{−cn}, then 𝔟 ≥ c − D. So any c > 5.03·10⁻¹⁰ gives smooth sequences with frequency exactly 1/2; by hand, any c ≥ 1.76·10⁻⁴.
 
 > **Theorem 2 (signed form).** If 𝔟 < 1, then Z(n,d) ≥ 2^{(1−𝔟−D−o(1))n} uniformly in d ≥ 0. So if for infinitely many n there is a d with Z(n,d) ≤ 2^{0.598n}, then ν is ergodic.
-
-By hand, that is, with the second bound in (1.1), the numbers 0.402 and 0.598 become 0.554 and 0.446.
 
 > **Theorem 3 (d free).** If ν is ergodic, then for each fixed n ≥ 1, as d → ∞, 2^{n+1}F(n,d) → 1 and Z(n,d) → 0.
 
@@ -92,7 +92,7 @@ q = p·2^Y, Y = log(L/(|t|·L_n(u))).  (3.1)
 
 The first term is the conditional entropy of the type of height n around place 0, given the tile of height n+d. By [SR, Theorem 1(a) and (5.5)] it is at most A_n, where A_n/n → 𝔟 and A_n does not depend on d. So −log F(n,d) ≤ A_n + 2(ℓ_n − ng) + nD = (𝔟 + D + o(1))n, uniformly in d.
 
-(a) If ν is not ergodic, then 𝔟 + D ≤ 81/202 + 5.03·10⁻¹⁰ < 0.4010, which contradicts the hypothesis for large n. The frequency follows from Birkhoff's theorem, since ν is invariant under exchange of the letters. (b) is immediate, with [OD, Theorem 1]. By hand, D < 0.1521 by (1.1). By hand, 81/202 + log(10/9) < 0.5531. ∎
+(a) If ν is not ergodic, then 𝔟 + D ≤ 81/202 + 1.76·10⁻⁴ < 0.4012 by (1.1), which contradicts the hypothesis for large n. The frequency follows from Birkhoff's theorem, since ν is invariant under exchange of the letters. (b) is immediate, with [OD, Theorem 1] and (1.1). ∎
 
 *Proof of Theorem 2.* Let v be u without its last entry, N_v = N_{(v,1)} + N_{(v,2)} and β = (N_{(v,1)} − N_{(v,2)})/N_v. By (2.1), Z(n,d) = 2ⁿ·𝔼_U[(N_v/|t|)·β²]. Since N_v ≥ N_u,
 
@@ -110,7 +110,7 @@ Let x be drawn from ν, Ξ its ergodic component, and k the position of the run 
 - Y ≥ −ηn. Given (t,y), the mean of 2^Y is Σ_i (L_n(u_i)/L)·L/(|t|L_n(u_i)) = 1. So the positive part Y⁺ ≤ 2^Y has mean at most 1, and the negative part has mean 𝔼_P Y⁺ − 𝔼_P Y ≤ 1 + o(n) = o(n). Use Markov's inequality. (The bound for 𝔼_P Y alone would not be enough.)
 - log L_n(u) ≤ (g + η)n, by [DL, Theorem 6.1(a)].
 
-Let B be the event that all three hold. On B, 2ⁿ·((3/2)ⁿ/L_n(u))·q ≥ 2^{(1−D−𝔟−4η)n} by (3.1). Since β² ≤ 1, 𝔼_P[β²; B] ≥ 1 − ε_{n−1} − P(not B) = 1 − 𝔟 − o(1). So Z(n,d) ≥ 2^{(1−𝔟−D−4η)n}(1 − 𝔟 − o(1)), uniformly in d. Let η → 0. If ν is not ergodic, 1 − 𝔟 − D > 0.5990, and by hand > 0.4469. ∎
+Let B be the event that all three hold. On B, 2ⁿ·((3/2)ⁿ/L_n(u))·q ≥ 2^{(1−D−𝔟−4η)n} by (3.1). Since β² ≤ 1, 𝔼_P[β²; B] ≥ 1 − ε_{n−1} − P(not B) = 1 − 𝔟 − o(1). So Z(n,d) ≥ 2^{(1−𝔟−D−4η)n}(1 − 𝔟 − o(1)), uniformly in d. Let η → 0. If ν is not ergodic, 1 − 𝔟 − D > 0.5988 by (1.1). ∎
 
 ## 4. Proofs of Theorem 3 and Proposition 4
 
@@ -120,7 +120,7 @@ Let B be the event that all three hold. On B, 2ⁿ·((3/2)ⁿ/L_n(u))·q ≥ 2^{
 
 ## 5. What the numbers say
 
-**The diagonal.** The pairs with i = j contribute exactly (2/3)^d to F(n,d) and 2ⁿ(2/3)^d to Z(n,d). For d = n this is 2^{−0.585n} and (4/3)ⁿ = 2^{0.415n}. Both are inside the thresholds, also inside those by hand. The diagonal alone passes 2^{−0.402n} if d ≥ 0.688n. So for d = n the question is only whether pairs of *different* places add too much.
+**The diagonal.** The pairs with i = j contribute exactly (2/3)^d to F(n,d) and 2ⁿ(2/3)^d to Z(n,d). For d = n this is 2^{−0.585n} and (4/3)ⁿ = 2^{0.415n}. Both are inside the thresholds. The diagonal alone passes 2^{−0.402n} if d ≥ 0.688n. So for d = n the question is only whether pairs of *different* places add too much.
 
 **Different places.** If each stretch had an even length with probability 1/2 at each of the n steps, independently, and half of the pairs had equal letters, they would contribute about 1 to 2^{n+1}F(n,n), against 2(4/3)ⁿ from the diagonal. The table is for d = n. It comes from exact integer counts (`code/count.c`, which divides and adds them in long double precision; for n ≤ 9 also in rational numbers by `code/count.py`), rounded. The entries for n ≥ 10 are numerical in this last step.
 
@@ -156,6 +156,7 @@ So Z can lie on either side of (4/3)ⁿ. A finite table is no proof of a bound f
 |---|---|
 | F, Z, (2.1), Proposition 4 | cell law U: tile weighted by its number of letters, uniform places, fair columns |
 | ℓ_h, D, (2.2), (3.2), the three estimates | site law P, that is, ν |
+| the bound D < 1.76·10⁻⁴ | the law of the ergodic component ξ of a sequence drawn from ν; the bound for e(ξ) holds for every ergodic law on the smooth sequences |
 | Theorems 1, 2, 3 | from P to U by the density in Section 2; for Theorem 3 only at fixed n |
 
 ## 7. Credits
@@ -180,11 +181,11 @@ The run-length rule for columns goes back to work on the decoding of the Kolakos
 - [AG] J. Paglino, *Smooth words over {1,2}: a lower bound for an average spectral gap would give the conjectured order of their number*, this repository, [entropy/average-gap](../../entropy/average-gap/NOTE.md), version 3. Theorem 19.
 - [De] F. M. Dekking, *What is the long range order in the Kolakoski sequence?*, in: The Mathematics of Long-Range Aperiodic Order, Kluwer, 1997, 115–125.
 - [DGV] H. G. Dehling, D. Giraudo, D. Volný, *Some remarks on the ergodic theorem for U-statistics*, C. R. Math. 361 (2023), 1511–1519; arXiv:2302.04539.
-- [DL] J. Paglino, *The size of windows under Dekking's law on smooth words*, this repository, [measures/dekking-law](../dekking-law/NOTE.md), version 1.2. §4, Theorem 6.1(a), proof of Theorem A(i).
+- [DL] J. Paglino, *The size of windows under Dekking's law on smooth words*, this repository, [measures/dekking-law](../dekking-law/NOTE.md), version 1.2. §4, Theorem 6.1(a), proof of Theorem A(i), (7.4).
 - [DZ] J. Paglino, *A zero-one law for opposite-parity repeats, and Dekking's conjecture*, this repository, [structure/dekking-zero-one](../../structure/dekking-zero-one/NOTE.md), version 6.4. Theorem 23.
 - [EH] T. van Erven, P. Harremoës, *Rényi divergence and Kullback–Leibler divergence*, arXiv:1206.2459. Theorem 3.
 - [EP] J. Paglino, *When do equal pieces occur at both phases? An exact criterion for balanced components of Dekking's law*, this repository, [structure/equal-types-phases](../../structure/equal-types-phases/NOTE.md), version 1.2. Lemma M, Corollaries 2 and 7 with the text after Corollary 7.
-- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, this repository, [structure/free-levels](../../structure/free-levels/NOTE.md), version 1.2 (the bound is 81/202 since version 1.1). Theorem A(b), §8.
+- [FL] J. Paglino, *If Dekking's law is not ergodic, its balanced components have mass at most 27/67*, this repository, [structure/free-levels](../../structure/free-levels/NOTE.md), version 1.2 (the bound is 81/202 since version 1.1). Lemma 4, Theorem A(b), §8.
 - [FR1] J. Fariña-Asategui, S. Radi, *On the fixed-point proportion of self-similar groups*, arXiv:2503.00185.
 - [FR2] J. Fariña-Asategui, S. Radi, *Fixed-point proportion of geometric iterated Galois groups*, arXiv:2601.16173.
 - [Gi] D. Giraudo, *Some notes on ergodic theorem for U-statistics of order m for stationary and not necessarily ergodic sequences*, arXiv:2309.05988. Theorem 1.1.
