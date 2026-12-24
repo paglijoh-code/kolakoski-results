@@ -1,0 +1,17 @@
+all n from 3 to 700: largest b(n) = 6 (first at n = 127), largest number of runs = 7
+mean of b(n): 0.79
+    n     L(n)  V=p(n+1,N)  b(n)  runs
+    4       12           7     1     1
+    8       31          22     1     1
+   16       91          72     1     2
+   32      217         184     0     1
+   64     1201        1108     2     2
+  128     3863        3406     6     7
+  256     5339        5019     1     2
+  512    19155       18642     0     1
+ 1024   148999      146249     4     5
+ 1536   174228      172106     1     2
+ 2048   174740      172618     1     2
+ 3072   175764      172691     0     1
+ 4096  1237018     1232350     2     3
+checked for these n: runs <= b(n)+1, N-n < P^runs(V), and step 1 for every m

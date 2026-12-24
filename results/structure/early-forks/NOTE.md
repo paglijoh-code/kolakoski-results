@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1 (24 December 2026).*
+*Version 1.1 (24 December 2026). It adds Section 7, on words, to version 1 of the same day.*
 
 **Abstract.** Let K = 1221121221… be the Kolakoski sequence, which starts with 1 and equals its own run-length sequence. The *column* of a cut of K lists the letters after the images of the cut under repeated expansion. Two cuts *fork at t* if their columns agree in exactly t digits. If K is not morphic, there is a fork at every t. We ask how early the first one occurs. Let D₀ = 1, and let D_{j+1} be one more than the sum of the first D_j letters.
 
@@ -10,9 +10,11 @@
 2. The index 2^t can be replaced by r_t + O(t). Here r_t counts how often, before the first fork, a stretch of cuts with new strings of t digits begins. It is at most one more than B_t, the number of strings of t digits that are followed in K by both letters before the first fork.
 3. One early fork at each scale would be enough for density 1/2: if there is one at or below D_{Ct} for some t in every interval [H, ΛH], and if certain bias gaps have block sums that tend to 0, then the letter 2 has density 1/2 in K.
 
+*Added in version 1.1:* the same count for ordinary words bounds the place where some word of n letters first starts at cuts of both parities, through the words of n letters that have been seen with both next letters before. Under the same condition on the gaps, slow growth of this number, or complexity O(n log n), at suitable lengths gives density 1/2 if K is not morphic; we cannot prove such slow growth.
+
 Statements 1 and 2 have no hypothesis. **Both hypotheses in 3 are open**, and the first contains that K is not morphic. In exact data for t ≤ 30 the first fork occurs at or below D_{t+1}, and r_t ≤ 5.
 
-**Status.** All results are proved here by hand; the data in Section 7 are separate, and no proof uses them. Taken from our notes: K is morphic if and only if it has finitely many columns ([RM, Lemma 11], [PL, end of §3]); a few elementary facts on lengths and on the expansion tree are quoted from [RM] and [OP] where they are used; they do not depend on the conditions studied there. *Reading.* The proofs follow source texts that a second AI reader has read. No false step was found, and the repairs and clauses asked for are included. The explicit inequality (5), Lemma 8 with its constants, and the remark at the end of Section 6 were written for this note. The present text was then read in full by a blind AI referee, who rebuilt every proof, including these three parts, compared the statements quoted from our notes with their sources, and reproduced the table of Section 7 with a separate program. The referee did not open [DC]. No false step was found. The repairs asked for concern one added reason, the wording of the data section, and the second half of the remark at the end of Section 6, which comes from the referee. They have not been read again.
+**Status.** All results are proved here by hand; the data are separate, and no proof uses them. Taken from our notes: K is morphic if and only if it has finitely many columns ([RM, Lemma 11], [PL, end of §3]); a few elementary facts on lengths and on the expansion tree are quoted from [RM] and [OP] where they are used; they do not depend on the conditions studied there. The proofs in Section 7 also use [PL, Theorem A] and [RT, F4]. *Reading of Sections 1 to 6 and 8 to 10 (version 1).* The proofs follow source texts that a second AI reader has read. No false step was found, and the repairs and clauses asked for are included. The explicit inequality (5), Lemma 8 with its constants, and the remark at the end of Section 6 were written for this note. The text of version 1 was then read in full by a blind AI referee, who rebuilt every proof, including these three parts, compared the statements quoted from our notes with their sources, and reproduced the first table of Section 8 with a separate program. The referee did not open [DC]. No false step was found. The repairs asked for concern one added reason, the wording of the data section, and the second half of the remark at the end of Section 6, which comes from the referee. For version 1.1 the referee found them entered as asked. *Section 7 (version 1.1).* The proofs follow a source text that a second AI reader has read; this reader found no false step, and the clauses asked for are included. Step 1 in the proof of Theorem 9 is written in another way here. The blind referee of version 1 then read Section 7 and all other additions, rebuilt the proofs of Theorems 9 and 10 and of Proposition 11, compared the quoted statements with our notes, and reproduced the second table of Section 8 with another separate program. No false step was found. The repairs asked for concern one count in the proof of Proposition 11, which was written for images in place of the lists that determine them, and wording. They have not been read again.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author.
 
@@ -150,7 +152,80 @@ So 2 has density 1/2. ∎
 
 **Remark (without the bound on t_{n+1}/t_n).** Suppose that (a) holds, and that for some sequence t_n → ∞ there is a fork at t_n and J_{t_n} ≤ C·t_n. Then (5) still gives M_{t_n} → 0. So 2 has density 1/2 *if it has a density*. Such a sequence exists if no two cuts of K have the same column, which is a conjecture of Della Corte (see [FE, §8.4]). Indeed, for D ≥ 1 two of the 2^D + 1 cuts 0, …, 2^D have the same first D digits. So they fork at some t ≥ D, and J_t ≤ L_D ≤ 2.41·D + 1 ≤ 3.41·t. This choice of cuts is that of [FE, §8.3(b)]. It does not give (b), since nothing bounds t in terms of D.
 
-## 7. Data
+## 7. The same count for words
+
+*Added in version 1.1.* Now we count along K alone, with words of n letters in place of strings of digits.
+
+### 7.1 Definitions and results
+
+Let p(n, N) be the number of different words of n letters in K₁…K_N, and s(n, N) the number of those words u of n letters for which both u1 and u2 occur in K₁…K_N. Let p(n) and s(n) be the same numbers for the whole of K. A *conflict of length n* is a word of n letters that starts in K at two cuts of different parity. If K is not morphic, there is a conflict of every length [PL, Theorem A]. If there is one of length n, let L(n) be the least N such that K₁…K_N contains both occurrences for some conflict of length n, and put b(n) = s(n, L(n) − 1). So b(n) counts the words of n letters that are seen with both next letters *before* the first conflict.
+
+> **Theorem 9.** Let n ≥ 3 and N ≥ n + 2. Suppose that K has a conflict of length n, but K₁…K_N has none. Then
+>
+> N − n < P^{s(n,N)+1}(V) ≤ 2^{s(n,N)+1}·V, where V = p(n+1, N).  (8)
+>
+> Hence, whenever there is a conflict of length n ≥ 3 in K, L(n) ≤ n + 1 + 2^{b(n)+1}·p(n+1).
+
+As p(n) ≤ 64n⁵ [RT, F4], L(n) is at most a power of n if b(n) = O(log n).
+
+> **Theorem 10.** Suppose that (a) of Theorem 4 holds and that K is not morphic. Suppose that there are constants C > 0, B > 1, Λ > 1, δ > 0 and lengths n₁ < n₂ < … with log n_{k+1} ≤ Λ·log n_k, such that each n = n_k satisfies at least one of
+> - (i) b(n) ≤ C·log n;
+> - (ii) p(n) ≤ C·n·log n;
+> - (iii) p(n, ⌊n^B⌋) ≥ n^{1+δ}.
+>
+> Then the letter 2 has density 1/2 in K.
+
+The next statement contains the reason.
+
+> **Proposition 11 (a squeeze).** Suppose that (a) holds and that K is not morphic. Suppose that 2 does not have density 1/2: it has another density or none. Then there are integers H → ∞ along which M_H tends to some m ≠ 0. For every such sequence put λ = (3+m)/2. For all fixed 0 < a < b and B > 1, uniformly for the integers n with 2^{aH} ≤ n ≤ 2^{bH}, and with N = ⌊n^B⌋,
+>
+> s(n, N) ≥ (B − 1 − o(1))·log n/log λ,  (9)
+>
+> (B − 1 − o(1))·n·log n/log λ ≤ p(n, N) ≤ n^{1+o(1)}.  (10)
+
+**What is open.** (a) is open, "K is not morphic" is open, and so is each of (i), (ii) and (iii). There is room between the two sides of (10): for example, numbers of the size n(log n)² satisfy both for every fixed B. We do not say that K has such numbers.
+
+**Against known bounds.** If K is not morphic, p(n) > n log₂n − 2.028n for all n [PL, Theorem D]. So (ii) asks K to stay within a constant factor of this minimum. A morphic K also has p(n) = O(n log n) [PL, Appendix A]. So under (a) and (ii), K is morphic or 2 has density 1/2. The limit d_K of log p(n)/log n − 1 exists [CE, Theorem 1], and (ii) at infinitely many n needs d_K = 0. But d_K > 0 does not give (iii): the many words could occur for the first time only beyond n^B, for every fixed B. If (iii) holds at infinitely many n, then K is not morphic, by the bound O(n log n) just quoted. So in this case the hypothesis "K is not morphic" is contained in (iii).
+
+### 7.2 Proof of Theorem 9
+
+Let w_x be the word of n letters after the cut x, and call the word of n + 1 letters after x the *edge* at x. The words w_x with x ≤ N − n and the edges at the cuts x < N − n lie in K₁…K_N. Among these edges there are V different ones. For x ≤ N − n the word w_x determines the parity of x, since there is no conflict in K₁…K_N. Call it the *tag* of the word.
+
+*Step 1.* Let m ≥ 2 and P(m) ≤ N − n. *Then some edge at a cut in [m, P(m)) does not occur at any cut below m.* Suppose the contrary, and let E be the set of the edges at the cuts below m. It contains all edges at cuts below P(m). We show by induction that for M = m, P(m), P²(m), … all edges at the cuts below M are in E, and all words w_z with z ≤ M have the tag z mod 2. For M = m this is clear. Suppose it for M, and let x < M. The edge at x is equal to the edge at some y < m, and by the tags x and y have the same parity. By (1), the runs that begin at the cuts P(x) and P(y) have the same first letter. So the n + 1 letters after x and after y have the same expansion. It has at least K_{x+1} + n letters. So for 0 ≤ r < K_{x+1} the edges at P(x) + r and at P(y) + r are equal. As P(y) + r < P(m), they are in E. So all edges at the cuts below P(M) are in E. An edge of E leads from a word with one tag to a word with the other tag, since it occurs at a cut below m. The word w₀ has the tag 0. So w_z has the tag z mod 2 for all z ≤ P(M). This is the statement for P(M). As P(M) > M for M ≥ 2, every word of n letters starts in K at cuts of one parity only. This contradicts the hypothesis.
+
+*Step 2.* Call a cut x < N − n *marked* if the edge at x does not occur at a smaller cut. There are V marked cuts. Let their runs have the lengths ℓ₁, …, ℓ_r, let a_i be the first cut of run i, and e_i = a_i + ℓ_i. Then a₁ = 0. The edges at 0 and 1 begin with 12 and 22, and N − n ≥ 2, so e₁ ≥ 2. *We have r ≤ s(n, N) + 1.* Let i ≥ 2 and a = a_i. The edge at a − 1 has occurred at some q < a − 1. So w_a = w_{q+1} with q + 1 < a. The edge at a is new, so the next letter at a is not the one at q + 1. So w_a is counted in s(n, N). After the cut a both edges that begin with this word have occurred, so it does not start a run again.
+
+*Step 3.* If P(e_i) ≤ N − n, Step 1 with m = e_i gives a marked cut in [e_i, P(e_i)). So a_{i+1} ≤ P(e_i) for i < r (this is trivial if P(e_i) > N − n), and N − n < P(e_r). As in Section 5, P(x + d) ≥ P(x) + d gives e_{i+1} ≤ P(e_i) + ℓ_{i+1} and e_i ≤ P^{i−1}(ℓ₁ + … + ℓ_i). So N − n < P^r(V), and (8) follows, since x ≤ P(x) ≤ 2x.
+
+*The bound for L(n).* If L(n) ≥ n + 3, use (8) with N = L(n) − 1. Otherwise L(n) ≤ n + 2, and the claim is trivial. ∎
+
+### 7.3 Proof of Proposition 11
+
+If M_h → 0, the last part of Section 6 gives density 1/2. So M_h does not tend to 0. As |M_h| ≤ 1, there are H → ∞ with M_H → m ≠ 0. Fix such a sequence. In the rest of this section o(1) refers to it, uniformly in everything but the fixed constants. As N_{H+1}/N_H = P(N_H)/N_H = (3 + M_H)/2 + o(1), and P(x)/x ≥ 4/3 − o(1), we have 4/3 ≤ λ ≤ 2.
+
+*Flat intervals.* For fixed c, C > 0, *every interval w of at least 2^{cH} letters in the first 2^{CH} letters of K has β(w) = m + o(1).* Put S = ⌈C′H⌉ with a constant C′ > 1 such that N_S ≥ (4/3)^{S−1} ≥ 2^{CH} for large H, and k = ⌊min(c, 1)·H/2⌋. By (7), β(w) differs from M_S by at most Σ_{k≤i<S} x_i + 10·2^{k−cH} = o(1), and |M_S − M_H| ≤ Σ_{H≤i<S} x_i = o(1), as in Section 6. In particular P(x) = (λ + o(1))·x for 2^{cH} ≤ x ≤ 2^{CH}.
+
+*No conflict.* For large H there is no conflict of length n in K₁…K_N, for n and N as in the proposition. Otherwise, let a word of n letters start at the cuts x and y of different parity. By (1) its expansions after P(x) and P(y) are complementary words, of the same length ≥ n, in the first 2N letters of K. Their biases are opposite, and both are m + o(1), a contradiction.
+
+*Upper count.* Let 0 < ε < a, and let S = O(H) be such that N_S ≥ N. Take a vertex of the tree at depth d ≤ S − j, with the piece U. For εH ≤ i ≤ j the bias of the i-th image of U is within Σ_{i≤l<i+d} x_l = o(1) of M_{i+d} [OP, (5.1)] (note that i + d ≤ S = O(H)), and M_{i+d} = m + o(1). So for large H it has the sign of m. The i-th image is determined by the word U and by the first letters y₁, …, y_i of its images. If y₁, …, y_{i−1} are given, the two choices of y_i give complementary words. So the sign determines y_i. Hence for each j ≤ S at most 4·2^{⌈εH⌉} different lists (U, y₁, …, y_j) occur at the vertices of depth at most S − j. For j < εH this is trivial. Such a list determines the j-th image and, if U is cut into two parts, also the place of the cut in this image. Now take a word of n ≥ 3 letters in K(1, N_S]. Its first and last letters lie in different pieces at depth S. Let v be the last common vertex on the paths from the root to these two pieces. The piece of v is cut into two parts, and the word crosses this cut in the image of v at depth S. With j = S − d, d the depth of v, there are at most n − 1 such words for a given list. There are at most S values of j. With the word at the cut 0 we get
+
+p(n, N) ≤ 1 + 4S(n − 1)·2^{⌈εH⌉}.
+
+As n ≥ 2^{aH}, this is at most n^{1+ε/a+o(1)}. Since ε is arbitrary, p(n, N) ≤ n^{1+o(1)}. The same holds for p(n+1, N).
+
+*Lower counts.* By (8), N − n < P^{s+1}(V′) with s = s(n, N) and V′ = max(n, p(n+1, N)) ≤ n^{1+o(1)}. As long as the iterates of V′ are below N, each step multiplies by at most λ + o(1). If an iterate exceeds N, N is reached in fewer steps. So (λ + o(1))^{s+1}·V′ ≥ N − n, and this is (9). For (10) keep N, and let l be an integer with n/log n ≤ l < n. For large H, l ≥ 2^{aH/2}. The arguments above, with l in place of n and the same N, give s(l, N) ≥ (B − 1 − o(1))·log n/log λ. Of the words of l letters in K₁…K_N only the last one can lack a next letter there. So p(l+1, N) ≥ p(l, N) + s(l, N) − 1. The sum over l gives the lower bound in (10). ∎
+
+### 7.4 Proof of Theorem 10
+
+Suppose that 2 does not have density 1/2, and take H and m from Proposition 11. For large H let n be the first n_k with n_k ≥ 2^H. Then n ≤ 2^{ΛH}. One of the three conditions holds for infinitely many of these n. *(i)* By Theorem 9 and p(n+1) ≤ 64(n+1)⁵, L(n) ≤ n^{B′} for a constant B′ and large n. So there is a conflict of length n in the first ⌊n^{B′}⌋ letters. By Section 7.3 there is none for large H. *(ii)* As p(n) ≥ p(n, ⌊n^{B′}⌋), (10) with B′ − 1 > C·log λ gives a contradiction. *(iii)* This contradicts the upper bound in (10). ∎
+
+### 7.5 Remarks
+
+**Old and new.** Test (ii) needs no count of runs. By the Finite lemma of [FE, §2], p(n) ≤ Cn log n alone gives a conflict in a beginning whose length is at most a power of n, if there is a conflict of length n ≥ 16 at all. With the flat intervals above this gives density 1/2. The same lemma gives the lower bound in (10) with a smaller constant. What we did not find in our earlier notes is Theorem 9, the bound (9), and tests (i) and (iii).
+
+**Lifting.** Passing from the words of n letters seen with both next letters to their expansions, or to their run lengths, changes n and N together and seems to give no more than (9) and (10); we have only a sketch of this.
+
+## 8. Data
 
 The table and the list below it are exact counts on K (quotients and means are rounded). `code/forks.py` finds them for all t ≤ 30. The blind referee found the same f_t, J_t, r_t and B_t for all t ≤ 30 with a separate program, which is not included here. Both programs use (6), and both were compared with the parities of P^i(p) where these numbers are in reach. The data prove nothing for large t.
 
@@ -167,28 +242,41 @@ The table and the list below it are exact counts on K (quotients and means are r
 
 **Heuristic, not a proof.** Suppose that the digits of the columns were independent fair coin tosses. Then the expected number of forks at t among n cuts is about n²/2^{t+2}. So one expects the first fork at a cut of order 2^{t/2}. In the data f_t/2^{t/2} lies between 1.0 and 8. If moreover D_j grows like (3/2)^j, this gives J_t ≈ t·log 2/(2 log 1.5) ≈ 0.85·t, close to the table. The same count for pairs of cuts with equal strings and different next letters suggests that B_t is bounded on average. So (b) is to be expected. But the digits of K are not random, and we have no proof.
 
-## 8. Earlier work
+**Words (added in version 1.1).** `code/words.py` finds L(n), b(n) and the runs of Section 7.2 exactly.
+
+| n | 16 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 |
+|---|---|---|---|---|---|---|---|---|
+| L(n) | 91 | 1201 | 3863 | 5339 | 19155 | 148999 | 174740 | 1237018 |
+| b(n) | 1 | 2 | 6 | 1 | 0 | 4 | 1 | 2 |
+| runs | 2 | 2 | 7 | 2 | 1 | 5 | 2 | 3 |
+
+For all n from 3 to 700, b(n) ≤ 6, with mean 0.79. The second reader's program, which is separate and not included here, treats 30 lengths between 3 and 4096, among them those of the table. It gives the same L(n), b(n) and runs at all of them; so b(n) ≤ 6 there too. The blind referee's program, also separate and not included, compares words by a hash value. It gives the same table, the same maximum and mean of b(n) up to 700, and b(n) ≤ 6 for all n from 3 to 2100. Nothing follows for b(n) = O(log n).
+
+## 9. Earlier work
 
 - *The closure argument.* The Finite lemma of [FE, §2] has the same idea for windows of n letters in place of strings of digits: if one expansion step gives no new pair of neighbouring windows, the system is closed, and no later conflict occurs. Lemma 6 is the version for columns. The bounds of Theorem 1, (3) and Theorem 3 are not in our earlier notes.
 - *Crossing.* The maps g_a and the rule (6) are in [RM, §2 and (6.1)] and [PC, (2)].
 - *Counting columns anywhere in K.* If K is not morphic, the number V(k) of strings of k digits with which columns begin satisfies V(k+1) − V(k) ≥ 4096 for k ≥ 12 [PC, Theorem 1; computer-assisted]. So at least 4096 strings of length k continue in both ways. That is far more than (3) in number, but it does not say where in K the forks are.
 - *Complementary words.* Lemma 7 is contained in [FE, Lemmas 8.1 and 8.2], in another notation. The columns are the "histories of parity" of Della Corte [DC, Definition 7].
 - *The tree*, the numbers x_i and the steps from M_h to the density are from [OP]; the plan goes back to [RM, §6].
-- We did not find Theorems 1, 3 and 4 in a short web search on 24 December 2026; no database was used.
+- We did not find Theorems 1, 3 and 4 in a short web search on 24 December 2026; no database was used. For Section 7 we compared only with our own notes; see Section 7.5.
 
-## 9. Checks
+## 10. Checks
 
-`check.sh` (about 10 seconds, Python 3 with numpy) runs two programs and compares with `expected/`. No proof depends on them.
-- `code/forks.py`: the columns of the cuts up to 70,000 to 31 digits, by (6); the data of Section 7; Theorem 1, (3) and Theorem 3 on these data, with the runs of Section 5; the claim in the proof of Lemma 6 for t ≤ 14.
+`check.sh` (about 20 seconds, Python 3 with numpy) runs three programs and compares with `expected/`. No proof depends on them.
+- `code/forks.py`: the columns of the cuts up to 70,000 to 31 digits, by (6); the first table of Section 8; Theorem 1, (3) and Theorem 3 on these data, with the runs of Section 5; the claim in the proof of Lemma 6 for t ≤ 14.
 - `code/criterion.py`: Lemma 7 for cuts below 400 and t ≤ 10, the tree to depth 16, and Lemma 8 there with the largest measured gaps, in exact fractions.
+- `code/words.py`: the second table of Section 8, b(n) for all n from 3 to 700, and for all these n the bounds r ≤ b(n) + 1 and N − n < P^r(V) and Step 1 of Section 7.2 for every m, with N = L(n) − 1.
 
-They do not test the hypotheses (a) and (b).
+They do not test the hypotheses (a) and (b), nor Proposition 11.
 
 ## References
 
+- [CE] J. Paglino, *The complexity exponent of the Kolakoski sequence exists*, this repository, [structure/complexity-exponent](../complexity-exponent/NOTE.md).
 - [DC] A. Della Corte, *Kolakoski sequence: links between recurrence, symmetry and limit density*, Open J. Discrete Appl. Math. 4 (2021), 29–44; arXiv:2002.08306.
 - [FE] J. Paglino, *How closely can a prefix of the Kolakoski sequence follow a biased trend?*, this repository, [discrepancy/fit-error-rate](../../discrepancy/fit-error-rate/NOTE.md).
 - [OP] J. Paglino, *One path for all future heights: a condition on the expansion tree of the Kolakoski sequence under which its 2s have a density*, this repository, [structure/one-path](../one-path/NOTE.md).
 - [PC] J. Paglino, *The first 340 letters of the Kolakoski sequence occur in every long smooth word, and the number of its parity columns*, this repository, [structure/parity-columns](../parity-columns/NOTE.md).
 - [PL] J. Paglino, *Parity lock is equivalent to morphicity for the Kolakoski word*, this repository, [structure/parity-lock-morphicity](../parity-lock-morphicity/NOTE.md).
 - [RM] J. Paglino, *Density 1/2 and morphicity of the Kolakoski sequence, under a rate of cancellation*, this repository, [structure/rate-and-morphicity](../rate-and-morphicity/NOTE.md).
+- [RT] J. Paglino, *The 1s–2s discrepancy of the Kolakoski sequence is unbounded*, this repository, [discrepancy/range-theorem](../../discrepancy/range-theorem/NOTE.md).
