@@ -1,0 +1,7 @@
+letters 1,2  h=20  Z_h/s^h 0.0111 (mean of the two letters)  mean length 4598
+  n=2  E_h(n) 2.42e-01   2^n E_h(n) 0.966 (error 0.018)   effective samples 1837
+  n=4  E_h(n) 6.24e-02   2^n E_h(n) 0.999 (error 0.033)   effective samples 582
+  n=6  E_h(n) 1.58e-02   2^n E_h(n) 1.011 (error 0.047)   effective samples 304
+  n=8  E_h(n) 4.41e-03   2^n E_h(n) 1.130 (error 0.087)   effective samples 135
+  n=10 E_h(n) 1.26e-03   2^n E_h(n) 1.290 (error 0.227)   effective samples 29
+  n=12 fewer than 20 effective samples
