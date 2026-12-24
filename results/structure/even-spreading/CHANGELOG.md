@@ -1,0 +1,3 @@
+# Changelog
+
+v1 (2026-12-24): first version. The proofs follow source texts that had a second reading, with the exceptions named in the status line of the note. The text was then read in full by a blind AI referee, who rebuilt every proof and found no false step. The referee's repairs are applied: the text says more carefully what the results exclude for a proof of even spreading, a missing property is added to a list, one choice in Section 9.8 is made explicit, and some wording is changed. A theorem on entropy, which nothing else used, and a remark without proof are removed, and some passages are shortened. These repairs and cuts have not been read again.
