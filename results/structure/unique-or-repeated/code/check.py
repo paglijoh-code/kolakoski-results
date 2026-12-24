@@ -180,19 +180,85 @@ def partE():
     print('E. pairs of equal 3-types with equal neighbours:', lifts, '; parents equal with equal offset, distance at least 2 smaller: all')
 
 # ------------------------------------------------------------------ F
+def expand(y, c):
+    """row below y with first letter c; for each site its parent and its offset in the run"""
+    par = [(p, o) for p, a in enumerate(y) for o in range(int(a))]
+    return I(y, c), par
+
+def first(y):
+    """number of sites below the first i letters of y, for all i"""
+    r = [0]
+    for a in y: r.append(r[-1] + int(a))
+    return r
+
 def partF():
-    for h in range(1, 13):
-        out = []                                   # length of the h-cell and of its halves, for every h-type
+    # Lemma 1(b): the digits D_(m-1),...,D_(m-M) against (letter, M-1 letters, place)
+    for M in range(1, 9):
+        seen = set(); n = 0
         for a in '12':
-            st = [(c * int(a), 1) for c in '12']
-            for _ in range(h - 1): st = [(I(w, c), chi(w[:k])) for w, k in st for c in '12']
-            for w, k in st: out.append((len(w), (k, len(w) - k) if a == '2' else (len(w),)))
-        assert len(out) == 2**(h+1) and sum(l for l, _ in out) == 2*3**h
-        for r in (2, 3, 5, 10, 50, 200):           # Pr(R_h > r): sites in a half shorter than L_h/r
-            assert sum(Fr(x, 2*3**h) for l, hs in out for x in hs if l > r*x) <= Fr(1, r)
-        for l0 in (1, 5, 25, 125):
-            assert sum(Fr(l, 2*3**h) for l, _ in out if l <= l0) <= l0*Fr(2, 3)**h
-    print('F. Lemma 1(i), (ii): exact for h <= 12')
+            for s in product('12', repeat=M - 1):
+                y, paths = a, [()]
+                for c in s + ('1',):               # the last letter does not change lengths or digits
+                    x, par = expand(y, c)
+                    paths = [paths[p] + ((y[p], o),) for p, o in par]; y = x
+                n += len(paths); seen.update(paths)
+        assert n == len(seen) == 3**M
+    print('F. digits and (type, place): a bijection with 3^M elements for M = 1..8')
+    # Step 2: agreement of two copies laid over each other at sites of equal K-type
+    K = 5; cols, g, _ = tables(K); steps = ends = 0; least = 99
+    for y, _ in tiles(7)[::4]:
+        for s in cols:
+            t = s; ty = []
+            for a in y: ty.append((a, t)); t = g[a, t]
+            pos = defaultdict(list)
+            for i, a in enumerate(ty): pos[a].append(i)
+            for q in pos.values():
+                for i, j in zip(q, q[1:]):
+                    x, c0 = y, s; p, r = i, j; strip = None
+                    for d in range(K + 1):
+                        l = 0
+                        while p - l > 0 and x[p-l-1] == x[r-l-1]: l += 1
+                        m = 0
+                        while r + m < len(x) and x[p+m] == x[r+m]: m += 1
+                        L = p - l > 0; R = r + m < len(x)          # is the end a true disagreement?
+                        assert m > 0
+                        if d:
+                            if want[0] is not None: assert l == want[0]; ends += 1
+                            if want[1] is not None: assert m == want[1]; ends += 1
+                            steps += 1
+                        if strip is None and R and p + m + 4 <= len(x): strip = p + m + 4
+                        if strip is not None: least = min(least, strip - (p + m)); assert strip - (p + m) >= 4
+                        if d == K: break
+                        f = first(x)
+                        want = (f[p] - f[p-l] + 1 if L else None, f[p+m] - f[p] + 1 if R else None)
+                        if strip is not None: strip = f[strip]
+                        p, r = f[p], f[r]; x = I(x, s[d])
+    print('   one extra letter at each end of the agreement:', steps, 'steps,', ends, 'ends; least distance to the end of the strip:', least)
+    # Step 1: a copy of N_h letters carries the first site of cell 5 to the first site of an h-cell of the same h-type
+    top = '2'
+    for i in range(23): top = I(top, '12'[i*i % 7 % 2])
+    out = []
+    for h, s in ((1, '1'), (2, '21'), (3, '121')):
+        x = top; cut = list(range(len(top) + 1)); T = list(top)
+        for c in s:
+            f = first(x); x = I(x, c); cut = [f[z] for z in cut]
+            T = [T[i] + x[cut[i]] for i in range(len(T))]
+        at = {z: i for i, z in enumerate(cut[:-1])}
+        byn = defaultdict(list)
+        for i in range(len(top) - 12):
+            for start in range(cut[i], cut[i+1]): byn[cut[i+1] - cut[i] + cut[i+10] - start].append((start, i))
+        tot = 0
+        for n in byn:
+            pos = defaultdict(list)
+            for z in range(len(x) - n + 1): pos[hash(x[z:z+n])].append(z)
+            for start, i in byn[n]:
+                for z in pos[hash(x[start:start+n])]:
+                    if z != start and x[z:z+n] == x[start:start+n]:
+                        v = cut[i+5] + z - start; tot += 1
+                        assert v in at and T[at[v]] == T[i+5]
+        assert tot > 0
+        out.append((len(x), tot))
+    print('   (row length, copies of words of length N_h) for h = 1, 2, 3:', out, '; fifth cell carried to a cell of the same type: all')
 
 # ------------------------------------------------------------------ G
 def partG():

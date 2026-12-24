@@ -20,6 +20,8 @@ C. gap words inside tiles of height r (equal end letters, even length); longest 
    so no word between two sites of one tile of height <= 6 fixes a string of 27 letters
 D. most h-cells touched by a word that fits into an h-tile, h = 1..7: [1, 2, 3, 3, 4, 4, 4] (Lemma 5: at most 8)
 E. pairs of equal 3-types with equal neighbours: 90512 ; parents equal with equal offset, distance at least 2 smaller: all
-F. Lemma 1(i), (ii): exact for h <= 12
+F. digits and (type, place): a bijection with 3^M elements for M = 1..8
+   one extra letter at each end of the agreement: 8080 steps, 13260 ends; least distance to the end of the strip: 4
+   (row length, copies of words of length N_h) for h = 1, 2, 3: [(9870, 695971), (14807, 625134), (22205, 542019)] ; fifth cell carried to a cell of the same type: all
 G. Proposition 7(a) on strings of 7 letters, words of length <= 8 (fair) and <= 6 (length laws): no violation
 H. theta_k for k = 0..12: 1.0000 0.7778 0.5556 0.3827 0.2593 0.1742 0.1166 0.0779 0.0520 0.0347 0.0231 0.0154 0.0103
