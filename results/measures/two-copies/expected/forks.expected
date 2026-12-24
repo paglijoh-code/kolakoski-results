@@ -1,0 +1,7 @@
+letters 1, 2: 4 rows of height 36, 5000 starts in each; the word ends at the j-th fork, ranks 1 and 2
+j= 1 mean length 1.0, kept 20000: success 0.4404, three labels 0.6619, next letters differ 0.6684
+j= 2 mean length 2.3, kept 20000: success 0.4049, three labels 0.5413, next letters differ 0.6391
+j= 4 mean length 6.1, kept 20000: success 0.3659, three labels 0.5725, next letters differ 0.6391
+j= 8 mean length 22.3, kept 20000: success 0.2126, three labels 0.3883, next letters differ 0.5403
+j=12 mean length 65.5, kept 20000: success 0.1777, three labels 0.3675, next letters differ 0.4749
+j=16 mean length 182.4, kept 19741: success 0.1752, three labels 0.3728, next letters differ 0.4689

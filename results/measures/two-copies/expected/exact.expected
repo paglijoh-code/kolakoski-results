@@ -1,0 +1,25 @@
+1. lists of labels: bound by three times the minority 5460, random places 340, odd ranks 5460; failures 0
+2. row of run lengths: 110 upper words of length 14, 2632 blocks, 1284 pairs; failures 0
+   words up to length 12 with empty derivative other than 1, 2, 12, 21: 0
+3. three consecutive copies, from the 250 words of length 20 (total mass 1)
+   n=1: success 2/3, not decided 0; first gap (1,0) 1/3, (1,1) 1/3, no later copy 0
+   n=2: success 44/81, not decided 0; first gap (1,0) 1/3, (1,1) 1/3, no later copy 0
+   n=3: success 14/27, not decided 2/81; first gap (1,0) 1/3, (1,1) 1/3, no later copy 0
+4. stopping at the j-th fork
+   j=1: words 2, share of forks 1/3, 2/3: 1, limit 1/6 = 0.16667
+   j=2: words 4, share of forks 1/3, 2/3: 1/3, limit 13/72 = 0.18056
+   j=3: words 8, share of forks 1/3, 2/3: 7/9, limit 37/216 = 0.17130
+   j=4: words 16, share of forks 1/3, 2/3: 13/27, limit 115/648 = 0.17747
+   j=5: words 32, share of forks 1/3, 2/3: 55/81, limit 337/1944 = 0.17335
+   j=6: words 64, share of forks 1/3, 2/3: 133/243, limit 1027/5832 = 0.17610
+   j=7: words 128, share of forks 1/3, 2/3: 463/729, limit 3049/17496 = 0.17427
+   j=8: words 256, share of forks 1/3, 2/3: 1261/2187, limit 9211/52488 = 0.17549
+5. (122) repeated, share of successes over ranks k < l <= 12, and first gaps:
+   n=1: 3/11 [(0, 1), (1, 0), (1, 1)]
+   n=2: 0 [(1, 1)]
+   n=3: 0 [(1, 1)]
+   n=5: 0 [(1, 1)]
+   n=8: 0 [(1, 1)]
+   letters 1 and 3, one row of 93: places with index and sum of different parity 0; gaps n=1 [(0, 0), (1, 1)], n=2 [(0, 0), (1, 1)], n=3 [(0, 0)], n=4 [(0, 0)], n=5 [(0, 0)], n=8 [(0, 0)]
+6. copies with equal labels: 446 upper words of length 26, 6384 triples two rows down; failures 0
+7. Lemma D on 308 smooth words of length <= 12 with v2(letter sum) <= 3, all letter strings; halving identity 1944 times; failures 0

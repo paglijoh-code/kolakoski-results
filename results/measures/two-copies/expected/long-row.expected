@@ -1,0 +1,4 @@
+letters 1, 2: one row of height 46 with 206087173 letters, 1000 starts; ranks 1 and 2
+n=512 kept 988: success 0.386, first gap 00 10 01 11: 0.243 0.242 0.266 0.249, mean first distance 1.1e+06
+n=1024 kept 934: success 0.385, first gap 00 10 01 11: 0.240 0.243 0.258 0.259, mean first distance 6.8e+06
+n=2048 kept 574: success 0.401, first gap 00 10 01 11: 0.249 0.249 0.247 0.254, mean first distance 2.8e+07
