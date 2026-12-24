@@ -9,6 +9,7 @@ case "${1:-}" in ""|--quick) ;; *) echo "unknown option $1"; exit 2;; esac
 python3 -I code/check.py | diff expected/check.expected -
 python3 -I code/backward.py | diff expected/backward.expected -
 python3 -I code/mirror.py | diff expected/mirror.expected -
+python3 -I code/doubles.py | diff expected/doubles.expected -
 if [ "${1:-}" = --quick ]; then echo "three-predecessors: quick checks passed"; exit; fi
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 gcc -O2 -o $tmp/cut2_walk code/cut2_walk.c

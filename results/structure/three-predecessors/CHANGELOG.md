@@ -1,5 +1,13 @@
 # Changelog
 
+## v5 (2026-12-23)
+One new theorem after Corollary D2; everything else is kept.
+- **Theorem D3** (new): suppose that K is recurrent and that some smooth word does not occur in K. (a) A word with a natural frequency has the same frequency as its reversal. (b) If 1122 has a natural frequency d, the density of 2 exists; it is x − 1 with (1 − 2d)x² = x + 1/2, x > 0, and it is 1/2 if and only if d = 1/18. The same holds for 2211. The proof uses only that a later cut has the column of cut 2. By hand; the hypotheses are not known to hold.
+- The new text was read by an independent reader, who found no gap; the repairs asked for concern wording. Earlier wordings were checked by readers who were not blind.
+- A remark after the proof: without any hypothesis, the density of 2 is 1/2 if and only if 1122 and 2211 together have the frequency 1/9. One direction is Corollary J1 of parity-lock-morphicity.
+- New program `doubles.py` in `check.sh`, also with `--quick`.
+- §11 now says that nothing *unconditional* follows on the density. All numbers of statements, formulas and sections are unchanged. The new formulas are (12b), (12c) and (12d).
+
 ## v4 (2026-12-23)
 Additions next to Theorem D; everything else is kept.
 - **Proposition D1** (new): if some cut M ≥ 3 has the column of cut 2, then the reversals of the prefixes of K₃K₄K₅… occur in K at linear distance, and these prefixes return at linear distance. **Corollary D2** (new): this, or L(K) = S, holds if K₃K₄K₅… is recurrent. By hand.
