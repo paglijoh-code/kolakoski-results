@@ -1,0 +1,7 @@
+identity (2.1) for w = 8, all pieces and heights that fit: largest error 2.2e-16
+w= 6, heights 8..26: Q_w-mean of the maximum 0.0402; share above .02 1.0000, above .05 0.1364, above .1 0.0000
+w=10, heights 8..22: Q_w-mean of the maximum 0.0504; share above .02 0.9643, above .05 0.3839, above .1 0.0179
+w=14, heights 8..18: Q_w-mean of the maximum 0.0489; share above .02 0.9546, above .05 0.3595, above .1 0.0192
+w= 6, heights 12..26: Q_w-mean of the maximum 0.0145; share above .02 0.4091, above .05 0.0000, above .1 0.0000
+w=10, heights 12..22: Q_w-mean of the maximum 0.0134; share above .02 0.2143, above .05 0.0000, above .1 0.0000
+w=14, heights 12..18: Q_w-mean of the maximum 0.0141; share above .02 0.2129, above .05 0.0017, above .1 0.0000
