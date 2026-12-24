@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks for NOTE.md. Python 3, standard library, exact integer arithmetic (decimals are only printed).
-The table is read from NOTE.md itself. Upper case = letter b, lower case = letter 1, b = 8k."""
+The table is read from NOTE.md itself. Upper case = letter b, lower case = letter 1, b = 8k. Parts 8 to 11: version 1.4."""
 import os, re, sys
 from fractions import Fraction as Fr
 note = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'NOTE.md'), encoding='utf-8').read()
@@ -138,3 +138,66 @@ X = factors(30); bad = sorted(w for w in X if w[::-1] not in X)
 print('b 8:', len(X), 'factors of length 30; mirror image not a factor:', *bad)
 wd = '11'+'8'+'1'*8+'81'*4+'8'*8+'181'
 assert wd in bad and wd in ''.join(map(str, direct(8, 200000)[0]))
+
+# 8. Phases at height 4 from the table: h(t0) h(t1) h(t2) h(t3); t1, t3 = first symbol of sigma, t2 = first symbol of tau
+def phase(t):
+    p = ''
+    for j in range(4): p += h[t]; t = word[t][-1] if j % 2 else word[t][0]
+    return p
+ph = {}
+for t in S: ph.setdefault(phase(t), []).append(t)
+print(len(ph), 'phases at height 4:', *(p+':'+','.join(ph[p]) for p in sorted(ph)))
+assert ph['bbbb'] == ['H'] and '1111' not in ph
+
+# 9. The words L_j, R_j; B_4 at the cuts I|H of x, for b = 8, 16, 24; b = 8: first places in x and D(x), built from run lengths alone
+def grow(w, c, b):                                   # run lengths w, first letter c, one more letter at the end
+    out = bytearray()
+    for r in w: out += bytes([c])*r; c = b+1-c
+    out.append(c)
+    return bytes(out)
+def LR(D, b):
+    L, R = b'\x01', bytes([b])
+    for _ in range(D-1): L, R = grow(L, 1, b), grow(R, b, b)
+    return L, R
+for k in (1, 2, 3):
+    b = 8*k; L, R = LR(4, b)
+    P, Q = (bytes(b if c.isupper() else 1 for c in sub(sub(sub(sub(t, k, 0), k, 1), k, 0), k, 1)) for t in 'IH')
+    assert P.endswith(L[::-1]) and Q.startswith(R) and N['H'] == ['I', 'b'] and N['I'] == ['H']
+    assert len(L) == b*b+3 and len(R) == (b**3+b*b)//2+b+2 and phase('H') == 'bbbb'
+    print('b %d: B_4 has %d letters and stands in x at the cuts I|H' % (b, len(L)+len(R)))
+L, R = LR(4, 8); B = L[::-1]+R; x, y = (bytes(w) for w in direct(8, 2500000))
+print('b 8, first 2500000 letters: B_4 in x from letter %d, in D(x) %d; its mirror image in x %d, in D(x) from letter %d'
+      % (x.find(B), y.find(B), x.find(B[::-1]), y.find(B[::-1])))
+
+# 10. Control of force.c for small heights: the rows below a state are written down letter by letter, no crossing maps
+def not_good(b, D, l):
+    bad = 0
+    for c in (1, b):
+        for p in range(2**l):
+            digit = [b if p >> (l-1-i) & 1 else 1 for i in range(l)]
+            rows, start = [[c]], []                  # rows[i] is the row of height l-i; start[i][n] = place of its letter n one row down
+            for d in digit:
+                row, at, e = [], [], d
+                for r in rows[-1]: at.append(len(row)); row += [e]*r; e = b+1-e
+                row.append(e); rows.append(row); start.append(at)
+            ok = False
+            for n in range(len(rows[l-D])):
+                for i in range(l-D, l):
+                    n = start[i][n]
+                    if rows[i+1][n] != b: break
+                else: ok = True; break
+            bad += not ok
+    return bad
+here = os.path.dirname(os.path.abspath(__file__))
+force = open(os.path.join(here, '..', 'expected', 'force.expected')).read()      # check.sh compares this file with force.c
+for b, l in ((2, 7), (4, 7), (6, 6), (8, 6)):
+    c = [not_good(b, 3, j) for j in range(3, l+1)]
+    assert c == [int(re.search(r'^b %d D 3 height %d: (\d+) ' % (b, j), force, re.M).group(1)) for j in range(3, l+1)]
+    print('b %d D 3: states not good at the heights 3 to %d, letter by letter:' % (b, l), *c, '(as force.c)')
+
+# 11. b = 6: the words of depth 13 and the sequence K with D(K) = K, K_0 = 1
+L, R = LR(13, 6)
+K = bytearray([1]+[6]*6); i, c = 2, 1
+while len(K) <= len(R): K += bytes([c])*K[i]; c = 7-c; i += 1
+assert K.startswith(L) and K.startswith(b'\x01'+R)
+print('b 6: L_13, R_13, B_13 have %d, %d, %d letters; 1R_13 is the beginning of K, %d letters' % (len(L), len(R), len(L)+len(R), len(R)+1))

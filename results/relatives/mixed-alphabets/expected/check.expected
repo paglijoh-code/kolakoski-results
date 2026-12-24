@@ -15,3 +15,13 @@ y = 111111118111111118111111118111111118111111118888888811111111
 b 16: D(x) = y, D(y) = x and x = pi(u), y = pi(v) on 300000 letters; share of b in x: 0.48803, in y: 0.48080
 b 24: D(x) = y, D(y) = x and x = pi(u), y = pi(v) on 300000 letters; share of b in x: 0.48484, in y: 0.48868
 b 8: 316 factors of length 30; mirror image not a factor: 118111111118181818188888888181 818111111118181818188888888188
+13 phases at height 4: 111b:B,h,l 11b1:f,j 11bb:J,m 1b11:n 1b1b:A,d 1bbb:I,b b11b:G,a b1b1:F b1bb:D,c bb11:E bb1b:C,e,i bbb1:g,k bbbb:H
+b 8: B_4 has 365 letters and stands in x at the cuts I|H
+b 16: B_4 has 2453 letters and stands in x at the cuts I|H
+b 24: B_4 has 7805 letters and stands in x at the cuts I|H
+b 8, first 2500000 letters: B_4 in x from letter 2214965, in D(x) -1; its mirror image in x -1, in D(x) from letter 35870
+b 2 D 3: states not good at the heights 3 to 7, letter by letter: 14 23 31 28 17 (as force.c)
+b 4 D 3: states not good at the heights 3 to 7, letter by letter: 14 22 28 25 12 (as force.c)
+b 6 D 3: states not good at the heights 3 to 6, letter by letter: 14 22 26 13 (as force.c)
+b 8 D 3: states not good at the heights 3 to 6, letter by letter: 14 22 28 23 (as force.c)
+b 6: L_13, R_13, B_13 have 3382838, 11839283, 15222121 letters; 1R_13 is the beginning of K, 11839284 letters

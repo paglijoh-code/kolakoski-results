@@ -1,0 +1,45 @@
+D = 3, b = 2 (1 values up to 510): all states good at height 9
+D = 3, b = 2 mod 4, b >= 6 (127 values up to 510): all states good at height 7
+D = 3, b = 4 mod 8 (64 values up to 510): all states good at height 9
+D = 3, b = 0 mod 8 (63 values up to 510): all states good at height 9
+D = 4, b = 2 (1 values up to 4094): all states good at height 12
+D = 4, b = 2 mod 4, b >= 6 (1023 values up to 4094): all states good at height 9
+D = 4, b = 4 mod 8 (512 values up to 4094): all states good at height 12
+D = 4, b = 0 mod 8 (511 values up to 4094): not all states good up to height 12
+b 2 D 3 height 3: 14 states not good
+b 2 D 3 height 4: 23 states not good
+b 2 D 3 height 5: 31 states not good
+b 2 D 3 height 6: 28 states not good
+b 2 D 3 height 7: 17 states not good
+D = 3, b = 2 (1 values up to 2): not all states good up to height 7
+b 4 D 3 height 3: 14 states not good
+b 4 D 3 height 4: 22 states not good
+b 4 D 3 height 5: 28 states not good
+b 4 D 3 height 6: 25 states not good
+b 4 D 3 height 7: 12 states not good
+D = 3, b = 4 mod 8 (1 values up to 4): not all states good up to height 7
+b 6 D 3 height 3: 14 states not good
+b 6 D 3 height 4: 22 states not good
+b 6 D 3 height 5: 26 states not good
+b 6 D 3 height 6: 13 states not good
+b 6 D 3 height 7: 0 states not good
+D = 3, b = 2 mod 4, b >= 6 (1 values up to 6): all states good at height 7
+b 8 D 3 height 3: 14 states not good
+b 8 D 3 height 4: 22 states not good
+b 8 D 3 height 5: 28 states not good
+b 8 D 3 height 6: 23 states not good
+b 8 D 3 height 7: 11 states not good
+D = 3, b = 0 mod 8 (1 values up to 8): not all states good up to height 7
+b 6 D 13 height 13: 16382 states not good
+b 6 D 13 height 14: 32750 states not good
+b 6 D 13 height 15: 65402 states not good
+b 6 D 13 height 16: 130121 states not good
+b 6 D 13 height 17: 255535 states not good
+b 6 D 13 height 18: 480146 states not good
+b 6 D 13 height 19: 784772 states not good
+b 6 D 13 height 20: 902426 states not good
+b 6 D 13 height 21: 520439 states not good
+b 6 D 13 height 22: 84495 states not good
+b 6 D 13 height 23: 805 states not good
+b 6 D 13 height 24: 0 states not good
+D = 13, b = 2 mod 4, b >= 6 (1 values up to 6): all states good at height 24
