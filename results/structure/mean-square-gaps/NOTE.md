@@ -2,14 +2,15 @@
 
 **Author:** Johnny Paglino
 
-*Version 1 (24 December 2026).*
+*Version 1.1 (24 December 2026). It adds Sections 8 and 9, on one sampling law and on conflicts, to version 1 of the same day.*
 
-**Abstract.** Let K = 1221121221… be the Kolakoski sequence, which starts with 1 and equals its own run-length sequence. Whether the letter 2 has a density in K is open. Expand the second letter of K again and again inside K and cut each image into pieces of at most two letters, as in our note on one path [OP]. Let γ̃_a² be the largest mean square difference between the biases (#2−#1)/length of the two parts of a cut after a more expansions, where the cuts are weighted by the number of letters of K below them at any later level. Our condition is Σ_a a^{3/2}γ̃_a² < ∞. **It is open for K; we do not even know whether γ̃_a → 0.** Under it we prove: for every such weighting the piece below a random letter follows the bias of the whole prefix at all large heights at once, with probability close to 1. Then 2 has a density d in K. Suppose d ≠ 1/2. Then for each ε > 0 all but a share ε of the cuts have columns in one finite set, P^h(2) grows like a constant times (1+d)^h, and for each n all but a share ε of the places of K begin an n-letter word that occurs in the first C_ε·n letters. This is weaker than morphicity. For the density alone a smaller average suffices. In a tree model with real masses the exponent 3/2 cannot be lowered in the estimate that drives the proof. The gaps cannot decay arbitrarily fast: γ̃_a is not O(θ^a) for any θ < 0.666 (this uses a computer-assisted bound of Chvátal).
+**Abstract.** Let K = 1221121221… be the Kolakoski sequence, which starts with 1 and equals its own run-length sequence. Whether the letter 2 has a density in K is open. Expand the second letter of K again and again inside K and cut each image into pieces of at most two letters, as in [OP]. Let γ̃_a² be the largest mean square difference between the biases (#2−#1)/length of the two parts of a cut after a more expansions, where the cuts are weighted by the number of letters below them at any later level. Suppose that Σ_a a^{3/2}γ̃_a² < ∞. **This is open for K; we do not even know whether γ̃_a → 0.** Then a random piece follows the bias of the whole prefix at all large heights at once, with probability close to 1, and 2 has a density d in K. If d ≠ 1/2, then for each ε > 0 all but a share ε of the cuts have columns in one finite set; this is weaker than morphicity. In a tree model the exponent 3/2 cannot be lowered in the main estimate. The density and the finite sets also follow from a second open condition, in which one samples and reads on the same level. If the mean square gaps of this kind decay exponentially and, at infinitely many lengths, a word that starts in K at cuts of both parities occurs early enough, then d = 1/2; both hypotheses are open. Without hypothesis, γ̃_a is not O(θ^a) for any θ < 0.666; this uses a computer-assisted bound of Chvátal.
 
-**Status.** All results are proved here by hand, from the imports named. **The conditions (C) and (D′) below are open for K.** They are averages, but they ask for faster decay than the worst-case condition of [OP]. Taken from our notes: the tree and its elementary properties [OP, §§1.2, 5] and the sign rule [OP, Lemma 9], re-proved where they are short. Proposition 5(i), (ii) is computer-assisted through [Ch] and uses [NA, Lemma 3.2]; no other proof uses a computation.
-- *Sources.* Theorems 1(ii) and 2 were first proved with the weight a² in an unpublished write-up made with AI research tools. A second AI reader rebuilt both proofs, found no false step, gave the repair now in step 4 of Section 4, and lowered the weight to a^{3/2}. The weight a^{3/2} was found twice, independently, by this reader and by another AI tool, whose shorter proof is the model for Section 3; a third reader rebuilt it. Theorem 3 comes from a further AI write-up, read by a reader, who also proposed the condition (C). The model of Section 6 is from the second tool; a reader rebuilt it and gave one repair, included here. Proposition 5 is from a separate AI write-up; a second AI reader rebuilt it and gave the present form, with Hankel determinants, and the blind referee below read it again.
-- *Reading of this text.* An independent blind AI referee read the whole text line by line and rebuilt every proof in it, with most care the drift in Section 3 for all sampling levels, the laws used in each step, Theorem 3, the model of Section 6 and Proposition 5. The referee compared the statements quoted from our notes with their sources, but did not open [Ch], [DP] and [HM]. No false step was found in the proofs of Theorems 1 to 3. One sentence in the construction of Section 6 was wrong and is corrected, and in Proposition 5(i) the range −1 ≤ m ≤ 1 was missing and is added. These repairs, the cuts and the new wording were not read again.
-- *Numbers.* The referee ran the check scripts, tested the model on small blocks, and recomputed with a separate program the columns x_a, rms(s=1), "all" and "j ≥ 8" of the table in Section 7, the two fitted factors, the quotient 1.055, and the comparison of γ̃ with γ̄. The column "root" and the shares of random pieces were not recomputed.
+**Status.** All results are proved here by hand, from the imports named. **The conditions (C), (D′), Σ_hΔ_h < ∞, (8.1) and both hypotheses of Theorem 8 below are open for K.** They are averages, but (C) and (D′) ask for faster decay than the worst-case condition of [OP]. Taken from our notes: the tree and its elementary properties [OP, §§1.2, 5] and the sign rule [OP, Lemma 9], re-proved where they are short. Proposition 5(i), (ii) is computer-assisted through [Ch] and uses [NA, Lemma 3.2]. Theorem 8(b) is by hand with the constant 5/3, and computer-assisted through [BD] with 1.500075. Remarks 4 and 5 after Theorem 8 use these two imports. No other proof uses a computation.
+- *Sources.* Theorems 1(ii) and 2 were first proved with the weight a² in an unpublished write-up made with AI research tools. A second AI reader rebuilt both proofs, found no false step, gave the repair now in step 4 of Section 4, and lowered the weight to a^{3/2}. The weight a^{3/2} was found twice, independently, by this reader and by another AI tool, whose shorter proof is the model for Section 3; a third reader rebuilt it. Theorem 3 comes from a further AI write-up, read by a reader, who also proposed the condition (C). The model of Section 6 is from the second tool; a reader rebuilt it and gave one repair, included here. Proposition 5 is from a separate AI write-up; a second AI reader rebuilt it and gave the present form, with Hankel determinants, and the blind referee below read it again. Theorem 6 was found twice, independently: by an AI reader, under a stronger condition, and by a second AI tool, whose coupling proof is printed. Proposition 7 is from an AI write-up, repaired by two readers. Theorem 8 is from an AI write-up that builds on an earlier unpublished inequality; a second AI reader rebuilt it, proved the general criterion (a) and gave the present form.
+- *Reading of version 1.* An independent blind AI referee read the whole text of version 1 line by line and rebuilt every proof in it, with most care the drift in Section 3 for all sampling levels, the laws used in each step, Theorem 3, the model of Section 6 and Proposition 5. The referee compared the statements quoted from our notes with their sources, but did not open [Ch], [DP] and [HM]. No false step was found in the proofs of Theorems 1 to 3. One sentence in the construction of Section 6 was wrong and is corrected, and in Proposition 5(i) the range −1 ≤ m ≤ 1 was missing and is added. These repairs, the cuts and the new wording were not read again.
+- *Reading of Sections 8 and 9.* The blind AI referee of version 1 also read the new sections, by hand and without the earlier write-ups, and rebuilt the proofs of Theorem 6, Proposition 7 and Theorem 8, with most care the laws and levels in each step, the coupling, the finite set of types for all n ≥ j, and the constant in (9.2). No false step was found. The statements quoted from [EF], [CE] and [BD] were compared with their sources. None of the works outside this repository was opened by the referee. The referee's repairs concern wording, the description of the numbers, one credit, and the paragraph on (D′) after Theorem 8; they and the new abstract were not read again.
+- *Numbers.* In the reading of version 1 the referee ran the check scripts of that version, tested the model on small blocks, and recomputed with a separate program the columns x_a, rms(s=1), "all" and "j ≥ 8" of the table in Section 7, the two fitted factors, the quotient 1.055, and the comparison of γ̃ with γ̄. The column "root" and the shares of random pieces were not recomputed. **No number of Section 8 was recomputed by the referee**, who only compared the table with the saved output. For the quotients up to level 55 the lengths were found in two ways, by jumps and directly on K, and the averages by one program; those of the levels 56 to 77 rest on the jumps alone. Neither long run was repeated by a reader. The shorter runs in `check.sh` give the same table for the ages 12 to 36. Up to level 38, 239 of the quotients agree to five decimals with an earlier separate program.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author. For the checking of the proofs see the status.
 
@@ -61,20 +62,22 @@ Two conditions, both open for K:
 
 > **Proposition 4 (a limit of the argument, in a model).** There is a tree with real masses that satisfies every identity used in the proof of Theorem 1, with M_h = 0 for all h and Σ(1+a)^pγ̃_a² < ∞ for every p < 3/2, in which the conclusion of Theorem 1 fails, already for n = w. See Section 6.
 
+Theorem 6 and Proposition 7, on a condition with one sampling law, are in Section 8; Theorem 8, on conflicts and density 1/2, is in Section 9; Proposition 5, on how fast the gaps can decay, is in Section 10.
+
 ### 1.4 What this does not say
 
-- **(C) and (D′) are not known for K**, not even γ̄_a → 0.
-- *No density 1/2, no morphicity.* A morphic biased K is allowed. What separates Theorem 3 from morphicity is said in Section 8.
+- **(C) and (D′) are not known for K**, not even γ̄_a → 0. Nor is the condition Σ_hΔ_h < ∞ of Theorem 6, or the inequality (8.1). In Theorem 8 both hypotheses are open, the decay of the averages and the early conflicts.
+- *No density 1/2, no morphicity.* A morphic biased K is allowed. What separates Theorems 3 and 6 from morphicity is said in Section 10.
 - *Not a gain in rate.* For γ̃_a ≍ a^{−q}, (C) needs q > 5/4, while the worst-case condition of [OP] needs x_t = o(1/t).
 - *Not arbitrarily fast.* The averages γ̄_a cannot be O(θ^a) for any θ < 0.666 (Proposition 5). In the data of Section 7 they fall by a factor of about 0.78 per level.
 - *Proposition 4 is not about K.* Its tree does not follow the rules of K. It says nothing about whether density needs (D′), nor about one exceptional path: it shows only that masses and mean squares alone cannot give Theorem 1 with an exponent below 3/2.
-- *Numbers.* All numbers in Section 7 are floating point. What was recomputed by a separate program, and what was not, is said in the status.
+- *Numbers.* All numbers in Sections 7 and 8 are floating point. What was recomputed by a separate program, and what was not, is said in the status.
 
 ### 1.5 Credit
 
 - The method of orthogonal increments for a uniform site is that of [OM, Theorem 1], with worst-case constants there and averages here. The tree, the shares and the sign rule are from [OP]. Theorem 2 has the plan of [OP, §6] and [RM, §6], without Theorem 2 of [OP] and with a weaker end.
 - Purely atomic laws of types also occur in [BF, Proposition 4.1], for regular biased fixed laws; we know no example of such a law.
-- Kolmogorov's maximal inequality is standard. So are Hadamard's inequality, Kronecker's criterion and Fatou's lemma, used in Proposition 5. In our own notes and in a short search of the literature (arXiv and web, 24 December 2026) we did not find Theorems 1–3 or Proposition 4; the nearest results we saw are the uniqueness of g-measures under square summable variations [JÖ], where the exponent 2 is sharp [BHS], and the convergence of Fⁿ/λⁿ for positive recurrent countable matrices F [BJS, Theorem 7.2], which has the form of Theorem 3(b) but takes recurrence as a hypothesis. Choosing a path with probability proportional to the mass below it is the standard size-biased path of branching processes and cascades [L, WW]. For Proposition 5 we searched only our own notes.
+- Kolmogorov's maximal inequality is standard. So are Hadamard's inequality, Kronecker's criterion and Fatou's lemma, used in Proposition 5. In our own notes and in a short search of the literature (arXiv and web, 24 December 2026) we did not find Theorems 1–3 or Proposition 4; the nearest results we saw are the uniqueness of g-measures under square summable variations [JÖ], where the exponent 2 is sharp [BHS], and the convergence of Fⁿ/λⁿ for positive recurrent countable matrices F [BJS, Theorem 7.2], which has the form of Theorem 3(b) but takes recurrence as a hypothesis. Choosing a path with probability proportional to the mass below it is the standard size-biased path of branching processes and cascades [L, WW]. For Proposition 5 we searched only our own notes; for Theorems 6 and 8 and Proposition 7 we compared only with some of our own notes and made no search outside. Maximal couplings are standard. That early conflicts together with small gaps force density 1/2 is from [EF, Theorems 4 and 10]. New in Theorem 8 are the averages in place of the largest gaps, the trade between the power B and the decay, and that the lengths may be sparse.
 
 ## 2. Tools
 
@@ -191,15 +194,105 @@ Programs `code/gaps.py` and `code/follow.py`, first 10⁶ letters (`check.sh`) a
 - The root gives the maximum at some ages (in the table a = 12, 14, 22, 24).
 - *Random pieces follow the root* (law Q_w; the same values at 10⁶ and 10⁷ letters). For heights 12 ≤ h ≤ (last that fits), the share of pieces V_w with max_h |F_h(V_w) − M_{h+w}| > .05 is 0, 0, .0017 for w = 6, 10, 14; above .02 it is .41, .21, .21. From height 8 on, the shares above .05 are .14, .38, .36.
 
-## 8. Comparison, and what separates this from morphicity
+## 8. One sampling law is enough
+
+For h ≥ 0 let Δ_h = sup_{j≥0} E_{Q_{j+h}}|F_h(V_j) − M_{j+h}|. Here the letter is drawn from the level on which the bias is read.
+
+> **Theorem 6.** Suppose Σ_h Δ_h < ∞. Then M_h → m for some m, and 2 has the density (1+m)/2 in K. If m ≠ 0, then for every δ > 0 one finite set of types carries V_j with Q_n-probability ≥ 1−δ, for all n ≥ j ≥ 0. Moreover, for all w ≥ 0, H ≥ 1, κ > 0 and n ≥ w+H,
+>
+>   Q_n( |F_h(V_w) − M_{w+h}| > κ for some h ≥ H ) ≤ (1/4 + 1/κ)·Σ_{h≥H}Δ_h.
+
+The hypothesis is open. It is on averages read on one level; as far as we know it neither implies nor follows from (C) or (D′). We do not claim parts (b) and (c) of Theorem 3 under it.
+
+*Proof.* *The root.* Its left child is K₂ again, with F_h = M_h, and under Q_{1+h} it has probability A_h/A_{h+1} = 2/(3+M_h) ≥ 1/2. So |M_{h+1} − M_h| ≤ 2Δ_h, and M_h converges.
+
+*Density.* Consider the first N letters of K(1, ∞), that is K₂…K_{N+1}. Let A_{R−1} < N ≤ A_R, so A_R < 2N, and fix h; let R ≥ h. Cut K(1, N_R] into the h-th images of the vertices at depth R−h. Against M_R, the complete blocks in the first N letters have a total signed error of at most A_R·E_{Q_R}|F_h(V_{R−h}) − M_R| ≤ A_RΔ_h. The cut block, of at most 2^{h+1} letters, adds at most 2^{h+2}. So the bias of these N letters is within 2Δ_h + 2^{h+2}/N of M_R. Let N → ∞ and then h → ∞.
+
+*Coupling.* Fix w and let p_h be the law of V_w under **Q_{w+h}**. By (1.1), p_{h+1}(v)/p_h(v) = (3+F_h(v))/(3+M_{w+h}), and 3+M ≥ 2, so the total variation distance of p_h and p_{h+1} is at most Δ_h/4. Depth w has finitely many vertices. Take a Markov chain (X_h)_{h≥H} with X_h ~ p_h whose steps are maximal couplings. It is constant with probability ≥ 1 − Σ_{h≥H}Δ_h/4. By Markov's inequality, |F_h(X_h) − M_{w+h}| ≤ κ for all h ≥ H, except with probability at most κ^{−1}Σ_{h≥H}Δ_h. Off both events X_{n−w}, which has the law of V_w under Q_n, satisfies the bound for all h ≥ H.
+
+*Types.* Let d = |m| > 0. Choose H ≥ 1 with |M_t − m| ≤ d/4 for t ≥ H and (1/4 + 2/d)Σ_{h≥H}Δ_h ≤ δ. Use the last estimate with κ = d/2. With probability ≥ 1−δ, F_h(V_w) has the sign of m for all h ≥ H; such vertices have at most 4·2^{H−1} types (Section 2). This gives the claim for n ≥ w+H. For j ≥ H and j ≤ n < j+H use the ancestor V_{j−H} under the same Q_n, as n ≥ (j−H)+H, and its descendants H levels below, at most 2^H of them. Depths j < H have finitely many vertices. ∎
+
+*Columns.* If m ≠ 0, step 4 of Section 4 gives the finite sets S_ε of Theorem 2 again, with the finite set of types for n = j in place of Theorem 1(ii).
+
+*In terms of gaps.* Let ν_a² = sup_j E_{Q_{j+a+1}}G(V_j, a)², so ν_a ≤ γ̄_a. By (2.1) under Q_{j+h} there is no drift, and F_h(V_j) − M_{j+h} is a sum of orthogonal increments with conditional variances π(1−π)G² ≤ G²/4, each read on its own level, at ages ≥ h. So Δ_h ≤ ½(Σ_{a≥h}ν_a²)^{1/2}. For ν_a² = O(a^{−p}) this is summable if p > 3; for the density alone p > 2 is enough (Theorem 8(a)).
+
+**A test from finite data.** For a vertex V_j, a ≥ 0, L ≥ 1 and R = j+a+L+1 let ξ = F_a(V_{j+L+1}) − F_{a+L+1}(V_j), under Q_R.
+
+> **Proposition 7.** Suppose that for some L ≥ 1, 0 ≤ τ < 4/(L+1), C ≥ 0, a₀ ≥ 0 and 0 ≤ q < 1, for all j ≥ 0 and a ≥ a₀,
+>
+>   E_{Q_R}G(V_j, a+L)² ≤ τ·E_{Q_R}ξ² + Cq^a,  R = j+a+L+1.            (8.1)
+>
+> Then ν_a decays exponentially, so Σ_hΔ_h < ∞ and Theorem 6 applies.
+
+*Proof.* Under Q_R the biases F_{R−i}(V_i), j ≤ i ≤ j+L+1, form a martingale whose increments have conditional variances π(1−π)G(V_i, R−i−1)², and Q_R is the level on which each of these gaps is read. The ages are a+L for i = j and a+L−1, …, a for the others. So E ξ² ≤ ¼E G(V_j, a+L)² + ¼Σ_{a≤b<a+L}ν_b². Insert this in (8.1) and take the supremum over j:
+
+  ν²_{a+L} ≤ θ·max_{a≤b<a+L}ν_b² + 4Cq^a/(4−τ),  θ = τL/(4−τ) < 1.
+
+Take r < 1 with r > q and r^L > θ, and B so large that ν_b² ≤ Br^b for a₀ ≤ b < a₀+L and 4C/(4−τ) ≤ B(r^L−θ). By induction ν²_{a+L} ≤ θBr^a + B(r^L−θ)r^a = Br^{a+L} for all a ≥ a₀. ∎
+
+With π(1−π)G² in place of G² on the left of (8.1) and τ < 1/(L+1), the same proof gives exponential decay of sup_j E_{Q_{j+a+1}}[π(1−π)G(V_j, a)²]. This is enough for Σ_hΔ_h < ∞ and Theorem 6; we do not claim that ν_a itself decays then. Conversely, exponential decay of ν_a gives (8.1) with τ = 0. So (8.1) is not a weaker condition than exponential decay, but a form of it that can be tested level by level. **It is not proved, and no finite calculation proves it,** since it is asked for all large a.
+
+*A finite test.* The table gives the largest quotients E_{Q_R}G(V_j, a+L)²/E_{Q_R}ξ² for K, for depths j ≤ 14, ages a+L ≥ 12 and levels R ≤ 77 (level 77 has 71,149,679,836,677 letters); the depth and the age of the maximum are in brackets. The two columns leave out the depths 6 and 7.
+
+| L | needed: below 4/(L+1) | largest, j ≤ 5 | largest, j ≥ 8 |
+|---|---|---|---|
+| 8 | .444 | .356 (j = 0, age 40) | .103 (j = 8, age 48) |
+| 10 | .364 | .151 (j = 0, age 54) | .044 (j = 8, age 48) |
+| 12 | .308 | .069 (j = 0, age 40) | .019 (j = 8, age 48) |
+
+For L = 10 and 12 no quotient exceeds .3 at any of the depths j ≤ 14, those two included (column `excess` of the file). For L = 6 the test fails: the largest quotient up to level 55 is .758, and .571 is needed. This does not refute (8.1) for L = 6, which is a statement about large a. The largest values are at the root, where nothing is averaged. A finite number of bad ages does no harm, since a₀ is free. For L = 8 a quotient above .3 occurs only at the ages 40 and 54. The levels up to 77 were computed by jumps, without storing K; for all 1,620 quotients for L = 8, 10, 12 up to level 55, lengths counted directly on K give the same 16 digits. The averages were formed by the same program in both cases. The table by age is in `expected/by_age_level77.txt`; the depths in brackets are printed by `code/by_age.py` but are not in that file; at the last ages fewer depths fit. **This is floating point on a finite range; it proves nothing for larger ages.** We saw nothing special to K: in shorter runs, not included here, at depth 14 and up to level 39, random and periodic columns in place of those of K gave the same quotients within their spread over the ages.
+
+## 9. Conflicts and averages
+
+A *conflict of length n* is a word of n letters that starts in K at two cuts of different parity. If there is one, L(n) is the least N such that K₁…K_N contains both occurrences for some conflict of length n [EF, §7]. Let Γ_k = Σ_{a≥k}ν_a², with ν_a as in Section 8, and let b_k be the largest number of letters in the k-th image of a piece.
+
+> **Theorem 8.** (a) Suppose Σ_aν_a < ∞. Then 2 has a density in K. It is 1/2 if there are infinitely many n with a conflict of length n, and numbers k(n), such that along these n
+>
+>   b_{k(n)}/n → 0 and L(n)·Γ_{k(n)}/n → 0.            (9.1)
+>
+> (b) Suppose ν_a² ≤ C₀θ^a for all a, with 0 < θ < 1, and suppose that for infinitely many n there is a conflict of length n with L(n) ≤ Cn^B. If B < 1 + ln(1/θ)/ln(5/3), then 2 has density 1/2 in K. With [BD, Lemma 3(b)], which is computer-assisted, 5/3 can be replaced by 1.500075.
+
+The ratios of the lengths n are not restricted. **Both hypotheses are open for K**, the decay of ν_a and the early conflicts.
+
+The first hypothesis is weaker than (D′): ν_a ≤ γ̄_a, and (D′) implies Σγ̄_a < ∞ (Section 1.2). So for the density alone Theorem 8(a) asks less than Theorem 2; the finite sets of columns of Theorem 2 are not obtained from it. Under (D′), Γ_k = o(k^{−3/2}). Hence under (D′) the density is 1/2 if L(n) ≤ Cn(log n)^{3/2} for some C and infinitely many n. Both hypotheses of this last statement are open.
+
+*Proof.* *The density.* As in step 1 of Section 4, |M_{a+1} − M_a| ≤ |M_a − m_a| = G(V₀, a) ≤ ν_a. So M_h → m. Also Δ_h ≤ ½Γ_h^{1/2} → 0, and the density step in the proof of Theorem 6 uses only M_h → m and Δ_h → 0. So 2 has the density (1+m)/2.
+
+*The conflict.* Let n be as in (a), k = k(n), L = L(n), and let the word start at the cuts x and y. Its expansions after the cuts P(x) and P(y) are complementary words w, w′ of one length ℓ ≥ n in the first P(L) ≤ 2L letters. Let S be least with N_S ≥ P(L). Then A_S < N_S ≤ 2N_{S−1} < 4L. For large n we have k < S, since otherwise b_k ≥ A_S ≥ n−1. As β(w′) = −β(w), one of the two words, say w, has |β(w) − M_S| ≥ |M_S|.
+
+Cut K(1, N_S] into the k-th images of the vertices at depth S−k. Under **Q_S** every gap is read on its own level, so E|F_k(V_{S−k}) − M_S|² ≤ Γ_k/4 (Section 8). The complete blocks in w have the share ≤ ℓ/A_S of the letters. By Cauchy–Schwarz they change #2−#1−M_Sℓ by at most ½(ℓA_SΓ_k)^{1/2}. The two cut blocks and the letter K₁ add at most 4b_k+2. Division by ℓ ≥ n gives
+
+  |M_S| ≤ (L(n)Γ_k/n)^{1/2} + (4b_k+2)/n.            (9.2)
+
+By (9.1) the right side tends to 0 along these n, and S → ∞. So m = 0.
+
+*(b).* K has no factor 222, so a factor of r letters has letter sum at most (5r+2)/3, and b_k ≤ 3(5/3)^k. By [BD, Lemma 3(b)] the sum is at most 1.500075r + C, and b_k ≤ C′·1.500075^k. Let ρ be 5/3 or 1.500075, and k(n) = ⌊(1−ε)ln n/ln ρ⌋. Then b_k/n = O(n^{−ε}) and L(n)Γ_k/n = O(n^{B−1−(1−ε)ln(1/θ)/ln ρ}), and both tend to 0 if ε is small. ∎
+
+*Remarks.*
+1. If ν_a² = O(a^{−p}) with p > 2, conflicts with L(n) ≤ n(log n)^c for infinitely many n and one c < p−1 are enough.
+2. A morphic K has no conflict of large length [PL, Theorem A]. So the hypothesis on L(n) contains that K is not morphic; the theorem does not prove it.
+3. Theorems 4 and 10 of [EF] use the largest gaps, and heights or lengths with bounded ratios (for lengths, of their logarithms), and allow every power of n. Here averages are enough and the lengths may be sparse, but the power must match the decay. Neither statement contains the other.
+4. Let b(n) be the number of words of n letters seen with both next letters before the first conflict, and n^{1+d_K+o(1)} the number of all words of n letters in K [CE, Theorem 1]. By [EF, Theorem 9], if K has a conflict of length n and b(n) ≤ β·log₂n, then L(n) ≤ n^{1+d_K+β+o(1)}. So with [BD], d_K + β < ln(1/θ)/ln 1.500075, for infinitely many such n, is enough.
+5. As |M_a − m_a| ≤ ν_a, Proposition 5(ii) gives θ ≥ 1.50084^{−2}. So (b) can never be used with B > 3.01. This remark is computer-assisted through [Ch].
+
+*For orientation only,* from [EF, §8]:
+
+| n | 16 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 |
+|---|---|---|---|---|---|---|---|---|
+| L(n) | 91 | 1201 | 3863 | 5339 | 19155 | 148999 | 174740 | 1237018 |
+| b(n) | 1 | 2 | 6 | 1 | 0 | 4 | 1 | 2 |
+
+Here ln L(n)/ln n lies between 1.54 and 1.72. If the factor 0.78 per level, fitted in Section 7 to the column "all" for ages 8 to 29, held for ν_a at all ages, then θ = 0.61 and B < 2.2 would be allowed. That is not known. These are finite ranges; they prove nothing for large n or large ages.
+
+## 10. Comparison, and what separates this from morphicity
 
 - **[OP] (one path).** Worst gap x_t over the splits of the same tree; if A(h; x) → 0 (for nonincreasing x: x_t = o(1/t)), then 2 has a density, and it is 1/2 if and only if K is not morphic. Here γ̄_a ≤ x_a, the condition is on averages, the rate is faster (q > 5/4 for powers) and the end is weaker. The proof here does not use Theorem 2 of [OP].
 - **[OM] (one mean).** Σe_m² < ∞ on the worst columns gives one mean letter in almost every ergodic component of each limit law, and "the density exists iff the row biases converge", but no density. Under Σγ̄_a² < ∞ alone, step 3 of Section 4 gives the same "rows decide" statement for K; the extra weight is what gives convergence.
 - **[RM, Theorem 3].** (K1), (K2) are suprema over K's own cuts and tiles; they give finitely many columns, hence morphicity [RM, Lemma 11]. Here only most cuts have columns in a finite set.
 - Since γ̄_a ≤ x_a ≤ 13(e_{a−1}+e_a+e_{a+1}) [OP, Lemma 13], Σa^{3/2}e_a² < ∞ implies (D′), but also (F) of [RM], which gives more. (D′) adds something only where averages are much smaller than worst gaps.
-- **"Finitely many columns for most cuts" is not "morphic".** K is morphic if and only if it has finitely many columns [RM, Lemma 11], [PL, Theorem A and §3]. Theorems 2 and 3 give a finite list for all but a share ε, and the list may grow as ε → 0; cuts of share 0 may have columns in no list. What would suffice is the step of [OP, §6.3]: one finite list and one w such that *every* vertex has a vertex of a listed type w levels below it. The averages give this for most vertices only. We know no example of an atomic column law with infinitely many atoms. We claim nothing for other alphabets.
+- **"Finitely many columns for most cuts" is not "morphic".** K is morphic if and only if it has finitely many columns [RM, Lemma 11], [PL, Theorem A and §3]. Theorems 2, 3 and 6 give a finite list for all but a share ε, and the list may grow as ε → 0; cuts of share 0 may have columns in no list. What would suffice is the step of [OP, §6.3]: one finite list and one w such that *every* vertex has a vertex of a listed type w levels below it. The averages give this for most vertices only. We know no example of an atomic column law with infinitely many atoms. We claim nothing for other alphabets.
 
-**A floor for the rate.** Let g_a = |M_a − m_a|, a ≥ 1; so g_a ≤ γ̄_a.
+**A floor for the rate.** Let g_a = |M_a − m_a|, a ≥ 1; so g_a ≤ ν_a ≤ γ̄_a, since the root is one of the vertices in both suprema.
 
 > **Proposition 5 (the gaps cannot decay too fast; (i) and (ii) computer-assisted through [Ch]).**
 > (i) There is no m ∈ [−1, 1] with Σ_h λ^{2h}(M_h − m)² < ∞, where λ = (3+m)/2.
@@ -214,24 +307,29 @@ The same lower bounds hold for the worst gaps x_a of [OP] and for e_{a−1} of [
 
 (ii) Suppose limsup g_a^{1/a} < θ < 1/1.50084. Then M_h converges to some m ∈ [−1, 1] with |M_h−m| = O(θ^h). By [Ch] λ ≤ 1.50084, so λθ < 1, against (i). If the density d exists, then m = 2d−1 and λ = 1+d, and the same argument works for θ < 1/(1+d). ∎
 
-## 9. What is open
+## 11. What is open
 
 - Is γ̄_a → 0? Is (C) or (D′) true for K?
+- Is Σ_hΔ_h < ∞? Does (8.1) hold for some L?
+- Is Σ_aν_a < ∞? Is L(n) ≤ n^B for infinitely many n, with some fixed B? Is b(n) = O(log n) for infinitely many n?
 - Can an argument that uses more than masses and mean squares, for instance the rules of K (a type fixes all future masses, one letter of a column changes the sign of a bias), go below the weight a^{3/2}?
 - Under (D′) alone, do the conclusions of Theorem 3 hold for a biased K?
 - Does an atomic column law with infinitely many atoms occur for a biased K?
 
-## 10. Checks
+## 12. Checks
 
-`check.sh` (under 30 seconds, Python 3 with numpy) runs both programs on 10⁶ letters and compares with `expected/`; `long.sh` does the same on 10⁷ letters (about a minute, under 1 GB). `code/gaps.py` gives x_a, the mean squares under several laws Q_{j+s} and the root split; `code/follow.py` checks the identity (2.1) and measures how far random pieces stray from the root. No proof depends on them.
+`check.sh` (under 30 seconds, Python 3 with numpy) runs the two Python programs on 10⁶ letters and compares with `expected/`; `long.sh` does the same on 10⁷ letters (about a minute, under 1 GB). `code/gaps.py` gives x_a, the mean squares under several laws Q_{j+s} and the root split; `code/follow.py` checks the identity (2.1) and measures how far random pieces stray from the root. `code/split_ratio.cpp` computes the quotients of Section 8, directly on K or from the lengths that `code/jumps.cpp` finds by jumps, and `code/by_age.py` makes the table by age. `check.sh` compiles the first two, if there is a C++ compiler, and runs them up to level 38 directly and up to level 51 by jumps (a few seconds). The long run up to level 77 is not repeated there; the commands are in the README. No proof depends on these programs.
 
 ## References
 
+- [BD] J. Paglino, *Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 82.09 ppm*, this repository, [density/block-discrepancy](../../density/block-discrepancy/NOTE.md).
 - [BF] J. Paglino, *Regular biased fixed laws of the run-length derivative: a one-type criterion, and a three-edge lemma*, this repository, [measures/biased-fixed-laws](../../measures/biased-fixed-laws/NOTE.md).
 - [BHS] N. Berger, C. Hoffman, V. Sidoravicius, *Nonuniqueness for specifications in ℓ^{2+ε}*, [arXiv:math/0312344](https://arxiv.org/abs/math/0312344).
 - [BJS] S. Bezuglyi, P. Jorgensen, S. Sanadhya, *Invariant measures and generalized Bratteli diagrams for substitutions on infinite alphabets*, [arXiv:2203.14127](https://arxiv.org/abs/2203.14127).
+- [CE] J. Paglino, *The complexity exponent of the Kolakoski sequence exists*, this repository, [structure/complexity-exponent](../complexity-exponent/NOTE.md).
 - [Ch] V. Chvátal, *Notes on the Kolakoski sequence*, DIMACS Technical Report 93-84 (1993).
 - [DP] J. Dufresnoy, C. Pisot, *Étude de certaines fonctions méromorphes bornées sur le cercle unité. Application à un ensemble fermé d'entiers algébriques*, Ann. Sci. École Norm. Sup. (3) 72 (1955), 69–92.
+- [EF] J. Paglino, *Early splits of columns in the Kolakoski sequence and density 1/2*, this repository, [structure/early-forks](../early-forks/NOTE.md).
 - [HM] K. G. Hare, M. J. Mossinghoff, *Negative Pisot and Salem numbers as roots of Newman polynomials*, Rocky Mountain J. Math. 44 (2014), 113–138.
 - [JÖ] A. Johansson, A. Öberg, *Square summability of variations and convergence of the transfer operator*, [arXiv:math/0612131](https://arxiv.org/abs/math/0612131).
 - [L] R. Lyons, *A simple path to Biggins' martingale convergence for branching random walk*, [arXiv:math/9803100](https://arxiv.org/abs/math/9803100).
