@@ -1,0 +1,4 @@
+D_j + 3 <= N_{j+1} for 1 <= j <= 30
+complementary words: 39753 pairs of cuts below 400, t <= 10
+tree: levels 0..16 spell K_2...K_{N_j}
+Lemma 8: 52533 blocks and intervals at levels 6..16
