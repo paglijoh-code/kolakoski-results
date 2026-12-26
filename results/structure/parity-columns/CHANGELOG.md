@@ -1,5 +1,7 @@
 # Changelog
 
+v1.4 (2026-12-26). Appendix C now includes thirteen-bit matches and exact twelve-bit splits at cuts 3 and 4 with bounded gaps, and positive lower density for the sixteen-bit match at cut 4.
+
 v1.3 (2026-12-26). Appendix C proves arbitrarily late 13-bit matches at cut 3 by two full transfers. Added a one-miss control.
 
 v1.2 (2026-12-24): the search behind the length 31,795,869 (remark at the end of Appendix B) has now been made completely by two programs without common code, with the same number of paths of every length. The second run for 4096 was repeated in one piece with `code/walk_all.cpp`, with the expected result. Theorem A keeps the length 256,869,295. No theorem or proof has changed.

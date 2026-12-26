@@ -1,0 +1,16 @@
+width 17 live 131064
+width 18 live 262106
+width 19 live 524138
+width 20 live 1048038
+width 21 live 2095330
+width 22 live 4188358
+width 23 live 8369686
+width 24 live 16718045
+width 25 live 33371712
+width 26 live 66549787
+width 27 live 132518863
+width 28 live 263301274
+width 29 live 521428338
+q 16 width 29 p 14 target 11118 size 1278 max_steps 1278 survivors 40266
+extension 1 survivors 751
+extension 2 survivors 0

@@ -1,6 +1,6 @@
 # structure/parity-columns
 
-`NOTE.md` (version 1.3) has two subjects: the first 340 letters of the Kolakoski sequence K in all long smooth words, and the number of parity columns of K. The column of a cut n of K is the list of the parities of n, P(n), P(P(n)), …, where P(n) is the sum of the first n terms. V(k) counts the beginnings of k digits. V is bounded if and only if K is morphic (known; which of the two holds is open).
+`NOTE.md` (version 1.4) has two subjects: the first 340 letters of the Kolakoski sequence K in all long smooth words, and the number of parity columns of K. The column of a cut n of K is the list of the parities of n, P(n), P(P(n)), …, where P(n) is the sum of the first n terms. V(k) counts the beginnings of k digits. V is bounded if and only if K is morphic (known; which of the two holds is open).
 
 - Theorem A (computer-assisted): every smooth word of at least 256,869,295 letters contains the first 340 letters of K, their reversal, and both with 1 and 2 exchanged. More exactly, it contains one explicit word of 565 letters. A length of 4,177,387 is not enough. That all beginnings of K occur in all sufficiently long smooth words is equivalent to an open conjecture, the minimality of the space of smooth sequences.
 - Theorem 1 (computer-assisted): if K is not morphic, V(k+1) − V(k) ≥ 64 for k ≥ 6 and ≥ 4096 for k ≥ 12 (2873 in version 1). This is new only for k ≥ 23; for k ≤ 22 a count gives V(k+1) − V(k) = 2^k.
@@ -15,3 +15,5 @@ Not claimed: anything on whether K is morphic, on the number of factors of K, or
 What has been read, and by whom, is in the status paragraph of the note.
 
 Appendix C gives arbitrarily late 13-bit matches at cut 3. Run `./check-cut3.sh --full` to reproduce the two transfers.
+
+For cut 4 run `./check-cut4.sh`. Add `--both` for the second density calculation on an AVX-512 VBMI processor.

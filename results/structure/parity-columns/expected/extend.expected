@@ -1,0 +1,18 @@
+width 28 target 11118 depth 16 pad 14 extra 4
+width 16 avoiding 65535
+width 17 avoiding 131066
+width 18 avoiding 262118
+width 19 avoiding 524193
+width 20 avoiding 1048255
+width 21 avoiding 2096113
+width 22 avoiding 4191027
+width 23 avoiding 8378441
+width 24 avoiding 16746014
+width 25 avoiding 33459384
+width 26 avoiding 66820834
+width 27 avoiding 133348211
+width 28 avoiding 265818218
+traversed 3232332551 transitions, all 1278 missing 487991
+extra 1 remaining 40826
+extra 2 remaining 769
+extra 3 remaining 0
