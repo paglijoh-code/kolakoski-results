@@ -151,6 +151,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 106. **[An early repeated word concentrates on at most two paths](results/returns/early-atoms/NOTE.md)**. Suppose disjoint marked failures per row are unbounded and the count of finitely occurring words has bounded increments along a subsequence. If a length-n word repeats with an occurrence in the first Mn starts at those lengths, that occurrence concentrates on at most two paths in a subsequential limit. With two early starts, the separation of the reduced copies gives a further dichotomy.
 
+107. **[Last occurrences between every sufficiently late cut and its image](results/returns/last-in-strip/NOTE.md)**. Assume the numbers of disjoint marked failures per row are unbounded. For all sufficiently large a the word between a and P(a) occurs only once. Any later repeat from a falls short of P(a) by at least a constant times the fourth root of a. Bounded first differences also limit how many initial parity bits an early repeat can match.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
