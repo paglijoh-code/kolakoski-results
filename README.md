@@ -208,6 +208,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 135. **[Recurrence tests from one ordinary copy of an expanded interval](results/returns/ordinary-strip-tests/NOTE.md)**. Later copies spanning two or three expansions test marked returns at particular cuts. Four expansions test recurrence from site 3. If cut 3 lacks supply, a one-expansion test also forces every sufficiently long word occurring twice to recur infinitely often.
 
+136. **[Singleton counts and a one-sided doubling test for tail recurrence](results/returns/singleton-doubling/NOTE.md)**. Let U(n) count words of length n appearing exactly once. If liminf U(n)/n is below 1.99, convergence is equivalent to a one-sided density-zero test on U(2n)−2U(n). A limit below one forces recurrence from site 3.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
