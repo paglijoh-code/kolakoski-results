@@ -206,6 +206,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 134. **[One exceptional set for all finite precisions](results/returns/weighted-starts/NOTE.md)**. A summability condition on starts with only finitely many returns of the same parity gives one exceptional set of density zero. For each fixed width, every sufficiently late start outside it admits arbitrarily late copies agreeing at every prescribed finite precision.
 
+135. **[Recurrence tests from one ordinary copy of an expanded interval](results/returns/ordinary-strip-tests/NOTE.md)**. Later copies spanning two or three expansions test marked returns at particular cuts. Four expansions test recurrence from site 3. If cut 3 lacks supply, a one-expansion test also forces every sufficiently long word occurring twice to recur infinitely often.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
