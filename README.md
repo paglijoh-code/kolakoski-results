@@ -147,6 +147,10 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 104. **[Where repeated words can start when the count grows slowly at one step](results/returns/first-differences/NOTE.md)**. Let d(n)=F(n+1)−F(n) for the count F of finitely occurring words. If rows contain unbounded numbers of disjoint marked failures, then along lengths with d(n)≤D every word of length 4·4^D n starting within the first Mn sites is eventually unique, for each fixed M. A separate bound counts short maximal stretches of supplied sites.
 
+105. **[How failed returns concentrate descendant lengths](results/returns/descendant-shares/NOTE.md)**. If the count of finitely occurring words is linear along a subsequence, finitely many paths of positive limiting mass pass within three sites of every sufficiently late single-site failure. In a persistent four-site gap the even 2 carries that mass. Under the stated pairing assumptions two neighbouring gap paths remain separated on a common scale.
+
+106. **[An early repeated word concentrates on at most two paths](results/returns/early-atoms/NOTE.md)**. Suppose disjoint marked failures per row are unbounded and the count of finitely occurring words has bounded increments along a subsequence. If a length-n word repeats with an occurrence in the first Mn starts at those lengths, that occurrence concentrates on at most two paths in a subsequential limit. With two early starts, the separation of the reduced copies gives a further dichotomy.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
