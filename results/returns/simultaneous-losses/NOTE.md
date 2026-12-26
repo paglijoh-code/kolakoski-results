@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1.*
 
-**Abstract.** Assume the uniform row bound and a recurrent record without deep copies. Then there are arbitrarily late occurrences of unbounded length for which every sufficiently late copy changes the preceding letter, the following letter and the starting parity. Two distinct minimal losses meet the original occurrence.
+**Abstract.** Assume the uniform row bound and a recurrent record without deep copies. Then there are arbitrarily late occurrences of unbounded length for which every sufficiently late copy changes the preceding letter, the following letter and the starting parity. The minimal losses meeting its two ends spell different words.
 
-**Status.** Conditional on the row bound and the failure of deep copying. An independent blind AI reader checked the argument by hand.
+**Status.** Conditional on the row bound and the failure of deep copying. An independent blind AI reader checked the argument by hand. A second independent reader supplied the proof that the two words differ.
 
 **Disclosure.** Developed with AI research tools directed by the author. The component proofs received independent hand review.
 
@@ -33,8 +33,7 @@ each B have
 
 all relative to this one placement. In particular B is maximal
 recurrent there, meaning neither one-letter extension there recurs.
-One ordinary minimal loss starts at cut a−1 and a distinct one
-ends at cut b+1. A minimal loss in [the count of minimal losses](../minimal-losses/NOTE.md)
+One ordinary minimal loss starts at cut a−1 and another ends at cut b+1. For r≥3 their words differ. A minimal loss in [the count of minimal losses](../minimal-losses/NOTE.md)
 is a word with finitely many copies whose two end deletions both recur.
 
 The placements have the form F^r[u,u+4] with 1221 at the source,
@@ -149,6 +148,27 @@ of [λ^r(v−1),b+1]. This proves the two ordinary losses.
 At the next age each F^(r+1) of an interior bare cut contains
 a minimal loss. These latter losses need not be distinct.
 
-## Scope
+## Why the two words differ
 
-The proof gives no uniform bound on how far back one must go to find the jump. It leaves open whether the three mismatches can occur together as stated. The two distinct minimal losses can have different lengths. They count as placements even if their words agree.
+Take r≥3, which costs only a finite initial part of the sequence.
+Call the left loss [a−1,c] and the right loss [d,b+1].
+The interval [a−1,ρ^r(u)] lies in F^r[u−1,u], a recurrent pad
+of the strongly supplied exterior site. Hence c>ρ^r(u).
+In particular deleting both end letters of the left loss leaves
+an occurrence of F^r[u,u] at its start.
+
+If the two words were equal, the same bare pad would occur starting
+at cut d+1>λ^r(v−1) and ending at or before b=ρ^r(v). Decode it
+to a cut x. Its endpoints are λ^r(x),ρ^r(x), so strict increase
+gives v−1<x≤v. Thus x=v and C(u), C(v) agree through r bits.
+But P²(v)−P²(u)=9, since the expansion of 1221 is 122112 or
+211221, each with three 2s. Their third bits disagree. This proves
+the stronger reading. No disjointness is needed.
+
+## Consequences and limits
+
+The recurrent words B have unbounded lengths and occur at both parities. Their prefixes rule out a parity lock at every length. By [Parity lock, Theorem A](../../structure/parity-lock-morphicity/NOTE.md), K would therefore be nonmorphic.
+
+The tail from site 3 would also be nonrecurrent. Otherwise every sufficiently late occurrence would recur with both of its actual neighbours by copying a long enough prefix of the tail. That contradicts the two end losses.
+
+The proof gives no uniform bound on how far back one must go to find the jump. It does not show that the two losses are disjoint or that their count through length n grows faster than log n. Whether the hypotheses hold remains open.
