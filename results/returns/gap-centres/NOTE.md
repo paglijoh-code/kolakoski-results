@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 2.*
 
 **Abstract.** Under the strong row bound, some recurrent marked word fails to have copies arbitrarily deep inside supplied intervals exactly when some recurrent parity pattern can occur late only between the two 2s of a failing 1221. The pattern also gives a recurrent ordinary word occurring at most once in each two-sided limit.
 
@@ -67,15 +67,16 @@ Consequently in 1 all sufficiently late occurrences are within some
 fixed distance of a gap. In fact if the record is nonempty they must
 intersect a gap. For an empty word one can take a nonempty recurrent
 extension by one letter first. To see the intersection statement,
-suppose instead that a disjoint occurrence is arbitrarily late but
-within bounded distance of a gap. On its side the adjacent supplied
-interval grows without bound and includes the record. Include also
-the fixed length of arm required in [the changed-flank test](../changed-flanks/NOTE.md), taking the radius larger
-than the distance bound plus twice the word length plus four.
-Copy the resulting exterior through sufficient precision to preserve
-the record and force the change at the gap. [The changed-flank test](../changed-flanks/NOTE.md) gives a joint window
-at this copy with room exceeding the distance bound on both sides of
-the word. No failing site can be inside that window, a contradiction.
+write w for the word length. Enlarge D₀ so every sufficiently late
+starting cut lies within D₀ of a gap left cut whenever it carries this
+record. Suppose a disjoint occurrence is arbitrarily late. Both ends
+are within D₀+w+4 of the adjacent gap boundary on its side.
+Take A=2D₀+2w+12 in [the changed-flank test](../changed-flanks/NOTE.md). The adjacent maximal interval grows
+without bound, so copy its exterior of length max(L(A),D₀+w+4).
+Use enough precision to preserve the record and force the change
+at the gap. That test gives a joint window at the copy with more than
+D₀+4 to spare on both sides of the word. A gap starting within D₀ of
+the copied starting cut would lie inside this window, impossible.
 Only the bounded-distance conclusion will be needed.
 
 ## Following the middle
