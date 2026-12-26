@@ -126,6 +126,7 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 88. **[Where prescribed split heights occur in successive rows](results/structure/strip-phases/NOTE.md)**. With infinitely many parity histories and finitely many minimal systems, prescribed split heights occur within a bounded number of strips. A separate theorem identifies the contributing row phases for a given cycle.
 89. **[Near-complete repeats measured at the earlier cut](results/returns/first-start-deficits/NOTE.md)**. Under omission and finitely many minimal systems, near-complete repeats with unequal histories start on a set of density zero. A separate reduction isolates a fixed triple of sites.
 90. **[Return gaps, derivative lifts and the density of splits](results/structure/split-lifts/NOTE.md)**. Under omission and growing overlaps, positive upper Banach density of splits forces distinct lifts with positive lower density on one derivative orbit. Eventual uniqueness on every orbit gives a uniform bound strictly below half for varying cuts.
+91. **[Counting visits to a complete parity history](results/returns/history-multiplicities/NOTE.md)**. If all histories have finite multiplicity, the counts in every tail have greatest common divisor one. A second test using only histories with two following letters rules out eventual counts confined to [q,2q] for any integer q ≥ 2.
 
 ## Research programme (conditional)
 
