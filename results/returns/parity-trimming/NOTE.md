@@ -1,14 +1,14 @@
-# Marked returns by trimming recurrent words
+# A growth gap for exceptional starting parities
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 2.*
 
-**Abstract.** Count recurrent words of length n that occur a positive finite number of times at one starting parity. If this count is O(n^α) for a sufficiently small exponent, every sufficiently late occurrence of each fixed width has arbitrarily late copies matching any finite number of history bits. The cutoff depends on width alone.
+**Abstract.** Let E(n) count recurrent words of length n occurring a positive finite number of times at one starting parity. Either E eventually vanishes or E(n)/n^0.9998 is unbounded. Eventual vanishing is equivalent to arbitrarily late marked copies at every precision for all but finitely many occurrences of recurrent words.
 
-**Status.** Conditional criterion. The required estimate on E is open.
+**Status.** The dichotomy is unconditional. The exponent uses a computer-assisted bound. Which alternative holds is open.
 
-**Disclosure.** Developed with AI research tools directed by the author. The proof received independent blind review.
+**Disclosure.** Developed with AI research tools directed by the author. The trimming proof, the equivalences and the numerical deduction received independent checks.
 
 ## Counting exceptional parities
 
@@ -126,3 +126,48 @@ decodes to a copy of the parent agreeing at r+1 bits.
 For any fixed t decode the arbitrarily late ordinary copies of
 J_t exactly t times. Their recovered starts still tend to
 infinity, since P(i) ≤ 2i. They copy J with t bits, as claimed.
+
+## A common cutoff for recurrent intervals and eventual vanishing of E
+
+An interval has strong supply if it has arbitrarily late copies matching its initial history at every prescribed finite precision. The following are equivalent.
+
+1. The E power hypothesis of the trimming theorem for some admissible a,b,α.
+2. Every sufficiently late one-letter occurrence has strong supply.
+3. There are only finitely many actual intervals [x,y] with x≥2 whose ordinary word recurs but which lack strong supply. In particular **one cutoff in x works for every width simultaneously provided the ordinary word recurs**.
+4. E(n)=0 for every sufficiently large n.
+
+Only 1 ⇒ 2 needs the trimming argument. The key to 2 ⇒ 3 is a forced extension to complete runs. Here we use the same operation for arbitrarily late copies, keeping track of the first failed precision.
+
+For an actual interval I let d(I) be the least r≥0 for which it has only finitely many copies matching r bits of the starting history. Use ∞ if there is no such r. Then d=0 means ordinary transience, 0<d<∞ means ordinary recurrence without strong supply, and d=∞ means strong supply.
+
+Under 2 only finitely many intervals of width zero or one with start ≥2 have finite d. Indeed a copy of a site also supplies its starting cut. Call these finitely many intervals the seeds. Ignore seeds of depth zero for the moment.
+
+Take I=[x,y] with x≥2, y−x≥2 and 0<d(I)<∞. Write λ=P−1, ρ=P+1 and choose u,v by
+
+    λ(u) ≤ x < λ(u+1),       ρ(v−1) < y ≤ ρ(v).
+
+Here u≥2 and v≥u since ρ(u−1)≤λ(u)+1<y. As P has gaps one or two, x is λ(u) or P(u), and y is ρ(v) or P(v). In the second left case the word begins with a double, and in the second right case it ends with one. Thus any missing exterior letter of [λ(u),ρ(v)] is forced at every late copy by the absence of triples. Crossing that common exterior letter on the left is bijective at fixed precision, so extending or restricting preserves agreement. This holds also when the two doubles are the same double.
+
+For each r≥0, arbitrarily late r-bit copies of I therefore exist exactly when arbitrarily late (r+1)-bit copies of [u,v] exist. Indeed extend as above, then decode the pad. Conversely pad the parent and restrict it. Starts escape to infinity in both operations since P is strictly increasing with P(t)≤2t. In particular the parent is recurrent and
+
+    d([u,v]) = d(I)+1.
+
+The parent width is strictly smaller. The pad adds two letters to the sum of the parent letters, and at most two letters have been removed. If both were removed, a complete double contributes at least one more than the parent width. Iteration ends at a seed J after j steps with d(J)=d(I)+j. Thus j<d(J). At each reverse step the interval is the pad with zero or one letter omitted on each side, giving at most four choices. Each seed has finite depth and contributes only finitely many intervals. This proves 3, without a finiteness assumption on the set of histories.
+
+For 3 ⇒ 4 each word counted in E contributes an occurrence at its exceptional parity with d=1. Starts ≥2 are covered by 3. At cuts 0 and 1, if K is nonrecurrent both starting words are transient for all sufficiently large lengths. Indeed arbitrarily long recurrent words after cut 1 would restore the initial 1 before the double 22 at every late copy, giving recurrence of K. If K is recurrent, each prefix has arbitrarily late copies at even cuts. To see this, take late copies of a prefix long enough to include 12211 and to display the first n complete runs and the first letter of the next run. The initial 1 must start a run, since a preceding 1 would give 112211 and hence three consecutive lengths 2. Reading those runs gives the prefix of length n at an even parent cut. Using n+1 and shifting once also gives the actual parity at cut 1. This disposes of both exceptions. Finally 4 ⇒ 1 uses α=0 and the elementary growth band in the trimming theorem.
+
+In particular the result also applies at every sufficiently late occurrence of a recurrent finite record with its own true history. It does not make all ordinary words beyond a common cutoff recurrent. That stronger statement would give a recurrent suffix.
+
+## A one-way comparison at different lengths
+
+Let F(n) count distinct length-n words occurring a positive finite number of times in total. Then for each n≥1,
+
+    E(n) ≤ 1 + F(2n+2).
+
+Choose one exceptional-parity occurrence per word. At most one selected start is zero. Pad each remaining occurrence once. The padded ordinary word is transient since arbitrarily late copies would recover arbitrarily late copies at the exceptional parity. Extend each on the right to length 2n+2. It stays transient. The first n+1 changes of an extended word locate exactly the original pad boundaries and its n complete internal runs, recovering the original n-letter word. Thus the extension is injective on the selected words. The same bound works with ⌊bn⌋+2 for all sufficiently large n under the sum hypothesis. For F(m)≤Cm along an unbounded sequence take n=⌊(m−2)/2⌋ and extend directly to m. This comparison gives only a linear estimate on those n, short of the E hypothesis.
+
+## The growth gap
+
+[Theorem C on all smooth words](../../density/density-bound/NOTE.md#5-every-smooth-word) bounds the absolute difference of the letter counts by 0.0001n+2769. The mean letter therefore differs from 1.5 by at most 0.00005+1384.5/n. For n≥277,000,000 we may take a=1.499945 and b=1.500055.
+
+Using natural logarithms, log(b/a)≤(b−a)/a<0.00008 and log b>0.4, the latter by log x≥2(x−1)/(x+1) for x≥1. Hence log a / log b>0.9998. If E(n)/n^0.9998 is bounded, the equivalence above gives eventual vanishing. Otherwise the ratio has infinite upper limit. No lower limit is asserted in that case.
