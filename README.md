@@ -210,6 +210,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 136. **[Singleton counts and a one-sided doubling test for tail recurrence](results/returns/singleton-doubling/NOTE.md)**. Let U(n) count words of length n appearing exactly once. If liminf U(n)/n is below 1.99, convergence is equivalent to a one-sided density-zero test on U(2n)−2U(n). A limit below one forces recurrence from site 3.
 
+137. **[Exponential jumps in the first return after one more parity bit](results/returns/split-return-jumps/NOTE.md)**. If finite first disagreements at cut 3 occur at unbounded depths but miss a positive depth, requesting one more matching bit sometimes increases the first return position by an exponential factor. Related tests cover ordinary band words and marked returns near cuts 4 and 5.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
