@@ -190,6 +190,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 126. **[A one-height square-cost estimate fails in the Kolakoski sequence](results/structure/height-four-cost/NOTE.md)**. At height four the excess per input cut has lower limit greater than 5/784. Two signed run counts control the error terms.
 
+127. **[A seven-letter obstruction to a relaxed Kolakoski reader](results/structure/relaxed-reading-loop/NOTE.md)**. If tokens with matching parity and seven-letter suffix can be spent out of order, a loop of 34 reads and 52 writes avoids 2212212 after every shorter smooth word has occurred. K itself contains the missing word.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
