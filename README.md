@@ -202,6 +202,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 132. **[Smooth sequences whose derivatives have different letter frequencies](results/relatives/different-means/NOTE.md)**. Over {1,b} with b divisible by 16, a cycle of three derivatives has three distinct frequencies of b. Two expansion rules also produce a distinct uniquely ergodic system for every infinite binary sequence of choices.
 
+133. **[Lopsided long words force two extreme neighbours over {1,2}](results/structure/extreme-neighbours/NOTE.md)**. If uniform balance fails, then for every fixed relative tolerance, heights admitting two neighbouring tiles below a 22 with the same sign and nearly maximal absolute bias have lower density above 30.1%. A weighted bound further limits the exceptions.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
