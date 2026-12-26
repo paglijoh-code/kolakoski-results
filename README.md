@@ -141,6 +141,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 101. **[When a recurrent parity pattern is confined to gap centres](results/returns/gap-centres/NOTE.md)**. Under the strong row bound, some recurrent marked word fails to have copies arbitrarily deep inside supplied intervals exactly when some recurrent parity pattern can occur late only between the two 2s of a failing 1221. The pattern also gives a recurrent ordinary word occurring at most once in each two-sided limit.
 
+102. **[Counting disjoint failures of marked returns](results/returns/row-counts/NOTE.md)**. If L is the finite lower limit of the number of finitely occurring length-n words divided by n, deleting at most 56L+19 sites per row leaves stretches with joint later returns at every precision. Counting words occurring once gives the same bound for returns on either side. Along overlapping maximal intervals a short defect eventually determines the exact endpoint of ordinary later returns.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
