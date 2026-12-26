@@ -1,0 +1,5 @@
+q=13 p=12 f=30 l=31 steps n=29, cuts 226, 6-digit elements 16384
+target 7578: after 9 cuts 144608317, not reached from 0 strings
+targets 7578..7578: 0 not always reached, 0 strings
+12 30 13 7578 339
+miss 0 of 1073741824 crossings 633961997 max 170
