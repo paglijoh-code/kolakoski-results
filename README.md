@@ -179,6 +179,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 120. **[Return distances when an expansion preserves a parity lock](results/returns/two-phase-locks/NOTE.md)**. Under the two-phase and omission hypotheses, exchanging letters either preserves the starting parity of all locked pairs or reverses it for all of them. In the first case, each generation that stays locked forces another factor of two in return distances. In the second, locking through the first generation gives a congruence modulo four.
 
+121. **[Marked returns by trimming recurrent words](results/returns/parity-trimming/NOTE.md)**. Count recurrent words of length n that occur a positive finite number of times at one starting parity. If this count is O(n^α) for a sufficiently small exponent, every sufficiently late occurrence of each fixed width has arbitrarily late copies matching any finite number of history bits. The cutoff depends on width alone.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
