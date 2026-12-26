@@ -157,6 +157,12 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 109. **[Ordered groups of copies with common split heights](results/returns/ordered-groups/NOTE.md)**. Given sufficiently many disjoint last occurrences of length n in a polynomial prefix, a single row contains polynomially many ordered groups of disjoint copies of a shorter word. All groups use the same logarithmic number of split heights, and every copy is last at a common finite precision.
 
+110. **[A test for marked returns using two-sided extension counts](results/returns/extension-tables/NOTE.md)**. Suppose each sufficiently late cut has another match at every finite precision. Excluding a specified pattern in two-by-two tables at finitely many reference cuts then gives a fixed cut with arbitrarily late matches at every precision. The tables count copies throughout K. No uniform bound on multiplicity is needed.
+
+111. **[Stationary expansion paths and uniform choices of lifts](results/returns/stationary-lifts/NOTE.md)**. A stationary law with finite expected logarithm of the radius excluding letter exchange exists exactly when there is a periodic path avoiding exchange at every phase. A separate compact-family criterion gives either exact copies or a bounded wait between possible first disagreements for all sufficiently long words in a subfamily.
+
+112. **[Synchronizing words and isolated returns at moving cuts](results/returns/moving-cuts/NOTE.md)**. At each step a cut moves to its prefix sum or a neighbour. A synchronizing word in each spatial minimal subsystem gives arbitrarily late copies of every sufficiently late window at every finite precision. A separate test for an isolated parity sequence fixed by a nonempty sequence of steps forces identical full histories at all late cuts with one specified prefix.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
