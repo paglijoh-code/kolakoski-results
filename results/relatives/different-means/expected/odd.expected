@@ -1,0 +1,6 @@
+beginnings 13133311133313133313 31113111333111313111 33313133313133311133 11133311131113111333
+substitutions give the same rows on 200000 letters each
+theta: all entries positive after 3 rounds
+eigenvector identities hold modulo 2a^3+5a^2+a-1
+a = 0.340665, frequencies of 3: 0.627051 and 0.372949, means 2.254102 and 1.745898
+shares of 3 in the first 200000 letters 0.6270 0.3730 0.6271 0.3729

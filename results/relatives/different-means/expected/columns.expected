@@ -1,0 +1,17 @@
+symbols per phase [35, 44, 37] total 116
+different (phase, letter, column to depth 60): 116
+images are the children of the types, runs of 16 return: 851 places
+first columns 11b11b11b11b 1b11b11b11b1 b11b11b11b11
+different infinite columns: 82 ; different (phase, letter, infinite column): 116
+runs of length b return to their infinite column: 81 pairs (letter b, next letter)
+b=16: table = rows from first letters on 300000 letters each; run lengths in {1,b} and equal to the row above; shares of b 0.4863 0.4856 0.5146
+b=32: table = rows from first letters on 300000 letters each; run lengths in {1,b} and equal to the row above; shares of b 0.4927 0.4925 0.5134
+b=48: table = rows from first letters on 300000 letters each; run lengths in {1,b} and equal to the row above; shares of b 0.4946 0.4944 0.5082
+ratio differences with positive constant term and no negative coefficient: 2835 ; against 1/2: 116
+b=16 f = 0.479905816391 0.477147713890 0.522009539788 means 8.198587 8.157216 8.830143 geometric mean 8.389761, (1+b)/2 = 8.5
+b=32 f = 0.487471843375 0.486644902694 0.513214695873 means 16.111627 16.085992 16.909656 geometric mean 16.364673, (1+b)/2 = 16.5
+b=48 f = 0.491007069205 0.490617790127 0.509336618467 means 24.077332 24.059036 24.938821 geometric mean 24.354965, (1+b)/2 = 24.5
+b=160 f = 0.497009148442 0.496971304424 0.503027303152 means 80.024455 80.018437 80.981341 geometric mean 80.340140, (1+b)/2 = 80.5
+phase 0 : every symbol reaches all symbols of its phase after at most 15 steps
+phase 1 : every symbol reaches all symbols of its phase after at most 15 steps
+phase 2 : every symbol reaches all symbols of its phase after at most 15 steps

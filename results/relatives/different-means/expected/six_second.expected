@@ -1,0 +1,26 @@
+symbols per phase [100, 99, 124, 103, 95, 120] total 641 ; 14 digits are enough to tell them apart
+long symbols per phase [45, 59, 36, 46, 55, 32] ; U = V for 261 of them
+legal pairs per phase [141, 167, 187, 148, 164, 179] ; neighbours always have runs of different letters
+every symbol reaches every symbol of the right phase, first after 30 steps (U alone)
+b = 16 : images are true children at 4736 places; runs not returning 12 phases [0, 8, 0, 0, 4, 0] first changed digit {8}
+b = 48 : images are true children at 13472 places; runs not returning 12 phases [0, 8, 0, 0, 4, 0] first changed digit {8}
+b = 80 : images are true children at 22208 places; runs not returning 12 phases [0, 8, 0, 0, 4, 0] first changed digit {8}
+k even : 12 long symbols with an odd length, first at {9} , all odd steps {(9,)} through step 650
+k odd  : 12 long symbols with an odd length, first at {9} , all odd steps {(9,)} through step 650
+different types (letter, column) among them 12 ; different types in all 641
+order of the frequencies f1<f4<f5<f0<1/2<f3<f2 for every k >= 0: 1700 polynomials with constant term > 0 and no negative coefficient
+b = 16
+   row 0 share of b 0.480623992675  runs below its letters b that do not return 0.000000000000
+   row 1 share of b 0.478053157610  runs below its letters b that do not return 0.001490677437
+   row 2 share of b 0.524324348462  runs below its letters b that do not return 0.000000000000
+   row 3 share of b 0.522108176785  runs below its letters b that do not return 0.000000000000
+   row 4 share of b 0.479083248577  runs below its letters b that do not return 0.000352057105
+   row 5 share of b 0.479738780754  runs below its letters b that do not return 0.000000000000
+b = 48
+   row 0 share of b 0.491052785744  runs below its letters b that do not return 0.000000000000
+   row 1 share of b 0.490669765101  runs below its letters b that do not return 0.000201480064
+   row 2 share of b 0.509706365005  runs below its letters b that do not return 0.000000000000
+   row 3 share of b 0.509342368575  runs below its letters b that do not return 0.000000000000
+   row 4 share of b 0.490962245773  runs below its letters b that do not return 0.000049307712
+   row 5 share of b 0.491001491748  runs below its letters b that do not return 0.000000000000
+real expansions agree with the coded rows (b = 16, 48, six starts each)

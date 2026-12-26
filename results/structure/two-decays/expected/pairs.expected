@@ -1,0 +1,8 @@
+levels 8  marks per level [8, 16, 16, 16, 16, 16, 16, 16]  words 10
+B_j times 10^9: 500000195 200 4559107 200 200 7461279 1443074 345680
+rules agree with K at the cuts 3 to 19999; 160 of 160 places with 4 digits occur there
+equations used: 1440 for moving over a letter, 1232 for one expansion
+positive definite matrices: 120 ; remaining coefficients >= 0: 6600 , least 150291415352
+mean letter >= 29999/20000 : a_t <= 0.67284927 < 0.67285 for t >= 2
+mean letter >= 13/9 : a_t <= 0.72805854 < 0.72806 for t >= 2
+where E_t(N)/N^2 tends to e_t, the lower limit of D_t/E_t is at least (1 - 0.67285)/2 > 0.1635

@@ -1,0 +1,13 @@
+start states 44
+loop 0 returns to the 44 states; numbers of states [44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35]
+loop 1 returns to the 44 states; numbers of states [44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35, 44, 37, 35]
+legal pairs 66 ; tests of different letters 4048
+every legal pair is a true crossing for the next 36 digits
+every image of one loop contains all 44 states
+comparisons Z1(y)N0(x) - Z0(x)N1(y): 1936 polynomials in k-1, constant term > 0, no negative coefficient
+b =    16  loop 0 [0.475557286, 0.476623563]  loop 1 [0.477124326, 0.477428736]
+b =    32  loop 0 [0.485998414, 0.486415887]  loop 1 [0.486640109, 0.486736569]
+b =    48  loop 0 [0.490285382, 0.490497736]  loop 1 [0.490616123, 0.490662505]
+b =   160  loop 0 [0.496935119, 0.496957888]  loop 1 [0.496971249, 0.496975908]
+b = 16000  loop 0 [0.499968756, 0.499968758]  loop 1 [0.499968760, 0.499968760]
+real expansions agree with the coded rows through two loops: 8 starts, longest row 169668

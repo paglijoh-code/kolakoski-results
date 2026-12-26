@@ -198,6 +198,10 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 130. **[A disagreement near an exact return transfers to cut 3](results/returns/near-hit-splits/NOTE.md)**. Given one later exact return of the history at cut 3, deep disagreements near any such return transfer back to 3 with a uniform bound on the loss of depth.
 
+131. **[Decay conditions under which the Kolakoski sequence has density one half](results/structure/two-decays/NOTE.md)**. Exponential decay of the probability that two cuts share their parity history through a given depth and their next letter, together with a bound on deviations of window averages, would imply density 1/2. Both hypotheses are open.
+
+132. **[Smooth sequences whose derivatives have different letter frequencies](results/relatives/different-means/NOTE.md)**. Over {1,b} with b divisible by 16, a cycle of three derivatives has three distinct frequencies of b. Two expansion rules also produce a distinct uniquely ergodic system for every infinite binary sequence of choices.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
