@@ -224,6 +224,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 143. **[Testing one more parity bit at cut 5 using paths between matches](results/returns/hit-paths/NOTE.md)**. Two sufficient tests use only the letters and the first h history bits of actual paths between matches. A separate calculation shows what the first letter disagreement can force. The required paths are not known to exist.
 
+144. **[Following the odd neighbour of a double 11](results/returns/odd-neighbours/NOTE.md)**. Follow the odd site beside the 11 emitted by each 2 at an odd site. If a finite forbidden list describes the limiting choices, every sufficiently late site has arbitrarily late marked copies at every precision. A separate test along the orbit of site 9 is equivalent to that return property at site 9.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
