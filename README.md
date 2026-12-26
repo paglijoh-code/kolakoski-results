@@ -220,6 +220,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 141. **[Paired parity steps at arbitrary cuts](results/returns/paired-signs/NOTE.md)**. Under a uniform bound on disjoint failures per row, a finite forbidden list describing the recurrent sign sequences forces every sufficiently late site to have arbitrarily late marked copies at each precision. Independently, arbitrarily long strings of zero signs imply recurrence from site 3.
 
+142. **[Two end losses and a parity loss at the same occurrence](results/returns/simultaneous-losses/NOTE.md)**. Assume the uniform row bound and a recurrent record without deep copies. Then there are arbitrarily late occurrences of unbounded length for which every sufficiently late copy changes the preceding letter, the following letter and the starting parity. Two distinct minimal losses meet the original occurrence.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
