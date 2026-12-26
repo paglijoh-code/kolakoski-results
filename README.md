@@ -167,6 +167,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 114. **[Eleven possible chains with one short defect](results/returns/one-defect/NOTE.md)**. If cut 3 lacks later marked supply, the lower limit of F(n)/n is finite and there is at most one minimal failure of length two or three starting at a cut ≥4, then there is exactly one. Eleven possible seeds determine the full list of maximal supplied intervals and the location of the failure.
 
+115. **[Reversing a seed with at most one exact placement per band](results/returns/sparse-reversal/NOTE.md)**. Under a missing return at cut 3, growing overlaps and sparse exact placements, a single finite inclusion tests reversal closure of the recurrent language. Closure forces an even greatest common divisor g of positive forward ages and puts exact reverse placements at all sufficiently large ages congruent to g/2 modulo g.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
