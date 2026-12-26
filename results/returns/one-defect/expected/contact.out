@@ -1,0 +1,14 @@
+[6,6] options 16 contact 16 16
+[7,7] options 16 contact 28 28
+[7,8] options 16 contact 13 13
+[8,8] options 16 contact 33 33
+[8,9] options 16 contact 24 23
+[9,9] options 16 contact 994 994
+[10,10] options 128
+[10,11] options 16 contact 43 42
+[11,11] options 128
+[11,12] options 16 contact 72 71
+[13,14] options 224
+strip 10 14 options 0
+strip 11 16 options 0
+strip 14 19 options 0

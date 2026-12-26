@@ -165,6 +165,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 113. **[Exact returns at cuts 3 and 5 and branching in expansion strips](results/returns/strip-returns/NOTE.md)**. An exact history match at cut 3 or 5 puts growing marked copies in every sufficiently late expansion strip. Separately, if arbitrarily late whole strips repeat with different starting histories, the number of recurrent parity prefixes with two continuations tends to infinity with depth.
 
+114. **[Eleven possible chains with one short defect](results/returns/one-defect/NOTE.md)**. If cut 3 lacks later marked supply, the lower limit of F(n)/n is finite and there is at most one minimal failure of length two or three starting at a cut ≥4, then there is exactly one. Eleven possible seeds determine the full list of maximal supplied intervals and the location of the failure.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
