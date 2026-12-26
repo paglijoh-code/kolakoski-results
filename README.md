@@ -177,6 +177,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 119. **[Periodic split heights and jumps in the first pair of occupied ages](results/returns/split-residues/NOTE.md)**. In a single chain, an exact seed return makes the finite first disagreements eventually periodic. Under transitivity and omission of a smooth word, either sufficiently precise placements are exact or the first pair of nearby occupied ages makes arbitrarily large jumps.
 
+120. **[Return distances when an expansion preserves a parity lock](results/returns/two-phase-locks/NOTE.md)**. Under the two-phase and omission hypotheses, exchanging letters either preserves the starting parity of all locked pairs or reverses it for all of them. In the first case, each generation that stays locked forces another factor of two in return distances. In the second, locking through the first generation gives a congruence modulo four.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
