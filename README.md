@@ -218,6 +218,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 140. **[Where the last recurrent exception can cross a band at cut 5](results/returns/last-crossing/NOTE.md)**. Under eventual vanishing in the parity growth gap and a failure of strong supply at 5, the last exception either stays in its band or crosses at prescribed endpoints. A crossing forces exactly two families of maximal strongly supplied intervals.
 
+141. **[Paired parity steps at arbitrary cuts](results/returns/paired-signs/NOTE.md)**. Under a uniform bound on disjoint failures per row, a finite forbidden list describing the recurrent sign sequences forces every sufficiently late site to have arbitrarily late marked copies at each precision. Independently, arbitrarily long strings of zero signs imply recurrence from site 3.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
