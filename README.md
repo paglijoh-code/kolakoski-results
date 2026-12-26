@@ -163,6 +163,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 112. **[Synchronizing words and isolated returns at moving cuts](results/returns/moving-cuts/NOTE.md)**. At each step a cut moves to its prefix sum or a neighbour. A synchronizing word in each spatial minimal subsystem gives arbitrarily late copies of every sufficiently late window at every finite precision. A separate test for an isolated parity sequence fixed by a nonempty sequence of steps forces identical full histories at all late cuts with one specified prefix.
 
+113. **[Exact returns at cuts 3 and 5 and branching in expansion strips](results/returns/strip-returns/NOTE.md)**. An exact history match at cut 3 or 5 puts growing marked copies in every sufficiently late expansion strip. Separately, if arbitrarily late whole strips repeat with different starting histories, the number of recurrent parity prefixes with two continuations tends to infinity with depth.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
