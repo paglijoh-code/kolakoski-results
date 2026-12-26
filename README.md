@@ -137,6 +137,10 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 99. **[Changed continuations at four-site gaps and uniqueness of the past](results/returns/changed-flanks/NOTE.md)**. Under the strong row bound, changing the next letter after a sufficiently long left flank forces a whole neighbourhood to have marked returns at every late copy. A five-letter example shows why this need not recover the original marks. In the resulting two-sided limits every right ray on the changed side determines its entire past, with a reflected result for the other flank.
 
+100. **[Marked returns at the starts and turns of even-site paths](results/returns/path-turns/NOTE.md)**. Under the strong row bound, all paths acquire marked returns after a uniformly bounded delay. Testing only the second site of 11221 when it belongs to the path domain suffices for eventual returns at all sites. The fourth site of 12211 gives a separate test. A turn through 11 also recovers an earlier cut.
+
+101. **[When a recurrent parity pattern is confined to gap centres](results/returns/gap-centres/NOTE.md)**. Under the strong row bound, some recurrent marked word fails to have copies arbitrarily deep inside supplied intervals exactly when some recurrent parity pattern can occur late only between the two 2s of a failing 1221. The pattern also gives a recurrent ordinary word occurring at most once in each two-sided limit.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
