@@ -183,6 +183,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 122. **[Last marked occurrences in the bands around cut 3](results/returns/cut-three-marked-defects/NOTE.md)**. A failed match at a specified precision can be traced to a middle of length zero or one whose flanks return separately but fail together. If cut 3 lacks supply, matches at cut 4 determine or bound how far a later ordinary copy extends.
 
+123. **[A finite split forces higher rank on long later runs of rows](results/structure/rank-transfer-at-splits/NOTE.md)**. Assuming unbounded finite disagreements with cut 3, the two-return rank of the rows around a split is exceeded on arbitrarily long later runs. Rank can also [fall across one expansion](results/structure/split-rank-drop/NOTE.md). The first decrease is from 4 to 3 between rows 22 and 23.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
