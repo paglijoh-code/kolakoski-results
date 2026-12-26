@@ -181,6 +181,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 121. **[Marked returns by trimming recurrent words](results/returns/parity-trimming/NOTE.md)**. Count recurrent words of length n that occur a positive finite number of times at one starting parity. If this count is O(n^α) for a sufficiently small exponent, every sufficiently late occurrence of each fixed width has arbitrarily late copies matching any finite number of history bits. The cutoff depends on width alone.
 
+122. **[Last marked occurrences in the bands around cut 3](results/returns/cut-three-marked-defects/NOTE.md)**. A failed match at a specified precision can be traced to a middle of length zero or one whose flanks return separately but fail together. If cut 3 lacks supply, matches at cut 4 determine or bound how far a later ordinary copy extends.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
