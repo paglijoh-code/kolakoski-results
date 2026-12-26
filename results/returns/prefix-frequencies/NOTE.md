@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1 (23 December 2026).*
+*Version 1.1 (26 December 2026).* The new §3.1 gives upper and lower frequency tests without the series hypothesis. An independent blind AI reader checked both implications and the branching argument.
 
 **Abstract.** Let K = 1221121221… be the Kolakoski sequence, which starts with 1 and is its own run-length sequence, and let P(m) be the sum of its first m letters. Dekking conjectured that every smooth word occurs in K. Suppose that this is false, and that Σ Pⁿ(2)λ^{−n} diverges, where λ = limsup Pⁿ(2)^{1/n}. We prove that there is a length L₀ with the following property: if for one n ≥ L₀ the first n and the first 2n letters of K both have a positive natural frequency in K, then every word that occurs in K has one, and the letter 2 has the density λ − 1. The frequencies then form one ergodic law. If the series is not known to diverge, two positive frequencies for certain neighbouring lengths still give the density of 2 and a positive frequency for every beginning with at least L₀ letters. The main tool is a criterion that does not need a missing word. The *parent* of a letter of K is the letter that gives the length of its run. The *age* of a letter is the number of steps, from parent to parent, up to the first letter that looks like the second letter of K: it is a 2, and the number m of letters before it and all the numbers P(m), P(P(m)), … are odd. The criterion says when only few letters have a large age. **Everything said about K is conditional.** We know no bound for L₀. Dekking's conjecture is open, the divergence is not proved, no long beginning is known to have a positive frequency, and nothing is excluded for K. The density λ − 1 is not shown to be 1/2.
 
@@ -207,6 +207,23 @@ u_n → p = 1/Σ_k kf_k > 0.  (3.4)
 Along a subsequence a_n ≤ u_n/ε ≤ 1/ε, for some ε > 0. By (2.1) and (3.4) all finite sums of the b_m are at most 1/(εp). So B = Σb_m < ∞, a_n → a = pB, and Pr(A_n = m) → b_m/B with the sum 1. So the ages are tight, and Theorem 1 gives (B). Clearly (B) excludes (A). ∎
 
 **On the growth hypothesis.** (G) holds, for instance, if for one constant Q and all n no n-fold expansion of a letter of K is longer than Q·N_n. Then QN_n is submultiplicative, and N_n ≥ λⁿ/Q. We do not know whether (G) holds.
+
+### 3.1 A single beginning and the class of the seed
+
+Assume only that some smooth word is missing. For any fixed beginning of length at least L₀ we have both equivalences.
+
+* Its upper frequency is positive exactly when limsup Uᵢ/Nᵢ > 0.
+* Its lower frequency is positive exactly when liminf Uᵢ/Nᵢ > 0.
+
+In particular each positivity test has the same answer for all these beginnings. Neither test requires divergence of the series or existence of a natural frequency.
+
+**Proof.** Fix the band h ≥ E₀ of the beginning and count its starting offsets below M by A(M). Set Sᵢ = N_{i+h}. By (3.1), A(Sᵢ) = Uᵢ. Since P(m) ≤ 2m−1, we have Nᵢ ≤ Sᵢ ≤ 2^h Nᵢ and Sᵢ₊₁ ≤ 2Sᵢ. Thus for Sᵢ ≤ M < Sᵢ₊₁,
+
+    Uᵢ/(2Sᵢ) ≤ A(M)/M ≤ 2Uᵢ₊₁/Sᵢ₊₁.
+
+The estimates and the exact counts along Sᵢ give both equivalences. Restricting to complete occurrences changes A(M) by at most the fixed beginning length. If the lower frequency is d, the exact counts also give liminf Uᵢ/Nᵢ ≥ d.
+
+In the directed graph of keys with edges to child keys, let the class of s consist of keys reachable from s that can also reach s. Positive upper frequency makes this class branching. Indeed Uᵢ ≥ 2 for some i. One path to s follows the first child at every step. Another must take the second child at its first departure and eventually return to s. Both child slots therefore stay in the class. Moreover s itself occupies a share bounded away from zero in its own descendant rows along a subsequence. In this sense the class is critical. ∎
 
 ## 4. Proofs of Theorems 3 and 4
 
