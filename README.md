@@ -194,6 +194,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 128. **[A seven-letter obstruction to a relaxed Kolakoski reader](results/structure/relaxed-reading-loop/NOTE.md)**. If tokens with matching parity and seven-letter suffix can be spent out of order, a loop of 34 reads and 52 writes avoids 2212212 after every shorter smooth word has occurred. K itself contains the missing word.
 
+129. **[Consecutive matches of parity histories in the Kolakoski sequence](results/structure/column-match-runs/NOTE.md)**. Among pairs sharing t parity bits, measure the fraction that agree on the next letter. If the upper limiting fraction stays below 0.71626 by a fixed margin for arbitrarily large t, every limiting distribution of histories is atomless and K is nonmorphic. The condition is open.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
