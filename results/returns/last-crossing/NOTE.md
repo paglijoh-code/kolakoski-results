@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1.*
 
 **Abstract.** Suppose that sufficiently long recurrent words never occur a positive finite number of times at one starting parity, yet cut 5 lacks arbitrarily late matches at some precision. The last recurrent exception starting at or after cut 5 either stays in its designated band or crosses at prescribed endpoints. In the crossing case two short intervals and their iterated pads give every maximal interval with arbitrarily late marked copies.
 
-**Status.** An independent blind AI reader checked the proof. The numerical lower bound on the crossing index uses the published computer-assisted twelve-bit result. The hypotheses and the occurrence of a crossing are open.
+**Status.** An independent blind AI reader checked the proof. A second blind AI reader checked the additional one-bit and offset arguments by hand. The numerical lower bound on the crossing index uses the published computer-assisted twelve-bit result. The hypotheses and the occurrence of a crossing are open.
 
 **Disclosure.** These results were discovered with AI research tools, directed by the author.
 
@@ -152,3 +152,87 @@ The first case has not been excluded. Even in the crossing case
 i is one fixed index, so the actual copies just obtained do not
 give unbounded precision at 5. Recurrence of the tail from site 3
 would already supply the target at 5. No converse is asserted.
+
+## Testing one more bit at cut 5
+
+Keep the assumptions above. In this section y denotes a later cut, independent of the endpoint in the earlier proof. Write d_z for the bare depth at z. Put
+h=d₅−1. The input is arbitrarily late y matching the h bits at 5.
+The target here is a single later cut through h+1. It need not give
+arbitrarily late hits. Recurrence from site 3 would give all precisions.
+
+### Where one hit would suffice
+
+Such a cut z would have d_z=h+1 by equality of the initial bits.
+Thus the h-fold pad of z is recurrent but not strong. This contradicts
+maximality if λʰz>x. In particular i=h suffices, even in crossing, since z≥6 and λʰ(6)=λ^(h+1)(5)>x when i=h.
+There is also a direct contradiction if the h-fold pad of 5 contains
+W. Padding the two cuts then gives a later same-parity W. In general
+a single transient repeat is possible by the definitions.
+
+### At the first boundary
+
+Look after y. If the next three letters are 212, then y+2 carries
+the h bits at 7 by crossing 21. The change 1|2 there decodes to an
+odd z with P(z)=y+2. Thus z>5 and C(z) matches through h+1.
+This is also the case of a 1 after the cut with mark C(4) recovered
+from the 2|1 at y+1. The same decoding with 211 yields a 2 instead.
+An initial 22 forces 1 at y, so gives a cut matching C(3) through
+h+1 with next letter 2. A leading 1 need not give either decoding.
+
+Here h≥12 by the twelve-bit result, and the following calculation needs only h≥3. The first two bits of C(5) and C(7) differ at bit two. A walk of
+two sites from the former to the latter must have odd sum.
+Between 12 and 21 the expansion starts with colour 2, so the words
+211 and 221 have opposite sum parity. Thus only 21 works at three
+bits. A later C(5) hit via 1|2 at exactly y+2 cannot avoid the 212.
+This is a test of the entrance identity, not an assertion that the
+needed context occurs.
+
+## How close can the new boundary be?
+
+At precision h≥5 let y>5 match C(5) through h bits. Seek z>5
+matching C(5) through h+1. For K_z=1 the solutions z are in
+bijection with all such y having 212 after them, via y=P(z)−2.
+Indeed the singleton run of 1 at P(z) is surrounded by 2s. Walk
+back from C(P(z)) matching C(7) through h. The converse is the
+1|2 decoding at the first boundary above. For K_z=2 we would see 11|2 at P(z).
+
+Could a nearby 1|2 do the job without 212 after this particular y?
+In each test let W denote the intervening word in reading order.
+Its sum is the displacement after applying P, then the sum of its
+alternating expansion gives the next displacement, and so on.
+We only use parities. The relevant lists begin
+
+    5,7,10,15,23
+    7,10,15,23,34.
+
+### One step
+
+If |P(z)−y|≤4 then P(z)=y+2 and 212 follows y. Indeed the
+displacement is even, zero fails at the second bit and +2 was
+checked at the first boundary above. For −2 the odd sum and odd sum after expansion
+require 21. Its expansions 221,11221 give odd final sum instead
+of even.
+
+At ±4 odd sum leaves 1121,1211,2122,2212. Odd sum after expansion
+leaves 1211,2122 respectively ending in 1 or beginning with 2.
+For +4 only 1211 ends correctly. Its expansions 21121,2212112
+give odd final sum instead of even. For −4 only 2122 starts
+correctly. Its expansions 2212211,11221221121 then a word of
+sum 24 give even final sum instead of odd.
+
+### Two steps
+
+If |p−y|≤5 for p=P²(z), then p=y+5 and 212 follows y.
+The displacement is odd. Run z ends with 1, and run z+1 begins with 2, so K at P(z) and P(z)+1 has values 1 and 2 respectively. Thus λ²(z)=p−2 and ρ²(z)=p+3. Padding twice consumes two of the h+1 matched bits. The cut interval [p−2,p+3] is the
+twofold pad [8,13] copied through h−1 bits. At offsets +1,−1,−3,
+the cut y would therefore match 9,11,13 respectively, all excluded
+at three bits. At +3 a one-letter walk would go from 5 to 8. The
+sum must be odd so the letter is 1, expanding to 2, of even sum
+instead of odd. At −5 a two-letter walk would go from 13 to 5.
+The list for 13 starts 13,20,30,45. Odd sum then even sum forces
+12, expanding to 211 then 1121 with odd sum instead of even.
+At +5 a three-letter walk goes from 5 to 8. Odd sum leaves
+122,212,221 and only 212 expands to odd sum.
+
+These are necessary tests for a nearby solution. They do not
+produce a solution. They leave all distant offsets open. The two tests force the same context 212 after y. They need not refer to the same solution z.

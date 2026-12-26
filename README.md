@@ -216,7 +216,7 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 139. **[Ordinary returns to a band when the history at cut 3 is isolated](results/returns/cut-three-isolated-returns/NOTE.md)**. Assuming isolation and a later exact match, a branching class governs the growth of occurrence counts in prefixes. If that class is finite, the number of distinct return words of length at most n is O(log n).
 
-140. **[Where the last recurrent exception can cross a band at cut 5](results/returns/last-crossing/NOTE.md)**. Under eventual vanishing in the parity growth gap and a failure of strong supply at 5, the last exception either stays in its band or crosses at prescribed endpoints. A crossing forces exactly two families of maximal strongly supplied intervals.
+140. **[Where the last recurrent exception can cross a band at cut 5](results/returns/last-crossing/NOTE.md)**. Under eventual vanishing in the parity growth gap and a failure of strong supply at 5, the last exception either stays in its band or crosses at prescribed endpoints. A crossing forces exactly two families of maximal strongly supplied intervals. Two [nearby boundary tests](results/returns/last-crossing/NOTE.md#how-close-can-the-new-boundary-be) require the same three letters, 212.
 
 141. **[Paired parity steps at arbitrary cuts](results/returns/paired-signs/NOTE.md)**. Under a uniform bound on disjoint failures per row, a finite forbidden list describing the recurrent sign sequences forces every sufficiently late site to have arbitrarily late marked copies at each precision. Independently, arbitrarily long strings of zero signs imply recurrence from site 3.
 
