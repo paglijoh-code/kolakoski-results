@@ -188,6 +188,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 125. **[Optimal parity matching of whole tiles in Kolakoski prefixes](results/structure/whole-tile-matching/NOTE.md)**. One greedy matching is optimal at every height threshold in the graph of earliest opposite-parity representatives. A separate calculation gives the exact minimum absolute error when only adjacent pairs across run boundaries are allowed.
 
+126. **[A one-height square-cost estimate fails in the Kolakoski sequence](results/structure/height-four-cost/NOTE.md)**. At height four the excess per input cut has lower limit greater than 5/784. Two signed run counts control the error terms.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
