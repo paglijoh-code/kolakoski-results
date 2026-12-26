@@ -212,6 +212,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 137. **[Exponential jumps in the first return after one more parity bit](results/returns/split-return-jumps/NOTE.md)**. If finite first disagreements at cut 3 occur at unbounded depths but miss a positive depth, requesting one more matching bit sometimes increases the first return position by an exponential factor. Related tests cover ordinary band words and marked returns near cuts 4 and 5.
 
+138. **[Ordinary returns to a band when the history at cut 3 is isolated](results/returns/cut-three-isolated-returns/NOTE.md)**. Assuming isolation and a later exact match, a branching class governs the growth of occurrence counts in prefixes. If that class is finite, the number of distinct return words of length at most n is O(log n).
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
