@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 2.*
+*Version 3.*
 
 **Abstract.** Under the strong row bound, some recurrent marked word fails to have copies arbitrarily deep inside supplied intervals exactly when some recurrent parity pattern can occur late only between the two 2s of a failing 1221. The pattern also gives a recurrent ordinary word occurring at most once in each two-sided limit.
 
@@ -24,7 +24,7 @@ at distance greater than R from every gap, with the word and R sites
 on both sides **jointly** strongly supplied. Use only the late gaps
 of four unsupplied sites. If there are none the distance is infinite.
 
-Under this row bound, The following are equivalent.
+Under this row bound, the following are equivalent.
 
 1. Some recurrent record has no deep copies.
 2. Some recurrent finite bit string m has the following property.
@@ -136,3 +136,109 @@ We have proved 1 implies 2. Condition 2 implies 3 because no such late occurrenc
 The argument gives no assertion that case 1 actually occurs. Recurrence
 of H from site 3 would supply every interval starting at cut ≥2 and
 preclude the gaps. No converse is claimed.
+
+## A match away from the prescribed offset
+
+Keep the same row bound and definition of deep copies. The following test uses only the parities at the three interior cuts, without specifying a word at the matching position.
+
+A D stage is a true gap (u,u+4] with word 1221. Its interior
+cuts are u+r for r=1,2,3. Successive D stages on one chain
+are two expansion steps apart. Fix **any** h≥1.
+
+**Test.** Every recurrent record has deep copies if and only
+if the following holds for every finite precision p. In every
+sufficiently late block of h consecutive D stages on one chain,
+at least one of the 3h interior cuts u+r has a strictly later
+p-bit match y which is **not** at offset r in a D gap.
+No letter, margin or further mark bit is required at y.
+For example a different turn suffices, since the three turns
+are fixed at 12, 22 and 21 respectively.
+
+If the test fails, there is one fixed precision and an
+arbitrarily late family of such blocks with a fixed array of
+3h prefixes. Every sufficiently late occurrence of **each**
+prefix forces the corresponding offset in a real D gap.
+Within each stage any one of the three prefixes recovers the
+other two at the same precision by walking along the forced
+1221. This statement does not require the prefixes of distinct
+stages to be different.
+
+The forward implication uses only finitely many p-bit prefixes.
+Eventually each one seen recurs and therefore has deep copies.
+The case with no arbitrarily late D gaps is vacuous on the test
+side and follows from the parity test above on the record side.
+
+### Pulling back a marked centre
+
+Suppose a recurrent record has no deep copies. By the parity test above some
+recurrent prefix m forces all its sufficiently late occurrences
+to be at offset 2 of D. Pick arbitrarily late occurrences and
+follow their actual gap chains backwards. Write b for the
+parity of u at a D. The intervening gap is X=2211 for b=0
+and Y=1122 for b=1. The left cut advances by ρ at every step.
+
+By the [bounded constant runs argument](../changed-flanks/NOTE.md), take B such that every B consecutive late D digits on a
+persistent chain include both values. Go back N=h+B D stages.
+Pass to one subsequence fixing the intervening digits and the
+prefixes of length p=|m|+2N at each interior cut of these
+finitely many stages. All retained positions tend to infinity.
+
+A prescribed step P,λ,ρ carries agreement through s≥1 bits
+to agreement through s−1. P deletes the first bit. For λ or ρ
+cross the adjacent letter backwards or forwards, its colour
+fixed by that bit. Crossing letter e at initial bit a flips a
+and crosses 1+a on the tail e times. This gives a permutation
+at each finite precision.
+
+At a step with displacement d from P, an offset r from the
+left gap cut becomes S(r)+d−1, with S the signed sum from
+that cut to offset r. No offset ≤0 or ≥4 can enter the
+interior, since S(4)=6. From a D centre follow P, then λ
+for X or ρ for Y. This takes the centre to the next D centre.
+Thus at a D k stages before the terminal one, the centre
+prefix of length |m|+2k forces offset 2 at every sufficiently
+late occurrence. Indeed the prescribed forward walk reaches m.
+Pull the **actual terminal gap** back 2k steps along its chain.
+The first gap is D regardless of the digits of this second
+chain. To end inside, the initial P step must stay inside,
+and its outputs from 1,2,3 are 0,2,4. For k=0 use m itself.
+
+### The two other cuts
+
+For a pair of steps from D to D, the entries below are the
+outputs from offsets 1,2,3, with a dash for an exterior or
+boundary cut. They follow from the same signed sums.
+
+| steps | b=0 | b=1 |
+|---|---|---|
+| ρ then ρ | 2,–,– | 1,–,– |
+| λ then λ | –,–,3 | –,–,2 |
+
+Start at any of the **first h** D stages of our block.
+From offset 1 iterate ρ twice per D step through the first
+digit 0 inclusive. It reaches a centre already certified above.
+The initial p bits suffice since the precision spent is exactly
+two per D step and the length needed at the centre drops by
+two per step. Any sufficiently late copy of the initial prefix
+therefore lands at a real D centre. Pull its gap back as above.
+Only offset 1 could have entered the interior after the first
+pair of steps, for either digit. From offset 3 use λ twice
+through the first digit 1. Both terminating digits occur before
+we run out of stages. This proves the simultaneous assertion
+and the contrapositive.
+
+### Scope
+
+The earlier criterion localizes one recurrent prefix to the centre. It does not
+by itself pin either adjacent mark, since a bare match can
+change the letter used in walking back to the centre. The
+two same-direction steps above bypass that missing letter.
+For a shortest recurrent ordinary word without deep copies,
+deleting the first or last letter gives a word with deep copies.
+In sufficiently late copies of either shorter word with sufficiently
+large jointly strongly supplied margins, the adjacent letter on the
+deleted side must differ from the omitted one. Otherwise a sequence
+of unchanged extensions with margins tending to infinity would
+give deep copies of the full word, since those margins also avoid
+all failing sites. The shorter copies need not carry the p bits
+in this test. The argument does not force even one of the 3h matches outside its designated offset.
