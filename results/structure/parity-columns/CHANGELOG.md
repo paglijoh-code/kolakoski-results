@@ -1,5 +1,7 @@
 # Changelog
 
+v1.5 (2026-12-26). Added the lower density bound from disjoint blocks and the joint occurrence around site 15. Added a replay of the fourteen-ones step.
+
 v1.4 (2026-12-26). Appendix C now includes thirteen-bit matches and exact twelve-bit splits at cuts 3 and 4 with bounded gaps, and positive lower density for the sixteen-bit match at cut 4.
 
 v1.3 (2026-12-26). Appendix C proves arbitrarily late 13-bit matches at cut 3 by two full transfers. Added a one-miss control.
