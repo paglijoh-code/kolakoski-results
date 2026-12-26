@@ -173,7 +173,7 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 117. **[Counting orbit closures and testing transitivity by the ages of marked copies](results/returns/occupied-ages/NOTE.md)**. For a seed with arbitrarily late marked returns and growing band overlaps, differences between occupied ages determine the minimum number of two-sided shift orbits needed for a dense union. Under the single-chain hypotheses, positive-shift transitivity holds exactly when every precision admits two consecutive occupied ages.
 
-118. **[The first positive age of a unique exact placement](results/returns/exact-ages/NOTE.md)**. With growing overlaps and at most one exact seed placement per band, the positive ages, if any, are exactly the positive multiples of their smallest member. For the eleven single-chain seeds the smallest is at least three. Finite parity tests also separate the two padded deletions of a short defect.
+118. **[The first positive age of a unique exact placement](results/returns/exact-ages/NOTE.md)**. Exactly fourteen empty or one-letter seeds starting at cuts ≥4 have growing band overlaps. None admits an exact placement at ages 1 through 10. With at most one exact placement per band, the positive ages, if any, are precisely the positive multiples of their smallest member.
 
 119. **[Periodic split heights and jumps in the first pair of occupied ages](results/returns/split-residues/NOTE.md)**. In a single chain, an exact seed return makes the finite first disagreements eventually periodic. Under transitivity and omission of a smooth word, either sufficiently precise placements are exact or the first pair of nearby occupied ages makes arbitrarily large jumps.
 

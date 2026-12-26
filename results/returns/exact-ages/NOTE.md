@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 2.*
 
-**Abstract.** With growing overlaps and at most one exact seed placement per band, the positive ages, if any, are exactly the positive multiples of their smallest member. For the eleven single-chain seeds the smallest is at least three. Finite parity tests also separate the two padded deletions of a short defect.
+**Abstract.** Exactly fourteen empty or one-letter seeds starting at cuts ≥4 have growing band overlaps. None admits an exact placement at ages 1 through 10. With at most one exact placement per band, the positive ages, if any, are precisely the positive multiples of their smallest member.
 
 **Status.** Finite checks and conditional results. Existence of a positive exact age is open.
 
@@ -115,10 +115,7 @@ within its band.
 
 **Then E consists of exactly the nonnegative multiples of g.**
 No isolation threshold, reversal or omission is required.
-For the eleven one-chain candidates in [the classification](../one-defect/NOTE.md#eleven-necessary-alternatives)
-this implies **g≥3**. In particular the sparse exact alternative
-of [the reversal theorem](../sparse-reversal/NOTE.md#hypotheses-and-conclusion)
-cannot have period two for those seeds.
+For every seed under these hypotheses **g≥11**, as shown below.
 
 ## Exact translations
 
@@ -180,10 +177,29 @@ padded empty parent there is just one change. Thus J has placements
 in U_g through arbitrarily many bits. This one finite band must
 contain an exact placement. Additivity finishes the proof.
 
-## The small ages
+## All seeds with growing overlaps
 
-For every seed in the list, 4≤a≤11 and a+d≤12. The left cut
-strictly advances. The first two right endpoints are at most
-P(12)+1=20 and P(20)+1=31. No cut in either band has even the
-first 17 bits of C(a), by the empty-word test in the first row above. The cuts 0 through 40 all have distinct
-17-bit marks. Hence neither age one nor age two is in E.
+This calculation, new in version 2, uses no supply or uniqueness assumption. Write q_i=l_{i+1}−r_i for the signed gap. Then
+
+    q_{i+1} = P(l_{i+1}) − P(r_i) − 2.
+
+If q_i≤0 then q_{i+1}≤q_i−2 and the overlaps tend to infinity. If q_i≥6, absence of 111 gives q_{i+1}≥q_i+⌊q_i/3⌋−2≥6, precluding contact forever. At age zero the gap is the number of twos through a minus 1+d. There are eight twos through site 15, so a≥15 is excluded.
+
+For 4≤a≤14 the [finite check](code/overlaps.py) follows both lengths until the first exit from gaps 1 through 5. The [trace](expected/overlaps.out) gives the age and the two endpoint cuts at exit. The largest endpoint used for these exits is 994. The complete list with growing overlaps is
+
+| Seed length d | Starting cuts a |
+|---|---|
+| 0 | 4 through 9 |
+| 1 | 4 through 11 |
+
+These fourteen seeds concern overlap alone. The [eleven maximal-chain candidates](../one-defect/NOTE.md#eleven-necessary-alternatives) have additional requirements.
+
+## Excluding the first ten positive ages
+
+All fourteen seeds have a+d≤12. Iterating the increasing map P+1 from 12 bounds their first ten right endpoints by
+
+    20, 31, 47, 72, 109, 165, 249, 374, 563, 847.
+
+The left cut strictly advances. For each a from 4 through 11 the same check compares its first 17 mark bits with every later cut through 995. No comparison agrees. Thus even a 17-bit placement at ages 1 through 10 is impossible. Run [check.sh](check.sh) to reproduce both computations.
+
+Under the uniqueness and existence assumptions the first positive age equals g, so g≥11. If the additional hypotheses and reversal closure of [the sparse reversal theorem](../sparse-reversal/NOTE.md#hypotheses-and-conclusion) hold, g is even and therefore at least 12. Neither bound is asserted to be sharp.

@@ -1,0 +1,35 @@
+a length steps right-cut next-left-cut gap
+4 0 1 7 6 -1
+4 1 0 5 5 0
+5 0 1 8 8 0
+5 1 0 6 6 0
+6 0 2 16 16 0
+6 1 1 11 11 0
+7 0 3 28 28 0
+7 1 1 13 13 0
+8 0 3 33 33 0
+8 1 2 24 23 -1
+9 0 11 994 994 0
+9 1 6 133 133 0
+10 0 7 200 206 6
+10 1 3 43 42 -1
+11 0 4 65 71 6
+11 1 4 72 71 -1
+12 0 0 12 18 6
+12 1 3 50 56 6
+13 0 0 13 19 6
+13 1 1 22 28 6
+14 0 0 14 20 6
+14 1 3 56 62 6
+growing overlaps: [(4, 0), (4, 1), (5, 0), (5, 1), (6, 0), (6, 1), (7, 0), (7, 1), (8, 0), (8, 1), (9, 0), (9, 1), (10, 1), (11, 1)]
+age 1 maximum right cut 20
+age 2 maximum right cut 31
+age 3 maximum right cut 47
+age 4 maximum right cut 72
+age 5 maximum right cut 109
+age 6 maximum right cut 165
+age 7 maximum right cut 249
+age 8 maximum right cut 374
+age 9 maximum right cut 563
+age 10 maximum right cut 847
+No later 17-bit match to cuts 4 through 11 through cut 995.
