@@ -196,7 +196,7 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 129. **[Consecutive matches of parity histories in the Kolakoski sequence](results/structure/column-match-runs/NOTE.md)**. Among pairs sharing t parity bits, measure the fraction that agree on the next letter. If the upper limiting fraction stays below 0.71626 by a fixed margin for arbitrarily large t, every limiting distribution of histories is atomless and K is nonmorphic. The condition is open.
 
-130. **[A disagreement near an exact return transfers to cut 3](results/returns/near-hit-splits/NOTE.md)**. Given one later exact return of the history at cut 3, deep disagreements near any such return transfer back to 3 with a uniform bound on the loss of depth.
+130. **[A disagreement near an exact return transfers to cut 3](results/returns/near-hit-splits/NOTE.md)**. Given one later exact return of the history at cut 3, deep disagreements near any such return transfer back to 3 with a uniform bound on the loss of depth. Under that assumption, unbounded finite splits immediately to the left of one fixed later return are equivalent to Dekking’s conjecture.
 
 131. **[Decay conditions under which the Kolakoski sequence has density one half](results/structure/two-decays/NOTE.md)**. Exponential decay of the probability that two cuts share their parity history through a given depth and their next letter, together with a bound on deviations of window averages, would imply density 1/2. Both hypotheses are open.
 

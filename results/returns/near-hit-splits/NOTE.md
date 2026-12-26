@@ -2,9 +2,9 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1.*
 
-**Abstract.** Suppose some later cut has the complete parity history of cut 3. A first difference deep in a neighbouring history then forces a first difference at cut 3, with a bounded loss of depth independent of the return. The test works on both immediate neighbours, two sites to the left and, for two specified continuations, two sites to the right.
+**Abstract.** Suppose some later cut has the complete parity history of cut 3. A first difference deep in a neighbouring history then forces a first difference at cut 3, with a bounded loss of depth independent of the return. The test works on both immediate neighbours, two sites to the left and, for two specified continuations, two sites to the right. With a fixed later exact hit, unbounded split depths at its left neighbour characterize full occurrence of smooth words.
 
 **Status.** An independent AI reader checked the routes and supplied the direct iteration argument below. Existence of the exact return and of the required disagreements remains open.
 
@@ -93,3 +93,23 @@ so cannot be cut 3 and must be later. At most B bits were spent. □
 ## Scope
 
 The [strip theorem](../strip-returns/NOTE.md#exact-returns-at-3-or-5) concerns copies in growing intervals. It does not put their first disagreements next to a hit. The uniform bound here only needs isolation of the history at 3. It allows arbitrarily many cuts with that same history.
+
+
+## A converse with a fixed hit
+
+Assume there is a hit r>3 and fix any such r. The following are equivalent.
+
+1. The listed neighbours, ranging over all later hits, admit finite splits of unbounded depth.
+2. The finite split heights at cut 3 are unbounded.
+3. The single cut r−1 admits finite splits of unbounded depth.
+4. K contains every finite smooth word (Dekking’s conjecture).
+
+The uniform loss bound gives 1 ⇒ 2, and 3 ⇒ 1 is immediate. For 2 ⇒ 3 take a fixed j≥1 such that x=r−1 belongs to [λʲ(3),ρʲ(3)], possible since x≥4. A split at 3 at height t>j with witness z>3 [translates this band](../../structure/cut-three-breaks/NOTE.md#the-band-placements-used), taking x to
+
+    x + Pʲ(z) − Pʲ(3) > x.
+
+At the centres the first difference is at bit t−j. Walking across equal letters in either direction preserves this exact first difference, including at endpoints. Thus the same fixed x works for all requested depths. The loss j in this direction can depend on r.
+
+For 2 ⇒ 4, the [first-return jump argument](../split-return-jumps/NOTE.md#moving-a-missing-height) rules out a missing positive height when an exact tie coexists with unbounded split heights. Every positive height therefore occurs. The [bounded-gap criterion and its converse](../../structure/cut-three-breaks/NOTE.md#statement) now give 4 and also 4 ⇒ 2.
+
+Without assuming a hit, assertion 1 is equivalent to the conjunction of full occurrence and a later exact hit. The argument does not show that full occurrence alone gives an exact hit.
