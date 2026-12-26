@@ -2,11 +2,11 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1.*
 
 **Abstract.** Two sufficient tests use only the letters and the first h history bits of actual paths between matches. A separate calculation shows what the first letter disagreement can force. The required paths are not known to exist.
 
-**Status.** An independent blind AI reader checked both tests and the four exit cases by hand. No return at every precision is claimed.
+**Status.** An independent blind AI reader checked both tests and the four exit cases by hand. A separate blind check verified the short-distance exclusion. No return at every precision is claimed.
 
 **Disclosure.** Developed with AI research tools directed by the author. The component proofs received independent hand review.
 
@@ -120,3 +120,13 @@ from λ4=5 and λ6=8.
 
 The table does not require any exit to occur. Even in row one
 the displaced h-hit is followed by 211. The [nearby boundary test](../last-crossing/NOTE.md#at-the-first-boundary) would need 212. No row supplies an extra matched bit at cut 5.
+
+## Opposite turns cannot be close
+
+Suppose two cuts both match the first four bits of X=C(5), with turns 1⎮2 and 2⎮1 in either order. Their distance exceeds four.
+
+Indeed the distance is positive and even. The word between the cuts starts and ends with the same letter. Since X begins with two odd bits, the first two expansions start in colour 2. Matching the four bits requires even distances at each of the first three images under P.
+
+At distance two, 11 expands to 21 of odd sum. The other possibility 22 expands to 2211 and then to 221121 of odd sum. At distance four the sum must be even, so absence of triples leaves 1221 and 2112. Their expansions are 211221 and 221211, both of sum nine.
+
+Consequently, if P(z) has turn 2⎮1 and the first four bits of X, no cut w within three cuts of z matches the first five bits of C(3). Otherwise w is odd and P(w) has turn 1⎮2 with those same four bits, since P(3)=5. The images would have positive even distance at most five by absence of 222. That leaves only two or four, both excluded above. This local argument places no restriction on distant matches.
