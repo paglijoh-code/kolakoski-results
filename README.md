@@ -135,6 +135,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 97. **[Three distinct orbits forced by a persistent four-site gap](results/structure/gap-orbits/NOTE.md)**. Under the strong row bound, arbitrarily late failures force three rows that occur in the hull together with their exchanges. Two agree with the third on opposite half-lines yet share no tail with each other, even up to shift and exchange.
 98. **[A test for marked returns in a cycle of five minimal systems](results/structure/five-cycle-gaps/NOTE.md)**. With the strong row bound, omission and a single five-member cycle of type FLFLL, persistent failures force infinitely many orbits for each marker label. The row bound alone guarantees a recurrent word with a designated 1 that has marked returns at every sufficiently late placement.
 
+99. **[Changed continuations at four-site gaps and uniqueness of the past](results/returns/changed-flanks/NOTE.md)**. Under the strong row bound, changing the next letter after a sufficiently long left flank forces a whole neighbourhood to have marked returns at every late copy. A five-letter example shows why this need not recover the original marks. In the resulting two-sided limits every right ray on the changed side determines its entire past, with a reflected result for the other flank.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
