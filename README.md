@@ -171,6 +171,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 116. **[Earlier witnesses and two short defects that meet](results/returns/meeting-defects/NOTE.md)**. Under the cut 3 and count hypotheses of the one-defect classification, two intersecting defects leave 15 possible ordered pairs of roots and two abutting defects leave eight. In these cases and all eleven single chains, allowing earlier witnesses gives the same marked intervals as requiring arbitrarily late copies.
 
+117. **[Counting orbit closures and testing transitivity by the ages of marked copies](results/returns/occupied-ages/NOTE.md)**. For a seed with arbitrarily late marked returns and growing band overlaps, differences between occupied ages determine the minimum number of two-sided shift orbits needed for a dense union. Under the single-chain hypotheses, positive-shift transitivity holds exactly when every precision admits two consecutive occupied ages.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
