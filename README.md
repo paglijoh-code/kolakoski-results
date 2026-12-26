@@ -169,6 +169,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 115. **[Reversing a seed with at most one exact placement per band](results/returns/sparse-reversal/NOTE.md)**. Under a missing return at cut 3, growing overlaps and sparse exact placements, a single finite inclusion tests reversal closure of the recurrent language. Closure forces an even greatest common divisor g of positive forward ages and puts exact reverse placements at all sufficiently large ages congruent to g/2 modulo g.
 
+116. **[Earlier witnesses and two short defects that meet](results/returns/meeting-defects/NOTE.md)**. Under the cut 3 and count hypotheses of the one-defect classification, two intersecting defects leave 15 possible ordered pairs of roots and two abutting defects leave eight. In these cases and all eleven single chains, allowing earlier witnesses gives the same marked intervals as requiring arbitrarily late copies.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
