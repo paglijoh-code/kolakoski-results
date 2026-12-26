@@ -1,0 +1,20 @@
+miss 402 of 512 extra lookups 160
+miss 402 of 512 crossings 80 max 10
+miss 25677 of 32768 extra lookups 28672
+miss 25677 of 32768 crossings 14336 max 28
+miss 213612 of 262144 extra lookups 573440
+miss 213612 of 262144 crossings 286720 max 70
+miss 522444 of 1048576 extra lookups 3506176
+miss 522444 of 1048576 crossings 1753088 max 107
+miss 0 of 536870912 extra lookups 494063841
+miss 0 of 536870912 crossings 468268212 max 266
+miss 0 of 536870912 extra lookups 494059643
+miss 0 of 536870912 crossings 468211847 max 255
+miss 0 of 1073741824 extra lookups 2138037231
+miss 0 of 1073741824 crossings 1922841851 max 488
+miss 0 of 1073741824 extra lookups 2138037174
+miss 0 of 1073741824 crossings 1922511103 max 502
+miss 0 of 2147483648 extra lookups 13283942834
+miss 0 of 2147483648 crossings 7801623765 max 1100
+miss 0 of 2147483648 extra lookups 13283957973
+miss 0 of 2147483648 crossings 7800539546 max 1051
