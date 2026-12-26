@@ -2,7 +2,7 @@
 
 **Author:** Johnny Paglino
 
-*Version 1.*
+*Version 1.1.*
 
 **Abstract.** For bands expanded from cut 5, close later copies one or two ages apart have equal displacements. These pairs test marked returns at cuts 3 and 2 respectively, with a right-hand letter required for the cut 3 test.
 
@@ -29,7 +29,7 @@ or overlap) is less than (4/3)ⁿ.
 * Cut 3 has supply iff for unbounded n there is a close d=1
   pair with **one correct letter on the right of Aₙ₊₁**.
 * Cut 2 has supply iff for unbounded n there is a close d=2
-  pair, with no added letter test. This is a test of agreement at every finite precision. The witnesses may vary.
+  pair, with no added letter test. This is a test of agreement at every finite precision. The witnesses may vary. Equivalently, the tail starting at site 3 is recurrent.
 * Without cut-3 supply, the graph of close pairs at distances
   d=1,2 on all sufficiently high copies is a matching. Every
   pair has d=1. Both outer letters (left of Aₙ and right of
@@ -112,3 +112,22 @@ contacts at a common vertex would require three successive
 ages at one displacement, hence a d=2 contact. This proves
 the matching assertion. All decoding and alignment arguments
 also preserve whole marks if the input matches are exact.
+
+
+## Recurrence from site 3
+
+Write H for K starting at site 3. Because λ(2)=2, the words in
+Jₕ(2) are prefixes of H of unbounded lengths. The pullback
+argument above applies with 2 in place of 5. A later h-bit
+match at s>2 puts this prefix at cut λʰ(s)≥3+h, since
+λ(x)≥x+1 for x≥3. In the other direction, any later occurrence
+of the prefix decodes to a later h-bit match. Thus supply at 2
+is equivalent to recurrence of H. Every factor of H lies in one
+of these prefixes.
+
+Consequently the close pairs two ages apart at unbounded
+heights test exactly the disjunction in
+[Three predecessors, Theorem D](../../structure/three-predecessors/NOTE.md).
+Either K contains every smooth word or a later cut has the
+whole history of cut 2. The pair test alone does not select
+the second alternative.
