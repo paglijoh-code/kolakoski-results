@@ -186,6 +186,8 @@ Conditional results first, starting with those closest to Keane's and Dekking's 
 
 124. **[Ordinary splits at cut 3 and exchanged components of the Kolakoski hull](results/structure/split-measures/NOTE.md)**. Suppose K omits a smooth word and finite disagreement heights at cut 3 are unbounded. Run-length reading then fails to be injective on minimal subsystems. In some prefix limit, more than 22.22% of the ergodic decomposition has support whose letter exchange is distinct and remains in the hull.
 
+125. **[Optimal parity matching of whole tiles in Kolakoski prefixes](results/structure/whole-tile-matching/NOTE.md)**. One greedy matching is optimal at every height threshold in the graph of earliest opposite-parity representatives. A separate calculation gives the exact minimum absolute error when only adjacent pairs across run boundaries are allowed.
+
 ## Research programme (conditional)
 
 Records of approaches that have not (yet) produced a result: what a counterexample would have to look like,
