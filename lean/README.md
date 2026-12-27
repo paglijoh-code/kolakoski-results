@@ -38,7 +38,7 @@ About 500 files at the top level of this folder, such as `CxMain.lean` or `Break
 
 ## What is covered
 
-The table follows our records, which compare the Lean files with the notes one by one. 76 of the 164 notes (counting the three in `programme/`) have a record. The other 88 have not been compared yet, even where some files here belong to them. We have no reliable percentage of the claims proved. "–" means that the record lists nothing open; it is not a promise that every remark was checked.
+The table follows our records, which compare the Lean files with the notes one by one. 77 of the 164 notes (counting the three in `programme/`) have a record. The other 87 have not been compared yet, even where some files here belong to them. We have no reliable percentage of the claims proved. "–" means that the record lists nothing open; it is not a promise that every remark was checked.
 
 | Note | Main theorems | Covered | Not covered or still to be compared | Trust |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ The table follows our records, which compare the Lean files with the notes one b
 | [dekking-law](../results/measures/dekking-law/NOTE.md) | [DkGamma](DkGamma.lean): `theorem_Ai`; [DkMainB](DkMainB.lean): `theorem_B`; [DkLate](DkLate.lean): `theorem_84` | Theorems A and B, most of §§2–8 | Proposition 8.5 and some remarks | kernel, except the constant 2.7095 and `delta_small` (compiler) |
 | [hellinger-markov](../results/probability/hellinger-markov/NOTE.md) | [HellingerMarkovLimit](KolakoskiCore/HellingerMarkovLimit.lean): `hellinger_markov`; [HellingerMarkovWeights](KolakoskiCore/HellingerMarkovWeights.lean): `theorem2`, `weights_iff` | all statements | nothing listed as open; our overall list still asks for a second check | kernel |
 | [mixed-alphabets](../results/relatives/mixed-alphabets/NOTE.md) | [MixBound](MixBound.lean): `theorem_two`; [MixSpace](MixSpace.lean): `theorem_three`; [MixFour](MixFour.lean): `theorem_four_a`, `theorem_five`; [MixMirror](MixMirror.lean): `theorem_four_b` | every numbered statement | some control computations of §7 | kernel, except Theorems 4(a), 5 and the length-30 counts (compiler) |
+| [odd-alphabet-complexity](../results/relatives/odd-alphabet-complexity/NOTE.md) | [OaThm](OaThm.lean): `lower`, `ratio`, `not_O`, `one_three`; [OaBase](OaBase.lean): `recursion`, `smooth_nd` | Theorem 1, with the explicit bound over {1,3}, under one hypothesis: the lower half 1 + n + Π(n) ≤ p(n) of the inequality of Cassaigne and Henry | that inequality; Theorems 2, 3 and 4; the tables of §8 | kernel |
 | [self-reader-control](../results/relatives/self-reader-control/NOTE.md) | [CtlThm](KolakoskiCore/CtlThm.lean): `thmD`, `thmD_components` | Theorem D, with a simpler word than the note's | matching that word to the text; complexity in §5; numerics of §6 | kernel |
 | [sibling-sequences](../results/relatives/sibling-sequences/NOTE.md) | [Siblings](KolakoskiCore/Siblings.lean): `thmS`, `fixed_unique` | Theorem S with its 42 rules | Corollary S1, Theorem W, Proposition 5.1, Theorem 5.3 | kernel |
 | [band-gap-scales](../results/returns/band-gap-scales/NOTE.md) | [BandGap2](BandGap2.lean): `band_gaps`, `second_case` | the whole claim, under the note's hypotheses | – | kernel |
