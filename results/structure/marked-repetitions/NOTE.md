@@ -20,7 +20,7 @@
 
 **Words.** Words are over {1,2}. A *run* is a maximal block of equal letters. For a word w = w₁w₂… and a colour c ∈ {1,2}, the *run-length expansion* E_c(w) is the word with runs of lengths w₁, w₂, … and letters c, c̄, c, c̄, …, where c̄ = 3 − c. So |E_c(w)| = S(w), the sum of the letters of w. The *derivative* ∂w of a finite word is its list of run lengths, after deleting the first run and the last run if they have length 1 (such a run may be incomplete). For a two-sided word no runs are deleted, and ∂ is defined up to translation.
 
-**Smooth words.** A finite word w is *smooth* (C^∞) if ∂w, ∂²w, … are all words over {1,2} until the empty word is reached. A two-sided word x is *smooth* if ∂x, ∂²x, … are all two-sided words over {1,2}. In particular, smooth words contain no 111 and no 222. A word of length a without 111 has at least ⌊a/3⌋ letters 2 and at most a − ⌊a/3⌋, so
+**Smooth words.** A finite word w is *smooth* (C^∞) if ∂w, ∂²w, … are all words over {1,2} until the empty word is reached. A two-sided word x is *smooth* if ∂x, ∂²x, … are all two-sided words over {1,2}. In particular, smooth words contain no 111 and no 222. A word of length a without 111 and without 222 has at least ⌊a/3⌋ letters 2 and at most a − ⌊a/3⌋, so
 
     a + ⌊a/3⌋ ≤ S(w) ≤ 2a − ⌊a/3⌋,   hence  (4a − 2)/3 ≤ S(w) ≤ (5a + 2)/3.          (1)
 
