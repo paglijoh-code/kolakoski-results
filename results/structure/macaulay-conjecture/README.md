@@ -12,4 +12,4 @@ Theorem 2 (version 2): the closures of these groups for all pairs are conjugate 
 
 Lean: [lean/](../../../lean/README.md) proves the order of K_n for all n and all p, q with p + q odd, and that all elements of K_n satisfy MacAulay's conditions (`lean/KolakoskiCore/MacaulayJ.lean`). J_n is not defined there as a set, and Theorem 2 is not covered.
 
-Prior art: the groups, J_n, its order and the conjecture are MacAulay's.
+Prior art: the groups, J_n, its order and the conjecture are MacAulay's. A preprint of Liu, dated 26 December 2026, six days after version 1 of this note, also proves the conjecture, by a different method; Liu has told us that the proof was found independently.
