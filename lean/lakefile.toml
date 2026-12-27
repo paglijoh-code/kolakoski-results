@@ -1,0 +1,86 @@
+name = "kolakoski_core"
+version = "0.1.0"
+defaultTargets = ["KolakoskiCore"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "KolakoskiCore"
+
+# The Foundations package (lean/Foundations, its own lakefile and LICENSE) is also built here as a
+# library so that it shares this project's Mathlib build.
+[[lean_lib]]
+name = "Foundations"
+srcDir = "Foundations"
+
+# The density-bound search (results/density/density-bound). `DensityNative` is the search program: it
+# imports no Mathlib and is compiled to native code. `DensityRun` holds the full run
+# (`native_decide`, hours of CPU, 6 GB RAM) and is deliberately not a default target.
+[[lean_lib]]
+name = "DensityNative"
+precompileModules = true
+
+[[lean_lib]]
+name = "DensityRun"
+globs = ["DensityRun.+"]
+
+# `density/block-discrepancy` with the `DensityRun` search plugged in; not a default target either.
+[[lean_lib]]
+name = "BlockDiscRun"
+
+# The search of `entropy/entropy-bound`, Lemma 1 (results/entropy/entropy-bound): `EntropyNative` is the
+# program (no imports, compiled to native code); `EntropyRun` runs it with `native_decide` (minutes)
+# and states the theorem on K without hypotheses. Neither is a default target.
+[[lean_lib]]
+name = "EntropyNative"
+precompileModules = true
+
+[[lean_lib]]
+name = "EntropyRun"
+globs = ["EntropyRun.+"]
+
+# The scans of `returns/prefix-returns`, Theorem 4 (results/returns/prefix-returns): `ReturnsNative` is
+# the program (compiled to native code); `ReturnsRun` runs it with `native_decide`. Not default targets.
+[[lean_lib]]
+name = "ReturnsNative"
+precompileModules = true
+
+[[lean_lib]]
+name = "ReturnsRun"
+globs = ["ReturnsRun.+"]
+
+# Density §5. The end table computation stays out of the default target.
+[[lean_lib]]
+name = "EndsNative"
+precompileModules = true
+
+[[lean_lib]]
+name = "EndsRun"
+
+[[lean_lib]]
+name = "EndsFinal"
+
+[[lean_lib]]
+name = "SmoothNative"
+precompileModules = true
+
+[[lean_lib]]
+name = "SmoothRun"
+globs = ["SmoothRun.+"]
+
+[[lean_lib]]
+name = "ReturnsExtended"
+
+[[lean_lib]]
+name = "SmoothPair"
+precompileModules = true
+
+[[lean_lib]]
+name = "SmoothDedicated"
+precompileModules = true
+
+[[lean_lib]]
+name = "SecondStartCheck"

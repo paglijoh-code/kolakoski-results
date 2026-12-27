@@ -7,3 +7,5 @@ v1.1 (2026-12-22): the title of the omission-markers note is updated in the refe
 v1.2 (2026-12-22), after an outside review. Two sentences in Appendix A are more exact. In the proof of Theorem 1, a new phase is the old phase XOR a function of the earlier symbols. In the proof of Theorem 3, a claim about the parent cut holds after the last four cuts of the row are removed; the removal was stated only one paragraph later. No statement or proof has changed.
 
 v1.3 (2026-12-23): three sentences said that the self-reader-barrier note uses Input R without proof. That note now cites Theorem 5 of this one, and the sentences say so. No statement or proof has changed.
+
+v1.4 (2026-12-27): the status paragraph points to the Lean files, which are now in this repository. No statement or proof has changed.
