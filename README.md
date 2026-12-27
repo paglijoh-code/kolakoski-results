@@ -121,9 +121,9 @@ A long series of small steps on one question: which places of K have later copie
 
 These records of unfinished work are **not results**. They say what was tried and where it stopped.
 
-- [The biased-component programme](programme/biased-component/NOTE.md): what a regular failure of density 1/2 would have to look like.
-- [A map of the walls](programme/walls/NOTE.md): the obstacles that every approach has met so far.
-- [The tile-energy programme](programme/energy-line/NOTE.md): Keane's question as a growth rate. Unrefereed.
+- [The biased-component programme](programme/biased-component/NOTE.md): what a regular failure of density 1/2 would have to look like. Closed on 19 December 2026.
+- [A map of the walls](programme/walls/NOTE.md): the obstacles met by our approaches to Keane's question, up to 23 December 2026. It does not cover Dekking's conjecture.
+- [The tile-energy programme](programme/energy-line/NOTE.md): Keane's question as a growth rate. Closed on 20 December 2026. Unrefereed.
 
 ## Files, citing, licence
 
