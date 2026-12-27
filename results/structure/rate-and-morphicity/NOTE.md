@@ -1,5 +1,7 @@
 # Density 1/2 and morphicity of the Kolakoski sequence, under a rate of cancellation
 
+*The later note [one path](../one-path/NOTE.md) reaches the main conclusion of this note, density and the test for 1/2, under a weaker condition.*
+
 **Author:** Johnny Paglino
 
 **Abstract.** Let K = 1221121221… be the Kolakoski sequence. Let e_m be the largest difference between the biases (#2−#1)/length of the two halves when a pair 22 is expanded m+1 times. We prove: if k·Σ_{m≥k}e_m² → 0 as k → ∞, for example if e_m = o(1/m), then the letter 2 has a density in K, and this density is 1/2 *if and only if* K is not morphic. So under this rate, Dekking's conjecture, that K contains every smooth word, would imply density 1/2. A second form of the theorem asks only for two bounds on the cuts and tiles of K itself. **The rate is not proved.** It is not even known that e_m → 0, nor whether K is morphic. So the theorem does not answer Keane's question whether 2 has density 1/2 in K, and it says nothing on whether Dekking's conjecture is true. If Σe_m < ∞, the same equivalence follows from two of our earlier notes; for general sequences e_m neither condition implies the other, and for monotone ones the new rate is weaker. If only e_m → 0, we show that long intervals of a tile have the bias of the tile, and that 2 has a density in K exactly when the biases of the rows of K converge.

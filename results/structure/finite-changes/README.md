@@ -1,6 +1,6 @@
 # structure/finite-changes
 
-`NOTE.md` (version 2) is about two-sided smooth words, the words over {1,2} all of whose iterated run-length words are again over {1,2}, and about factors of the Kolakoski sequence K.
+`NOTE.md` (version 2.1) is about two-sided smooth words, the words over {1,2} all of whose iterated run-length words are again over {1,2}, and about factors of the Kolakoski sequence K.
 
 **From version 1.** Exactly 128 pairs of two-sided smooth words differ at only finitely many sites, up to translation and swap. The differences span at most 25 sites and number at most 9. If the right tails may agree after a shift, there are 272 pairs. If AuB and AvB are factors of K, u and v differ at both ends, and A and B are long enough, then (u, v) is on this finite list. If K is morphic, its two-sided hull contains at most three of the 128 pairs.
 
