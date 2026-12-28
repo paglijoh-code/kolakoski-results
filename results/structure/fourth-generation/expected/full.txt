@@ -1,0 +1,16 @@
+level 1 p=1 d=4 e=6
+level 2 p=7 d=10 e=14
+level 3 p=3374 d=82 e=142
+pair q=243 p=1237 first tile=[1233,1239) d(q)=66 d(p)=54 e4=329 phases=2212
+pair q=277880 p=1406689 first tile=[1406686,1406691) d(q)=26188 d(p)=76262 e4=132582 phases=1112
+pair q=2146086 p=10864486 first tile=[10864483,10864488) d(q)=344490 d(p)=3078822 e4=1743992 phases=1112
+chain q=36499 d=28 bottom distance=3572
+chain q=184876 d=54 bottom distance=1376
+chain q=935884 d=178 bottom distance=894
+chain q=4738009 d=1172 bottom distance=1172
+chain q=612944 d=412 bottom distance=53296
+chain q=3103116 d=5780 bottom distance=147997
+chain q=15709292 d=21200 bottom distance=107315
+chain q=79526577 d=254 bottom distance=254
+pair q=43243526 p=218917138 first tile=[218917135,218917140) d(q)=6045592 d(p)=27160050 e4=30605260 phases=1111
+pair q=167755536 p=849250755 first tile=[849250752,849250757) d(q)=40442682 d(p)=951001112 e4=204741077 phases=1112

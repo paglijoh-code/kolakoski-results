@@ -1,0 +1,1438 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hmargin=1.12in,vmargin=1.03in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{teal}{HTML}{075E61}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Balanced returns in the Kolakoski sequence: the fourth generation},
+ pdfauthor={Johnny Paglino}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}
+\renewcommand{\theconjecture}{\Alph{conjecture}}
+\newtheorem{question}[theorem]{Question}
+\newcommand{\card}{\#}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\al}{\{1,2\}}
+\newcommand{\ran}{\operatorname{range}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\col}[1]{\texttt{#1}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title[Balanced returns at the fourth generation]{Balanced returns in the Kolakoski sequence\\ at the fourth generation}
+\author{Johnny Paglino}
+\thanks{Independent. ORCID \href{https://orcid.org/0009-0004-6768-9612}{0009-0004-6768-9612}.}
+\date{December 2026}
+\subjclass[2020]{Primary 68R15, Secondary 37B10, 11B83}
+\keywords{Kolakoski sequence, smooth word, run length, discrepancy, first return}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+At a cut in the Kolakoski sequence $K$, compare the first balanced
+return with the distance to the expanded end of the first balanced
+block at an ancestor. Earlier work gives sharp bounds
+$4,10,82$ for the smaller of the two at separations one, two and three.
+We conjecture that at separation four there is no bound in $K$
+(Conjecture B) and, more weakly, none over all sequences whose run
+lengths can be taken again and again within $\{1,2\}$ (Conjecture A).
+We verify the value $204\,741\,077$ in $K$, and a value above
+$11\,734\,008\,313\,649$ in another such sequence, which supports
+Conjecture A only. A computer-assisted theorem shows that every value
+above 54 has the same offset and, up to exchange of letters, the same
+first three colours. Conjecture A holds exactly when a finite test
+succeeds at every depth. For four cuts spaced four generations apart,
+the smallest of the four waits is at most 254, and at most 894 when
+all are measured from the lowest cut. Both bounds are sharp. Over
+$\{1,b\}$ the sharp two-generation bound is $b^3+b^2+b$ for even
+$b\ge4$, and for odd $b\ge3$ both distances can be infinite.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+The Kolakoski sequence $K=1221121221221121\ldots$ begins with 1
+and gives the lengths of its own runs. A run is a maximal constant
+block. The cut $p$ comes after $p$ letters, so cut zero precedes the word.
+Write
+\[
+ H(n)=\sum_{i=1}^n(2K_i-3),\qquad
+ P(n)=\sum_{i=1}^n K_i=\frac{3n+H(n)}2.
+\]
+The first positive return to the present height is
+\[
+ d(p)=\min\{m>0:H(p+m)=H(p)\},\qquad \min\varnothing=\infty.
+\]
+It is the length of the shortest nonempty balanced block starting at
+the cut. A block is \emph{balanced} if its two letters have equal counts.
+
+The parent of $p$ is the cut just before the letter representing the
+run that contains site $p+1$. Iterating gives the $k$th ancestor $q$,
+characterized by
+\[
+             P^k(q)\le p<P^k(q+1).
+\]
+Superscripts on maps denote iteration. Expand the shortest balanced
+block at $q$ through the $k$ generations. Its left end need not coincide
+with $p$. Measure the distance from $p$ to its right end and put
+\begin{equation}\label{eq:score}
+ e_k(p)=P^k(q+d(q))-p,\qquad
+ B_k(K)=\sup_{p\ge0}\min\{d(p),e_k(p)\}.
+\end{equation}
+Set $e_k(p)=\infty$ when $d(q)=\infty$.
+The sharp bounds in \cite[Theorem 1]{three} are
+\begin{equation}\label{eq:three}
+          B_1(K)=4,\qquad B_2(K)=10,\qquad B_3(K)=82.
+\end{equation}
+
+Here are two versions of the question left open in \cite[\S4]{three}.
+In both we use the score $\min\{d(p),e_4(p)\}$. A \emph{row} is a
+sequence over $\al$, infinite to the right or in both directions. It
+is \emph{smooth} if its run lengths, their run lengths, and so on, all
+lie in $\al$. Cuts, ancestors, $d$ and $e_k$ are defined in it as in
+$K$, with run boundaries in place of the values of $P$.
+Section~\ref{sec:images} gives the conventions.
+
+\begin{conjecture}\label{con:all}
+The scores at separation four are unbounded over all cuts in all
+smooth rows over $\al$.
+\end{conjecture}
+\begin{conjecture}\label{con:four}
+$B_4(K)=\infty$.
+\end{conjecture}
+Conjecture~\ref{con:four} implies Conjecture~\ref{con:all}. In either
+class the assertion is equivalent to the following. Given any $M$
+there is a cut in that class whose own wait and whose
+fourth ancestor's wait both exceed $M$. Indeed
+$d(q)\le e_4(p)\le 16d(q)$ since every letter produces between one
+and sixteen letters and the first image contributes at least one.
+The factor 16 can be replaced by 9 below. No single cut has to work
+for all $M$.
+
+For example, cut 7 follows $1221121$. Its second ancestor is cut 3.
+The ten letters $2212211211$ following cut 7 first balance at their
+end. At cut 3 the first balanced block is $112122$, whose image
+under two expansions ends at cut 21. Thus $d(7)=10$ and $e_2(7)=14$.
+
+\subsection{Results and limits}
+At $p=849\,250\,755$ in $K$ the two distances in
+\eqref{eq:score} are $951\,001\,112$ and $204\,741\,077$.
+The earlier search \cite[\S4]{three} gave a lower bound of
+$76\,262$. The score above $11\,734\,008\,313\,649$ in a smooth
+row (Section~\ref{sec:adaptive}) supports Conjecture~\ref{con:all}
+only. Section~\ref{sec:test} characterizes that conjecture by
+a finite test at every depth. A cut can start inside a run, and
+the test keeps this information at each level.
+
+Section~\ref{sec:four} reduces Conjecture~\ref{con:all} to two prefix inequalities and
+Conjecture~\ref{con:four} to those inequalities with an occurrence condition. Section~\ref{sec:chain} shows how the same alignment
+limits repeated long waits on a chain. In particular, the waits at levels
+$0,4,8,12$ cannot all exceed 254. Section~\ref{sec:depth}
+proves that long waits do recur down the expansion of a single letter
+when the separation is allowed to depend on the threshold. The bound
+on that separation is exponential in the threshold.
+
+The general alphabet result in Section~\ref{sec:two} has a short proof
+by hand. It identifies every equality case for even $b\ge4$ and explains
+the value $584$ at $b=8$ found by finite computation in
+\cite[Proposition 5]{three}. Theorems~\ref{th:alignment} and \ref{th:chain}
+are computer-assisted. Proposition~\ref{prop:marker}, its smooth
+version, the depth criterion, Corollary~\ref{cor:thirteen} and the remark
+after Corollary~\ref{cor:progression} use these theorems and are
+computer-assisted in the same sense. The bounds 54 and 894 use small
+exhaustive computations. The upper bound 254 follows from the alignment, hence
+from the first of these computations, and from a single expansion
+of a two-letter seed through twelve rows. The claims that 254 and 894
+are reached in $K$ are also computer-assisted, as are all the large
+examples of Section~\ref{sec:checks}.
+
+\subsection{Background}
+Oldenburger \cite{old} studied the sequence before Kolakoski
+posed his problem \cite{kol}. Smooth words and
+the distinction between the full language and the factors of $K$
+are discussed in \cite{dek,ch}. Mitchell, Walton and Whittaker
+\cite[Corollary C]{mww} obtain balanced smooth words of every even
+length. Kilpatrick \cite[Lemmas 3.1--3.2]{kil} classifies the
+minimal returns to even multiplicities. Zwierzy\'nski
+\cite[Proposition 4.1 and Theorem 6.6]{zwi} bounds gaps between
+even-count prefixes in $K$ by 8 and the wait for a shuffle-square
+prefix at any cut of a smooth row by 24. The block $11$ has
+even counts but unequal counts, and $12$ has equal counts but odd
+counts. Here we require equality at two related starting points.
+Della Corte \cite[Definitions 4--5]{dc} tracks the phase of iterated
+expansions of a located word. Hammam \cite[Sections 3--4]{ha18}
+studies discrepancy at successive prefix boundaries.
+In the sources checked we did not find the restriction above 54,
+the two sharp four-cut bounds or the general formula for even
+$b\ge4$.
+The unbounded discrepancy theorem \cite{range} and the local
+discrepancy theorem of Liu and Liu \cite{liu} supply many individual
+excursions. Aligning two of them at a prescribed depth is a further
+problem. Following \cite{range} and \cite[Lemma 8.2]{affine},
+we apply the counting argument to intervals
+whose left and right endpoints both move under expansion.
+
+\subsection{Rows and images}\label{sec:images}
+A row over $\{1,b\}$, $b\ge2$, is infinite to the right or in both
+directions. Write $\Delta$ for the run-length map. A row is
+\emph{smooth} if all iterates of $\Delta$ are defined over the same
+alphabet. In a row with a first letter we count its full initial run.
+Write $K_b$ for the fixed point starting with 1, so $K_2=K$.
+The notation $d$ and $e_k$ also applies to smooth rows, using the
+successive run boundaries in place of the iterates of $P$ and counting
+letters with weights $-1,+1$ regardless of $b$.
+
+For a finite or one-sided word $w=w_1w_2\cdots$ define
+\[
+ E_c(w)=c^{w_1}\bar c^{w_2}c^{w_3}\cdots,\qquad \bar c=b+1-c .
+\]
+For a string of phases $\alpha=c_1\cdots c_k$ write
+$F_\alpha=E_{c_k}\circ\cdots\circ E_{c_1}$. The phases are listed
+from the ancestor down. The image of the first letter, called the
+first tile, has length $|F_\alpha(w_1)|$. A descendant cut has offset
+$j$ in this tile, with $0\le j<|F_\alpha(w_1)|$. For $K$ the phase at
+the first expansion from cut $q$ is $1+(q\bmod 2)$, and the next
+phases are given by the parities of $P(q),P^2(q),\ldots$.
+
+\section{The fourth generation}\label{sec:four}
+
+\begin{theorem}[Forced alignment, computer-assisted]\label{th:alignment}
+Let $p$ be any cut of a smooth row over $\al$. Let $t$ be the word
+to the right of its fourth ancestor $q$, and let $\alpha=c_1c_2c_3c_4$
+and $j$ be the phases and offset. If
+\[
+                  \min\{d(p),e_4(p)\}>54,
+\]
+then
+\begin{equation}\label{eq:phase}
+       t_1=2,\qquad c_1c_2c_3=111,\qquad j=3 .
+\end{equation}
+The constant 54 is sharp. In $K$ the three cuts $q,P(q),P^2(q)$
+are therefore even and $p=P^4(q)+3$.
+\end{theorem}
+
+\begin{proof}
+A finite factor of a smooth row passes the following test. Reject
+any run longer than 2. Take the list of run lengths and delete the
+first and last entries if they are 1, acting on each end separately.
+A single entry of 1 is deleted just once. Repeat until empty.
+The retained runs are complete, so each new word is a factor of the
+next row. This proves necessity, which is all the computation uses.
+
+Let $w$ be a finite prefix of $t$. For any finite word $u$ put
+$\tau(u)$ equal to the length of its first nonempty balanced prefix,
+or $\infty$ if none is seen. Denote removal of the first $j$ letters by
+$\tail_j$. For each $\alpha$ and allowable $j$ form
+\begin{align}
+ v&=\tail_j F_\alpha(w),\nonumber\\
+ n&=\min\big\{\tau(v),\, |F_\alpha(w[1:\tau(w)])|-j\big\}.
+ \label{eq:update}
+\end{align}
+Here $w[1:r]$ is the prefix of length $r$. The second entry is
+$\infty$ for $\tau(w)=\infty$. A finite minimum is exact in every
+continuation. Any unseen endpoint lies strictly beyond $v$.
+
+Partition the top words by their prefixes $12,21,1121,1122,
+2211,2212$. These cover all possibilities since triples are forbidden.
+For each prefix and first three phases, Table~\ref{tab:cert} gives
+the maximum of $n$ over the offsets. Changing $c_4$ only exchanges
+the bottom letters. An asterisk denotes $\infty$ in the finite
+calculation. Whenever the maximum exceeds 11, its subscript is the
+\emph{only} offset giving more than 11. For example, for $1121$ and
+phases $2211$ the image is $12112212211212212211$, the first tile
+has length 6, and the six answers are $2,2,4,2,*,2$.
+The possible tile lengths, obtained from the two single letters,
+are $1,2,3,4,5,6,9$.
+
+\begin{table}[ht]
+\centering
+\caption{Maximum known pair distance by top prefix.
+Subscripts identify the twelve cases to continue.}
+\label{tab:cert}
+\begin{tabular*}{0.87\linewidth}{@{\extracolsep{\fill}}crrrrrr@{}}
+\toprule
+$c_1c_2c_3$ & $12$ & $21$ & $1121$ & $1122$ & $2211$ & $2212$\\
+\midrule
+111 & 2 & 5 & 2 & 2 & $18_3$ & $*_3$\\
+112 & 6 & 6 & 6 & 6 & 6 & 6\\
+121 & 2 & 6 & 2 & 2 & 6 & 6\\
+122 & 11 & 9 & $*_2$ & $18_2$ & $19_2$ & $*_2$\\
+211 & 6 & 6 & 6 & 6 & 10 & 10\\
+212 & 8 & 11 & 10 & 10 & $18_0$ & $18_0$\\
+221 & 7 & 7 & $*_4$ & $17_4$ & $16_4$ & $18_4$\\
+222 & 6 & 7 & 6 & 6 & 10 & 10\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the stars outside \eqref{eq:phase}, append one letter at a time,
+discarding words that fail the run test. Stop as soon as $n$ is
+finite. The resulting prefixes, along with the other subscripted
+cases, are listed in Table~\ref{tab:continue}. To check completeness
+by hand, the only discarded extensions besides triples are
+\[
+ 11211211,\quad 112112121,\quad 112112211,\quad 11211221212,
+\quad 112121,\quad 221212 .
+\]
+Their retained run lengths are respectively $21212,212111,21222,
+2122111,2111,2111$. The first gives $111$ at the next test and the
+others already contain a triple. Column $n_1$ shows that outside
+\eqref{eq:phase} the maximum is 54.
+
+For sharpness take $q=243$, $p=1\,237$ in $K$. The first tile spans
+cuts $[1\,233,1\,239)$, the phases are $2212$, and
+$d(q)=66$, $d(p)=54$, $e_4(p)=329$. The verification of these
+integers and independent checks of the bounds are described in
+Section~\ref{sec:checks}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{All surviving prefixes. The first distance $n_1$ is
+\eqref{eq:update}. The other columns are obtained by two successive
+applications of \eqref{eq:chainupdate} in Section~\ref{sec:chain}.}
+\label{tab:continue}
+\begin{tabular*}{0.75\linewidth}{@{\extracolsep{\fill}}cc l rrr@{}}
+\toprule
+$c_1c_2c_3$ & $j$ & $w$ & $n_1$ & $n_2$ & $n_3$\\
+\midrule
+111 & 3 & 2211 & 18 & 89 & 254\\
+    &   & 2212 & $*$ & $*$ & 254\\
+\midrule
+122 & 2 & 112112,\;11212,\;1122 & 18 & 64 & 254\\
+    &   & 2211 & 19 & 93 & 467\\
+    &   & 221211,\;22122 & 28 & 142 & 718\\
+\midrule
+212 & 0 & 2211,\;2212 & 18 & 88 & 447\\
+\midrule
+221 & 4 & 11211212211,\;11211212212 & 46 & 178 & 894\\
+    &   & 112112212112 & 54 & 178 & 894\\
+    &   & 1121122122 & 47 & 178 & 894\\
+    &   & 112122 & 28 & 142 & 718\\
+    &   & 1122 & 17 & 86 & 432\\
+    &   & 2211 & 16 & 64 & 254\\
+    &   & 2212 & 18 & 64 & 254\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For a word $u$ over $\al$ write $h(u)=\card_2(u)-\card_1(u)$, and
+let $\ol u$ exchange its letters. Let $X^+(K)$ consist of one-sided
+words every finite prefix of which occurs in $K$. This definition
+keeps the starting point free, including the origin.
+
+\begin{proposition}[A single marked word]\label{prop:marker}
+Conjecture~\ref{con:four} holds if and only if there is an infinite
+word $t$ over $\al$ such that, with $v=E_1^4(t)$,
+\begin{align}
+ h(t[1:r])&>0 &&(r\ge1),\label{eq:positive}\\
+ h(v[1:r])&\le0 &&(r\ge4),\label{eq:negative}\\
+ 1122v&\in X^+(K)\quad\text{or}\quad
+             \ol{1122v}\in X^+(K).\label{eq:marker}
+\end{align}
+\end{proposition}
+\begin{proof}
+Take pairs with both waits tending to infinity, passing to a subsequence
+on which the top suffixes converge prefix by prefix and $c_4$ is constant.
+Such a subsequence exists by diagonal selection over a finite alphabet.
+Expansions preserve prefixes.
+By Theorem~\ref{th:alignment} each sufficiently late top suffix begins
+with 2, hence with 22 since a second letter 1 would balance it. It is
+preceded by 1 since $K$ starts with 1 and has no triple. A unit-step
+walk starting upwards stays positive until its first return. This gives
+\eqref{eq:positive}.
+
+Exchange the bottom letters if necessary to make $c_4=1$. Now
+$E_1^4(2)=12211$ and the cut comes after $122$, at height 1.
+The first step from there is down. Avoidance of height 1 therefore gives
+\eqref{eq:negative}. The preceding top letter 1 produces successively
+$2$, $22$, $1122$ and $121122$ immediately to the left of the four
+images. Indeed runs alternate and the first run of the image on
+the right always has letter 1. This gives \eqref{eq:marker}.
+
+Conversely, work with arbitrarily long occurrences from
+\eqref{eq:marker}, exchanging the bottom letters in the description
+if needed. The word $t$ starts with 22 by \eqref{eq:positive}.
+The marker $1122$ consists of two complete runs immediately before
+$v$. Thus the next row has $22$ just before $E_1^3(t)$. This is a
+complete run, so the following row has a 2 before $E_1^2(t)$.
+The latter begins with 1. Its complete runs give $E_1(t)$, beginning
+with $11$, necessarily a complete run even without a left marker.
+We recover $t$ in the fourth row. For any fixed number of recovered
+letters take a sufficiently long prefix to include the end of each
+required run and the next letter at each step. The derivative of $K$
+is $K$, so the cut after the first three letters of $v$ has the specified
+fourth ancestor in $K$. Equations \eqref{eq:positive} and
+\eqref{eq:negative} give arbitrarily long waits at the two cuts.
+\end{proof}
+
+\subsection{Which starting points are allowed?}\label{sec:admissible}
+Call a right-infinite word a \emph{smooth ray} if each of its finite
+prefixes is a factor of some smooth row. The row may depend on the
+prefix. A ray can start inside a run at a higher level. Thus its
+successive run-length words, if computed by treating every initial
+run as complete, need not all be smooth.
+
+\medskip\noindent
+\textbf{Smooth version of Proposition~\ref{prop:marker}.}
+\emph{Conjecture~\ref{con:all} holds if and only if a smooth ray $t$
+satisfies \eqref{eq:positive} and \eqref{eq:negative}. If every
+finite smooth factor occurs in $K$, the two conjectures are equivalent.}
+
+\begin{proof}
+Take scores tending to infinity among smooth rows. As in
+Proposition~\ref{prop:marker}, Theorem~\ref{th:alignment} gives the
+phases and the offset. The fourth ancestors' waits tend to infinity
+since $e_4(p)\le9d(q)$. A diagonal limit of their right-hand words
+is a smooth ray and satisfies both inequalities. No preceding
+letter is needed in this direction.
+
+Conversely, take an occurrence of $t[1:N]$ in a smooth row.
+Expand the entire row four times, choosing at each stage the colour
+1 for the first run over this occurrence. This is possible since
+we can alternate in both directions from the specified run, up to
+the left end if there is one. Each expansion gives a smooth row
+whose run lengths recover the preceding row. The chosen occurrence
+now gives a prefix of $v$ of length at least $N$. Put the bottom cut
+three letters inside the first tile, which is $12211$. The top wait
+exceeds $N$ by \eqref{eq:positive}, and the bottom wait exceeds
+$N-3$ by \eqref{eq:negative} since the height at the cut is 1.
+The image of the top endpoint also lies beyond the observed word.
+This proves Conjecture~\ref{con:all}.
+
+The full-language conjecture, in the form used here, says that every
+finite factor of a smooth row occurs in $K$. This is the
+full-language formulation associated with Dekking
+\cite[Proposition 2]{de81} and Kimberling's interchange question
+\cite{kim}. Dekking uses the fixed point beginning with 2, which is
+$K$ without its first letter. Full language for that word suffices.
+For clarity, closure of its language under letter exchange also
+suffices. Write $y=\Delta y=221\cdots$ for that fixed point.
+Each prefix $w$ of $y$ has its exchange somewhere strictly later.
+Take a longer prefix $W$ containing that copy. A later occurrence
+of the exchange of $W$ contains $w$, so every prefix occurs
+arbitrarily far to the right by iteration. Now induct on the
+length of a word passing the run test. If its trimmed derivative
+is empty, it is a letter or an unequal pair and occurs in $y$.
+Otherwise take an interior occurrence of its trimmed derivative
+in $y$. The corresponding complete runs in $y$ and one letter
+of each adjacent run where a singleton was discarded give the
+desired word or its exchange. Closure supplies both. Thus $y$,
+and hence $K$, contains every smooth factor. Under that hypothesis,
+we can take the top occurrence in $K$. Since the ray starts with
+$22$, it has a preceding 1 there. The four expansions just used
+therefore give $1122E_1^4(t[1:N])$ as a smooth factor, by the
+left-marker calculation in Proposition~\ref{prop:marker}. By the
+same hypothesis this factor occurs in $K$ for every $N$, proving
+\eqref{eq:marker} and hence Conjecture~\ref{con:four}.
+\end{proof}
+
+\section{Four cuts spaced four generations apart}\label{sec:chain}
+
+Consider cuts $p_0,p_1,p_2,p_3$ in successive rows four generations
+apart, listed from top to bottom. Thus $p_i$ is the fourth ancestor
+of $p_{i+1}$. There are two natural ways of comparing their waits.
+With the convention $e_0(p)=d(p)$ put
+\[
+      U=\min_{0\le i\le3}d(p_i),\qquad
+      V=\min_{0\le i\le3} e_{4i}(p_3).
+\]
+The first compares four lengths in their own rows. The second measures
+every endpoint from the same cut in the bottom row.
+
+\begin{theorem}[Computer-assisted]\label{th:chain}
+In every smooth row over $\al$ one has $U\le254$ and $V\le894$.
+Both constants are sharp in $K$. In fact, if all four individual
+waits exceed 54, then $d(p_3)=254$.
+\end{theorem}
+
+\begin{proof}
+Write $T(w)=\tail_3 F_{1112}(w)$ for words beginning with 2. A step
+satisfying \eqref{eq:phase} produces either $T(w)$ or its exchange.
+Since $F_{1112}(2)=21122$, the former starts with 22 and the latter
+with 11. In particular these are maps on prefixes with a fixed deletion
+at the left.
+
+Suppose $U>54$. For each step $e_4(p_{i+1})\ge d(p_i)$, so all three
+steps satisfy \eqref{eq:phase}. The next step requires the letter 2
+at its start. Thus the first two steps use $T$ and only the last
+allows an exchange. The top word begins with 22. Consequently the
+bottom word begins with $T^3(22)$ or its exchange. For clarity, the
+entire calculation needed here is
+\[
+\begin{array}{c|r|l|r}
+i& |T^i(22)|&\text{initial letters}&\text{first return seen}\\ \hline
+1&11&22122121122&\text{none}\\
+2&57&2212212112212211\ldots&\text{none}\\
+3&284&2212212112212211\ldots&254 .
+\end{array}
+\]
+One can check the last entry by starting with $22$ and repeating
+three times the four expansions $1,1,1,2$ followed by deletion of
+the first three letters. The sums on the first 253 nonempty prefixes
+are positive and the sum at 254 is zero. This proves the claim for $U$.
+
+For the second bound suppose $V>894$. The last step satisfies
+\eqref{eq:phase}, since both endpoints at that step exceed 894.
+The preceding step must also satisfy it. Otherwise an endpoint at
+distance at most 54 in the row of $p_2$ maps to distance at most
+$9\cdot54$ in the last row. Indeed each letter has image length
+at most 9 and the offset is subtracted. Thus from $p_1$ downwards
+the maps are $T$ and then $T$ up to a final exchange.
+
+It remains to allow an arbitrary first step. If $n\le11$ in
+\eqref{eq:update}, its endpoint could cost at most $11\cdot9^2=891$
+below. Thus we need only the subscripted cases in Table~\ref{tab:cert}.
+For each of the eighteen prefixes in Table~\ref{tab:continue} choose
+$c_4$ so that $v_1=2$, as required for the next step. Starting with
+$(v,n)$ from \eqref{eq:update}, apply the update
+\begin{equation}\label{eq:chainupdate}
+ (v,n)\ \longmapsto\ \left(T(v),\,\min\{\tau(T(v)),\,|T(v[1:n])|\}\right)
+\end{equation}
+twice, with the usual convention when $n=\infty$. An expansion
+preserves order of endpoints, so it suffices to keep the earliest.
+An endpoint beyond the available prefix stays beyond its image.
+A final exchange changes neither the length nor the time to balance.
+The last two columns of Table~\ref{tab:continue} give the resulting
+distances after each step. All the final distances are finite and
+none exceeds 894, a contradiction.
+
+The following chains certify sharpness. Each chain is listed from
+the oldest cut to the youngest.
+\[
+\begin{array}{c|rrrr}
+ &p_0&p_1&p_2&p_3\\ \hline
+ \text{cut}&612\,944&3\,103\,116&15\,709\,292&79\,526\,577\\
+ d&412&5\,780&21\,200&254\\ \hline
+ \text{cut}&36\,499&184\,876&935\,884&4\,738\,009\\
+ d&28&54&178&1\,172\\
+ \text{distance in bottom row}&3\,572&1\,376&894&1\,172
+\end{array}
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:thirteen}
+On any chain of ancestors in a smooth row over $\al$, at most three
+of any thirteen consecutive cuts have wait greater than 254.
+\end{corollary}
+\begin{proof}
+By \cite[Corollary 2]{three}, which holds in every smooth row,
+two cuts on one chain with waits greater than 82
+must be at least four levels apart. Four of them in thirteen levels
+would have all three gaps equal to four, contrary to
+Theorem~\ref{th:chain}.
+\end{proof}
+
+\begin{question}
+Can the three waits at levels $0,4,8$ be simultaneously arbitrarily
+large in $K$? A positive answer implies Conjecture~\ref{con:four}.
+Theorem~\ref{th:chain} rules out extending this question to four waits.
+\end{question}
+
+\section{What can be proved if the depth may vary}\label{sec:depth}
+
+For a cut $q$ in $K$ define its descendant interval of cuts by
+\[
+             I_j(q)=[P^j(q),P^j(q+1))\cap\mathbb Z.
+\]
+Every cut in this interval has $j$th ancestor $q$. This is important
+when comparing two excursions of the same walk.
+
+\begin{theorem}\label{th:return}
+For every integer $M\ge1$ there is $D(M)\le\exp(CM)$, with $C$
+absolute, having the following property. For every odd cut $q$ of $K$ and every integer
+$h\ge0$, there is a depth $j$ with
+\[
+             h<j\le h+D(M)
+\]
+such that $I_j(q)$ contains both an odd and an even cut with wait
+greater than $M$.
+\end{theorem}
+
+In particular there is an infinite descending chain of cuts on which
+the waits tend to infinity, with the gaps in generations chosen as
+the argument proceeds. For each fixed threshold one can instead keep
+all waits above that threshold and the gaps bounded. The ability to
+choose the depth matters. By Theorem~\ref{th:alignment}, even an odd
+cut with very long wait \emph{cannot} be the upper cut of a pair with
+score greater than 54 at separation four.
+
+We give the details since a prefix discrepancy bound alone gives no
+control inside a prescribed descendant interval. Related estimates
+for aligned towers appear in \cite[Theorem 4]{mean} for variances
+and \cite[Theorem E]{affine} for the largest range over factors in a
+row. The closest statement is \cite[Lemma 8.2]{affine}, the local
+form of \cite{range} at an arbitrary cut. Since lengths do not
+contract, it implies Lemma~\ref{lem:moving} with a larger lower
+bound on $b-a$, and this would suffice for Theorem~\ref{th:return}.
+We give a direct proof for intervals whose two endpoints both move.
+In detail, the earlier window length is $L_0(B)=2^{4J_0+6}$ with
+$J_0=\exp(O(B))$. If $b-a\ge L_0(B)$, the window at $P^j(a)$ is
+contained in $[P^j(a),P^j(b)]$ for every $j$. An oscillation above
+$B$ occurs in one of those windows for $0\le j\le 2J_0-2$.
+A qualitative form with larger constants is contained in the proof of
+\cite[\S3]{liu}.
+For an interval of
+cuts $[a,b]$ let $\ran[a,b]$ denote the maximum of $H$ minus its
+minimum there. Intervals in the argument below contain integer cuts.
+
+\begin{lemma}[Moving intervals]\label{lem:moving}
+Let $B\ge1$ be an integer. There is $J=\exp(O(B))$ such that, for
+all integers $0\le a<b$ with $b-a\ge 4\cdot2^J$, at least one of
+\[
+        [P^\ell(a),P^\ell(b)],\qquad 0\le\ell<2J,
+\]
+has range greater than $B$.
+\end{lemma}
+
+\begin{proof}
+We localize the proof of \cite[Lemmas 6--8 and \S6]{range}.
+Write $A_\ell=P^\ell(a)$, $Z_\ell=P^\ell(b)$,
+$L_\ell=Z_\ell-A_\ell$. Suppose the ranges are all at most $B$.
+For each row separately use the averages
+\[
+ F_\ell(s)=\frac{1}{L_\ell}
+      \sum_{y=A_\ell}^{Z_\ell-1}
+      \max_{\substack{A_\ell\le z\le Z_\ell\\ |z-y|\le s}} H(z).
+\]
+They are nondecreasing in $s$ with total increase at most $B$.
+Clipping both ends is what permits a different reference height
+in each row.
+The number $J$ is fixed below and depends only on $B$. The estimate
+holds for every $J$ for which the stated ranges are at most $B$.
+
+\smallskip\noindent
+\emph{A local estimate.}
+For integral $m\ge\max(16,2B)$ set $I=32\ceil{\log_2 m}$, $T=2^I$.
+Assume $I\le J$ and $0\le k<J$. We claim
+\begin{equation}\label{eq:local}
+ \sum_{j=0}^{I-1}\big(F_{k+j}(4T^2)-F_{k+j}(m)\big)\ge I/256.
+\end{equation}
+Partition $[A_k,Z_k)$ from the left into blocks of $T$ consecutive
+starts, ignoring an incomplete final block. Reserve the last full
+block as a margin. The retained starts $X$ number at least
+$L_k-2T\ge L_k/2$. For a retained block $[c,c+T)$ and $x$ in it put
+\[
+ \Lambda_j=[P^j(c),P^j(c+T+3m)],\qquad
+ \Omega_j(x)=[P^j(x),P^j(x+3m)],\qquad
+ \delta_j(x)=\max_{\Lambda_j} H-\max_{\Omega_j(x)} H .
+\]
+Both intervals lie inside row $k+j$ since $3m<T$.
+The counting estimate \cite[Lemma 7, (4.1)]{range} gives
+\begin{equation}\label{eq:count}
+               \sum_{x=c}^{c+T-1}\sum_{j<I}\delta_j(x)> TI/32 .
+\end{equation}
+For completeness, the word of length $3m$ at $x$, together with
+the $I$ deficits, determines $x$ within the block. Two equal codes
+would give equal words and equal starting heights on their respective
+$\Omega_j$ by induction. Indeed equal words have equal maximal
+prefix sums, and the deficits give equal absolute maxima. Equal
+heights give equal parities, so the next expansions agree. By
+$2P(n)=3n+H(n)$ the displacement is multiplied by $3/2$ at every
+step. After $I$ steps it is integral, forcing the original displacement
+to be divisible by $T$. There are at most $64(3m)^5\le m^9$
+initial words by \cite[Lemma 5]{range}. The number of nonnegative
+integer vectors of sum at most $I/16$ is at most
+$16^{I/16}(16/15)^I<2^{3I/8}$ by the geometric series.
+Since $m^9\le 2^{9I/32}$, fewer than $T/2$ starts have total deficit
+at most $I/16$. This proves \eqref{eq:count}.
+
+For $y$ in the half-open interval
+$Y_j(x)=[P^j(x+m),P^j(x+2m))$, the window of radius $m$ lies in
+$\Omega_j(x)$, and the clipped window of radius $4T^2$ contains
+$\Lambda_j$. Indeed lengths do not contract and each expansion
+at most doubles length. Thus the difference of the two local
+maxima at $y$ is at least $\delta_j(x)$.
+
+Write $r=3/2$. A subinterval of row $k$ of length $l$ has length
+between $r^j(l-B)$ and $r^j(l+B)$ after $j$ steps, since the error at
+each step in multiplication by $r$ is at most $B/2$. In particular
+$|Y_j(x)|\ge r^jm/2$ and $L_{k+j}\le 2r^jL_k$. Each $y$ lies in
+at most $m$ of the intervals $Y_j(x)$, by taking its unique
+$j$th ancestor. With $\Delta_{k+j}=F_{k+j}(4T^2)-F_{k+j}(m)$ we get
+\[
+ \frac{r^jm}{2}\sum_{x\in X}\delta_j(x)
+       \le m L_{k+j}\Delta_{k+j}\le 2mr^jL_k\Delta_{k+j}.
+\]
+Summing and applying \eqref{eq:count} over the retained blocks proves
+\eqref{eq:local}.
+
+\smallskip\noindent
+\emph{Choice of scales.}
+Take $s=1024B$, $m_0=16(B+1)$ and, for $0\le i<s$, set
+\[
+ I_i=32\ceil{\log_2 m_i},\qquad m_{i+1}=4\cdot2^{2I_i},
+ \qquad J=I_{s-1}.
+\]
+Since $I_{i+1}=64I_i+64$ when both are defined,
+$J=\exp(O(B))$. Apply \eqref{eq:local} at $m_i$ and sum over
+$0\le k<J$. Each row occurs at most $I_i$ times. By nonnegativity,
+\[
+       \sum_{\ell<2J}(F_\ell(m_{i+1})-F_\ell(m_i))\ge J/256.
+\]
+Summing over $i$ telescopes. The left side is at most $2JB$ and
+the right side is $4JB$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:return}]
+If $q$ is odd the first image of the next letter consists of one
+or two 2s. Its next image thus has length at least two. A block of
+length two reaches length at least three within two more expansions,
+since $11$ expands to $12$ or $21$. A block of length $l\ge3$
+contains at least $(l-2)/3$ twos since $111$ is forbidden. Its new
+length $l'$ therefore satisfies $l'-2\ge(4/3)(l-2)$.
+
+Use Lemma~\ref{lem:moving} with $B=M+1$ and its value of $J$.
+After $g=4+\ceil{\log_{4/3}(4\cdot 2^J)}$ steps the image length
+is at least $4\cdot2^J$. Apply the lemma to the closed interval
+with endpoints $P^{h+g}(q),P^{h+g}(q+1)$. At some depth
+$h+g\le j<h+g+2J$ there are cuts $u<v$ in the resulting closed
+interval with $|H(v)-H(u)|\ge M+2$.
+
+Let $\epsilon$ be the sign of $H(v)-H(u)$. Take the last visits in
+$[u,v]$ to the heights $H(u)$ and $H(u)+\epsilon$. Both exist.
+Each is at least $M+1$ steps before $v$, and neither height is
+revisited through $v$. The cuts belong to the half-open interval
+$I_j(q)$ and have opposite parities since $H(x)\equiv x\pmod2$.
+This proves the theorem with $D(M)=g+2J$.
+\end{proof}
+
+Starting with any odd cut and choosing the odd descendant at each
+stage proves the chain assertions, using thresholds $1,2,\ldots$
+or a fixed threshold throughout. In particular for every $M$ there
+are $q,p$ with $d(q),d(p)>M$ at some separation $j\le D(M)$.
+
+\begin{corollary}\label{cor:progression}
+Given any odd starting cut and an integer $M\ge1$, there is one
+infinite chain of descendants with the following property.
+For every $r\ge2$ it contains $r$ odd cuts whose depths form an
+arithmetic progression and whose waits all exceed $M$.
+\end{corollary}
+\begin{proof}
+Follow the chain for the fixed threshold $M$. Color each nonnegative
+integer $n$ by the distance to the first selected depth strictly
+greater than $n$. These colors lie in $\{1,\ldots,D(M)\}$.
+By van der Waerden's theorem \cite{vdw} there is a monochromatic
+progression of length $r$ and positive common difference. Translate
+it by its common color. All the resulting depths are selected.
+\end{proof}
+The common difference may depend on $M$ and $r$. Indeed when $M\ge82$
+it is at least five, by \eqref{eq:three} for separations one to three,
+and by Theorem~\ref{th:alignment} for separation four, since every
+selected cut is odd. Conjecture~\ref{con:four} asks for a fixed difference
+of four for two cuts, with no restriction on their parities.
+
+\section{Two generations over other alphabets}\label{sec:two}
+
+\begin{theorem}\label{th:b}
+Let $b\ge2$ and let $x$ be a smooth row over $\{1,b\}$.
+\begin{enumerate}
+\item For even $b$ the sharp upper bound for $\min(d(p),e_2(p))$ is
+\[
+           C_b=\begin{cases}
+                    10,& b=2,\\
+                    b^3+b^2+b,& b\ge4.
+                 \end{cases}
+\]
+It is attained in $K_b$. For even $b\ge4$ equality holds exactly
+when the word at the second ancestor begins with
+$1^b(b1)^{b/2}b^b$, the first expansion starts with $b$, and the
+cut is at the left end of the first tile.
+\item For odd $b\ge3$ there are infinitely many cuts in $K_b$ with
+$d(p)=e_2(p)=\infty$. The same holds with 2 replaced by any positive
+even separation.
+\end{enumerate}
+\end{theorem}
+
+The even case extends \cite[Proposition 5]{three} for $b=8$.
+The odd case extends the $b=3$ construction in
+\cite[Proposition 4]{three}. For the odd case see also the
+substitution in \cite[equation (1)]{sing} and the identity at
+twofold expansion boundaries in \cite[p.~141]{ha17}. We use a
+single signed walk in the
+bottom row for both parts.
+
+\begin{proof}
+Write $a=1$ and $B=b$ when denoting letters. Write $t=t_1t_2\ldots$
+for the top word from the second ancestor. Letter $t_i$ gives $t_i$
+copies of $c_i$ in the middle row, where $c_i$ alternates between
+$1$ and $b$. In the bottom row its tile comprises $t_i$ alternating
+runs of length $c_i$ each. Orient the signed height so that the first
+run has positive sign. The cut is somewhere in the first tile, its
+left endpoint included and its right endpoint excluded.
+
+\smallskip\noindent
+\emph{Upper bound for even $b$.}
+Only a tile with $t_i=a$ changes the starting sign of the next
+tile. A $B$ tile has zero net change in height. It suffices to find,
+within $C_b$ letters of the beginning of tile 1, either the end of
+the image of any balanced top prefix or a later visit to the height
+at the cut.
+
+If $t_1\ne t_2$, the first two letters balance and cost at most
+$2b^2$. If $t$ begins with $BB$, the first two tiles each start
+upward and end at height zero. The height at the cut lies in
+$[0,c_1]$. Zero is revisited at the end of tile 1, and the first
+run of tile 3 visits every positive height up to $c_1$. This costs
+at most $b(c_1+c_2)+c_1\le b^2+2b$.
+
+There remains an initial $a^m$ with $2\le m\le b$ copies left in
+its run. That run has full length $b$. We distinguish three cases.
+
+\begin{enumerate}
+\item If the next run has length $b$, use the balanced prefix
+$a^mB^m$. Its two groups have total cost at most $mb(b+1)$ by
+bounding each $c_i$ by $b$. When $b=2$ we have $m=2$, and
+alternation gives the sharper cost $(1+b)^2=9$.
+\item If a singleton $B$ is followed by $a^b$, use the prefix
+$a^mBa^m$. The middle $B$ tile has net zero. The last $m$ runs
+retrace the first $m$ runs in reverse order with signs reversed.
+Indeed their lengths are symmetric about position $m+1$, and
+the first sign after the $B$ tile is opposite to the sign of the
+last $a$ tile before it. Thus the initial height of the cut is
+revisited. The $c_i$ alternate between $1$ and $b$, so any $m\le b$
+successive ones have sum at most $b(b+1)/2$. The two outer groups
+cost at most $b(b+1)$ and the middle tile at most $b^2$, in total
+at most $(2b+1)b$.
+\item Otherwise $B$ and the next $a$ are both singletons.
+In the run lengths of the top row the preceding entry is $b$.
+The run of 1s that follows it has length at least two, hence
+exactly $b$. As $b$ is even, the next long run has letter $B$.
+We have the balanced top prefix
+\begin{equation}\label{eq:extreme}
+                a^m(Ba)^{b/2}B^m .
+\end{equation}
+On any segment of at most $b$ successive indices the sum of the
+$c_i$ is at most $b(b+1)/2$, strictly less for fewer than $b$.
+Thus the two outer groups together cost at most $b(b+1)^2/2$.
+Each middle pair costs at most $b^2+1$, with equality only if its
+first $c_i$ is $b$. The sum is at most
+\[
+            \frac{b(b+1)^2+b(b^2+1)}2=b^3+b^2+b .
+\]
+For $b\ge4$ this is the only case that can reach $C_b$, and
+equality requires $m=b$, $c_1=b$ and offset zero.
+
+For $b=2$ in \eqref{eq:extreme} we have $t[1:6]=112122$.
+If $c_1=1$ the first two bottom letters balance. If $c_1=2$
+the initial ten signs are
+$\mathtt{++-++--+--}$. Their first return is at ten, and a cut
+one site later has wait two. This completes the upper bound.
+\end{enumerate}
+
+\smallskip\noindent
+\emph{Equality.}
+Let $b\ge4$ be even and impose the three stated conditions.
+In \eqref{eq:extreme} with $m=b$ the first top return is at $3b$.
+The initial surplus of $a$ is $b$ before the middle pairs and never
+falls below $b-1$ within them. The terminal $B^b$ uses up the surplus
+exactly. The cost calculation above is exact, so $e_2(p)=C_b$.
+
+The first $b$ bottom runs have signed totals $(+b,-1)$ repeated
+$b/2$ times. They stay strictly positive after the start and end at
+$L=b(b-1)/2>b$. Each later $B$ tile has zero net change and dips
+at most $b$ from its starting height. The intervening $a$ tiles
+are single runs of length 1 with signs $+,-,+,-,\ldots$.
+Thus all those $B$ tiles start at height at least $L$ and the
+walk stays positive through $C_b$. This proves $d(p)>C_b$.
+
+To see the pattern in $K_b$, start with its prefix $aB^b$.
+Reading these letters as lengths gives the first $b+1$ runs
+$a(B^ba^b)^{b/2}$. The next run starts with $B$, so even at
+$b=2$ we can read the prefix $aB^ba^bB$. Expanding this longer
+prefix gives
+\[
+              a(B^ba^b)^{b/2}(Ba)^{b/2}B^b .
+\]
+The cut $q=b^2-b+1$ just before the last $a^b$ in the first
+parenthesis is odd. Hence $c_1=b$ and the cut $p=P_b^2(q)$,
+where $P_b$ is the prefix sum of $K_b$, gives equality. For $b=2$
+this prescription gives $q=3$ and $p=7$ as in the introduction.
+
+\smallskip\noindent
+\emph{Odd $b$.}
+All letters now have odd length. At any odd top cut $r$ of $K_b$
+the first middle letter is $b$, so the bottom tiles alternate
+between an odd number of runs of length $b$ and an odd number of
+runs of length 1. Choose the beginning of the last run of tile 1,
+the cut
+\[
+         f(r)=P_b^2(r)+b\big((K_b)_{r+1}-1\big).
+\]
+The last run has the same sign as the first and contributes $+b$.
+Every subsequent even-indexed tile starts down, dips by at most one
+and contributes $-1$. Every subsequent odd-indexed tile starts up,
+never dips below its starting height and contributes $+b$.
+Thus $d(f(r))=\infty$. Moreover $f(r)$ is odd since $P_b$ preserves
+parity. It exceeds $r$ because $P_b(r)>r$ for $r\ge2$ and the added
+term is positive for $r=1$. The chain $r_0=1$, $r_{i+1}=f(r_i)$
+therefore has infinite waits at every $r_i$ for $i\ge1$, with
+each $r_i$ the second ancestor of $r_{i+1}$.
+\end{proof}
+
+\section{Finite witnesses and verification}\label{sec:checks}
+
+\subsection{Classical sequence}
+Table~\ref{tab:K} gives complete first returns. In the last row the
+first tile is $[849\,250\,752,849\,250\,757)$ and the expanded
+endpoint is $1\,053\,991\,832$. In particular
+\[
+                      B_4(K)\ \ge\ 204\,741\,077 .
+\]
+We claim only a lower bound. A finite prefix need not resolve both
+waits for every cut near its end.
+
+\begin{table}[ht]
+\centering
+\caption{Fourth-generation witnesses in $K$. All indices are cuts.
+The first example is from \cite[\S4]{three}.}
+\label{tab:K}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$q$ & $p$ & $d(q)$ & $d(p)$ & $e_4(p)$\\
+\midrule
+277\,880 & 1\,406\,689 & 26\,188 & 76\,262 & 132\,582\\
+2\,146\,086 & 10\,864\,486 & 344\,490 & 3\,078\,822 & 1\,743\,992\\
+43\,243\,526 & 218\,917\,138 & 6\,045\,592 & 27\,160\,050 & 30\,605\,260\\
+167\,755\,536 & 849\,250\,755 & 40\,442\,682 & 951\,001\,112 & 204\,741\,077\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For discovery, \col{scan.cpp} generates $P^4(Q)$ letters, with
+$Q=2\,500\,000\,000$ and $P^4(Q)=12\,656\,231\,189$.
+Sweep the ancestor cuts backwards from $Q$ and the bottom cuts
+backwards from $P^4(Q)$. A table indexed by relative height holds
+the nearest cut strictly to the right with that height, if known.
+On the upper row also store the image of that cut. The cuts to
+process at $q$ are precisely those in $[P^4(q),P^4(q+1))$.
+The sweep skips pairs with an unseen endpoint.
+
+The shorter verification \col{witness.cpp} generates the sequence
+in bytes, sums prefixes directly, verifies the ancestor inequalities
+and reads forward until each first return. This checks all rows of
+Table~\ref{tab:K} without reproducing the search. The same program
+verifies the examples for 54, 254 and 894.
+
+\subsection{Exhaustive bounds}
+The program \col{tables.py} generates Tables~\ref{tab:cert}
+and \ref{tab:continue} and lists the discarded extensions.
+As a cross-check, \col{certify.py} uses all 78 top words of length
+12 passing the run test and both choices of $c_4$. Of the $6\,318$
+cases, 90 require continuation after the cutoff at 11 and the
+condition $v_1=2$. It also recovers \eqref{eq:three} using top
+lengths $10,14,28$ respectively. The independent
+implementation \col{independent.cpp} starts from all $2^{12}$
+top words, applies only three rounds of the necessary run test
+and retains 80 words. It carries every known endpoint separately
+through the expansion boundaries. It tests both last colors and
+does not use the cutoff at 11. The resulting $6\,480$ initial
+cases give the same bounds 54 and 894. For the hand proof over
+even alphabets, \col{alphabets.py} checks the cases and the
+fixed-point witnesses for $b=2,4,\ldots,34$.
+
+\subsection{A larger example in a smooth row}\label{sec:smoothrecord}
+This computer-assisted example supports Conjecture~\ref{con:all}
+only. We do not know whether this word, or its alignment, occurs
+in $K$. For the string
+\[
+        u=\mathtt{2212211222222111122112222121122212212211112222221}
+\]
+of length 49, put $s=(E_{u_1}\circ\cdots\circ E_{u_{49}})(12)$,
+applying the rightmost expansion first. Let $z=\tail_3 E_1^4(s)$.
+The seed $12$ is a prefix of $K$. Applying the same expansions to
+$K$ gives one-sided smooth rows beginning with $s$ and $E_1^4(s)$,
+respectively. We read $z$ from cut 3 of the latter.
+The two indicated starting cuts, 0 above and 3 below, are related
+since $s$ begins with 2 and $|E_1^4(2)|=5$.
+\[
+\begin{array}{c|r|r|r}
+ \text{word}&\text{length}&\text{signed sum}&
+             \text{minimum nonempty prefix sum}\\ \hline
+ s\ \ (\card_2-\card_1)&1\,133\,349\,944&4\,224&1\\
+ z\ \ (\card_1-\card_2)&5\,737\,587\,383&17\,235&1
+\end{array}
+\]
+Neither wait ends in the observed letters. A return above must
+include at least one more letter, whose image has positive length.
+Thus in bottom units the score exceeds $5\,737\,587\,383$.
+
+To verify the numbers, \col{smooth.cpp} summarizes a nonempty
+piece by its length, sum and minimum nonempty prefix sum. Under
+concatenation these triples combine by
+\[
+       (l,s,m)(l',s',m')=(l+l',s+s',\min(m,s+m')).
+\]
+After the inner expansions are formed, the starting letters for
+the remaining expansions are the state. One input letter and this
+state determine the two output pieces and the next state. A phase
+flips exactly when its input piece has odd length. Cache these
+calculations and remove the first three bottom letters only once.
+The program gives the same answer with 14 and 15 outer expansions
+of $s$ left to the cache, in each case followed by the last four.
+
+\subsection{Reproduction}
+Run \col{./check.sh} in the program folder for the finite upper
+bounds, small witnesses and alphabet checks, or
+\col{./check.sh -{}-full} to include both large classical examples,
+the smooth-row calculation and the checks in Section~\ref{sec:adaptive} and Appendix~\ref{sec:rules}. The optional \col{-{}-search} reruns
+the long backwards scan as well. The programs, their expected output
+and the certificates are in the folder
+\href{https://github.com/paglijoh-code/kolakoski-results/tree/main/results/structure/fourth-generation}{\texttt{fourth-generation}}
+of the author's public repository
+\texttt{kolakoski-results}.
+
+
+\subsection{A finite test at each depth}\label{sec:test}
+A cut may start at the second letter of a run. To keep track of this
+possibility, use a colour $u_j\in\al$ and a mark $i_j\in\{0,1\}$ at
+each level. We list them from the outside in, so the innermost
+expansion is applied first. Write $(C'_k)$ for the following assertion.
+There exist $k$ such pairs and finite words $A,B$ on $\al$, $B\ne
+\varnothing$, such that
+\[
+ t_k=ABBB\cdots,\qquad
+ t_{j-1}=\tail_{i_j} E_{u_j}(t_j)\quad (j=k,\ldots,1).
+\]
+Here $i_j=1$ is allowed only when $t_j$ begins with 2.
+The word $t=t_0$ must satisfy \eqref{eq:positive} and
+\eqref{eq:negative}, with $v=E_1^4(t)$. We say the string of
+pairs \emph{survives} if it admits such $A,B$.
+
+\medskip\noindent
+\textbf{Depth criterion.}
+\emph{Conjecture~\ref{con:all} holds if and only if $(C'_k)$
+holds for every positive integer $k$. Each individual test is
+decidable.}
+
+\begin{proof}
+First fix $k$ and allow an arbitrary infinite input $t_k$.
+Every smooth ray admits such a representation. Indeed, realize
+its first $N$ letters in a smooth row. Follow the cut up $k$
+levels, recording the colour of the containing run and the number
+of its letters before the cut, either zero or one. Read the top
+row starting at the ancestor. As $N$ increases, pass to a subsequence
+with all $k$ pairs fixed and the top rows converging prefix by prefix.
+Expansions preserve prefixes, and the initial deletions are fixed.
+The limit therefore produces the given ray.
+
+Now suppose both inequalities hold for an infinite input. Read it
+one letter at a time. After the first letter all deletions have
+been made, since each operation leaves at least one letter.
+At any subsequent input boundary let $x,y$ be the finite outputs
+so far in $t$ and $v$. Once $|y|\ge4$, record the next run colours
+in all $k+4$ expansions and the two nonnegative integers
+\[
+                        h(x)-1,\qquad -h(y).
+\]
+Infinitely many boundaries have the same colours. By Dickson's
+lemma two of these, in order, have both integers nondecreasing.
+For two coordinates this follows by taking an infinite nondecreasing
+subsequence in the first coordinate and then a nondecreasing pair in
+the second. Such a subsequence exists since a value either repeats
+infinitely or one can keep picking larger values.
+
+Take $A$ before the first boundary and $B$ between the two.
+The same run colours reproduce both output pieces on reading $B$
+again. During the repetition each intermediate height in the two
+signed walks is at least the corresponding one during the previous
+copy. Thus $AB^\infty$ works. This proves necessity by the smooth
+version of Proposition~\ref{prop:marker}.
+
+Conversely, take witnesses for increasing $k$ and a subsequence
+of their outputs $t$ converging prefix by prefix. Both inequalities
+hold in the limit. A finite factor in the output of a marked step
+passes one round of the run test in Theorem~\ref{th:alignment}:
+the retained lengths give a factor of the preceding word.
+In particular, the remnant of a deleted initial double run is a
+singleton and is discarded if it is at the edge. A nonempty test
+word shortens at every such round. Thus every length-$n$ prefix
+of the limit passes the entire test by using a witness with $k\ge n$
+and that prefix.
+
+For completeness, a word passing the test occurs arbitrarily far
+from the left end in some smooth row. Induct on its length, with
+any prescribed left margin. If its trimmed derivative is empty,
+it is a single letter or two unequal letters, realized at a distant
+run boundary by expanding $K$ with a suitable colour. Otherwise
+realize the trimmed derivative with one extra letter of margin.
+Expand the row, choosing the phase so the first retained run has
+the required colour. A discarded singleton at either end is supplied
+by one letter from the adjacent run. This proves the induction and
+shows that the limit is a smooth ray. The smooth version of
+Proposition~\ref{prop:marker} gives Conjecture~\ref{con:all}.
+
+Finally, for fixed pairs, grow the binary tree of input prefixes,
+rejecting illegal marks and violations already visible in either
+output. If no infinite input works, some finite level is empty by
+finite branching. If one works, the two boundaries just proved to
+exist appear in a finite branch. Breadth-first search can check both
+stopping conditions. There are finitely many choices of pairs.
+\end{proof}
+
+Omitting the marks imposes an extra boundary condition. For instance
+at the ancestor $q=167\,755\,536$ in Table~\ref{tab:K} the word
+starts $22|1|22|1|2|11|22$. Counting from this cut as if all initial
+runs were complete gives successive beginnings $212112$ and $111$.
+The latter cannot have run lengths in $\al$. Thus even a very large
+score need not give three levels of complete initial runs. A single
+failed depth of the \emph{marked} test would disprove both
+conjectures.
+
+\subsection{Evidence for the depth criterion}\label{sec:cert}
+The following counts are computer-assisted. They count the strings of
+$k$ pairs, legal marks included, that survive in the sense of
+Section~\ref{sec:test}.
+\[
+\begin{array}{c|rrrrrrr}
+ k&1&2&3&4&5&6&7\\ \hline
+ \text{strings}&1&2&3&5&7&12&19\\[2pt]
+ k&8&9&10&11&12&13&14\\ \hline
+ \text{strings}&33&75&152&257&426&741&1292
+\end{array}
+\]
+For example, the ratios at the last three steps are approximately
+$1.66,1.74,1.74$. This is a finite observation. We also verify
+$(C'_k)$ for every $k\le26$ by exhibiting witnesses with all marks
+zero. These tests support Conjecture~\ref{con:all} only.
+
+Start with the empty string. Extend every survivor by all four
+possible pairs at its inner end. A deleted parent cannot have a
+surviving child, since applying the innermost operation to an
+ultimately periodic word preserves ultimate periodicity. Indeed
+one or two periods restore the alternating colour. For each
+survivor we supply $A,B$ and check the two walks on the expansion
+of $AB$. The input contributed by $B$ has even length at every
+expansion, so all colours recur. We check the two signed gains are
+nonnegative. For each other child we exhaust all legal input
+prefixes until every branch fails. Among the rejected children the
+longest legal input has length 12. The file \col{boundary.cpp}
+checks 3,025 positive certificates and 3,911 exclusions for the
+table. It also checks the separate calculation through depth 26.
+
+\subsection{Continuing the string of pairs}\label{sec:continue}
+Digits $1,2$ give the two colours without a mark and $3,4$ the
+same colours with a mark. A mark requires the next colour to be 2.
+For a legal string $a$ start with $w=2$ if its last pair is marked
+and with the empty word otherwise. Work from the inside out, putting
+\[
+                 w\longleftarrow\tail_{i_j}E_{u_j}(w1).
+\]
+Call the result $F(a)$. The appended 1 supplies the first letter
+of the next run, whatever its length. Thus every legal input gives
+this prefix. Indeed the two possible next lengths 1 and 2 give
+exactly one more common letter, then different letters. This
+proves maximality by induction, since the initial deletion, if
+any, preserves the first disagreement.
+
+These prefixes are nested under extension. Each replacement adds
+$1+\card_2(w)-i_j\ge1$ letters. Hence an infinite string works
+exactly when all its forced prefixes and their fourfold images
+pass \eqref{eq:positive} and \eqref{eq:negative}. The limit is smooth
+by the trimmed derivative argument of Section~\ref{sec:test}.
+Passing this prefix test at one depth alone need not give survival.
+
+For the string
+\[
+   s=\mathtt{2212211222\,2221111221\,2444221344\,2114212323\,2424242122\,2211121444\,23},
+\]
+the first 46 pairs survive by a computer-assisted check in
+Appendix~\ref{sec:rules}. The same appendix excludes short
+periodic tails with short initial segments, and gives two parents with identical
+visible walks but different required next pairs.
+
+\subsection{Choosing two pairs at a time}\label{sec:adaptive}
+A choice at each step can use the information in both walks. For a
+string $a$ passing the prefix test, put
+\[
+              X(a)=h(F(a)),\qquad Y(a)=1-h(E_1^4(F(a))).
+\]
+Among the two-pair extensions passing the test choose the one with
+largest $XY$, taking the first in digit order in case of a tie.
+This is a search rule, with no guarantee that the choice survives.
+
+\medskip\noindent
+\textbf{A smooth-row score (computer-assisted).}
+Starting with the first 20 digits of $s$ in Section~\ref{sec:continue},
+this rule produced $s$ and then the six digits $232214$. Put
+$a=s\,232214$, $x=F(a)$ and $y=\tail_3 E_1^4(x)$. The direct check
+in \col{measure.cpp} gives
+\[
+\begin{array}{c|r|r|r}
+ &\text{length}&\text{signed gain}&\text{least nonempty prefix gain}\\ \hline
+ x\ (h) &2\,317\,828\,684\,266&268\,878&1\\
+ y\ (-h)&11\,734\,008\,313\,649&261\,081&1
+\end{array}
+\]
+The program expands the inner 48 levels literally. It tabulates
+the remaining 20 unmarked expansions and the four lower ones,
+supplying the provisional length 1 at each of the 20 levels.
+It reads the first tile separately to remove the first three sites
+of the lower walk.
+
+To realize $x$ in a smooth row, start in $K$ at a 2 and build the
+tower outwards. At each step choose the phase of the whole row so
+that the run at the current cut has the specified colour, and put
+the next cut at its start or one letter inside according to the mark.
+The next colour condition makes every such deletion legal. The
+suffix at the resulting cut $q$ starts with $x$. Expand the whole
+row four more times, each time arranging colour 1 at the corresponding
+cut. Take the bottom cut three letters into the image of the first 2,
+which has length 5. Its fourth ancestor is $q$. The bottom wait
+exceeds $|y|$ and the top wait exceeds $|x|$, so its expanded return
+ends strictly beyond $y$ as well. This proves a score above
+$11\,734\,008\,313\,649$ for smooth rows. The calculation establishes
+neither the occurrence in $K$ nor survival at depth 68.
+
+\section{Why we believe it, and where proofs stop}
+
+The first three separations give $4,10,82$. At the fourth the
+largest values found in $K$ in longer and longer searches were
+\[
+ 76\,262,\qquad 1\,743\,992,\qquad 27\,160\,050,\qquad 204\,741\,077.
+\]
+What suggests Conjecture~\ref{con:four} is only that the largest
+known score keeps growing with the length searched. The common offset
+and phases add nothing, since Theorem~\ref{th:alignment} forces them
+above 54. The longer smooth examples and the marked tests support
+Conjecture~\ref{con:all} alone. No finite list proves unboundedness.
+
+We tried to force a contradiction at finite depth, as for the
+first three separations. The marked test still has a witness at
+depth 46. Its constant input tail contains triples, so it cannot
+itself be the image of another row. We tried repeating colours
+from the start without marks. At depth seven the sole survivor
+is $2212211$. Positions $2,3$ exclude period 1, $1,3$ exclude
+period 2, $4,7$ exclude period 3 and $2,6$ exclude period 4.
+Appendix~\ref{sec:rules} rules out short periods even with marks.
+Choosing large end heights led to Section~\ref{sec:adaptive},
+but the winning block can leave no legal input of length five.
+At depths 48 and 50 we also tried cycles returning all phases
+with zero net change in both heights. In each of the two examples
+recorded with the certificates the lower walk crossed its bound
+within the cycle. These failures concern individual inputs only.
+We lack a condition that guarantees another surviving block
+and is preserved by the choice. A construction yielding a morphic
+smooth sequence would also have to confront
+\cite[Conjecture 1.21(viii)]{ch2}.
+
+For $K$ the alignment must also occur there, as in
+\eqref{eq:marker}. Theorem~\ref{th:return} lets the separation vary.
+Theorem~\ref{th:chain} rules out keeping four waits long on a chain
+with spacing four. Neither decides the question for two cuts at
+that fixed separation.
+
+\appendix
+\section{Certificates and continuation rules}\label{sec:rules}
+\subsection{The depth-46 certificate}
+Use the string $s$ in Section~\ref{sec:continue}.
+Let $A$ be the first 402 letters of $F(s_{47}\cdots s_{62})$
+followed by $111121212121$, and take $B=1^{512}$. Only the
+first 46 pairs enter the marked tower. The program \col{branch.cpp}
+checks every mark and verifies that the same phases follow $A$ and
+$AB$. Writing the two gains as $h$ on the upper word and $-h$ on
+its fourfold image, it gives
+\[
+\begin{array}{l|rrr}
+ &\text{gain over } A&\text{gain over }B&
+       \text{least prefix gain within }B\\ \hline
+ t&42\,537&60\,108&-1\,918\\
+ v&99\,252&0&-28\,181
+\end{array}
+\]
+On $A$ the least nonempty prefix gain is 1 both above and below,
+where for this minimum alone we start the lower walk after site 3.
+The gains on $A$ absorb both deficits on $B$. The lower walk loses
+no ground over a whole period, and the upper walk gains.
+Thus $AB^\infty$ works at depth 46. All shallower depths follow by
+absorbing inner operations into the ultimately periodic input.
+
+\subsection{Computer-assisted exclusions}
+No infinite string of pairs with preperiod plus period at most 20
+works. The prefix test leaves $96\,915$ strings at depth 20.
+For each such string and each $1\le p\le20$, repeat its final
+$p$ pairs, discarding illegal joins. This covers every proposed
+periodic tail with preperiod at most $20-p$. All $1\,685\,800$
+tests fail by depth 56. The last failure, in the lower walk, has
+initial segment $221$ and repeating block $24223232221223244$.
+The program \col{rule.cpp} implements the replacement incrementally.
+If a provisional last run of colour $b$ acquires length $a$, append
+$b^{a-1}(3-b)$, with the last letter now provisional. This increment
+passes through the remaining levels. The program stores the two
+height changes and prefix minima as in Section~\ref{sec:smoothrecord}.
+
+This also rules out small machines that append a fixed number $p$
+of pairs at a time. Suppose that after $d$ prescribed pairs each
+of $N$ states determines the next block and the next state.
+Among the first $N+1$ states two agree. From the earlier visit
+onwards the output repeats, with preperiod plus period at most
+$d+pN$. Thus $d+pN\le20$ is impossible. For instance, if the first
+two pairs are given and each further pair depends only on the
+preceding two, then $d=2$, $p=1$ and there are at most 12 legal
+two-pair states. This argument puts no bound on a rule with
+access to unbounded height data.
+
+We also tested all 75 surviving strings with no marks at depths
+20 through 26. After each one we allowed a repeating block of
+$p$ pairs, now \emph{with} marks. For $p=1,\ldots,6$ respectively
+the last failures came at depths $38,42,44,48,50,51$. Thus none
+of these starts admits any such periodic continuation.
+
+\subsection{Choices at depth 20}
+Even one step depends on information well beyond the last few
+pairs. In the following table every parent survives. The right
+column lists \emph{all} single pairs that preserve survival.
+\[
+\begin{array}{cc}
+\text{parent at depth 20}&\text{possible pair at depth 21}\\ \hline
+22122112222142124242&\varnothing\\
+2212422\mathbf{1}442132211211&1\\
+2212422\mathbf{3}442132211211&2\\
+22124\,242222213242142&2\\
+24232\,242222213242142&1\\
+221221122222211342\,32&1\\
+221221122222211342\,11&2
+\end{array}
+\]
+The second and third rows differ only in the eighth mark. Rows four
+and five agree on their final 15 pairs. Thus even on parents admitting a
+child no rule using only those 15 pairs can work for \emph{every}
+such parent. In the last two rows even the two observed walks
+coincide. Indeed $F(32)=F(11)=12$, so the common outer string gives
+the same $4\,642$ letters above and $23\,555$ below. The required
+next pairs are different. The check of Section~\ref{sec:cert}
+verifies thirteen loops and exhausts the other twenty-two children.
+These obstructions still allow a rule on a specially chosen branch.
+
+\subsection{Failure of the two-pair rule}
+For $a=221221122222211111212122$ the winning block is $24$,
+with margins $(37,41)$. Its product $1\,517$ exceeds the next
+largest, $1\,184$. But the input tree for $a\,24$ has just eleven
+legal nonempty nodes, none past length four. Both $a\,21$ and
+$a\,22$ survive by the certificates of Section~\ref{sec:cert}.
+Thus even a strict best choice can lose the possibility of
+continuation. The calculation is included in \col{boundary.cpp}.
+
+\section*{Authorship and verification}
+\emph{Use of AI.} The results were discovered with AI research tools
+directed by the author. The text of this paper was written mainly
+by AI tools.
+
+Two AI referees checked the proofs, the second without having seen
+the first report. The changes they asked for were made.
+
+\emph{Reading.} The author has read the abstract and the introduction,
+and relies on the Lean proof described below, on the programs and on
+checks by AI referees for the rest.
+
+No person has checked the proofs line by line. There has been no peer
+review by a journal.
+
+\emph{Formal proof.} The package
+\href{https://github.com/paglijoh-code/fourth-generation-palomar}{\texttt{fourth-generation-palomar}}
+contains Lean~4 proofs, also written with AI tools, of every numbered
+theorem, proposition, lemma and corollary of this paper, of the smooth
+version of Proposition~\ref{prop:marker} and of the depth criterion in
+Section~\ref{sec:test}. One part is missing. That the bounds 254 and 894
+of Theorem~\ref{th:chain} are attained in $K$ rests on the programs of
+Section~\ref{sec:checks}, as do the large examples. The package states the
+two conjectures as open and does not assume them. It has been built in
+full on a clean machine, and its proofs use only Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\begin{thebibliography}{99}
+\bibitem{ch}
+J. Cassaigne and R. Henry,
+\emph{The complexity of smooth words over binary alphabets},
+\href{https://arxiv.org/abs/2603.10733v7}{arXiv:2603.10733v7} (2026).
+
+\bibitem{ch2}
+J. Cassaigne and R. Henry,
+\emph{Smooth sequences over two letters of same parity},
+\href{https://arxiv.org/abs/2611.38850v2}{arXiv:2611.38850v2} (2026).
+
+\bibitem{dc}
+A. Della Corte, \emph{Kolakoski sequence: links between recurrence,
+symmetry and limit density}, Open J. Discrete Appl. Math. \textbf{4}
+(2021), 29--44, \href{https://doi.org/10.30538/psrp-odam2021.0052}{journal version}.
+
+\bibitem{de81}
+F. M. Dekking, \emph{On the structure of self-generating sequences},
+S\'eminaire de Th\'eorie des Nombres de Bordeaux (1980--81),
+\href{https://gdz.p.sub.uni-goettingen.de/download/pdf/PPN320141322_0010/LOG_0034.pdf}{expos\'e 31}.
+
+\bibitem{dek}
+F. M. Dekking, \emph{What is the long range order in the Kolakoski
+sequence?} In R. V. Moody (ed.), The Mathematics of Long-Range
+Aperiodic Order, NATO ASI Series C \textbf{489}, 115--125,
+\href{https://doi.org/10.1007/978-94-015-8784-6_5}{doi:10.1007/978-94-015-8784-6\_5}.
+
+\bibitem{ha17}
+A. Hammam, \emph{Some formulas for the generalized Kolakoski sequence
+Kol$(a,b)$}, Turkish J. Anal. Number Theory \textbf{5} (2017),
+\href{https://doi.org/10.12691/tjant-5-4-4}{139--142}.
+
+\bibitem{ha18}
+A. Hammam, \emph{A necessary condition for the existence of the
+asymptotic density in Kolakoski sequence}, Turkish J. Anal. Number
+Theory \textbf{6} (2018), \href{https://doi.org/10.12691/tjant-6-2-5}{57--60}.
+
+\bibitem{kil}
+K. Kilpatrick, \emph{Shuffle squares in smooth binary words and the
+Kolakoski sequence}, \href{https://arxiv.org/abs/2610.02262}{arXiv:2610.02262} (2026).
+
+\bibitem{kim}
+C. Kimberling, Problem 6281, Amer. Math. Monthly \textbf{86} (1979), 793.
+
+\bibitem{kol}
+W. Kolakoski, \emph{Self generating runs}, Problem 5304,
+Amer. Math. Monthly \textbf{72} (1965), 674.
+
+\bibitem{liu}
+C. Liu and C. Liu, \emph{Local discrepancy and divergent interval
+moments in the classical Kolakoski sequence},
+\href{https://hexagonmath.org/2612.05053v1}{Hexagon 2612.05053v1} (2026).
+
+\bibitem{mww}
+A. C. Mitchell, J. J. Walton and M. F. Whittaker,
+\emph{Self-similarity and chain mixing of the full Kolakoski shift},
+\href{https://arxiv.org/abs/2611.06878v2}{arXiv:2611.06878v2} (2026).
+
+\bibitem{old}
+R. Oldenburger, \emph{Exponent trajectories in symbolic dynamics},
+Trans. Amer. Math. Soc. \textbf{46} (1939), 453--466.
+
+\bibitem{range}
+J. Paglino, \emph{The discrepancy of the Kolakoski sequence is
+unbounded}, \href{https://hexagonmath.org/2612.09294v1}{Hexagon 2612.09294v1} (2026).
+
+\bibitem{three}
+J. Paglino, \emph{A long unbalanced stretch of the Kolakoski sequence
+has no long unbalanced ancestor for three levels},
+\href{https://github.com/paglijoh-code/kolakoski-results/blob/96ba0a19ea91f2936ece4ef71a111f88164dfd99/results/structure/three-levels/NOTE.md}{research note, version 1} (2026).
+
+\bibitem{mean}
+J. Paglino, \emph{The mean square of the Kolakoski discrepancy is
+unbounded}, \href{https://github.com/paglijoh-code/kolakoski-results/blob/96ba0a19ea91f2936ece4ef71a111f88164dfd99/results/discrepancy/mean-square/NOTE.md}{research note, \S7} (2026).
+
+\bibitem{affine}
+J. Paglino, \emph{No affine trend for the Kolakoski sequence.
+Local excursions about every line},
+\href{https://github.com/paglijoh-code/kolakoski-results/blob/96ba0a19ea91f2936ece4ef71a111f88164dfd99/results/discrepancy/no-affine-trend/NOTE.md}{research note, \S12} (2026).
+
+\bibitem{sing}
+B. Sing, \emph{More Kolakoski sequences},
+\href{https://arxiv.org/abs/1009.4061}{arXiv:1009.4061} (2010).
+
+\bibitem{vdw}
+B. L. van der Waerden, \emph{Beweis einer Baudetschen Vermutung},
+Nieuw Arch. Wisk. (2) \textbf{15} (1927), 212--216.
+
+\bibitem{zwi}
+M. Zwierzy\'nski, \emph{Shuffle squares in differentiable words},
+\href{https://arxiv.org/abs/2610.07828}{arXiv:2610.07828} (2026).
+\end{thebibliography}
+\end{document}

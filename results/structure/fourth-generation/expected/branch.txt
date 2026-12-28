@@ -1,0 +1,6 @@
+depth 46 A 414 B 512
+prefix t length 51978833825 signed gain 42537 minimum 1
+prefix v length 263142969262 signed gain 99252 minimum -1
+cycle t length 37996485188 signed gain 60108 minimum -1918
+cycle v length 192357314070 signed gain 0 minimum -28181
+prefix v after site 3 length 263142969259 signed gain 99253 minimum 1

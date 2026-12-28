@@ -1,0 +1,48 @@
+2 prefixes 2
+3 prefixes 3
+4 prefixes 5
+5 prefixes 12
+6 prefixes 20
+7 prefixes 37
+8 prefixes 70
+9 prefixes 104
+10 prefixes 189
+11 prefixes 390
+12 prefixes 698
+13 prefixes 1182
+14 prefixes 2042
+15 prefixes 3614
+16 prefixes 6658
+17 prefixes 12784
+18 prefixes 24924
+19 prefixes 49199
+20 prefixes 96915
+period legal-seeds last-failure multiplicity
+1 84280 48 3
+2 82790 48 4
+3 83552 48 2
+4 83681 48 1
+5 84045 47 1
+6 83237 53 1
+7 82948 51 1
+8 82290 49 1
+9 84248 49 1
+10 85501 53 1
+11 82515 47 2
+12 85765 45 2
+13 74638 45 2
+14 86377 49 2
+15 84505 50 1
+16 87985 46 1
+last seed 22124223232221223244
+17 75075 56 1
+18 78538 47 1
+19 96915 48 1
+20 96915 53 1
+zero-mark seeds 75 depths 20 to 26
+1 190 38
+2 448 42
+3 1031 44
+4 2224 48
+5 4744 50
+6 9999 51
