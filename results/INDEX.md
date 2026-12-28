@@ -152,7 +152,7 @@ The label describes the main statement. The status paragraph of the note is what
 - [First repeats and equal parity histories in the Kolakoski sequence](structure/first-repeats/NOTE.md) — *Proved (equivalence)*
 - [A test for marked returns in a cycle of five minimal systems](structure/five-cycle-gaps/NOTE.md) — *Conditional*
 - [Which columns does a word fix? Almost every word fixes none, and what one word with a positive share would imply](structure/fixed-columns/NOTE.md) — *Proved*
-- [Balanced returns in the Kolakoski sequence: the fourth generation](structure/fourth-generation/NOTE.md) — *Computer-assisted; in part proved by hand*
+- [Balanced returns in the Kolakoski sequence at the fourth generation](structure/fourth-generation/NOTE.md) — *Computer-assisted; in part proved by hand*
 - [If Dekking's law is not ergodic, its balanced components have mass at most 27/67](structure/free-levels/NOTE.md) — *Proved; in part computer-assisted*
 - [Three distinct orbits forced by a persistent four-site gap](structure/gap-orbits/NOTE.md) — *Conditional*
 - [The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, weak regular branching, the harmonic sign class, and amenability](structure/group-structure/NOTE.md) — *Proved*

@@ -1,4 +1,4 @@
-# Balanced returns in the Kolakoski sequence: the fourth generation
+# Balanced returns in the Kolakoski sequence at the fourth generation
 
 **Author:** Johnny Paglino
 
