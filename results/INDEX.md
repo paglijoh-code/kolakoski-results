@@ -1,4 +1,4 @@
-# All 161 notes
+# All 163 notes
 
 One line per note: its title and what kind of result it is. For a guided tour by importance see the [front page](../README.md).
 
@@ -124,7 +124,7 @@ The label describes the main statement. The status paragraph of the note is what
 - [Return distances when an expansion preserves a parity lock](returns/two-phase-locks/NOTE.md) — *Conditional*
 - [One exceptional set for all finite precisions](returns/weighted-starts/NOTE.md) — *Conditional*
 
-## Structure (69)
+## Structure (71)
 
 - [Few columns force long walks: balance and the number of columns in the Kolakoski sequence](structure/balanced-columns/NOTE.md) — *Proved; in part conditional*
 - [Two ways for the Kolakoski hull to have infinitely many minimal subsystems](structure/balanced-hull/NOTE.md) — *Conditional*
@@ -156,6 +156,8 @@ The label describes the main statement. The status paragraph of the note is what
 - [Three distinct orbits forced by a persistent four-site gap](structure/gap-orbits/NOTE.md) — *Conditional*
 - [The Kolakoski run-length decoding group: a free abelian subgroup of rank two, a fibre product over D∞ × C₃, weak regular branching, the harmonic sign class, and amenability](structure/group-structure/NOTE.md) — *Proved*
 - [A one-height square-cost estimate fails in the Kolakoski sequence](structure/height-four-cost/NOTE.md) — *Computer-assisted*
+- [An equivalent form of the limit share question for the Kolakoski sequence: two conditions on prefix means](structure/limit-share/NOTE.md) — *Proved (equivalence)*
+- [What the parity columns of a stretch say about its images, and how often one column can come back](structure/column-counts/NOTE.md) — *Proved*
 - [Splits of parity histories in every late expansion strip](structure/late-strip-splits/NOTE.md) — *Proved (equivalence)*
 - [Returning marked words along paths of expansions](structure/lift-path-returns/NOTE.md) — *Conditional*
 - [Limit laws of the Kolakoski sequence and its minimal subsystems](structure/limit-laws/NOTE.md) — *Proved; in part computer-assisted*

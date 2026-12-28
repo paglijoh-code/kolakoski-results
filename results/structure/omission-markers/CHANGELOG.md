@@ -1,3 +1,8 @@
+v7 (2026-12-28): adds Section 9: what a missing smooth word would leave. Earlier statements and proofs are unchanged. All statements suppose a missing word; no case is excluded.
+- Theorem 9.1 (computer-assisted): few words in long stretches, at infinitely many lengths; or almost all places lie in tiles that outgrow the mean, and rows gain rank at a fixed share of the heights.
+- Theorem 9.2 (no computation): few words in long stretches, or at least n^(ρ+κ) smooth words of length n.
+- Theorem 9.3 (computer-assisted): without short lists, one short word shows every pattern of even and odd starts at linearly many heights.
+
 v6 (2026-12-24): adds Section 8, on reversal and coinvariants. Earlier statements and proofs are unchanged. All statements on K are conditional; no case is excluded.
 - Theorem 8.1: for a reversal-invariant subshift on which continuous invariant functions are constant, the quotient ker N/im N on the F₂-coinvariants has dimension 1 without reflected points and f − 1 with f of them. Elementary proof; close to a theorem of Ortega and Scarparo (arXiv:2007.02329), no novelty claimed.
 - Theorem 8.2: for a recurrent K the quotient on the hull has dimension 0 if K omits a smooth word and 3 if it does not.

@@ -1,6 +1,6 @@
 # structure/omission-markers
 
-`NOTE.md` (version 6) asks what follows if the Kolakoski sequence K omits a smooth word, that is, if Dekking's conjecture fails. Nobody knows whether any smooth word is missing from K.
+`NOTE.md` (version 7) asks what follows if the Kolakoski sequence K omits a smooth word, that is, if Dekking's conjecture fails. Nobody knows whether any smooth word is missing from K.
 
 **Parity markers (Sections 1 to 6).** If K misses some typed phase key of depth h (which happens if K omits a smooth word, by a tile-embedding lemma proved in the note), then:
 - every factor of K has two-return rank at most 2^h − 2;
@@ -22,6 +22,8 @@ Without recurrence, at most four minimal subsystems still suffice under a conjec
 - if K omits a smooth word and is not morphic, every minimal subsystem that is closed under reversal has an odd or infinite d₂ (Theorem 8.3).
 
 All these hypotheses are open. The section restricts a hypothetical K and excludes no case. It was read blind by a separate AI referee; see the status in the note.
+
+**What a missing word would leave (Section 9, new in version 7).** Suppose K omits a smooth word. Then, at infinitely many lengths n, few words of length n fill a fixed share of long stretches of K; or almost all places lie in tiles that outgrow the mean, on average over the heights (Theorem 9.1, computer-assisted). Theorems 9.2 (no computation) and 9.3 (computer-assisted) give two more alternatives of this kind. No case is excluded. The section was read blind by a separate AI referee; the repairs made afterwards were not read again.
 
 `check.sh` (under a minute; gcc, g++ and Python 3) reruns the rank computation of §6 (K has factors of rank at least 5), the covering search used in §7.5, the numbers of the criterion, and tests on small cases, one of them for Section 4 and one for Section 8. `long.sh` (about 10 minutes, 0.5 GB) reruns the search for all typed keys (2; b) of depth 26 and one larger covering search.
 
