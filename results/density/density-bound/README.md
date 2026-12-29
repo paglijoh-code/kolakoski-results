@@ -2,6 +2,9 @@
 
 Statement and proof: `NOTE.md`.
 
+The sharper bound for K, [0.49998, 0.50002] (Theorem D), has its own programs, logs and check in [`ppm20/`](ppm20/README.md). This page is about the
+two searches behind Theorems A, B and C.
+
 Two exhaustive searches: 28 levels, 15 rows, 50 ppm (Theorems A and B, the prefixes of K), and 26 levels, one row, 100 ppm (Theorem C, every
 finite smooth word).
 Both were run in full with two separately implemented programs, with equal totals.

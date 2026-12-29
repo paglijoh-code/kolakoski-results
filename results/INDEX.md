@@ -14,7 +14,7 @@ The label describes the main statement. The status paragraph of the note is what
 ## Density (6)
 
 - [Block discrepancy of the Kolakoski sequence: any o(N) cutting has mean |#2 − #1| at most 82.09 ppm](density/block-discrepancy/NOTE.md) — *Computer-assisted*
-- [The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]](density/density-bound/NOTE.md) — *Computer-assisted*
+- [The frequency of 2s in the Kolakoski sequence lies in [0.49998, 0.50002]](density/density-bound/NOTE.md) — *Computer-assisted*
 - [Four guesses for three phase bits: a zero-or-one-half dichotomy for the Kolakoski sequence](density/four-guess-dichotomy/NOTE.md) — *Proved (dichotomy)*
 - [The passage test for smooth words is complete, and the Chvátal–Nilsson values have the same limit](density/passage-complete/NOTE.md) — *Proved; in part computer-assisted*
 - [A growth criterion for smooth tiles that implies Keane's conjecture](density/tile-theorem/NOTE.md) — *Conditional*

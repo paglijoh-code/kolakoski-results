@@ -1,0 +1,5 @@
+trie_internal=37 trie_leaves=18
+levels=29 rows=29 q=25000 sign=-1 right=0 left=6 cap=5 roots=536870912 width=4096 blocks=131072 multiplier=2654435769 threads=4 build_s=2.460
+seed=8 seed_state=120580405 seed_cost=-6406580 seed_left=211212
+shard 0 131072 gate=3485711563 live=9030266334 longest=5 max_score=21503531 unresolved=1673317507 seconds=42.335 elapsed=42.342
+total gate=3485711563 live=9030266334 longest=5 max_score=21503531 unresolved=1673317507 seconds=42.371 CAP_REACHED

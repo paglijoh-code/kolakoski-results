@@ -1,0 +1,50 @@
+{
+  "1": {
+    "sha256": "6808ee3e0c42f85a2d1a04d24745260ed9df1e64c3bb6c0ffc5e501dac206383",
+    "tested_states": 536870912,
+    "shards": 128,
+    "seed": {
+      "seed": 6,
+      "seed_state": 182158523,
+      "seed_cost": -1700049,
+      "seed_left": 122112
+    },
+    "gate": 1653521786,
+    "live": 376428032025,
+    "longest": 1023,
+    "max_score": 112114755,
+    "unresolved": 0,
+    "replay_first": 92160,
+    "replay_shard": {
+      "gate": 12913237,
+      "live": 2926755954,
+      "longest": 1023,
+      "max_score": 106020840,
+      "unresolved": 0
+    }
+  },
+  "-1": {
+    "sha256": "db76a7f08c629e17e159355144601476b6c01964455201deadaa4708690a2c65",
+    "tested_states": 536870912,
+    "shards": 128,
+    "seed": {
+      "seed": 8,
+      "seed_state": 120580405,
+      "seed_cost": -6406580,
+      "seed_left": 211212
+    },
+    "gate": 1673317507,
+    "live": 373370289558,
+    "longest": 999,
+    "max_score": 108918742,
+    "unresolved": 0,
+    "replay_first": 43008,
+    "replay_shard": {
+      "gate": 13013927,
+      "live": 2905060645,
+      "longest": 999,
+      "max_score": 88551410,
+      "unresolved": 0
+    }
+  }
+}

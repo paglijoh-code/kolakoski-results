@@ -1,21 +1,25 @@
-# The frequency of 2s in the Kolakoski sequence lies in [0.499975, 0.500025]
+# The frequency of 2s in the Kolakoski sequence lies in [0.49998, 0.50002]
 
 Author: Johnny Paglino
 
 **Abstract.** Let K = 1,2,2,1,1,2,1,2,2,1,… be the Kolakoski sequence, the unique sequence over {1,2} starting with 1
 that equals its own sequence of run lengths. We prove, with the help of an exhaustive computer search, that the
 frequency q(N) of the letter 2 among the first N letters satisfies
-0.499975 ≤ liminf q(N) ≤ limsup q(N) ≤ 0.500025. The same holds for the letter 1. The best bound we know of in the
-literature is 0.50007969 (Nilsson 2012/2014), so the half-width of the interval drops from about 8.0·10⁻⁵ to 2.5·10⁻⁵.
-The argument has two parts: a "passage lemma" that turns a finite search over positive-cost prefixes of smooth words into
-a uniform bound on all smooth words, and an exact transfer from this bound to K through a tower of 28 run-expansion levels.
-A second search of the same kind gives a bound for every finite smooth word w, in particular for every factor of K, wherever it
+0.49998 ≤ liminf q(N) ≤ limsup q(N) ≤ 0.50002 (Theorem D, §6). The same holds for the letter 1. The best bound we know of in the
+literature is 0.50007969 (Nilsson 2012/2014), so the half-width of the interval drops from about 8.0·10⁻⁵ to 2.0·10⁻⁵.
+Theorem B gives the slightly weaker interval [0.499975, 0.500025] in a way that other notes use. Its argument has two parts: a "passage lemma" that turns a finite search over positive-cost prefixes of smooth words into
+a uniform bound on all smooth words, and an exact transfer from this bound to K through a tower of 28 run-expansion levels. Theorem D uses 29 levels
+and a search that also looks at six letters of the past.
+Another search of the same kind gives a bound for every finite smooth word w, in particular for every factor of K, wherever it
 stands: the numbers of 2s and 1s in w differ by at most 10⁻⁴·|w| + 2769. So in long smooth words the frequency of 2 lies in
 [0.49995, 0.50005], up to an error O(1/|w|). This does not improve the bound for the prefixes of K.
 
-**Status.** Computer-assisted. The passage lemma, the transfer and the full 80 ppm computation were independently
+**Status.** Computer-assisted.
+**Theorem D (§6), new in version 3,** rests on a search over 2^29 states for each sign. It was run in full by a C++ program and again, by a different program, inside a formal proof in Lean that trusts the Lean compiler; the
+counts agree. §6 says exactly what was checked.
+**Theorems A and B.** The passage lemma, the transfer and the full 80 ppm computation were independently
 refereed (blind), and the referee reproduced the 80 ppm totals exactly with a separately written program. The
-50 ppm computation reported here (the constant in the title) uses the same method and the same two programs; its totals
+50 ppm computation reported here (the constant in Theorem B) uses the same method and the same two programs; its totals
 agree exactly between the two programs, but the line-by-line referee review was done at 80 ppm (which gives
 0.49996 ≤ liminf ≤ limsup ≤ 0.50004), not at 50 ppm. A reduced version of the computation reruns in about 2 to 3.5 minutes
 with `check.sh`; the full run takes about 2 hours per program and sign (see `README.md`).
@@ -26,7 +30,7 @@ long search. With an unspecified additive constant the deduction is contained in
 Version 1.2 (2026-12-22): the end of the proof of Theorem B was corrected (v1.1) and the credit for the method added, after an
 outside review; the theorems and the computation are unchanged.
 
-**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs of Theorems A and B were checked by an independent blind AI referee, who also reran the computation at 80 ppm. For Theorem C see the status.
+**Disclosure.** This result was discovered with AI research tools, directed by the author. The proofs of Theorems A and B were checked by an independent blind AI referee, who also reran the computation at 80 ppm. For Theorems C and D see the status and §6.
 
 ---
 
@@ -193,29 +197,86 @@ Without the numbers M_i one can use M_i ≤ 2^i. Then the constant is 2^27 + 159
 * *Before.* For every factor of K we had 1.5·10⁻⁴ in place of 10⁻⁴ [BD, Lemma 3], from Theorem A; the proof given there holds for every smooth word
   (written out in [WF, Lemma 2]). Cassaigne and Henry [CH, Proposition 5.1, preprint] state for long smooth words that the share of 2 differs from ½
   by at most 0.00008; they quote computations of Rao and Nilsson. Here the number is 0.00005, and the search is in this folder.
-* *Not for the prefixes of K.* There Theorem B is better by a factor 2. It counts 15 rows of K at once, and these rows are consecutive pieces of K itself.
+* *Not for the prefixes of K.* There Theorem B is better by a factor 2, and Theorem D by a factor 2.5. They count 15 and 29 rows of K at once, and these rows are consecutive pieces of K itself.
 * *Not the end of the method.* Let β\* be the infimum of the numbers that can stand in place of 10⁻⁴, with any additive constant. The search with one counted row closes for every β > β\* and for no
   β < β\*, at every number of levels [PC, Theorem 1]. Theorem C says β\* ≤ 10⁻⁴. Whether β\* = 0 is open.
 
-## 6. Remarks and comparison with the literature
+## 6. The sharper bound along K: 20 ppm
+
+**Theorem D (computer-assisted).** 0.49998 ≤ liminf q(N) ≤ limsup q(N) ≤ 0.50002, and likewise for the letter 1.
+
+This replaces the numbers of Theorem B. It does not replace Theorem A or Lemma 2, which hold for every smooth input from every state:
+the argument here needs a starting cut, and it is about K only. Three things change. There are d = 29 levels, all of them are counted,
+and the search looks at six letters of the past.
+
+**Costs.** Fix σ = ±1 and Q = 25000. Read the letters of K from the first one on, with every level starting at the letter 1. After x letters,
+the level at distance j from the input (j = 1,…,29) has written the first P^j(x) letters of K. Its next letter is 1 if P^{j−1}(x) is even and 2 if it is
+odd. Let s_x be this state. The cost of a word read from a state is the sum of Qσ·(#2 − #1) − (length) over all 29 levels, so the cost
+of the first x letters of K is
+
+  A(x) = Σ_{j=1}^{29} F(P^j(x)),  F(n) = Qσ·Δ(n) − n.
+
+One letter costs at most R = (Q+1)·2^30 in absolute value.
+
+**The past.** Let the state s̄ come from s by exchanging the letter of every level. If reading w leads from s to s′, then reading w backwards
+leads from s̄′ to s̄, and every level writes the reversal of what it wrote before. (One level writes runs whose lengths are the letters of w. The letter it holds at the end
+is the opposite of the letter of its last run. So, started at the exchanged letter, it writes the same runs in reverse order. Then use induction on the levels.) So the cost of the last letters
+before a state can be computed from that state.
+
+**Statement (H).** There are no state s and words u, v with |u| = 6 and |v| = 4096 such that uv is finite smooth, every nonempty suffix of u has
+cost ≤ 0 when u is read so that it ends at s, and every nonempty prefix of v, read from s, has cost > 0.
+
+Call an integer a ≥ 6 *admissible* if A(a) ≤ A(a−j) for j = 1,…,6.
+
+**Lemma 4 (passage with a past).** Assume (H), and let a₀ be admissible. Then A(y) − A(x) ≤ (2·4096 + a₀)·R for all 0 ≤ x ≤ y.
+
+*Proof.* Let a be admissible. There is a b with a < b ≤ a + 4096 and A(b) ≤ A(a): otherwise u = K_{a−5}…K_a, v = K_{a+1}…K_{a+4096} and s = s_a contradict (H), since
+uv is a factor of K and hence finite smooth (Lemma 1). Let b be the least one. Then b is admissible. Indeed, let b − 6 ≤ i < b. If i > a, then A(i) > A(a) ≥ A(b). If i = a, then
+A(i) = A(a) ≥ A(b). If i < a, then i ≥ a − 6, so A(i) ≥ A(a) ≥ A(b). Repeating this gives stops a₀ < a₁ < … with gaps at most 4096 and A(a₀) ≥ A(a₁) ≥ …. If no stop lies in [x, y],
+then y − x ≤ max(a₀, 4096). Otherwise go from x to the first stop in [x, y], from there to the last one, and then to y. The middle part costs at most 0, the first
+at most max(a₀, 4096)·R and the third at most 4096·R. ∎
+
+**Proposition 5 (computer-assisted).** (H) holds for σ = 1 and for σ = −1. The number 6 is admissible for σ = 1, and 8 is admissible for σ = −1.
+
+*Proof of Theorem D.* Use Lemma 4 with x = a and y = P(a). The sum telescopes: A(P(a)) − A(a) = F(P^30(a)) − F(P(a)). For N ≥ 3 let a ≥ 1 be the largest number with P^30(a) ≤ N. Then N − P^30(a) < 2^30, and
+F changes by at most Q + 1 per letter. So F(N) ≤ F(P(a)) + C₀ with a constant C₀. As in §4, P(a) − 2 ≤ (3/4)^29·(N − 2). Iterating until the argument is at most 2
+takes O(log N) steps, so F(N) ≤ C·(1 + log N). This is σΔ(N) ≤ N/25000 + O(log N) for both signs, and q(N) = ½ + Δ(N)/(2N) gives the claim. ∎
+
+**The computation.** For each of the 2^29 states the program lists the words v of 5 letters with positive costs, then the possible pasts u, and then extends v until the
+cost is ≤ 0 or the word stops being smooth. (H) holds if no v reaches 4096 letters.
+
+| σ | states | live (words v longer than 5, for each state and past) | longest v | reached 4096 |
+|---|---:|---:|---:|---:|
+| +1 | 536,870,912 | 376,428,032,025 | 1023 | 0 |
+| −1 | 536,870,912 | 373,370,289,558 | 999 | 0 |
+
+**Who computed what.**
+
+* *C++.* `ppm20/lab/guard.cpp` did the full search once for each sign; the logs are in `ppm20/evidence`. A second program, `crosscheck.cpp`, shares the table with it. It recomputed all 2^30 table entries for
+  each sign from literal expansions, and then repeated one of the 128 parts of the search for each sign with another smoothness test. All numbers agreed.
+* *Lean.* The folder [lean](../../../lean/README.md) has a formal proof of Theorem D: `share_20ppm` and `limits_20ppm` in [PpmFinal](../../../lean/PpmFinal.lean). It does the full search again for all states and both signs, with another program, whose
+  correctness is proved in Lean. Its counts of live words agree exactly with the table, after the words with at most 5 letters are taken out. The
+  computations use `native_decide`, so the proof trusts the Lean compiler as well as Lean's kernel. The two columns "live" and "longest" are not part of the formal proof.
+* *Referees.* Two AI referees read the proof and the C++ programs and found no error in the bound. Neither repeated the full search.
+
+## 7. Remarks and comparison with the literature
 
 * **Previous bounds.** Chvátal (1993) gave the upper bound 0.50084 for the frequency of 2s. Nilsson (*Letter frequencies in the Kolakoski sequence*, Acta Phys. Polon. A 126 (2014), 549–552; see also his
   *A space efficient algorithm for the calculation of the digit distribution in the Kolakoski sequence*, J. Integer Seq. 15
   (2012), Art. 12.6.7, arXiv:1110.4228) improved this to sup_{n≥N} |o_n/n − ½| ≤ 455920839/911696379 − ½ < 0.00008, i.e.
   frequencies of 2s within [0.49992, 0.50008], and the same figure appears on M. Rao's web page (arthy.org/kola/kola.php).
-  The interval proved here, ±2.5·10⁻⁵, is narrower by a factor of about 3.2. It is **not** a proof that the frequency exists
+  The interval of Theorem D, ±2·10⁻⁵, is narrower by a factor of about 4.0. It is **not** a proof that the frequency exists
   (Keane's conjecture, density ½, remains open).
-* **Not the limit of the method.** The refereed negative controls show that the search still terminates at 79 ppm
+* **Not the limit of the method of Theorem A.** The refereed negative controls show that the search still terminates at 79 ppm
   (about ±39.5·10⁻⁶ in frequency) and for sampled roots down to 40 ppm; the first failure (length cap 1536 reached)
   was observed at 30 ppm on a sample of 2^16 roots. The 50 ppm run here is a full-root run, which succeeded. The constant
   B enters only as an additive term, so any terminating run certifies its ppm.
 * **Method.** Bounding the density by the most unbalanced walks through a finite graph of run-length states is Chvátal's
-  method, carried further by Nilsson (graphs G_d up to d = 34). Here several consecutive rows are counted together, and the
+  method, carried further by Nilsson (graphs G_d up to d = 34). Rao used iterated transducers; Nilsson describes the correspondence with the graphs G_d and reports the same fraction. Here several consecutive rows are counted together, and the
   bound comes from an exhaustive search over positive-cost prefixes from every state instead of a maximal cycle ratio. The finite smooth-word recognizer and the dictionary of forbidden words used for Fédou–Fici's characterisation
   (J.-M. Fédou, G. Fici, *Automata and differentiable words*, Theoret. Comput. Sci. 443 (2012), 46–62, arXiv:1102.0913,
   Lemmas 4.3–4.4) were used for an additional cross-check at 80 ppm in the refereed material (not needed for the proof here).
-* A lifted-graph variant of the passage lemma ("four-history lift") exists in the underlying work; it is not needed for K and
-  is not used here.
+* The past in §6 is used only along K, from one starting cut. A variant of Lemma 2 with a past for all smooth words is not used here.
 
 ## References
 

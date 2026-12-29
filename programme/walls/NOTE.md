@@ -118,7 +118,7 @@ Seven walls matter now. They are not independent: O8 and O14 are the two halves 
 
 **What the passage test can reach** (released: [passage-complete](../../results/density/passage-complete/NOTE.md)). Let β\* be the limsup of |#2 − #1|/length over long smooth words. With one counted row the test closes for every β > β\* and for no β < β\*, at every fixed number of levels, and the graph bounds, read as imbalances, decrease to β\*. With r ≥ 2 counted rows the constant may depend on the sign counted, and lies between β\*/(2^r − 1) and β\*. So more levels change the work, not the constant. Over {1,2} the test closes at β = 0 for no choice. Whether β\* = 0 is open (target 6), and no rate is known.
 
-**Routes that reached it.** The density bound (released: [25 ppm](../../results/density/density-bound/NOTE.md)) and block discrepancy (released: [84.81 ppm](../../results/density/block-discrepancy/NOTE.md)) are this method; nested-row and parse-bit linear programs (gain about 2 levels); multiscale certificates (optimum equals Chvátal's graph method); a Howard policy on the column graph (reproduces g_d); avoidance certificates (survivors are bounded by L_j ≈ b^j); constructing a second invariant measure from alternating chains (they converge to the fair model; *in-house*).
+**Routes that reached it.** The density bound (released: [20 ppm](../../results/density/density-bound/NOTE.md)) and block discrepancy (released: [84.81 ppm](../../results/density/block-discrepancy/NOTE.md)) are this method; nested-row and parse-bit linear programs (gain about 2 levels); multiscale certificates (optimum equals Chvátal's graph method); a Howard policy on the column graph (reproduces g_d); avoidance certificates (survivors are bounded by L_j ≈ b^j); constructing a second invariant measure from alternating chains (they converge to the fair model; *in-house*).
 
 **What a way past must supply.** Non-linear information: letter order inside windows, non-nested windows, or joint type statistics across levels; or a proof that the depth-d budget tends to 0. The released [tile criterion](../../results/density/tile-theorem/NOTE.md) states one sufficient rate: maximal tile discrepancy F_j = o(1.49992^j). The data grow like 1.25^j *(computed, j ≤ 30)*.
 
@@ -194,7 +194,7 @@ The common failure: each method needs the level-j digit to be a function of boun
 ## 4. What is proved on the way
 
 **Strongest unconditional numbers.**
-- Density of 2s in [0.499975, 0.500025], i.e. within 25 ppm of 1/2 (released: [density bound](../../results/density/density-bound/NOTE.md); computer-assisted).
+- Density of 2s in [0.49998, 0.50002], i.e. within 20 ppm of 1/2 (released: [density bound](../../results/density/density-bound/NOTE.md); computer-assisted).
 - Any cutting of [1, N] into o(N) blocks has total |#2 − #1| at most 84.81·10⁻⁶·N asymptotically (released: [block discrepancy](../../results/density/block-discrepancy/NOTE.md)).
 - The discrepancy is unbounded: its range exceeds log₂log₂N/6150 (released: [range theorem](../../results/discrepancy/range-theorem/NOTE.md)).
 - Any parity lock (equivalently, any morphic presentation of K) has length at least 22,701,074 (released: [parity lock](../../results/structure/parity-lock-morphicity/NOTE.md)). In the same note (data, two independent program sets): among the first 2^28 cuts every pair of a letter and a column of length ≤ 22 occurs, and at least 116,051,921 distinct columns occur, so a morphic K would have at least that many parity columns.
