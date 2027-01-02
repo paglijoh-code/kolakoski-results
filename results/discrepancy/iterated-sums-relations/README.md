@@ -19,3 +19,5 @@
 **Reading status:** the complete text was read by one independent blind AI referee. See the status paragraph of `NOTE.md`.
 
 `./check.sh` (a few seconds, Python 3, standard library) tests the identities and the finite steps of the proofs on the first letters of K, the constants, and control sequences. No proof depends on it.
+
+**Later note:** for rational coefficients, [iterated-sums-degree-seven](../iterated-sums-degree-seven/NOTE.md) covers every degree up to 7, with no condition on the roots. It contains Theorem 2 and Corollary 1 of this note.

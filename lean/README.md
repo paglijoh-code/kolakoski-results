@@ -39,7 +39,7 @@ More than 1,300 files at the top level of this folder, such as `CxMain.lean` or 
 
 ## What is covered
 
-The table follows our records, which compare the Lean files with the notes one by one. 152 of the 167 notes (counting the three in `programme/`) have a record. The other 15 have not been compared yet, even where some files here belong to them. We have no reliable percentage of the claims proved. "–" means that the record lists nothing open; it is not a promise that every remark was checked.
+The table follows our records, which compare the Lean files with the notes one by one. 152 of the 170 notes (counting the three in `programme/`) have a record. The other 18 have not been compared yet, even where some files here belong to them. We have no reliable percentage of the claims proved. "–" means that the record lists nothing open; it is not a promise that every remark was checked.
 
 | Note | Main theorems | Covered | Not covered or still to be compared | Trust |
 |---|---|---|---|---|

@@ -1,4 +1,4 @@
-# All 164 notes
+# All 167 notes
 
 One line per note: its title and what kind of result it is. For a guided tour by importance see the [front page](../README.md).
 
@@ -20,9 +20,10 @@ The label describes the main statement. The status paragraph of the note is what
 - [A growth criterion for smooth tiles that implies Keane's conjecture](density/tile-theorem/NOTE.md) — *Conditional*
 - [Explicit bounds for the frequency of every word of length up to 38 in the Kolakoski sequence](density/word-frequencies/NOTE.md) — *Computer-assisted*
 
-## Discrepancy (5)
+## Discrepancy (6)
 
 - [How closely can a prefix of the Kolakoski sequence follow a biased trend?](discrepancy/fit-error-rate/NOTE.md) — *Proved; in part computer-assisted*
+- [No rational combination of n, P(n), …, P⁷(n) is bounded on the Kolakoski sequence](discrepancy/iterated-sums-degree-seven/NOTE.md) — *Computer-assisted; in part proved by hand*
 - [Bounded linear relations between the iterated sums of the Kolakoski sequence](discrepancy/iterated-sums-relations/NOTE.md) — *Proved; in part computer-assisted*
 - [The mean square of the Kolakoski discrepancy is unbounded](discrepancy/mean-square/NOTE.md) — *Proved*
 - [No affine trend for the Kolakoski sequence: local excursions about every line](discrepancy/no-affine-trend/NOTE.md) — *Proved; in part computer-assisted*
@@ -124,7 +125,7 @@ The label describes the main statement. The status paragraph of the note is what
 - [Return distances when an expansion preserves a parity lock](returns/two-phase-locks/NOTE.md) — *Conditional*
 - [One exceptional set for all finite precisions](returns/weighted-starts/NOTE.md) — *Conditional*
 
-## Structure (72)
+## Structure (74)
 
 - [Few columns force long walks: balance and the number of columns in the Kolakoski sequence](structure/balanced-columns/NOTE.md) — *Proved; in part conditional*
 - [Two ways for the Kolakoski hull to have infinitely many minimal subsystems](structure/balanced-hull/NOTE.md) — *Conditional*
@@ -133,6 +134,7 @@ The label describes the main statement. The status paragraph of the note is what
 - [Consecutive matches of parity histories in the Kolakoski sequence](structure/column-match-runs/NOTE.md) — *Conditional*
 - [The complexity exponent of the Kolakoski sequence exists](structure/complexity-exponent/NOTE.md) — *Proved; in part computer-assisted*
 - [Two exact maxima for constant arithmetic progressions](structure/constant-progressions/NOTE.md) — *Computer-assisted*
+- [The Kolakoski sequence is morphic exactly when its beginnings split into O(log N) copied phrases](structure/copied-phrases/NOTE.md) — *Proved (equivalence)*
 - [The two sides of a cut on average](structure/cut-averages/NOTE.md) — *Proved; in part computer-assisted*
 - [Bounded gaps between finite breaks at cut 3 characterize Dekking’s conjecture](structure/cut-three-breaks/NOTE.md) — *Proved (equivalence)*
 - [Finite 2-quotients and finite actions of the run-length decoding group: the exact level](structure/decoding-group-quotients/NOTE.md) — *Proved*
@@ -172,6 +174,7 @@ The label describes the main statement. The status paragraph of the note is what
 - [One height controls the balance of all long smooth words](structure/one-height/NOTE.md) — *Proved*
 - [One mean letter in every limit law of the Kolakoski sequence, under a condition on cancellation](structure/one-mean/NOTE.md) — *Conditional*
 - [One path for all future heights: a condition on the expansion tree of the Kolakoski sequence under which its 2s have a density](structure/one-path/NOTE.md) — *Conditional*
+- [Covering a beginning of the Kolakoski sequence by palindromes needs at least a power of its length](structure/palindrome-covers/NOTE.md) — *Computer-assisted*
 - [The first 340 letters of the Kolakoski sequence occur in every long smooth word, and the number of its parity columns](structure/parity-columns/NOTE.md) — *Computer-assisted; in part proved by hand*
 - [The first 1,153 letters of the Kolakoski sequence are forced in smooth words](structure/parity-columns-1153/NOTE.md) — *Computer-assisted*
 - [Parity lock is equivalent to morphicity for the Kolakoski word](structure/parity-lock-morphicity/NOTE.md) — *Proved (equivalence); in part computer-assisted*
